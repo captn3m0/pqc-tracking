@@ -6,6 +6,15 @@ reviewed: 2026-12-05
 
 This guide covers how a page is laid out and worded. What may be claimed, and on what evidence, is in the [editorial guidelines](/contributing/editorial-guidelines/).
 
+## The four questions
+
+Every product page answers these:
+
+1. Does it support PQC, and to what degree? Which algorithms, hybrid or not, and is any configuration needed?
+2. Which version or release date brought each capability?
+3. Has the vendor committed to anything that has not shipped yet?
+4. Can classical algorithms, especially elliptic curves, be disabled?
+
 ## Page types and paths
 
 | Type | Path | Example |
