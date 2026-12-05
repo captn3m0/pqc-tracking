@@ -6,7 +6,7 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- The US National Security Agency published a cybersecurity advisory, "Immediate Actions to Push Toward Post-Quantum", document PP-26-4956, version 1.0, dated December 2026. [1]
+- The US National Security Agency published a cybersecurity advisory, "Immediate Actions to Push Toward Post-Quantum", document PP-26-4956, version 1.0, dated December 2026.[^1]
 - It lists six actions, ordered "to emphasize quick wins with the broadest reach first".
 - It tells readers to inventory algorithms and check for those "not approved in CNSA 2.0 or CNSA 1.0".
 - For TLS it says to enable post-quantum settings where available, and to configure any hybrid key exchange according to [RFC 10024](/guidance/rfc-10024/).
@@ -18,13 +18,13 @@ This page reports what the advisory says. It does not interpret it.
 
 ## Who issued it and scope
 
-The advisory is issued by the NSA alone. A footnote defines its use of "PQC": [1]
+The advisory is issued by the NSA alone. A footnote defines its use of "PQC":[^1]
 
 > The Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) is the suite of post-quantum cryptography (PQC) approved for national security systems (NSS). When noting PQC throughout, CNSA 2.0 is the guidance specific for NSS.
 
-Its purpose statement says it was developed in furtherance of the NSA's missions, "including its responsibilities to identify and disseminate threats to National Security Systems, Department of War, and Defense Industrial Base information systems", and that "this information may be shared broadly to reach all appropriate stakeholders". [1]
+Its purpose statement says it was developed in furtherance of the NSA's missions, "including its responsibilities to identify and disseminate threats to National Security Systems, Department of War, and Defense Industrial Base information systems", and that "this information may be shared broadly to reach all appropriate stakeholders".[^1]
 
-It says the actions "need to be part of the organization's planned, coordinated effort in accelerating PQC transition in line with Executive Order 14412". [1]
+It says the actions "need to be part of the organization's planned, coordinated effort in accelerating PQC transition in line with Executive Order 14412".[^1]
 
 ## What it says
 
@@ -70,7 +70,7 @@ A footnote adds: "TLS 1.3 selects algorithms differently than TLS 1.2. In partic
 
 ### Appendix: the algorithm tables
 
-Table I, "CNSA 2.0 algorithms from CNSS Policy 15 (March 2025)": [1]
+Table I, "CNSA 2.0 algorithms from CNSS Policy 15 (March 2025)":[^1]
 
 | Algorithm | Function | Specification | Parameters |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Table I, "CNSA 2.0 algorithms from CNSS Policy 15 (March 2025)": [1]
 | LMS and XMSS (specific applications) | Digitally signing firmware and software | NIST SP 800-208 | All parameters approved for all classification levels. LMS SHA-256/192 is recommended. |
 | SHA-3 (specific applications) | Hardware integrity | FIPS PUB 202 | SHA3-384 or SHA3-512 allowed for internal hardware functionality only (e.g., boot-up integrity checks). |
 
-Table II, "CNSA 1.0 algorithms from CNSS Policy 15 (October 2016)": [1]
+Table II, "CNSA 1.0 algorithms from CNSS Policy 15 (October 2016)":[^1]
 
 | Algorithm | Function | Specification | Parameters |
 |---|---|---|---|
@@ -119,4 +119,4 @@ These are observations about the text, checked against the full document on 2026
 
 ## References
 
-1. National Security Agency, [Immediate Actions to Push Toward Post-Quantum](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), Cybersecurity Advisory PP-26-4956, version 1.0, December 2026. Accessed 2026-12-05.
+[^1]: National Security Agency, [Immediate Actions to Push Toward Post-Quantum](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), Cybersecurity Advisory PP-26-4956, version 1.0, December 2026. Accessed 2026-12-05.

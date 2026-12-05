@@ -29,6 +29,7 @@ A third-party source may be cited alongside a first-party one when it explains s
 
 ## Citing
 
+- Cite with Markdown footnotes, as shown in the [style guide](/contributing/style-guide/#references).
 - Link to the most specific page: the changelog entry, not the changelog index.
 - Give the date you accessed a page that can change. Documentation changes without notice.
 - For a page that is likely to disappear, add an archived copy.
@@ -39,7 +40,7 @@ A third-party source may be cited alongside a first-party one when it explains s
 
 "Still classical" is information. So are an open feature request, a draft pull request, and a maintainer saying no. Record them with the date you checked:
 
-> GitHub Apps must sign their tokens with RS256; no other algorithm is documented (checked 2026-12-05). [4]
+> GitHub Apps must sign their tokens with RS256; no other algorithm is documented (checked 2026-12-05).`[^4]`
 
 A page that says "nothing published" with a link to the current documentation is better than no page.
 

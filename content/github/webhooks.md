@@ -10,7 +10,7 @@ A webhook is an HTTPS request that GitHub sends to a URL the customer controls. 
 
 ## Summary
 
-- The payload signature is HMAC-SHA256 with a shared secret. It is symmetric and is not affected by the move to post-quantum public-key algorithms. [1]
+- The payload signature is HMAC-SHA256 with a shared secret. It is symmetric and is not affected by the move to post-quantum public-key algorithms.[^1]
 - The TLS connection is where public-key cryptography applies. GitHub has not published what its webhook sender offers as a TLS client (checked 2026-12-05).
 - The receiving server's own configuration decides what can be negotiated. Whether GitHub would use a hybrid key agreement that the receiver supports is not documented.
 - No commitment has been published.
@@ -27,7 +27,7 @@ GitHub does not document the TLS versions, key agreement groups or signature alg
 
 GitHub is the signer; the customer's server is the verifier. This is a message authentication code, not a public-key signature.
 
-"GitHub uses an HMAC hex digest to compute the hash", sent in the `X-Hub-Signature-256` header, generated "using your webhook's secret token and the payload contents". [1] "The X-Hub-Signature header uses the HMAC-SHA1 algorithm and is only included for legacy purposes." [1] The header "will not be present if you have not configured a secret for your webhook". [1]
+"GitHub uses an HMAC hex digest to compute the hash", sent in the `X-Hub-Signature-256` header, generated "using your webhook's secret token and the payload contents".[^1] "The X-Hub-Signature header uses the HMAC-SHA1 algorithm and is only included for legacy purposes."[^1] The header "will not be present if you have not configured a secret for your webhook".[^1]
 
 State: not affected. HMAC uses a shared secret and no public-key algorithm.
 
@@ -47,4 +47,4 @@ None published (checked 2026-12-05).
 
 ## References
 
-1. GitHub Docs, "Validating webhook deliveries". https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries (accessed 2026-12-05)
+[^1]: GitHub Docs, "Validating webhook deliveries". https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries (accessed 2026-12-05)

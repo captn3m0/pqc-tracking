@@ -15,6 +15,8 @@ Anyone can propose a change. You do not need an account.
 
 Your edit becomes a pull request on GitHub. A maintainer reviews it, and it appears on the site once merged. You get a link to the pull request so you can follow it.
 
+You can give a name and an email address. Both are optional and both are public. If you give an email address it becomes the author of the commit, and GitHub links the commit to your account if that address belongs to one.
+
 Your draft is kept in your browser until you send it, so closing the editor does not lose your work.
 
 If you prefer, edit the files directly: pages are Markdown files under `content/` in the [pqc-tracking repository](https://github.com/captn3m0/pqc-tracking).
@@ -44,4 +46,4 @@ Edits pass a captcha and a spam filter before a pull request is opened. To run t
 
 ## Licence
 
-Text on this site is licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). By submitting an edit you agree to release it under that licence. The name you give, if any, is recorded publicly in the pull request.
+Text on this site is licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). By submitting an edit you agree to release it under that licence. The name and email address you give, if any, are recorded publicly in the pull request and the commit.

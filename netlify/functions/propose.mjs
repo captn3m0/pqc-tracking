@@ -82,6 +82,8 @@ export default async function handler(req, context) {
   const { path, content, base, captcha } = input || {};
   const summary = clean(input?.summary, 200);
   const name = clean(input?.name, 80) || "Anonymous";
+  const email = String(input?.email ?? "").trim();
+  if (email && (email.length > 120 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email))) return reply(400, { error: "That email address does not look valid." });
   if (!validPath(path)) return reply(400, { error: "That page path is not allowed. Use lowercase words and hyphens, like vendor/product." });
   const problem = validatePage(content);
   if (problem) return reply(400, { error: problem });
@@ -130,6 +132,7 @@ export default async function handler(req, context) {
     content: Buffer.from(content, "utf8").toString("base64"),
     branch,
     ...(base ? { sha: base } : {}),
+    ...(email ? { author: { name, email } } : {}),
   });
   if (!commit.ok) {
     await github(token, "DELETE", `/repos/${repo}/git/refs/heads/${branch}`);

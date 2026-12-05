@@ -20,25 +20,25 @@ Official Node.js builds bundle [OpenSSL](/software/openssl/) inside the `node` b
 
 ### TLS connections
 
-Node.js acts as TLS client (`https.request`, `fetch`, `tls.connect`) and server (`https.createServer`, `tls.createServer`). The key agreement groups come from the `ecdhCurve` option: "A string describing a named curve, TLS group, or colon-separated list of named curves or TLS groups to use for key agreement, for example P-521:P-384:P-256, X25519, or X25519MLKEM768." It can be "set to auto to select the group automatically". The default, `tls.DEFAULT_ECDH_CURVE`, is `'auto'`. [1]
+Node.js acts as TLS client (`https.request`, `fetch`, `tls.connect`) and server (`https.createServer`, `tls.createServer`). The key agreement groups come from the `ecdhCurve` option: "A string describing a named curve, TLS group, or colon-separated list of named curves or TLS groups to use for key agreement, for example P-521:P-384:P-256, X25519, or X25519MLKEM768." It can be "set to auto to select the group automatically". The default, `tls.DEFAULT_ECDH_CURVE`, is `'auto'`.[^1]
 
 With `auto`, OpenSSL's default list applies. From OpenSSL 3.5.0 that list starts with X25519MLKEM768.
 
 ### Keys, signatures and key encapsulation
 
-The `node:crypto` documentation records when each key type was added: "v24.6.0 Add support for ML-DSA keys", "v24.7.0 Add support for ML-KEM keys", "v24.8.0 Add support for SLH-DSA keys". `crypto.encapsulate()` and `crypto.decapsulate()` were added in 24.7.0. [2]
+The `node:crypto` documentation records when each key type was added: "v24.6.0 Add support for ML-DSA keys", "v24.7.0 Add support for ML-KEM keys", "v24.8.0 Add support for SLH-DSA keys". `crypto.encapsulate()` and `crypto.decapsulate()` were added in 24.7.0.[^2]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| Bundled OpenSSL moves from 3.0 to 3.5 (24 line) | 24.5.0 | 2025-07-31 | `pkg:generic/nodejs@24.5.0` | [3] |
-| ML-DSA keys, signing and verification in `node:crypto` | 24.6.0 | 2025-08-14 | `pkg:generic/nodejs@24.6.0` | [2][3] |
-| ML-KEM keys; `crypto.encapsulate()` and `crypto.decapsulate()` | 24.7.0 | 2025-08-27 | `pkg:generic/nodejs@24.7.0` | [2][3] |
-| SLH-DSA keys, signing and verification | 24.8.0 | 2025-09-10 | `pkg:generic/nodejs@24.8.0` | [2][3] |
-| Bundled OpenSSL moves from 3.0 to 3.5 (22 line) | 22.20.0 | 2025-09-24 | `pkg:generic/nodejs@22.20.0` | [3] |
+| Bundled OpenSSL moves from 3.0 to 3.5 (24 line) | 24.5.0 | 2025-07-31 | `pkg:generic/nodejs@24.5.0` |[^3] |
+| ML-DSA keys, signing and verification in `node:crypto` | 24.6.0 | 2025-08-14 | `pkg:generic/nodejs@24.6.0` |[^2][^3] |
+| ML-KEM keys; `crypto.encapsulate()` and `crypto.decapsulate()` | 24.7.0 | 2025-08-27 | `pkg:generic/nodejs@24.7.0` |[^2][^3] |
+| SLH-DSA keys, signing and verification | 24.8.0 | 2025-09-10 | `pkg:generic/nodejs@24.8.0` |[^2][^3] |
+| Bundled OpenSSL moves from 3.0 to 3.5 (22 line) | 22.20.0 | 2025-09-24 | `pkg:generic/nodejs@22.20.0` |[^3] |
 
-The bundled OpenSSL version of every release is listed in the release index. [3] To check a running installation:
+The bundled OpenSSL version of every release is listed in the release index.[^3] To check a running installation:
 
 ```
 node -p process.versions.openssl
@@ -62,7 +62,7 @@ Set `ecdhCurve` to hybrid groups only:
 https.createServer({ key, cert, ecdhCurve: 'X25519MLKEM768' }, handler);
 ```
 
-Peers that do not support the group fail the handshake. The option is set in code, per context. [1]
+Peers that do not support the group fail the handshake. The option is set in code, per context.[^1]
 
 ## Proofs
 
@@ -72,6 +72,6 @@ node-lts-slim
 
 ## References
 
-1. Node.js documentation, TLS, `tls.createSecureContext()` option `ecdhCurve` and `tls.DEFAULT_ECDH_CURVE`. https://nodejs.org/api/tls.html (accessed 2026-12-05)
-2. Node.js documentation, Crypto, asymmetric key types and `crypto.encapsulate()`. https://nodejs.org/api/crypto.html (accessed 2026-12-05)
-3. Node.js release index, with the bundled OpenSSL version of each release. https://nodejs.org/dist/index.json (accessed 2026-12-05)
+[^1]: Node.js documentation, TLS, `tls.createSecureContext()` option `ecdhCurve` and `tls.DEFAULT_ECDH_CURVE`. https://nodejs.org/api/tls.html (accessed 2026-12-05)
+[^2]: Node.js documentation, Crypto, asymmetric key types and `crypto.encapsulate()`. https://nodejs.org/api/crypto.html (accessed 2026-12-05)
+[^3]: Node.js release index, with the bundled OpenSSL version of each release. https://nodejs.org/dist/index.json (accessed 2026-12-05)

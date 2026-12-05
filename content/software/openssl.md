@@ -27,31 +27,31 @@ OpenSSL acts as client or server. From 3.5.0 the default TLS group list is [1]:
 ?*X25519MLKEM768 / ?*X25519:?secp256r1 / ?X448:?secp384r1:?secp521r1 / ?ffdhe2048:?ffdhe3072
 ```
 
-The changelog explains: "This means two key shares (X25519MLKEM768 and X25519) will be sent by default by the TLS client." [1] The slashes separate preference tuples; a server prefers a group from an earlier tuple.
+The changelog explains: "This means two key shares (X25519MLKEM768 and X25519) will be sent by default by the TLS client."[^1] The slashes separate preference tuples; a server prefers a group from an earlier tuple.
 
-3.5.0 also added the hybrid groups [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/). [1] From 4.0.0, `SecP256r1MLKEM768` and `curveSM2MLKEM768` are appended to the first tuple of the default list, after `X25519MLKEM768`. [2]
+3.5.0 also added the hybrid groups [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/).[^1] From 4.0.0, `SecP256r1MLKEM768` and `curveSM2MLKEM768` are appended to the first tuple of the default list, after `X25519MLKEM768`.[^2]
 
 All of these are hybrid. Whether the hybrid group is used on a connection depends on the peer supporting it.
 
 ### TLS authentication
 
-From 3.5.0: "The TLS Signature algorithms defaults now include all three ML-DSA variants as first algorithms." [1] This lets a client verify, and a server present, a certificate with an ML-DSA key. The classical signature algorithms ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/), [Ed25519](/algorithms/ed25519/)) remain in the default list.
+From 3.5.0: "The TLS Signature algorithms defaults now include all three ML-DSA variants as first algorithms."[^1] This lets a client verify, and a server present, a certificate with an ML-DSA key. The classical signature algorithms ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/), [Ed25519](/algorithms/ed25519/)) remain in the default list.
 
 ### Keys, signatures and certificates
 
-The library generates keys, signs and verifies for applications. From 3.5.0 it implements ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). [1] From 3.6.0 it verifies LMS signatures (SP 800-208) and supports ML-KEM in CMS. [3]
+The library generates keys, signs and verifies for applications. From 3.5.0 it implements ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).[^1] From 3.6.0 it verifies LMS signatures (SP 800-208) and supports ML-KEM in CMS.[^3]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| ML-KEM, ML-DSA and SLH-DSA added | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [1] |
-| Hybrid TLS groups X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 added | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [1] |
-| X25519MLKEM768 first in the default TLS group list; client sends its key share by default | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [1] |
-| ML-DSA first in the default TLS signature algorithms | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [1] |
-| `DEFAULT` keyword and `-` prefix in group lists | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [1] |
-| LMS signature verification; ML-KEM in CMS | 3.6.0 | 2025-10-01 | `pkg:generic/openssl@3.6.0` | [3] |
-| SecP256r1MLKEM768 and curveSM2MLKEM768 added to the default TLS group list | 4.0.0 | 2026-04-14 | `pkg:generic/openssl@4.0.0` | [2] |
+| ML-KEM, ML-DSA and SLH-DSA added | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` |[^1] |
+| Hybrid TLS groups X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 added | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` |[^1] |
+| X25519MLKEM768 first in the default TLS group list; client sends its key share by default | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` |[^1] |
+| ML-DSA first in the default TLS signature algorithms | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` |[^1] |
+| `DEFAULT` keyword and `-` prefix in group lists | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` |[^1] |
+| LMS signature verification; ML-KEM in CMS | 3.6.0 | 2025-10-01 | `pkg:generic/openssl@3.6.0` |[^3] |
+| SecP256r1MLKEM768 and curveSM2MLKEM768 added to the default TLS group list | 4.0.0 | 2026-04-14 | `pkg:generic/openssl@4.0.0` |[^2] |
 
 ## Configuration
 
@@ -73,21 +73,21 @@ openssl list -tls1_3 -tls-groups
 
 ### Disabling classical algorithms
 
-Set the group list to hybrid groups only. Applications do this with `SSL_CTX_set1_groups_list()`; administrators and command-line users use the `Groups` configuration command or the `-groups` option. [4][5]
+Set the group list to hybrid groups only. Applications do this with `SSL_CTX_set1_groups_list()`; administrators and command-line users use the `Groups` configuration command or the `-groups` option.[^4][^5]
 
 ```
 Groups = X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024
 ```
 
-From 3.5.0 a list can also start from the default and remove groups, for example `DEFAULT:-X25519`. [1] A peer that supports none of the listed groups fails the handshake.
+From 3.5.0 a list can also start from the default and remove groups, for example `DEFAULT:-X25519`.[^1] A peer that supports none of the listed groups fails the handshake.
 
-This restricts key agreement only. The classical half of each hybrid group is still an elliptic curve. Restricting certificate signatures is separate and uses the `SignatureAlgorithms` command. [4]
+This restricts key agreement only. The classical half of each hybrid group is still an elliptic curve. Restricting certificate signatures is separate and uses the `SignatureAlgorithms` command.[^4]
 
 Whether an application honours the system-wide OpenSSL configuration file, or sets its own group list, is up to the application. See the pages for each one.
 
 ## Open work
 
-- `MLKEM512X25519` and `SecP256r1MLKEM512` hybrid TLS groups are **in progress**: they appear in the changelog section for the release after 4.1, which is not yet released (checked 2026-12-05). [6]
+- `MLKEM512X25519` and `SecP256r1MLKEM512` hybrid TLS groups are **in progress**: they appear in the changelog section for the release after 4.1, which is not yet released (checked 2026-12-05).[^6]
 
 ## Distributions
 
@@ -95,26 +95,26 @@ OpenSSL series shipped by distributions, checked 2026-12-05. Series before 3.5 h
 
 | Distribution | OpenSSL package version | Hybrid TLS key agreement default | Source |
 |---|---|---|---|
-| Debian 12 (bookworm) | 3.0.22 | no | [7] |
-| Debian 13 (trixie) | 3.5.10 | yes | [8] |
-| Ubuntu 22.04 (jammy) | 3.0.2 | no | [9] |
-| Ubuntu 24.04 (noble) | 3.0.13 | no | [10] |
-| Ubuntu 26.04 (resolute) | 3.5.5 | yes | [11] |
-| Alpine 3.25 | 3.5.10 | yes | [12] |
+| Debian 12 (bookworm) | 3.0.22 | no |[^7] |
+| Debian 13 (trixie) | 3.5.10 | yes |[^8] |
+| Ubuntu 22.04 (jammy) | 3.0.2 | no |[^9] |
+| Ubuntu 24.04 (noble) | 3.0.13 | no |[^10] |
+| Ubuntu 26.04 (resolute) | 3.5.5 | yes |[^11] |
+| Alpine 3.25 | 3.5.10 | yes |[^12] |
 
 The third column is derived from the upstream series, not from the distribution's documentation. Distributions can change defaults through their own configuration.
 
 ## References
 
-1. OpenSSL changelog, "Changes between 3.4 and 3.5.0 [8 Apr 2025]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35 (accessed 2026-12-05)
-2. OpenSSL changelog, "Changes between 3.6 and 4.0.0 [14 Apr 2026]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-40 (accessed 2026-12-05)
-3. OpenSSL changelog, "Changes between 3.5 and 3.6.0 [1 Oct 2025]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-36 (accessed 2026-12-05)
-4. SSL_CONF_cmd(3), OpenSSL 3.5 documentation, `-groups` and `Groups`. https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/ (accessed 2026-12-05)
-5. SSL_CTX_set1_groups_list(3), OpenSSL 3.5 documentation. https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/ (accessed 2026-12-05)
-6. OpenSSL changelog, "Changes between 4.1 and 4.2 [xx XXX xxxx]". https://github.com/openssl/openssl/blob/master/CHANGES.md (accessed 2026-12-05)
-7. Debian package openssl in bookworm. https://packages.debian.org/bookworm/openssl (accessed 2026-12-05)
-8. Debian package openssl in trixie. https://packages.debian.org/trixie/openssl (accessed 2026-12-05)
-9. Ubuntu package openssl in jammy. https://packages.ubuntu.com/jammy/openssl (accessed 2026-12-05)
-10. Ubuntu package openssl in noble. https://packages.ubuntu.com/noble/openssl (accessed 2026-12-05)
-11. Ubuntu package openssl in resolute. https://packages.ubuntu.com/resolute/openssl (accessed 2026-12-05)
-12. Alpine package openssl, branch v3.25. https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.25&arch=x86_64 (accessed 2026-12-05)
+[^1]: OpenSSL changelog, "Changes between 3.4 and 3.5.0 [8 Apr 2025]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35 (accessed 2026-12-05)
+[^2]: OpenSSL changelog, "Changes between 3.6 and 4.0.0 [14 Apr 2026]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-40 (accessed 2026-12-05)
+[^3]: OpenSSL changelog, "Changes between 3.5 and 3.6.0 [1 Oct 2025]". https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-36 (accessed 2026-12-05)
+[^4]: SSL_CONF_cmd(3), OpenSSL 3.5 documentation, `-groups` and `Groups`. https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/ (accessed 2026-12-05)
+[^5]: SSL_CTX_set1_groups_list(3), OpenSSL 3.5 documentation. https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/ (accessed 2026-12-05)
+[^6]: OpenSSL changelog, "Changes between 4.1 and 4.2 [xx XXX xxxx]". https://github.com/openssl/openssl/blob/master/CHANGES.md (accessed 2026-12-05)
+[^7]: Debian package openssl in bookworm. https://packages.debian.org/bookworm/openssl (accessed 2026-12-05)
+[^8]: Debian package openssl in trixie. https://packages.debian.org/trixie/openssl (accessed 2026-12-05)
+[^9]: Ubuntu package openssl in jammy. https://packages.ubuntu.com/jammy/openssl (accessed 2026-12-05)
+[^10]: Ubuntu package openssl in noble. https://packages.ubuntu.com/noble/openssl (accessed 2026-12-05)
+[^11]: Ubuntu package openssl in resolute. https://packages.ubuntu.com/resolute/openssl (accessed 2026-12-05)
+[^12]: Alpine package openssl, branch v3.25. https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.25&arch=x86_64 (accessed 2026-12-05)

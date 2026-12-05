@@ -41,6 +41,43 @@
     "",
   ].join("\n");
 
+  const hl = $("editor-hl");
+  const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const span = (cls, t) => '<span class="md-' + cls + '">' + t + "</span>";
+
+  function inline(line) {
+    return line.split(/(`[^`]*`)/).map((part, i) => {
+      if (i % 2) return span("c", part);
+      return part
+        .replace(/\[\^[^\]\s]+\]:?/g, (m) => span("f", m))
+        .replace(/(\[)([^\]\n]*)(\]\()([^)\s]*)(\))/g, (m, a, t, b, u, c) => a + span("l", t) + b + span("u", u) + c)
+        .replace(/(\*\*|__)(?=\S)(.+?)\1/g, (m) => span("b", m))
+        .replace(/(^|[\s(])(\*|_)(?=[^\s*_])([^*_]+?)\2(?=[\s).,;:!?]|$)/g, (m, pre, mark, t) => pre + span("i", mark + t + mark));
+    }).join("");
+  }
+
+  function highlight() {
+    const lines = text.value.split("\n");
+    let fence = false;
+    let front = lines[0] === "---";
+    const out = lines.map((raw, n) => {
+      const line = escapeHtml(raw);
+      if (front) {
+        if (n > 0 && raw === "---") front = false;
+        return span("m", line);
+      }
+      if (/^\s*(```|~~~)/.test(raw)) {
+        fence = !fence;
+        return span("c", line);
+      }
+      if (fence) return span("c", line);
+      if (/^#{1,6}\s/.test(raw)) return span("h", line);
+      return inline(line).replace(/^(\s*)([-*+]|\d+\.)(\s)/, (m, a, b, c) => a + span("m", b) + c).replace(/^&gt;/, span("m", "&gt;"));
+    });
+    hl.innerHTML = out.join("\n") + "\n";
+    hl.scrollTop = text.scrollTop;
+  }
+
   function body(source) {
     const end = source.startsWith("---\n") ? source.indexOf("\n---\n", 3) : -1;
     return end === -1 ? source : source.slice(end + 5);
@@ -49,6 +86,7 @@
   function render() {
     if (!md) {
       md = window.markdownit({ html: false, linkify: true, typographer: false });
+      if (window.markdownitFootnote) md.use(window.markdownitFootnote);
       const fence = md.renderer.rules.fence;
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx];
@@ -64,6 +102,7 @@
     $("tab-write").setAttribute("aria-selected", String(which === "write"));
     $("tab-preview").setAttribute("aria-selected", String(which === "preview"));
     if (which === "preview") render();
+    else highlight();
   }
 
   function say(message, isError) {
@@ -104,6 +143,7 @@
     say(draft ? "Restored your unsent draft." : "");
     dialog.showModal();
     show("write");
+    highlight();
     render();
     loadCaptcha();
   }
@@ -127,6 +167,7 @@
           base: isNew ? null : await blobSha(data.source),
           summary: $("editor-summary").value,
           name: $("editor-name").value,
+          email: $("editor-email").value,
           captcha: token,
         }),
       });
@@ -151,7 +192,11 @@
   $("tab-write").addEventListener("click", () => show("write"));
   $("tab-preview").addEventListener("click", () => show("preview"));
   $("editor-form").addEventListener("submit", send);
+  text.addEventListener("scroll", () => {
+    hl.scrollTop = text.scrollTop;
+  });
   text.addEventListener("input", () => {
+    highlight();
     clearTimeout(timer);
     timer = setTimeout(() => {
       localStorage.setItem(draftKey, text.value);

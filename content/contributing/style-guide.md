@@ -63,7 +63,7 @@ A table of which version or date brought each change, with a package URL where t
 
 | Change | Version or date | Package URL | Source |
 |---|---|---|---|
-| Hybrid key exchange on by default | 10.0 | `pkg:generic/openssh@10.0` | [1] |
+| Hybrid key exchange on by default | 10.0 | `pkg:generic/openssh@10.0` | `[^1]` |
 
 For hosted services, give the date and say which deployments it applies to.
 
@@ -92,7 +92,17 @@ Generated blocks only. See [Proofs](/contributing/proofs/). Do not paste command
 
 ### References
 
-A numbered list of sources. Cite them in the text as `[1]`.
+Sources are Markdown footnotes. Put a marker such as `[^1]` straight after the sentence it supports, with no space before it, and define each footnote under this heading:
+
+```
+Hybrid key exchange has been the default since 10.0.[^3]
+
+## References
+
+[^3]: OpenSSH 10.0 release notes, 2025-04-09. https://www.openssh.com/txt/release-10.0 (accessed 2026-12-05)
+```
+
+Footnotes are numbered on the page in the order they are first cited, whatever labels you use. Reuse a label to cite the same source again. A footnote that nothing cites is not shown.
 
 ## Vocabulary
 

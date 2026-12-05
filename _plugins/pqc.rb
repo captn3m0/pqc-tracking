@@ -53,13 +53,16 @@ module Pqc
     out.join
   end
 
-  def self.facts(data)
+  def self.facts(page)
+    data = page.data
     parts = []
     parts << "Vendor: #{h(data["vendor"])}" if data["vendor"]
     site = data["website"].to_s
     parts << %(<a href="#{h(site)}" rel="nofollow">#{h(site)}</a>) if site.start_with?("https://")
     parts << "<code>#{h(data["purl"])}</code>" if data["purl"]
-    parts.empty? ? "" : %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
+    parts << (data["reviewed"] ? "Last reviewed #{h(data["reviewed"])}" : "Not yet reviewed")
+    parts << %(<a href="https://github.com/#{page.site.config["repo"]}/commits/main/#{data["pqc_path"]}">History</a>)
+    %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
 
   class Generator < Jekyll::Generator
@@ -101,8 +104,5 @@ end
 
 Jekyll::Hooks.register :pages, :pre_render do |page|
   next unless page.data["pqc_rel"]
-  body = Pqc.embed_proofs(page.content, page.site.data["proofs"] || {})
-  history = "https://github.com/#{page.site.config["repo"]}/commits/main/#{page.data["pqc_path"]}"
-  reviewed = page.data["reviewed"] ? "Last reviewed #{Pqc.h(page.data["reviewed"])}." : "Not yet reviewed."
-  page.content = Pqc.facts(page.data) + body + %(\n\n<p class="pqc-reviewed">#{reviewed} <a href="#{history}">History</a> · <a href="/contributing/">How to contribute</a></p>\n)
+  page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {})
 end

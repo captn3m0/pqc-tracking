@@ -20,9 +20,9 @@ CPython's `ssl` module is a wrapper around [OpenSSL](/software/openssl/). Librar
 
 ### TLS connections
 
-Python acts as TLS client or server through `ssl.SSLContext`. From 3.15, `SSLContext.set_groups(groups)` will "set the groups allowed for key agreement for sockets created with this context. It should be a string in the OpenSSL group list format." `SSLSocket.group()` returns "the group used for doing key agreement on this connection". Both were "added in version 3.15". [1]
+Python acts as TLS client or server through `ssl.SSLContext`. From 3.15, `SSLContext.set_groups(groups)` will "set the groups allowed for key agreement for sockets created with this context. It should be a string in the OpenSSL group list format." `SSLSocket.group()` returns "the group used for doing key agreement on this connection". Both were "added in version 3.15".[^1]
 
-The older `SSLContext.set_ecdh_curve()` takes a single curve name, and the documentation says "this setting doesn't apply to client sockets". [1]
+The older `SSLContext.set_ecdh_curve()` takes a single curve name, and the documentation says "this setting doesn't apply to client sockets".[^1]
 
 When no groups are set, OpenSSL's default list applies. From OpenSSL 3.5.0 that list starts with X25519MLKEM768.
 
@@ -30,7 +30,7 @@ When no groups are set, OpenSSL's default list applies. From OpenSSL 3.5.0 that 
 
 | Change | Version | Package URL | Source |
 |---|---|---|---|
-| `SSLContext.set_groups()`, `SSLContext.get_groups()` and `SSLSocket.group()` added | 3.15 | `pkg:generic/python@3.15.0` | [1] |
+| `SSLContext.set_groups()`, `SSLContext.get_groups()` and `SSLSocket.group()` added | 3.15 | `pkg:generic/python@3.15.0` |[^1] |
 
 To see which OpenSSL an installation uses:
 
@@ -70,4 +70,4 @@ python-3-slim
 
 ## References
 
-1. Python documentation, `ssl` module, `SSLContext.set_groups`, `SSLContext.set_ecdh_curve` and `SSLSocket.group`. https://docs.python.org/3/library/ssl.html (accessed 2026-12-05)
+[^1]: Python documentation, `ssl` module, `SSLContext.set_groups`, `SSLContext.set_ecdh_curve` and `SSLSocket.group`. https://docs.python.org/3/library/ssl.html (accessed 2026-12-05)
