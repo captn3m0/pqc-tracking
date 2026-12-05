@@ -169,7 +169,7 @@ Other rules for wording:
 - Say which job the algorithm does: key agreement, authentication or signature. "Supports PQC" on its own is not enough.
 - Do not write "quantum-safe", "quantum-proof" or "quantum-resistant" except inside a quotation.
 - Do not write "secure", "insecure", "broken" or "weak" in your own voice. Report who said it.
-- Write dates as `2026-12-05`. For a quarter, write `2027 Q1`.
+- Write dates as `2026-12-05`. For a quarter, write `2027 Q1`. The site shows a full date as relative time ("3 days ago") with the date itself on hover, so always write the full date.
 - Write versions as the project writes them: `10.6p1`, `3.5`, `1.24`.
 - Put settings, commands, algorithm identifiers and file paths in code formatting.
 

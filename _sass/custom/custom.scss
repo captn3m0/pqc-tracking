@@ -76,3 +76,5 @@ td.st-done { background: #dcf5e3; box-shadow: inset 3px 0 #2f9e56; }
 td.st-progress { background: #ffe8cc; box-shadow: inset 3px 0 #e8870c; }
 td.st-unplanned { background: #fde0e0; box-shadow: inset 3px 0 #d64545; }
 td.st-unknown { background: #ececef; box-shadow: inset 3px 0 #8a8f98; }
+
+time[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }

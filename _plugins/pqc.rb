@@ -1,3 +1,5 @@
+require "date"
+require "jekyll-timeago"
 # Routes content/ pages, builds the navigation tree and embeds proofs.
 require "cgi"
 
@@ -118,6 +120,30 @@ module Pqc
     end
   end
 
+  def self.ordinal(date)
+    day = date.day
+    suffix = (11..13).cover?(day % 100) ? "th" : { 1 => "st", 2 => "nd", 3 => "rd" }.fetch(day % 10, "th")
+    "#{day}#{suffix} #{date.strftime('%B %Y')}"
+  end
+
+  def self.dates(html, today = Date.today)
+    skip = 0
+    html.split(/(<[^>]+>)/).map do |part|
+      if part.start_with?("<")
+        skip += 1 if part.match?(/\A<(a|code|pre)[\s>]/)
+        skip -= 1 if part.match?(%r{\A</(a|code|pre)>})
+        next part
+      end
+      next part if skip.positive?
+      part.gsub(/(?<![\w\/-])\d{4}-\d{2}-\d{2}(?![\w-])/) do |iso|
+        next iso unless Date.valid_date?(*iso.split("-").map(&:to_i))
+        date = Date.iso8601(iso)
+        ago = Jekyll::Timeago::Core.timeago(date, today, depth: 2, threshold: 0.1)
+        %(<time datetime="#{iso}" title="#{ordinal(date)}">#{ago}</time>)
+      end
+    end.join
+  end
+
   def self.collapse(html)
     notes = html[%r{<div class="footnotes".*</div>\s*\z}m].to_s
     html = html[0, html.length - notes.length] unless notes.empty?
@@ -187,5 +213,5 @@ Jekyll::Hooks.register :pages, :pre_render do |page|
 end
 
 Jekyll::Hooks.register :pages, :post_convert do |page|
-  page.content = Pqc.collapse(Pqc.colour(Pqc.autolink(page.content))) if page.data["pqc_rel"]
+  page.content = Pqc.collapse(Pqc.colour(Pqc.dates(Pqc.autolink(page.content)))) if page.data["pqc_rel"]
 end
