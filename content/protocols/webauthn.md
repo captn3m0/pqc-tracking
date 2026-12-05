@@ -46,6 +46,7 @@ Sources:[^1][^2][^3].
   - issue 2448, "[PQ] Default Algorithems for Authenticators perhaps need updating.";
   - issue 2393, "[PQ] Add ML-DSA test vectors";
   - issue 2456 and pull request 2497, on a Merkle tree certificate attestation format.
+- Authenticators: Yubico has a next-generation YubiKey in beta that it says supports passkeys based on ML-DSA; see [YubiKey](/yubico/yubikey/). Apple documents ML-DSA key types for the Secure Enclave but names no algorithm for passkeys; see [Secure Enclave](/apple/secure-enclave/).
 
 ## Downgrade and enforcement
 

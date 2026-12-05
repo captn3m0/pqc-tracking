@@ -44,6 +44,7 @@ A zone can be signed with more than one algorithm. The ML-DSA draft says of a zo
 
 - The draft names three cases where this does not apply: the validator accepts no quantum-vulnerable algorithms, the zone is signed only with ML-DSA-44, or the validator "insists on the presence of a valid ML-DSA-44 RRSIG when the availability is advertised in the zones DS".[^2]
 - Enforcement therefore sits in what the zone operator signs with and in the policy of each validating resolver.
+- Research: the IETF community wiki for the `pq-dnssec` mailing list collects work on post-quantum DNSSEC; it states that the group "is not an IETF Working Group and does not produce documents that are part of the IETF Standards Process".[^5]
 
 ## Implementations
 
@@ -59,3 +60,4 @@ A zone can be signed with more than one algorithm. The ML-DSA draft says of a zo
 [^2]: [draft-westerbaan-dnssec-mldsa-03](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/03/), Module-Lattice Digital Signature Algorithm for DNSSEC, 2026-08-04, sections 3, 5 and 7.2. Accessed 2026-12-05.
 [^3]: Cloudflare, [1.1.1.1 now supports post-quantum DNSSEC, all 2,420 bytes of it](https://blog.cloudflare.com/post-quantum-dnssec-1111/), 2026-09-10. Accessed 2026-12-05.
 [^4]: [draft-westerbaan-dnssec-mldsa-04](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/04/), Module-Lattice Digital Signature Algorithm for DNSSEC, 2026-08-11, section 5. Accessed 2026-12-05.
+[^5]: IETF Community Wiki, "PQ DNSSEC Research". https://wiki.ietf.org/en/group/pq-dnssec (accessed 2026-12-05)
