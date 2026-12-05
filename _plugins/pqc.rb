@@ -67,7 +67,7 @@ module Pqc
     {}
   end
 
-  def self.redirects(site, pages)
+  def self.shorts(pages)
     rank = %w[software protocols algorithms platforms]
     taken = pages.map { |pg| pg.data["pqc_rel"].split("/").first }.uniq
     short = {}
@@ -77,6 +77,10 @@ module Pqc
       next if name == "index" || !rel.include?("/") || taken.include?(name) || rel.start_with?("contributing/")
       short[name] ||= "/#{rel}/"
     end
+    short
+  end
+
+  def self.redirects(site, short)
     fixed = File.read(site.in_source_dir("_redirects.in"), encoding: "UTF-8")
     fixed + short.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
   end
@@ -261,7 +265,9 @@ module Pqc
       vendors = vendors.sort_by { |key| (titles[key] || names[key]).to_s.downcase }
 
       rules = Jekyll::PageWithoutAFile.new(site, site.source, "", "_redirects")
-      rules.content = Pqc.redirects(site, pages)
+      short = Pqc.shorts(pages)
+      rules.content = Pqc.redirects(site, short)
+      links = short.invert
       rules.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
       site.pages << rules
 
@@ -271,6 +277,7 @@ module Pqc
         dir = File.dirname(rel)
         page.data["permalink"] = index ? (dir == "." ? "/" : "/#{dir}/") : "/#{rel}/"
         page.data["pqc_path"] = page.path
+        page.data["pqc_short"] = "/#{links[page.data["permalink"]]}" if links[page.data["permalink"]]
         page.data["pqc_path"] = "_data/news.yml" if rel == "news/index"
         page.data["pqc_source"] = File.read(site.in_source_dir(page.data["pqc_path"]), encoding: "UTF-8")
         parent = index ? File.dirname(dir) : dir
