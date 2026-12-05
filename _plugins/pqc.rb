@@ -2,7 +2,8 @@
 require "cgi"
 
 module Pqc
-  SECTIONS = %w[algorithms protocols software platforms guidance contributing].freeze
+  SECTIONS = %w[algorithms protocols software platforms guidance proofs contributing].freeze
+  KEY_ROW = { "tls-server" => "Post-quantum key agreement (KEMs) offered", "ssh-server" => "Post-quantum key exchange offered", "tls-client" => "Post-quantum key share sent" }.freeze
 
   def self.h(text)
     CGI.escapeHTML(text.to_s)
@@ -28,13 +29,26 @@ module Pqc
     HTML
   end
 
+  def self.proof_table(kind, proofs)
+    rows = proofs.values.select { |e| e["kind"] == kind && e["status"] == "ok" }.sort_by { |e| e["title"].to_s.downcase }
+    return "<p>No proofs of this kind have run yet.</p>" if rows.empty?
+    body = rows.map do |e|
+      found = (e["summary"] || []).find { |k, _| k == KEY_ROW[kind] }
+      report = e["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{e["report"]}">report</a>) : ""
+      "<tr><td>#{h(e["title"])}</td><td>#{h(found ? found[1] : "")}</td><td>#{h(e["checked"].to_s[0, 10])}</td><td>#{report}</td></tr>"
+    end.join
+    %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Checked</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
+  end
+
   def self.embed_proofs(text, proofs)
     out = []
     fence = nil
     ids = nil
     text.each_line do |line|
       marker = line[/\A(`{3,})/, 1]
-      if ids
+      if ids == :skip
+        ids = nil if line.strip == "```"
+      elsif ids
         if line.strip == "```"
           out << "\n" + ids.map { |id| proof(id, proofs) }.join("\n") + "\n"
           ids = nil
@@ -46,6 +60,9 @@ module Pqc
         fence = nil if marker && marker.length >= fence && line.strip == marker
       elsif marker && line.strip == "```proof"
         ids = []
+      elsif line.strip.match?(/\A```proof-table (tls-server|ssh-server|tls-client)\z/)
+        out << "\n" + proof_table(line.strip.split.last, proofs) + "\n"
+        ids = :skip
       else
         fence = marker.length if marker
         out << line
