@@ -47,3 +47,5 @@ Edits pass a captcha and a spam filter before a pull request is opened. To run t
 ## Licence
 
 Text on this site is licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). By submitting an edit you agree to release it under that licence. The name and email address you give, if any, are recorded publicly in the pull request and the commit.
+
+The site icon is the check mark from [OpenMoji](https://openmoji.org/), licensed under CC BY-SA 4.0.
