@@ -94,7 +94,8 @@
         return '<aside class="proof pending"><p>Proof <code>' + md.utils.escapeHtml(token.content.trim()) + "</code> is filled in when the page is built.</p></aside>";
       };
     }
-    preview.innerHTML = md.render(body(text.value.replace(/\r\n/g, "\n")));
+    const source = body(text.value.replace(/\r\n/g, "\n")).replace(/^\{: \.(guidance|target|blocked) \}\n> ?/gm, (m, kind) => "> **" + { guidance: "Guidance", target: "Target date", blocked: "Blocked" }[kind] + ":** ");
+    preview.innerHTML = md.render(source);
   }
 
   function show(which) {

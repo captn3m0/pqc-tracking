@@ -14,6 +14,17 @@ nav_external_links:
     url: https://github.com/captn3m0/pqc-data
 
 encoding: utf-8
+callouts:
+  guidance:
+    title: Guidance
+    color: blue
+  target:
+    title: Target date
+    color: green
+  blocked:
+    title: Blocked
+    color: red
+
 markdown: kramdown
 kramdown:
   input: GFM

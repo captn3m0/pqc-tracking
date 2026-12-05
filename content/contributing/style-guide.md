@@ -104,6 +104,37 @@ Hybrid key exchange has been the default since 10.0.[^3]
 
 Footnotes are numbered on the page in the order they are first cited, whatever labels you use. Reuse a label to cite the same source again. A footnote that nothing cites is not shown.
 
+## Length
+
+Pages are reference material, not articles. Keep them short.
+
+- The Summary is at most five bullets, one sentence each, and is the only section shown open. Every other section is collapsed until the reader opens it.
+- Do not repeat in a section what the Summary already says. A section adds detail: the exact identifiers, the table, the setting.
+- Prefer a table or a list to a paragraph. One fact per row or bullet.
+- No introductions, no background on what an algorithm or protocol is (link to its page), no closing remarks.
+- If a section would only say "nothing published", say it in one line with the date checked.
+
+## Callouts
+
+Use a callout for the one line a reader must not miss. There are three kinds:
+
+```
+{: .target }
+> 2027 Q1: Cloudflare says it will be ready to issue Merkle Tree Certificates.[^3]
+
+{: .blocked }
+> No post-quantum host key type can be offered until the server supports one.[^5]
+
+{: .guidance }
+> To require a hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256`.[^7]
+```
+
+- `target`: a dated commitment or deadline from the vendor or a named body.
+- `blocked`: something that cannot be done yet, and what it is waiting on.
+- `guidance`: the single setting or action that answers "how do I turn this on" or "how do I turn the old one off".
+
+A callout is one sentence with a citation. Use at most three on a page, and put them where they apply: usually one under Summary and the others inside the section they belong to. A callout reports what a source says or what a setting does; it is not a place for advice or opinion.
+
 ## Vocabulary
 
 Use these words with these meanings, and no others, for the state of a capability.

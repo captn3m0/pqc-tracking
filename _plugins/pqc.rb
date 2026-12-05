@@ -66,6 +66,16 @@ module Pqc
     %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
 
+  def self.collapse(html)
+    parts = html.split(/(?=<h2[ >])/)
+    return html unless parts.any? { |part| part.match?(%r{\A<h2[^>]*>\s*Summary\s*</h2>}) }
+    parts.map do |part|
+      heading = part.match(%r{\A<h2[^>]*>(.*?)</h2>}m)
+      next part if heading.nil? || heading[1].strip == "Summary"
+      %(<details class="pqc-section"><summary>#{heading[0]}</summary>#{part[heading[0].length..]}</details>\n)
+    end.join
+  end
+
   class Generator < Jekyll::Generator
     priority :highest
 
@@ -106,4 +116,8 @@ end
 Jekyll::Hooks.register :pages, :pre_render do |page|
   next unless page.data["pqc_rel"]
   page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {})
+end
+
+Jekyll::Hooks.register :pages, :post_convert do |page|
+  page.content = Pqc.collapse(page.content) if page.data["pqc_rel"]
 end

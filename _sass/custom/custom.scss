@@ -54,3 +54,12 @@
   #pane-write { border-right: 0; }
   #editor footer { grid-template-columns: 1fr; }
 }
+
+.pqc-section { border-top: $border $border-color; }
+.pqc-section > summary { padding: $sp-2 0; cursor: pointer; list-style-position: outside; margin-left: 1.1rem; }
+.pqc-section > summary h2 { display: inline; margin: 0; font-size: 1.15rem !important; }
+.pqc-section[open] > summary { margin-bottom: $sp-2; }
+.pqc-section:last-of-type { border-bottom: $border $border-color; }
+.pqc-expand { margin: $sp-4 0 $sp-2; padding: $sp-1 $sp-3; font-size: 0.75rem; }
+
+.main-content sup + sup::before { content: ", "; }
