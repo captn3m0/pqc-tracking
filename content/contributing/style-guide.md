@@ -49,7 +49,7 @@ Only `title` is required. There is no date to maintain: each page shows the date
 
 ## Sections of a product or software page
 
-After the introduction, use these headings, in this order. Leave out a section that has nothing in it, except References.
+After the introduction, use these headings, in this order. Leave out a section that has nothing in it.
 
 ### Introduction
 
@@ -81,9 +81,9 @@ Include operations that are still classical, and operations that are not affecte
 
 A table of which version or date brought each change, with a package URL where the software has one.
 
-| Change | Version or date | Package URL | Source |
-|---|---|---|---|
-| Hybrid key exchange on by default | 10.0 | `pkg:generic/openssh@10.0` | `[^1]` |
+| Change | Version or date | Package URL |
+|---|---|---|
+| Hybrid key exchange on by default | [10.0](https://www.openssh.com/txt/release-10.0) | `pkg:generic/openssh@10.0` |
 
 For hosted services, give the date and say which deployments it applies to.
 
@@ -110,19 +110,21 @@ For software that reaches users through packages or container images: which dist
 
 Generated blocks only. See [Proofs](/contributing/proofs/). Do not paste command output by hand into this section.
 
-### References
+### Sources
 
-Sources are Markdown footnotes. Put a marker such as `[^1]` straight after the sentence it supports, with no space before it, and define each footnote under this heading:
+Link the source where you mention it, on the words that name it:
 
 ```
-Hybrid key exchange has been the default since 10.0.[^3]
-
-## References
-
-[^3]: OpenSSH 10.0 release notes, 2025-04-09. https://www.openssh.com/txt/release-10.0 (accessed 2026-12-05)
+Hybrid key exchange has been the default since [10.0](https://www.openssh.com/txt/release-10.0).
+Certbot has an open request for ML-DSA keys, [#10706](https://github.com/certbot/certbot/issues/10706).
 ```
 
-Footnotes are numbered on the page in the order they are first cited, whatever labels you use. Reuse a label to cite the same source again. A footnote that nothing cites is not shown.
+- An issue or pull request is always a direct link on its number.
+- A version links to its release notes; a quotation links from the words that say who said it.
+- One link per fact is enough. Do not stack several sources on a sentence.
+- In a table, link the cell text or use a short Source cell such as `[release notes](...)`.
+
+Use a footnote (`[^1]`, defined under a `## References` heading at the end) only in the rare case a link cannot do the job: a source with no URL, or a note about the source that would interrupt the sentence. Most pages have none.
 
 ## Length
 
@@ -140,16 +142,16 @@ Use a callout for the one line a reader must not miss. There are four kinds:
 
 ```
 {: .target }
-> 2027 Q1: Cloudflare says it will be ready to issue Merkle Tree Certificates.[^3]
+> 2027 Q1: Cloudflare says it will be ready to issue Merkle Tree Certificates.
 
 {: .progress }
-> A beta of the next-generation key with ML-DSA opened on 2026-11-03; no release date is published.[^4]
+> A beta of the next-generation key with ML-DSA opened on 2026-11-03; no release date is published.
 
 {: .blocked }
-> No post-quantum host key type can be offered until the server supports one.[^5]
+> No post-quantum host key type can be offered until the server supports one.
 
 {: .guidance }
-> To require a hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256`.[^7]
+> To require a hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256`.
 ```
 
 - `target`: a commitment or deadline from the vendor or a named body that has a date in the future. If there is no date, it is not a target.
@@ -157,7 +159,7 @@ Use a callout for the one line a reader must not miss. There are four kinds:
 - `blocked`: something that cannot be done yet, and what it is waiting on.
 - `guidance`: the single setting or action that answers "how do I turn this on" or "how do I turn the old one off".
 
-A callout is one sentence with a citation. Use at most three on a page, and put them where they apply: usually one under the introduction and the others inside the section they belong to. A callout reports what a source says or what a setting does; it is not a place for advice or opinion.
+A callout is one sentence, with a link to its source. Use at most three on a page, and put them where they apply: usually one under the introduction and the others inside the section they belong to. A callout reports what a source says or what a setting does; it is not a place for advice or opinion.
 
 ## Vocabulary
 

@@ -28,9 +28,9 @@ A third-party source may be cited alongside a first-party one when it explains s
 
 ## Citing
 
-- Cite with Markdown footnotes, as shown in the [style guide](/contributing/style-guide/#references).
+- Link the source inline, on the words that name it, as shown in the [style guide](/contributing/style-guide/#sources). Footnotes are for rare exceptions.
+- Link an issue or pull request directly on its number.
 - Link to the most specific page: the changelog entry, not the changelog index.
-- Give the date you accessed a page that can change. Documentation changes without notice.
 - For a page that is likely to disappear, add an archived copy.
 - Quote the sentence that supports the claim when the source is long or the wording matters.
 - If two first-party sources disagree, cite both, give their dates, and say that they disagree. The newer one is usually current, but say which you relied on.
@@ -39,7 +39,7 @@ A third-party source may be cited alongside a first-party one when it explains s
 
 "Still classical" is information. So are an open feature request, a draft pull request, and a maintainer saying no. Record them plainly:
 
-> GitHub Apps must sign their tokens with RS256; no other algorithm is documented.`[^4]`
+> GitHub Apps must sign their tokens with RS256; [no other algorithm is documented](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app).
 
 A page that says "nothing published" with a link to the current documentation is better than no page.
 
