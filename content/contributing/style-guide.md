@@ -151,6 +151,15 @@ Use these words with these meanings, and no others, for the state of a capabilit
 | can be disabled | The algorithm can be switched off by configuration. |
 | removed | The algorithm is no longer accepted. |
 
+Table cells are coloured by the word they start with, so put the state first in the cell.
+
+| Colour | Cell starts with |
+|---|---|
+| Green | yes, available, default, hybrid, pure, supported, can be disabled, removed |
+| Orange | in progress, planned, draft, preview, experimental, beta |
+| Red | no, none, classical, requested, declined, not supported |
+| Grey | unknown, not stated, not documented, not listed, not checked, nothing published |
+
 Other rules for wording:
 
 - Name the exact algorithm: `X25519MLKEM768`, not "Kyber" or "a PQC cipher". Link it on first mention.

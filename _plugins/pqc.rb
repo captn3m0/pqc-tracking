@@ -102,6 +102,22 @@ module Pqc
     end.join
   end
 
+  STATES = {
+    "unknown" => /\A(unknown|not (stated|documented|listed|checked|confirmed|verified|published|mapped)|nothing published|none documented|no value listed|could not check|no .*documented\z)/,
+    "progress" => /\A(in progress|planned|draft|(public )?preview|experimental|beta|(individual )?(internet-)?draft)\b/,
+    "unplanned" => /\A(classical|declined|requested|unplanned|not supported|(no|none)(?! ?\w))/,
+    "done" => /\A(yes|available|default|deployed|hybrid|pure|supported|can be disabled|removed)\b/,
+  }.freeze
+
+  def self.colour(html)
+    html.gsub(%r{<td((?:\s[^>]*)?)>(.*?)</td>}m) do
+      attrs, inner = $1, $2
+      text = inner.gsub(%r{<sup.*?</sup>}m, "").gsub(/<[^>]+>/, "").strip.downcase
+      state = text.include?("symmetric") ? nil : STATES.find { |_, re| text.match?(re) }&.first
+      state ? %(<td#{attrs} class="st-#{state}">#{inner}</td>) : %(<td#{attrs}>#{inner}</td>)
+    end
+  end
+
   def self.collapse(html)
     notes = html[%r{<div class="footnotes".*</div>\s*\z}m].to_s
     html = html[0, html.length - notes.length] unless notes.empty?
@@ -166,5 +182,5 @@ Jekyll::Hooks.register :pages, :pre_render do |page|
 end
 
 Jekyll::Hooks.register :pages, :post_convert do |page|
-  page.content = Pqc.collapse(Pqc.autolink(page.content)) if page.data["pqc_rel"]
+  page.content = Pqc.collapse(Pqc.colour(Pqc.autolink(page.content))) if page.data["pqc_rel"]
 end
