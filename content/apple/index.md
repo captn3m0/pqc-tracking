@@ -17,7 +17,7 @@ reviewed: 2026-12-05
 ## Cryptographic operations
 
 - TLS: Apple devices are clients; "TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3", with X25519MLKEM768 in `supported_groups` and a key share.[^1]
-- CryptoKit exposes ML-KEM-768, ML-KEM-1024, X-Wing, ML-DSA-65 and ML-DSA-87 from OS version 26.0.[^4]
+- CryptoKit exposes ML-KEM-768, ML-KEM-1024, X-Wing, ML-DSA-65 and ML-DSA-87 from OS version 26.0.[^4] Secure Enclave key types: see [Secure Enclave](/apple/secure-enclave/).
 - The Platform Security guide: quantum-secure encryption in the native VPN client and IKEv2 APIs in iOS 26 and the other 26 releases; upgraded SSH key exchange in macOS 26; ML-KEM key exchanges between iPhone and Apple Watch in iOS 26 and watchOS 26; no algorithms named.[^2] See [IKEv2](/protocols/ikev2/) and [SSH](/protocols/ssh/).
 
 ## Vendor commitments
