@@ -7,14 +7,14 @@ Anyone can propose a change. You do not need an account.
 
 ## Editing a page
 
-1. Open the page and choose **Edit this page**.
+1. Open the page and choose **Edit this page** (in the top).
 2. Change the Markdown on the left. The preview on the right updates as you type. On a phone, switch between the Write and Preview tabs.
 3. Add a one-line summary that names the source for your change.
 4. Complete the check and choose **Propose change**.
 
 Your edit becomes a pull request on GitHub. A maintainer reviews it, and it appears on the site once merged. You get a link to the pull request so you can follow it.
 
-You can give a name and an email address. Both are optional and both are public. If you give an email address it becomes the author of the commit, and GitHub links the commit to your account if that address belongs to one.
+You can give a name and an email address. Both are optional and both are public. If you give an email address it becomes the author of the commit, and GitHub links the commit to your account if that address belongs to one. If you'd like to link it to your GitHub account without revealing your email, you can use `your_github_username@users.noreply.github.com`.
 
 Your draft is kept in your browser until you send it, so closing the editor does not lose your work.
 
@@ -26,21 +26,17 @@ Use [Start a new page](/contributing/new-page/). It opens the editor with the st
 
 ## What makes a good edit
 
-- It adds or corrects a fact and cites a first-party source for it.
-- It uses the fixed vocabulary from the [style guide](/contributing/style-guide/).
-- It does not rate the product or tell the reader what to do.
-
-Small edits are welcome: a version number, a changelog link, a "still classical as of today" with a link to the documentation.
-
-Read the [editorial guidelines](/contributing/editorial-guidelines/) before a larger edit.
+1. Adding more notable software/protocol/services where people care about the PQC transition.
+2. Correcting and updating details on specific pages, backed by references.
+3. Making things more readable and skimmable.
 
 ## Proofs
 
-Proofs are generated, not written. To add one, add a recipe to the data repository. See [Proofs](/contributing/proofs/).
+We have some automation to automatically track PQC-readiness of web-servers, web clients, and ssh-servers. To contribute more such endpoints that should be automatically checked, see the <https://github.com/captn3m0/pqc-data> repository.
 
 ## Spam and review
 
-Edits pass a captcha and a spam filter before a pull request is opened. To run the spam check, your IP address and browser user agent are sent to Akismet along with the text you added. They are not stored in the repository or shown on the site.
+There is a spam check (via Akismet) and a captcha check (via CloudFlare turnstile) for the web-based PRs. Your IP address is sent to Akismet as part of this flow.
 
 ## Licence
 
