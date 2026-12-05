@@ -242,8 +242,43 @@ module Pqc
           page.data["nav_order"] = 100 + (vendors.index(rel) || 99)
         end
         page.data["has_children"] = true if index && dir != "." && pages.any? { |other| other != page && other.data["pqc_rel"].start_with?("#{dir}/") }
+        page.data["last_modified_at"] = page.data["reviewed"] if page.data["reviewed"]
+        page.data["pqc_ld"] = Pqc.json_ld(site, page, titles) unless page.data["permalink"] == "/"
       end
+      sitemap = Jekyll::PageWithoutAFile.new(site, site.source, "", "sitemap.xml")
+      sitemap.content = Pqc.sitemap(site, pages)
+      sitemap.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
+      site.pages << sitemap
     end
+  end
+
+  def self.json_ld(site, page, titles)
+    root = "#{site.config["url"]}/"
+    url = site.config["url"] + page.data["permalink"]
+    dirs = File.dirname(page.data["permalink"].delete_prefix("/").chomp("/")).split("/").reject { |d| d == "." }
+    dirs = dirs.each_index.map { |i| dirs[0..i].join("/") }.select { |d| titles[d] }
+    crumbs = [["Home", root]] + dirs.map { |d| [titles[d], "#{root}#{d}/"] } + [[page.data["title"], url]]
+    graph = [{ "@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map { |(name, link), i| { "@type" => "ListItem", "position" => i + 1, "name" => name, "item" => link } } }]
+    unless page.data["pqc_rel"] == "news/index"
+      article = { "@type" => "TechArticle", "headline" => page.data["title"], "description" => page.data["description"], "url" => url, "mainEntityOfPage" => url, "inLanguage" => site.config["lang"] }
+      article["dateModified"] = page.data["reviewed"].to_s if page.data["reviewed"]
+      article["author"] = { "@type" => "Person", "name" => site.config.dig("author", "name"), "url" => site.config.dig("author", "url") }
+      article["isPartOf"] = { "@type" => "WebSite", "name" => site.config["title"], "url" => root }
+      about = []
+      about << { "@type" => "Thing", "name" => page.data["title"], "url" => page.data["website"] }.compact if page.data["website"].to_s.start_with?("https://")
+      about << { "@type" => "Organization", "name" => page.data["vendor"] } if page.data["vendor"]
+      article["about"] = about unless about.empty?
+      graph << article.compact
+    end
+    JSON.generate({ "@context" => "https://schema.org", "@graph" => graph }).gsub("</", "<\\/")
+  end
+
+  def self.sitemap(site, pages)
+    urls = pages.sort_by { |pg| pg.data["permalink"] }.map do |pg|
+      lastmod = pg.data["reviewed"] ? "<lastmod>#{h(pg.data["reviewed"])}</lastmod>" : ""
+      "<url><loc>#{h(site.config["url"] + pg.data["permalink"])}</loc>#{lastmod}</url>"
+    end
+    %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n#{urls.join("\n")}\n</urlset>\n)
   end
 end
 

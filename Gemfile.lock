@@ -170,6 +170,7 @@ PLATFORMS
 
 DEPENDENCIES
   jekyll (~> 4.4)
+  jekyll-seo-tag (~> 2.9)
   jekyll-timeago (~> 1.1)
   just-the-docs (= 0.12.0)
 

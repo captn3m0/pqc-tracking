@@ -1,8 +1,17 @@
 title: pqc.directory
 favicon_ico: "/favicon.ico"
 news_email_url: "https://rss.app/rss-feed?url=https%3A%2F%2Fpqc.directory%2Fnews%2Ffeed.xml"
+tagline: Post-quantum cryptography support tracker
 description: Where post-quantum cryptography is supported, by product and by version.
 url: https://pqc.directory
+lang: en-US
+locale: en_US
+timezone: UTC
+author:
+  name: Nemo
+  url: https://captnemo.in/
+plugins:
+  - jekyll-seo-tag
 theme: just-the-docs
 repo: captn3m0/pqc-tracking
 
@@ -38,6 +47,13 @@ kramdown:
       line_numbers: false
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/og.png
+        width: 1200
+        height: 630
   - scope:
       path: content
     values:
