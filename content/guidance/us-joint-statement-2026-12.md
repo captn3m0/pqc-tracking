@@ -39,7 +39,9 @@ Checked 2026-12-05: it names no algorithm, curve, key size or protocol; does not
 
 - [NSA advisory, Immediate Actions to Push Toward Post-Quantum](/guidance/nsa-immediate-actions/), published the same week.
 - [NIST statement of 2026-12-03](/guidance/nist-statement-2026-12/)
+- Amazon Web Services published its own note the same day, saying it is "accelerating our plans to complete this migration"; see [AWS](/aws/).[^2]
 
 ## References
 
 [^1]: ONCD, NSA and CISA, [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), released 2026-12-02. Accessed 2026-12-05.
+[^2]: AWS Security Blog, "Accelerating the adoption of post-quantum cryptography", 2026-12-02. https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/ (accessed 2026-12-05)

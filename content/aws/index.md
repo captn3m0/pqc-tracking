@@ -12,7 +12,7 @@ reviewed: 2026-12-05
 - Authentication: [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM Roles Anywhere are available with customer configuration.[^2][^3]
 - Customer-managed resources (load balancers, Transfer Family, API Gateway, databases) are opt-in through a TLS or SSH policy.[^2]
 - Classical key agreement cannot be turned off on service API endpoints by any documented setting (checked 2026-12-05); see [TLS endpoints](/aws/tls-endpoints/).
-- AWS has published no completion date for its migration (checked 2026-12-05).[^1][^3]
+- On 2026-12-02 AWS said it has "migrated a significant majority of our API endpoints" and is "accelerating our plans to complete this migration"; it gave no completion date (checked 2026-12-05).[^7][^1][^3]
 
 ## Published plan
 
@@ -20,6 +20,9 @@ reviewed: 2026-12-05
 - The fourth is "less urgent in relative priority" because "authentication cannot be retroactively compromised by a future quantum computer".[^4]
 - "ML-KEM deployment is underway across all customer-facing service endpoints, and related client-side SDKs and builder tools."[^4]
 - 2026-12-02: a recent Anthropic lattice paper "does not change our PQC migration strategy".[^1]
+- 2026-12-02: Amazon joined other technology companies in supporting the NSA guidance; AWS tells customers already migrating to "continue to do so" and says "We will update our customer guidance as more current information becomes available."[^7]
+- AWS's migration guide states the customer side of each case: update clients for service endpoints, choose a post-quantum TLS policy on customer-owned resources, and "use IAM resource control policies to enforce your desired TLS policies".[^4]
+- The same guide summarises regulators' deadlines: "as early as 2027" for confidentiality and "as early as 2029" for authentication.[^3]
 - Endpoint TLS library: [s2n-tls](/software/s2n-tls/).
 
 ## Service map
@@ -52,3 +55,4 @@ reviewed: 2026-12-05
 [^4]: AWS, "Post-Quantum Cryptography". https://aws.amazon.com/security/post-quantum-cryptography/ (accessed 2026-12-05)
 [^5]: AWS What's New, "IAM Roles Anywhere now supports post-quantum digital certificates", 2026-03-09. https://aws.amazon.com/about-aws/whats-new/2026/03/iam-roles-anywhere-post-quantum-digital-certificates/ (accessed 2026-12-05)
 [^6]: AWS Security Blog, "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager", 2025-04-07. https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/ (accessed 2026-12-05)
+[^7]: AWS Security Blog, "Accelerating the adoption of post-quantum cryptography", 2026-12-02. https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/ (accessed 2026-12-05)
