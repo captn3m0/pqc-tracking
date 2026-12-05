@@ -1,6 +1,6 @@
 title: PQC Directory
 description: Where post-quantum cryptography is supported, by product and by version.
-url: https://pqc-tracking.netlify.app
+url: https://pqc.directory
 theme: just-the-docs
 repo: captn3m0/pqc-tracking
 

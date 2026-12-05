@@ -116,7 +116,7 @@ export default async function handler(req, context) {
   if (before === content) return reply(400, { error: "Nothing has changed." });
 
   const added = addedLines(before, content);
-  const site = env("URL") || "https://pqc-tracking.netlify.app";
+  const site = env("URL") || "https://pqc.directory";
   const verdict = await spamVerdict(env("AKISMET_KEY"), site, context?.ip, req.headers.get("user-agent"), name, `${summary}\n${added.join("\n")}`);
   if (verdict === "discard") return reply(422, { error: "This edit was rejected by the spam filter." });
 
