@@ -51,3 +51,10 @@ Editing stays switched off until the Turnstile keys and the app key are set.
 ## Licence
 
 Page text is CC BY-SA 4.0.
+
+## Credits
+
+- [isitpostquantum](https://github.com/hannob/isitpostquantum) by Hanno Böck, whose list of products was a starting point for the pages here.
+- The logo is set in [Jost](https://github.com/indestructible-type/Jost), under the SIL Open Font License.
+- The site icon is the check mark from [OpenMoji](https://openmoji.org/), under CC BY-SA 4.0.
+- <a href="https://www.flaticon.com/free-icons/bot" title="bot icons">Bot icons created by deemakdaksina - Flaticon</a>, used for the editing bot's avatar.
