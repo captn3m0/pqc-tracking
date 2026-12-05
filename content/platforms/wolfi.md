@@ -43,7 +43,7 @@ Wolfi's `openssl-3.6` meta package selects the 3.6 stream.
 | `MLKEM1024` | not listed | {green}First |
 | `mldsa44`, `mldsa65`, `mldsa87` | not listed | Default |
 
-- Classical groups: the [non-FIPS tables](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) mark `secp256r1`, `secp384r1`, `secp521r1` and `x448` Default; no setting that removes them is described. See [OpenSSL](/software/openssl/#disabling-classical-algorithms).
+- Classical groups: the [non-FIPS tables](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) mark `secp256r1`, `secp384r1`, `secp521r1` and `x448` Default; no setting that removes them is described. See [OpenSSL](/software/openssl/).
 
 ## Backports and differences from upstream
 
