@@ -4,7 +4,6 @@ description: TLS library and libtls API forked from OpenSSL by the OpenBSD proje
 vendor: OpenBSD
 website: https://www.libressl.org/
 purl: pkg:generic/libressl
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: AWS service API endpoints
 description: Hybrid ML-KEM key agreement on AWS service endpoints, which SDKs and the CLI offer it, and FIPS endpoints.
 vendor: Amazon Web Services
 website: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/
-reviewed: 2026-12-05
 ---
 
 ## Summary

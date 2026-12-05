@@ -1,7 +1,6 @@
 ---
 title: SecP256r1MLKEM768
 description: Hybrid key agreement for TLS 1.3 combining P-256 ECDH and ML-KEM-768.
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: The CPython ssl module, which wraps OpenSSL.
 vendor: Python Software Foundation
 website: https://www.python.org/
 purl: pkg:generic/python
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: Wolfi and Chainguard images
 description: Package versions in the rolling Wolfi distribution, Chainguard's published OpenSSL algorithm tables, and FIPS image variants.
 vendor: Chainguard
 website: https://wolfi.dev/
-reviewed: 2026-12-05
 ---
 
 ## Summary

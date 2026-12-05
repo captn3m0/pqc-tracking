@@ -4,7 +4,6 @@ description: Java platform implementation; JSSE TLS, ML-KEM, ML-DSA and the hybr
 vendor: OpenJDK
 website: https://openjdk.org/
 purl: pkg:generic/openjdk
-reviewed: 2026-12-05
 ---
 
 ## Summary

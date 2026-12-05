@@ -3,7 +3,6 @@ title: GitHub SSH
 description: SSH access to Git repositories on GitHub.
 vendor: GitHub
 website: https://docs.github.com/en/authentication/connecting-to-github-with-ssh
-reviewed: 2026-12-05
 ---
 
 ## Summary

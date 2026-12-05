@@ -3,7 +3,6 @@ title: GitHub Actions
 description: CI service with OIDC tokens, encrypted secrets, attestations and runners.
 vendor: GitHub
 website: https://docs.github.com/en/actions
-reviewed: 2026-12-05
 ---
 
 ## Summary

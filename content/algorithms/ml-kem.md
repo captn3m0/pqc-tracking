@@ -1,7 +1,6 @@
 ---
 title: ML-KEM
 description: Post-quantum key encapsulation mechanism standardised in FIPS 203.
-reviewed: 2026-12-05
 ---
 
 ## Summary

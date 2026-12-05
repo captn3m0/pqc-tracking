@@ -3,7 +3,6 @@ title: FreeBSD
 description: Which OpenSSL and OpenSSH versions the FreeBSD base system ships in each supported release.
 vendor: The FreeBSD Project
 website: https://www.freebsd.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

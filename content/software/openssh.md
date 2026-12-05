@@ -4,7 +4,6 @@ description: SSH client and server from the OpenBSD project.
 vendor: OpenBSD
 website: https://www.openssh.com/
 purl: pkg:generic/openssh
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: TLS and X.509 library for embedded systems, with its cryptography i
 vendor: Mbed TLS project
 website: https://github.com/Mbed-TLS/mbedtls
 purl: pkg:github/Mbed-TLS/mbedtls
-reviewed: 2026-12-05
 ---
 
 ## Summary

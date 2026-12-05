@@ -27,15 +27,15 @@ test("paths are limited to Markdown under content/", () => {
 });
 
 test("front matter accepts only known plain keys", () => {
-  assert.equal(validatePage(page("title: OpenSSH\nreviewed: 2026-12-05")), null);
+  assert.equal(validatePage(page("title: OpenSSH\nvendor: OpenBSD")), null);
   assert.equal(validatePage(page('title: "Quoted: title"')), null);
   assert.match(validatePage(page("title: X\nlayout: other.njk")), /not allowed/);
   assert.match(validatePage(page("title: X\npermalink: /index.html")), /not allowed/);
   assert.match(validatePage(page("title: X\neleventyComputed:\n  a: b")), /key: value|not allowed/);
   assert.match(validatePage(page("title: [a, b]")), /plain text/);
   assert.match(validatePage(page("title: !!js/function x")), /plain text/);
-  assert.match(validatePage(page("reviewed: 2026-12-05")), /needs a title/);
-  assert.match(validatePage(page("title: X\nreviewed: yesterday")), /date/);
+  assert.match(validatePage(page("vendor: OpenBSD")), /needs a title/);
+  assert.match(validatePage(page("title: X\nreviewed: 2026-12-05")), /not allowed/);
   assert.match(validatePage("---js\n{title: 'x'}\n---\nbody body body body body"), /front matter/);
   assert.match(validatePage("No front matter at all, just text."), /front matter/);
   assert.match(validatePage(page("title: X", "short")), /empty/);

@@ -1,7 +1,6 @@
 ---
 title: WireGuard protocol
 description: What the WireGuard handshake relies on, and the upstream post-quantum statements.
-reviewed: 2026-12-05
 ---
 
 ## Summary

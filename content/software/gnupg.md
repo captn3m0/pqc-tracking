@@ -4,7 +4,6 @@ description: OpenPGP and S/MIME implementation; hybrid Kyber (ML-KEM) encryption
 vendor: GnuPG project
 website: https://gnupg.org/
 purl: pkg:generic/gnupg
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: AWS CodeCommit SSH
 description: SSH access to Git repositories on AWS CodeCommit.
 vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html
-reviewed: 2026-12-05
 ---
 
 ## Summary

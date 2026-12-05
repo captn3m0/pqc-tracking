@@ -4,7 +4,6 @@ description: Web server whose mod_ssl module takes its TLS from OpenSSL.
 vendor: Apache Software Foundation
 website: https://httpd.apache.org/
 purl: pkg:generic/apache-httpd
-reviewed: 2026-12-05
 ---
 
 ## Summary

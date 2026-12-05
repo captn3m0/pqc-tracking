@@ -1,7 +1,6 @@
 ---
 title: Wi-Fi link security
 description: Which parts of WEP, WPA, WPA2 and WPA3 use public-key cryptography, and what post-quantum work exists for each.
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: Cloudflare origin connections
 description: TLS from Cloudflare to customer origin servers, including ML-DSA certificates and a setting that allows only hybrid key agreement.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: Self-hosted GitHub, released in numbered versions.
 vendor: GitHub
 website: https://docs.github.com/en/enterprise-server@latest
 purl: pkg:generic/github-enterprise-server
-reviewed: 2026-12-05
 ---
 
 ## Summary

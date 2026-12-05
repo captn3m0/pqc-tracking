@@ -3,7 +3,6 @@ title: Cloudflare One
 description: The device client, Gateway, Access tokens and the SSH proxy in Cloudflare's Zero Trust platform.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-one/
-reviewed: 2026-12-05
 ---
 
 ## Summary

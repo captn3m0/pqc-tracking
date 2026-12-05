@@ -18,7 +18,6 @@
     "---",
     "title: Product name",
     "vendor: Vendor name",
-    "reviewed: " + new Date().toISOString().slice(0, 10),
     "---",
     "",
     "One or two sentences on what this product is and where it uses public-key cryptography.",

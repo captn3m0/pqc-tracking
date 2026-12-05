@@ -3,7 +3,6 @@ title: AWS KMS, ACM and Private CA
 description: ML-DSA and ML-KEM keys in KMS, ML-DSA certificate authorities in Private CA, and what ACM and Secrets Manager document.
 vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html
-reviewed: 2026-12-05
 ---
 
 ## Summary

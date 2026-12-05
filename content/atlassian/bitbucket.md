@@ -3,7 +3,6 @@ title: Bitbucket
 description: SSH and HTTPS access to Git repositories on Bitbucket Cloud and Bitbucket Data Center.
 vendor: Atlassian
 website: https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/
-reviewed: 2026-12-05
 ---
 
 ## Summary

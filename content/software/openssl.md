@@ -4,7 +4,6 @@ description: TLS and general-purpose cryptography library used by most open sour
 vendor: OpenSSL Foundation
 website: https://www.openssl-library.org/
 purl: pkg:generic/openssl
-reviewed: 2026-12-05
 ---
 
 OpenSSL is the TLS library behind [curl](/software/curl/), [nginx](/software/nginx/), [PHP](/software/php/), [Node.js](/software/nodejs/) and [Python](/software/python/); their post-quantum support follows the OpenSSL version they build against.

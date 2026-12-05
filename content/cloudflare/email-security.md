@@ -3,7 +3,6 @@ title: Cloudflare Email Security
 description: SMTP connections made and received by Cloudflare Email Security in MX deployments.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-one/email-security/
-reviewed: 2026-12-05
 ---
 
 ## Summary

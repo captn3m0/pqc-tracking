@@ -3,7 +3,6 @@ title: GitLab
 description: Code hosting on GitLab.com and self-managed GitLab, and what GitLab has said about post-quantum SSH.
 vendor: GitLab
 website: https://about.gitlab.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

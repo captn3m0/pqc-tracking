@@ -1,7 +1,6 @@
 ---
 title: ECDSA P-256
 description: Classical elliptic curve signatures and key agreement on the NIST P-256 curve.
-reviewed: 2026-12-05
 ---
 
 ## Summary

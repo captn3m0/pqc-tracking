@@ -4,7 +4,6 @@ description: Mail transfer agent whose SMTP client and server take their TLS fro
 vendor: Wietse Venema
 website: https://www.postfix.org/
 purl: pkg:generic/postfix
-reviewed: 2026-12-05
 ---
 
 ## Summary

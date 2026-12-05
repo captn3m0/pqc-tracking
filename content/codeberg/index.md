@@ -3,7 +3,6 @@ title: Codeberg
 description: Codeberg, a Git hosting service that runs Forgejo, and its SSH and HTTPS access.
 vendor: Codeberg e.V.
 website: https://codeberg.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

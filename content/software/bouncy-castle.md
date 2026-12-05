@@ -4,7 +4,6 @@ description: Java and C# cryptography libraries with ML-KEM, ML-DSA, SLH-DSA and
 vendor: Legion of the Bouncy Castle
 website: https://www.bouncycastle.org/
 purl: pkg:maven/org.bouncycastle/bcprov-jdk18on
-reviewed: 2026-12-05
 ---
 
 ## Summary

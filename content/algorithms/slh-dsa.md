@@ -1,7 +1,6 @@
 ---
 title: SLH-DSA
 description: Stateless hash-based post-quantum signature algorithm standardised in FIPS 205.
-reviewed: 2026-12-05
 ---
 
 ## Summary

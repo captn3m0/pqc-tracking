@@ -1,7 +1,6 @@
 ---
 title: Messaging Layer Security (MLS)
 description: The ciphersuites registered for MLS (RFC 9420) and the state of post-quantum and hybrid ciphersuite drafts.
-reviewed: 2026-12-05
 ---
 
 ## Summary

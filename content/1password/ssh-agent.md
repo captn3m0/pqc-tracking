@@ -3,7 +3,6 @@ title: 1Password SSH agent
 description: SSH agent in 1Password that holds Ed25519 and RSA keys; no post-quantum SSH key type is documented.
 vendor: 1Password
 website: https://developer.1password.com/docs/ssh/
-reviewed: 2026-12-05
 ---
 
 ## Summary

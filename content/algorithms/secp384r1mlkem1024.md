@@ -1,7 +1,6 @@
 ---
 title: SecP384r1MLKEM1024
 description: Hybrid key agreement for TLS 1.3 combining P-384 ECDH and ML-KEM-1024.
-reviewed: 2026-12-05
 ---
 
 ## Summary

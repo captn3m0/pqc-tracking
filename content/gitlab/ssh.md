@@ -3,7 +3,6 @@ title: GitLab SSH
 description: SSH access to Git repositories on GitLab.com and self-managed GitLab.
 vendor: GitLab
 website: https://docs.gitlab.com/user/ssh/
-reviewed: 2026-12-05
 ---
 
 ## Summary

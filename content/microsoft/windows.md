@@ -4,7 +4,6 @@ description: SymCrypt, CNG, Schannel TLS hybrid key agreement and Active Directo
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
 purl: pkg:github/microsoft/symcrypt
-reviewed: 2026-12-05
 ---
 
 ## Summary

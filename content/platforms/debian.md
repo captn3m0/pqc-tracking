@@ -3,7 +3,6 @@ title: Debian
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions each Debian release ships, and what that means for hybrid key agreement.
 vendor: Debian
 website: https://www.debian.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

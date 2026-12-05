@@ -3,7 +3,6 @@ title: SourceHut
 description: SSH access to Git repositories on git.sr.ht.
 vendor: SourceHut
 website: https://sourcehut.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

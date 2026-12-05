@@ -1,7 +1,6 @@
 ---
 title: Merkle Tree Certificates
 description: A certificate format that integrates transparency logging, planned by browsers as the route to post-quantum authentication on the web.
-reviewed: 2026-12-05
 ---
 
 ## Summary

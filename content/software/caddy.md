@@ -4,7 +4,6 @@ description: Web server and reverse proxy written in Go that takes its TLS from 
 vendor: Caddy project
 website: https://caddyserver.com/
 purl: pkg:golang/github.com/caddyserver/caddy/v2
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: GitHub commit signing
 description: Verification of GPG, SSH and S/MIME signatures on commits and tags.
 vendor: GitHub
 website: https://docs.github.com/en/authentication/managing-commit-signature-verification
-reviewed: 2026-12-05
 ---
 
 ## Summary

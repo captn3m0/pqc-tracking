@@ -1,7 +1,6 @@
 ---
 title: DKIM
 description: Where post-quantum signatures fit into DomainKeys Identified Mail, and what is only a draft.
-reviewed: 2026-12-05
 ---
 
 ## Summary

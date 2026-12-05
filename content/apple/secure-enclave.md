@@ -3,7 +3,6 @@ title: Apple Secure Enclave
 description: Key types the Secure Enclave can generate and use through the Security framework and CryptoKit, with ML-KEM and ML-DSA from OS version 26.0.
 vendor: Apple
 website: https://developer.apple.com/documentation/cryptokit/secureenclave
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: IPsec implementation with an IKEv2 daemon that supports ML-KEM thro
 vendor: strongSwan
 website: https://www.strongswan.org/
 purl: pkg:generic/strongswan
-reviewed: 2026-12-05
 ---
 
 ## Summary

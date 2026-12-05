@@ -3,7 +3,6 @@ title: Cloudflare Workers
 description: Inbound connections, outbound fetch() and the Web Crypto API in the Workers runtime.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/workers/
-reviewed: 2026-12-05
 ---
 
 ## Summary

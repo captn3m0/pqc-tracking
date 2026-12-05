@@ -4,7 +4,6 @@ description: Load balancer and reverse proxy that takes its TLS from OpenSSL or 
 vendor: HAProxy Technologies
 website: https://www.haproxy.org/
 purl: pkg:generic/haproxy
-reviewed: 2026-12-05
 ---
 
 ## Summary

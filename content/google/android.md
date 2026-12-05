@@ -3,7 +3,6 @@ title: Android
 description: Post-quantum signatures in the Android platform, including the Android 17 ML-DSA statement, Keystore and Play app signing.
 vendor: Google
 website: https://developer.android.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -51,6 +51,22 @@ module Pqc
     attr_accessor :widget
   end
 
+  def self.edits(source)
+    dates = {}
+    day = nil
+    IO.popen(["git", "-C", source, "log", "--format=@%cs", "--name-only", "--", "content", "_data/news.yml"], err: File::NULL) do |io|
+      io.each_line do |line|
+        line = line.strip
+        if line.start_with?("@") then day = line[1..]
+        elsif !line.empty? then dates[line] ||= day
+        end
+      end
+    end
+    dates
+  rescue SystemCallError
+    {}
+  end
+
   def self.news_items(site)
     (site.data["news"] || []).sort_by { |n| n["date"].to_s }.reverse
   end
@@ -116,7 +132,7 @@ module Pqc
     site = data["website"].to_s
     parts << %(<a href="#{h(site)}" rel="nofollow">#{h(site)}</a>) if site.start_with?("https://")
     parts << "<code>#{h(data["purl"])}</code>" if data["purl"]
-    parts << (data["reviewed"] ? "Last reviewed #{h(data["reviewed"])}" : "Not yet reviewed")
+    parts << "Last edited #{h(data["edited"])}" if data["edited"]
     parts << %(<a href="https://github.com/#{page.site.config["repo"]}/commits/main/#{data["pqc_path"]}">History</a>)
     %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
@@ -213,6 +229,7 @@ module Pqc
     def generate(site)
       site.config["turnstile_key"] = ENV["TURNSTILE_SITE_KEY"].to_s
       Pqc.widget = site.config["sendrss_widget"].to_s
+      edits = Pqc.edits(site.source)
       feed = Jekyll::PageWithoutAFile.new(site, site.source, "news", "feed.xml")
       feed.content = Pqc.feed(site)
       feed.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
@@ -250,7 +267,8 @@ module Pqc
           page.data["nav_order"] = 100 + (vendors.index(rel) || 99)
         end
         page.data["has_children"] = true if index && dir != "." && pages.any? { |other| other != page && other.data["pqc_rel"].start_with?("#{dir}/") }
-        page.data["last_modified_at"] = page.data["reviewed"] if page.data["reviewed"]
+        page.data["edited"] = edits[page.data["pqc_path"]]
+        page.data["last_modified_at"] = page.data["edited"] if page.data["edited"]
         page.data["pqc_ld"] = Pqc.json_ld(site, page, titles) unless page.data["permalink"] == "/"
       end
       sitemap = Jekyll::PageWithoutAFile.new(site, site.source, "", "sitemap.xml")
@@ -269,7 +287,7 @@ module Pqc
     graph = [{ "@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map { |(name, link), i| { "@type" => "ListItem", "position" => i + 1, "name" => name, "item" => link } } }]
     unless page.data["pqc_rel"] == "news/index"
       article = { "@type" => "TechArticle", "headline" => page.data["title"], "description" => page.data["description"], "url" => url, "mainEntityOfPage" => url, "inLanguage" => site.config["lang"] }
-      article["dateModified"] = page.data["reviewed"].to_s if page.data["reviewed"]
+      article["dateModified"] = page.data["edited"].to_s if page.data["edited"]
       article["author"] = { "@type" => "Person", "name" => site.config.dig("author", "name"), "url" => site.config.dig("author", "url") }
       article["isPartOf"] = { "@type" => "WebSite", "name" => site.config["title"], "url" => root }
       about = []
@@ -283,7 +301,7 @@ module Pqc
 
   def self.sitemap(site, pages)
     urls = pages.sort_by { |pg| pg.data["permalink"] }.map do |pg|
-      lastmod = pg.data["reviewed"] ? "<lastmod>#{h(pg.data["reviewed"])}</lastmod>" : ""
+      lastmod = pg.data["edited"] ? "<lastmod>#{h(pg.data["edited"])}</lastmod>" : ""
       "<url><loc>#{h(site.config["url"] + pg.data["permalink"])}</loc>#{lastmod}</url>"
     end
     %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n#{urls.join("\n")}\n</urlset>\n)

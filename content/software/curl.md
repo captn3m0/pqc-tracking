@@ -4,7 +4,6 @@ description: Command-line tool and library (libcurl) for transferring data over 
 vendor: curl project
 website: https://curl.se/
 purl: pkg:generic/curl
-reviewed: 2026-12-05
 ---
 
 ## Summary

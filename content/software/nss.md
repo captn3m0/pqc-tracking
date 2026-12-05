@@ -4,7 +4,6 @@ description: Network Security Services, the cryptographic library from Mozilla u
 vendor: Mozilla
 website: https://firefox-source-docs.mozilla.org/security/nss/index.html
 purl: pkg:generic/nss
-reviewed: 2026-12-05
 ---
 
 ## Summary

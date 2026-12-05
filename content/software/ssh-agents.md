@@ -1,7 +1,6 @@
 ---
 title: SSH agents
 description: Which key types the widely used SSH agents can hold, and whether any holds a post-quantum or hybrid signature key type.
-reviewed: 2026-12-05
 ---
 
 ## Summary

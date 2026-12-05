@@ -1,7 +1,6 @@
 ---
 title: RCS messaging
 description: Which layers of Rich Communication Services use public-key cryptography, what the GSMA end-to-end encryption specification says, and what post-quantum work exists.
-reviewed: 2026-12-05
 ---
 
 ## Summary

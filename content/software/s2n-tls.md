@@ -4,7 +4,6 @@ description: TLS implementation from Amazon Web Services, built on AWS-LC for po
 vendor: Amazon Web Services
 website: https://github.com/aws/s2n-tls
 purl: pkg:github/aws/s2n-tls
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: JavaScript runtime that bundles its own copy of OpenSSL.
 vendor: OpenJS Foundation
 website: https://nodejs.org/
 purl: pkg:generic/nodejs
-reviewed: 2026-12-05
 ---
 
 ## Summary

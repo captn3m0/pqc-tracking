@@ -4,7 +4,6 @@ description: Relational database server whose client connections use TLS from Op
 vendor: PostgreSQL Global Development Group
 website: https://www.postgresql.org/
 purl: pkg:generic/postgresql
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: TLS-based VPN whose control channel takes its key agreement from Op
 vendor: OpenVPN
 website: https://openvpn.net/community/
 purl: pkg:generic/openvpn
-reviewed: 2026-12-05
 ---
 
 ## Summary

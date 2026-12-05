@@ -3,7 +3,6 @@ title: openSUSE
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions openSUSE Tumbleweed and Leap ship, and what that means for hybrid key agreement.
 vendor: openSUSE Project
 website: https://www.opensuse.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

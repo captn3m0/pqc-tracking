@@ -3,7 +3,6 @@ title: Apple platforms
 description: TLS hybrid key agreement via URLSession and Network framework, CryptoKit ML-KEM, X-Wing and ML-DSA, and Safari, from OS version 26.
 vendor: Apple
 website: https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web
-reviewed: 2026-12-05
 ---
 
 ## Summary

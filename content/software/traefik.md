@@ -4,7 +4,6 @@ description: Reverse proxy and ingress controller written in Go that takes its T
 vendor: Traefik Labs
 website: https://traefik.io/
 purl: pkg:golang/github.com/traefik/traefik/v3
-reviewed: 2026-12-05
 ---
 
 ## Summary

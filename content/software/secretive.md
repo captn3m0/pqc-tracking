@@ -4,7 +4,6 @@ description: macOS SSH agent that keeps keys in the Secure Enclave; pure ML-DSA-
 vendor: Max Goedjen
 website: https://github.com/maxgoedjen/secretive
 purl: pkg:github/maxgoedjen/secretive
-reviewed: 2026-12-05
 ---
 
 ## Summary

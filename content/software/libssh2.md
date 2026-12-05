@@ -4,7 +4,6 @@ description: Client-side C library implementing the SSH protocol, used by curl a
 vendor: libssh2 project
 website: https://www.libssh2.org/
 purl: pkg:generic/libssh2
-reviewed: 2026-12-05
 ---
 
 ## Summary

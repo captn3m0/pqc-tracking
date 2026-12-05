@@ -1,7 +1,6 @@
 ---
 title: SSH
 description: Where post-quantum algorithms fit into SSH key exchange, host keys and user keys.
-reviewed: 2026-12-05
 ---
 
 ## Summary

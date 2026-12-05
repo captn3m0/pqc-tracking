@@ -4,7 +4,6 @@ description: The PHP runtime, which takes its TLS and public-key cryptography fr
 vendor: The PHP Group
 website: https://www.php.net/
 purl: pkg:generic/php
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: Amazon's general-purpose cryptographic library, derived from Boring
 vendor: Amazon Web Services
 website: https://github.com/aws/aws-lc
 purl: pkg:github/aws/aws-lc
-reviewed: 2026-12-05
 ---
 
 ## Summary

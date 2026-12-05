@@ -4,7 +4,6 @@ description: Embedded-focused TLS and cryptography library from wolfSSL Inc.
 vendor: wolfSSL
 website: https://www.wolfssl.com/
 purl: pkg:github/wolfssl/wolfssl
-reviewed: 2026-12-05
 ---
 
 ## Summary

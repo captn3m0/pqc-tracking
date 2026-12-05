@@ -4,7 +4,6 @@ description: TLS library written in Rust, with pluggable cryptography providers.
 vendor: rustls project
 website: https://rustls.dev/
 purl: pkg:cargo/rustls
-reviewed: 2026-12-05
 ---
 
 ## Summary

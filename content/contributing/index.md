@@ -1,7 +1,6 @@
 ---
 title: Contributing
 description: How to edit pages, add new ones and add proofs.
-reviewed: 2026-12-05
 ---
 
 Anyone can propose a change. You do not need an account.

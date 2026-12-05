@@ -4,7 +4,6 @@ description: The gh command-line client for GitHub.
 vendor: GitHub
 website: https://cli.github.com/
 purl: pkg:github/cli/cli
-reviewed: 2026-12-05
 ---
 
 ## Summary

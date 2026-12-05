@@ -1,7 +1,6 @@
 ---
 title: OpenVPN protocol
 description: What the OpenVPN protocol itself allows for post-quantum algorithms, which it inherits from TLS.
-reviewed: 2026-12-05
 ---
 
 ## Summary

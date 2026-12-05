@@ -1,7 +1,6 @@
 ---
 title: DNSSEC
 description: Where post-quantum signatures fit into DNSSEC.
-reviewed: 2026-12-05
 ---
 
 ## Summary

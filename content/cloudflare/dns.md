@@ -3,7 +3,6 @@ title: Cloudflare DNS
 description: DNSSEC signing for hosted zones, validation on the 1.1.1.1 resolver, and Registrar.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/dns/
-reviewed: 2026-12-05
 ---
 
 ## Summary

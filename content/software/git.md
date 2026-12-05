@@ -4,7 +4,6 @@ description: Distributed version control system; delegates transport cryptograph
 vendor: Git project
 website: https://git-scm.com/
 purl: pkg:generic/git
-reviewed: 2026-12-05
 ---
 
 ## Summary

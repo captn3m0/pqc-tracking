@@ -3,7 +3,6 @@ title: GitHub authentication
 description: GitHub App tokens, passkeys and security keys, and SAML single sign-on.
 vendor: GitHub
 website: https://docs.github.com/en/authentication
-reviewed: 2026-12-05
 ---
 
 ## Summary

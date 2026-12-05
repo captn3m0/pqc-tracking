@@ -4,7 +4,6 @@ description: Web server and reverse proxy that takes its TLS from OpenSSL or a c
 vendor: F5
 website: https://nginx.org/
 purl: pkg:generic/nginx
-reviewed: 2026-12-05
 ---
 
 ## Summary

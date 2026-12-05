@@ -4,7 +4,6 @@ description: Google's fork of OpenSSL, used in Chrome, Android and other softwar
 vendor: Google
 website: https://boringssl.googlesource.com/boringssl/
 purl: pkg:github/google/boringssl
-reviewed: 2026-12-05
 ---
 
 ## Summary

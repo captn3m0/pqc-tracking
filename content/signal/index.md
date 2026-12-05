@@ -3,7 +3,6 @@ title: Signal
 description: PQXDH for session setup and the Triple Ratchet with SPQR for ongoing messages, and what each protects.
 vendor: Signal Messenger
 website: https://signal.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

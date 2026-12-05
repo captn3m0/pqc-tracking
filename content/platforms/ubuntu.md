@@ -3,7 +3,6 @@ title: Ubuntu
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions each Ubuntu release ships, and what that means for hybrid key agreement.
 vendor: Canonical
 website: https://ubuntu.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

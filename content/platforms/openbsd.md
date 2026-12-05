@@ -3,7 +3,6 @@ title: OpenBSD
 description: Which LibreSSL and OpenSSH versions each OpenBSD release ships, from OpenBSD's release announcements.
 vendor: OpenBSD
 website: https://www.openbsd.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

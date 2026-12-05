@@ -3,7 +3,6 @@ title: Gitea and Forgejo
 description: Self-hosted Git forges whose built-in SSH server uses golang.org/x/crypto/ssh, and the settings for its key exchange.
 vendor: Gitea and Forgejo projects
 website: https://forgejo.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

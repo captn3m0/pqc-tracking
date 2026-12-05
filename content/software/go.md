@@ -4,7 +4,6 @@ description: The Go standard library's TLS and cryptography packages, and the go
 vendor: Google
 website: https://go.dev/
 purl: pkg:golang/stdlib
-reviewed: 2026-12-05
 ---
 
 ## Summary

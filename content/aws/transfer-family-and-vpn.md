@@ -3,7 +3,6 @@ title: AWS Transfer Family and VPN
 description: Hybrid ML-KEM key exchange for SFTP on Transfer Family and ML-KEM rounds in Site-to-Site VPN IKEv2 tunnels.
 vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html
-reviewed: 2026-12-05
 ---
 
 ## Summary

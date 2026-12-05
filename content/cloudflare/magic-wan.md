@@ -3,7 +3,6 @@ title: Cloudflare WAN and IPsec
 description: IKEv2 tunnels from customer routers to Cloudflare, and the Cloudflare One Appliance.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-wan/
-reviewed: 2026-12-05
 ---
 
 ## Summary

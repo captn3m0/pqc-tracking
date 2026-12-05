@@ -4,7 +4,6 @@ description: Proxy and service mesh data plane that takes its TLS from BoringSSL
 vendor: Envoy project
 website: https://www.envoyproxy.io/
 purl: pkg:github/envoyproxy/envoy
-reviewed: 2026-12-05
 ---
 
 ## Summary

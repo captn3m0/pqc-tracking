@@ -1,7 +1,6 @@
 ---
 title: Web PKI
 description: Certificates for public websites, and how post-quantum authentication is planned to reach them.
-reviewed: 2026-12-05
 ---
 
 ## Summary

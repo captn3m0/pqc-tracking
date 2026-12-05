@@ -1,7 +1,6 @@
 ---
 title: JOSE and JWT
 description: Where post-quantum signatures fit into JSON Web Tokens and related formats.
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -4,7 +4,6 @@ description: Open Quantum Safe C library of post-quantum algorithms and its Open
 vendor: Open Quantum Safe (Post-Quantum Cryptography Alliance)
 website: https://openquantumsafe.org/
 purl: pkg:github/open-quantum-safe/liboqs
-reviewed: 2026-12-05
 ---
 
 ## Summary

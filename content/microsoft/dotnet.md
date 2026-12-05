@@ -4,7 +4,6 @@ description: ML-KEM, ML-DSA, SLH-DSA and composite ML-DSA classes in .NET 10, an
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libraries
 purl: pkg:github/dotnet/runtime
-reviewed: 2026-12-05
 ---
 
 ## Summary

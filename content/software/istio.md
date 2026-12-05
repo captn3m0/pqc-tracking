@@ -4,7 +4,6 @@ description: Service mesh whose data plane is Envoy sidecars or the Rust ztunnel
 vendor: Istio project
 website: https://istio.io/
 purl: pkg:github/istio/istio
-reviewed: 2026-12-05
 ---
 
 ## Summary

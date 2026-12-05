@@ -3,7 +3,6 @@ title: Amazon Web Services
 description: Hybrid ML-KEM key agreement on service endpoints, ML-DSA keys and certificate authorities, and opt-in TLS policies on customer-managed resources.
 vendor: Amazon Web Services
 website: https://aws.amazon.com/security/post-quantum-cryptography/
-reviewed: 2026-12-05
 ---
 
 ## Summary

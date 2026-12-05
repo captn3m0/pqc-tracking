@@ -3,7 +3,6 @@ title: Cloudflare
 description: Hybrid key agreement on most connections, ML-DSA authentication towards origins, and a public target of 2027 for the rest.
 vendor: Cloudflare
 website: https://www.cloudflare.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

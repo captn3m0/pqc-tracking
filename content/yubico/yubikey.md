@@ -3,7 +3,6 @@ title: YubiKey
 description: YubiKey 5 algorithms, which are classical, and Yubico's post-quantum beta statement.
 vendor: Yubico
 website: https://www.yubico.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -1,7 +1,6 @@
 ---
 title: ML-DSA
 description: Post-quantum digital signature algorithm standardised in FIPS 204.
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: GitHub webhooks
 description: HTTPS deliveries from GitHub to a customer endpoint, with a signed payload.
 vendor: GitHub
 website: https://docs.github.com/en/webhooks
-reviewed: 2026-12-05
 ---
 
 ## Summary

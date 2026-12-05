@@ -4,7 +4,6 @@ description: Mesh VPN built on WireGuard with a hybrid ML-KEM-768 handshake betw
 vendor: Tailscale
 website: https://tailscale.com/
 purl: pkg:github/tailscale/tailscale
-reviewed: 2026-12-05
 ---
 
 ## Summary

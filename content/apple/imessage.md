@@ -3,7 +3,6 @@ title: iMessage PQ3
 description: What the PQ3 protocol protects in iMessage, which algorithms it uses, and since which OS version.
 vendor: Apple
 website: https://security.apple.com/blog/imessage-pq3/
-reviewed: 2026-12-05
 ---
 
 ## Summary

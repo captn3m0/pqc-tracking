@@ -3,7 +3,6 @@ title: GitHub
 description: Code hosting service and its self-hosted Enterprise Server.
 vendor: GitHub
 website: https://github.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

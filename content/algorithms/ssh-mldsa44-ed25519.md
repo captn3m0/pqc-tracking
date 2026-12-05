@@ -1,7 +1,6 @@
 ---
 title: ssh-mldsa44-ed25519
 description: Composite SSH signature algorithm combining ML-DSA-44 and Ed25519.
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -3,7 +3,6 @@ title: Cloudflare visitor connections
 description: TLS and QUIC from browsers and other clients to Cloudflare, and the certificates Cloudflare serves.
 vendor: Cloudflare
 website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
-reviewed: 2026-12-05
 ---
 
 ## Summary

@@ -1,7 +1,6 @@
 ---
 title: Style guide
 description: How pages are named, structured and worded.
-reviewed: 2026-12-05
 ---
 
 This guide covers how a page is laid out and worded. What may be claimed, and on what evidence, is in the [editorial guidelines](/contributing/editorial-guidelines/).
@@ -46,7 +45,7 @@ reviewed: 2026-12-05
 ---
 ```
 
-Only `title` is required. `reviewed` is the date someone last checked the whole page against its sources. `purl` is the package URL of the upstream project, without a version.
+Only `title` is required. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
 
 ## Sections of a product or software page
 

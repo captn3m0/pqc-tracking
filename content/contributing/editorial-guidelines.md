@@ -1,7 +1,6 @@
 ---
 title: Editorial guidelines
 description: What may be claimed on a page, and what counts as a source.
-reviewed: 2026-12-05
 ---
 
 These guidelines decide what goes on a page. Layout and wording are in the [style guide](/contributing/style-guide/).
@@ -98,4 +97,4 @@ A reviewer may shorten, reword or split an edit. Edits that are mostly links to 
 
 ## Keeping pages current
 
-Each page carries the date it was last reviewed in full. Statements that depend on a date carry their own "checked" date. If you confirm that a page is still accurate, update the `reviewed` date in an edit of its own.
+Each page shows the date it was last edited, taken from the repository history. Statements that depend on a date carry their own "checked" date; when you confirm one is still accurate, update that date.

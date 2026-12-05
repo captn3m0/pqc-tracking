@@ -4,7 +4,6 @@ description: C library implementing the SSH protocol on the client and server si
 vendor: libssh project
 website: https://www.libssh.org/
 purl: pkg:generic/libssh
-reviewed: 2026-12-05
 ---
 
 ## Summary

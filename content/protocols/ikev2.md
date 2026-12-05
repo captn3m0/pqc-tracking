@@ -1,7 +1,6 @@
 ---
 title: IKEv2 and IPsec
 description: Where post-quantum algorithms fit into IKEv2, the key exchange protocol for IPsec.
-reviewed: 2026-12-05
 ---
 
 ## Summary

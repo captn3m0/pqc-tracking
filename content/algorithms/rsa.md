@@ -1,7 +1,6 @@
 ---
 title: RSA
 description: Classical public-key algorithm used for signatures and, in older protocols, key transport.
-reviewed: 2026-12-05
 ---
 
 ## Summary

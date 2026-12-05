@@ -3,7 +3,6 @@ title: Firefox
 description: Hybrid X25519MLKEM768 key agreement by Firefox version on desktop and Android, HTTP/3 and WebRTC, the policies and preferences that control it.
 vendor: Mozilla
 website: https://www.firefox.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

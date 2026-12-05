@@ -3,7 +3,6 @@ title: Fedora
 description: Library versions and crypto-policies behaviour for post-quantum algorithms on Fedora Linux.
 vendor: Fedora Project
 website: https://fedoraproject.org/
-reviewed: 2026-12-05
 ---
 
 ## Summary

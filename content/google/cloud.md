@@ -3,7 +3,6 @@ title: Google Cloud
 description: Hybrid TLS key agreement on load balancers, post-quantum keys in Cloud KMS, and the services Google documents as post-quantum.
 vendor: Google
 website: https://cloud.google.com/security/resources/post-quantum-cryptography
-reviewed: 2026-12-05
 ---
 
 ## Summary

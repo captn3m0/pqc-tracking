@@ -4,7 +4,6 @@ description: Container orchestrator whose control plane and kubelet take their T
 vendor: Kubernetes project (CNCF)
 website: https://kubernetes.io/
 purl: pkg:github/kubernetes/kubernetes
-reviewed: 2026-12-05
 ---
 
 ## Summary

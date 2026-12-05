@@ -3,7 +3,6 @@ title: AWS load balancers and CloudFront
 description: Security policies with hybrid and pure ML-KEM key agreement on ALB, NLB and CloudFront, and whether a policy can require it.
 vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-reviewed: 2026-12-05
 ---
 
 ## Summary

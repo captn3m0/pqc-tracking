@@ -1,7 +1,6 @@
 ---
 title: TLS 1.3
 description: Where post-quantum algorithms fit into TLS 1.3 key agreement and authentication.
-reviewed: 2026-12-05
 ---
 
 ## Summary

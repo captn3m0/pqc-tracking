@@ -4,7 +4,6 @@ description: TLS library from the GNU project, used by many Linux tools.
 vendor: GnuTLS project
 website: https://www.gnutls.org/
 purl: pkg:generic/gnutls
-reviewed: 2026-12-05
 ---
 
 ## Summary

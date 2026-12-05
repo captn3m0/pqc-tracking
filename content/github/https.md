@@ -3,7 +3,6 @@ title: GitHub HTTPS
 description: TLS for the GitHub website, API, Git over HTTPS and registries; no post-quantum option is published.
 vendor: GitHub
 website: https://docs.github.com/
-reviewed: 2026-12-05
 ---
 
 ## Summary

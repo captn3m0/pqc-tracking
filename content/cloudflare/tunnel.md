@@ -4,7 +4,6 @@ description: The cloudflared connector and its connection to Cloudflare's networ
 vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
 purl: pkg:github/cloudflare/cloudflared
-reviewed: 2026-12-05
 ---
 
 ## Summary

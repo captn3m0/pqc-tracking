@@ -1,7 +1,6 @@
 ---
 title: WebAuthn and FIDO
 description: Which signature algorithms a relying party can request in WebAuthn, and where post-quantum COSE algorithms stand in the W3C and FIDO specifications.
-reviewed: 2026-12-05
 ---
 
 ## Summary

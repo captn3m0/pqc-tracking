@@ -4,7 +4,6 @@ description: VPN with a fixed X25519 handshake; no post-quantum key agreement, w
 vendor: WireGuard
 website: https://www.wireguard.com/
 purl: pkg:generic/wireguard
-reviewed: 2026-12-05
 ---
 
 ## Summary
