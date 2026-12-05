@@ -19,7 +19,10 @@ module Pqc
     end
     failed = entry["status"] != "ok"
     report = entry["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{entry["report"]}">Full report</a> · ) : ""
-    rows = (entry["summary"] || []).map { |k, v| "<tr><th>#{h(k)}</th><td>#{h(v)}</td></tr>" }.join
+    rows = (entry["summary"] || []).map do |k, v|
+      mark = k.to_s.start_with?("Post-quantum") ? (v.to_s.match?(/\A(none|no )/i) ? "{red}" : "{green}") : "{plain}"
+      "<tr><th>#{h(k)}</th><td>#{mark}#{h(v)}</td></tr>"
+    end.join
     <<~HTML
       <aside class="proof#{failed ? " failed" : ""}">
       <p class="proof-title"><strong>#{h(entry["title"] || id)}</strong> <span class="proof-tag">#{failed ? "could not check" : "observed"}</span></p>
@@ -37,7 +40,9 @@ module Pqc
     body = rows.map do |e|
       found = (e["summary"] || []).find { |k, _| k == KEY_ROW[kind] }
       report = e["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{e["report"]}">report</a>) : ""
-      "<tr><td>#{h(e["title"])}</td><td>#{h(found ? found[1] : "")}</td><td>#{h(e["checked"].to_s[0, 10])}</td><td>#{report}</td></tr>"
+      value = found ? found[1].to_s : ""
+      mark = value.empty? ? "{grey}" : (value.match?(/\A(none|no )/i) ? "{red}" : "{green}")
+      "<tr><td>#{h(e["title"])}</td><td>#{mark}#{h(value)}</td><td>#{h(e["checked"].to_s[0, 10])}</td><td>#{report}</td></tr>"
     end.join
     %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Checked</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
   end
