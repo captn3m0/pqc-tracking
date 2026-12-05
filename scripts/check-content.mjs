@@ -1,7 +1,7 @@
 // Fails the build before Eleventy runs if any page breaks the content rules.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validPath, validatePage } from "../lib/content.mjs";
+import { NEWS_PATH, validPath, validateNews, validatePage } from "../lib/content.mjs";
 
 const problems = [];
 for (const entry of readdirSync("content", { recursive: true, withFileTypes: true })) {
@@ -15,6 +15,9 @@ for (const entry of readdirSync("content", { recursive: true, withFileTypes: tru
   const error = validatePage(readFileSync(path, "utf8"));
   if (error) problems.push(`${path}: ${error}`);
 }
+
+const newsError = validateNews(readFileSync(NEWS_PATH, "utf8"));
+if (newsError) problems.push(`${NEWS_PATH}: ${newsError}`);
 
 if (problems.length) {
   console.error(problems.join("\n"));

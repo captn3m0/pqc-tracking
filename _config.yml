@@ -1,4 +1,6 @@
-title: PQC Directory
+title: pqc.directory
+favicon_ico: "/favicon.ico"
+news_email_url: "https://rss.app/rss-feed?url=https%3A%2F%2Fpqc.directory%2Fnews%2Ffeed.xml"
 description: Where post-quantum cryptography is supported, by product and by version.
 url: https://pqc.directory
 theme: just-the-docs

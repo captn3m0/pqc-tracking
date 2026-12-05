@@ -95,7 +95,7 @@
       };
     }
     const source = body(text.value.replace(/\r\n/g, "\n")).replace(/\| *\{(green|orange|red|grey|plain)\} */g, "| ").replace(/^\{: \.(guidance|target|progress|blocked) \}\n> ?/gm, (m, kind) => "> **" + { guidance: "Guidance", target: "Target date", progress: "In progress", blocked: "Blocked" }[kind] + ":** ");
-    preview.innerHTML = md.render(source);
+    preview.innerHTML = data.path.endsWith(".yml") ? "<pre>" + escapeHtml(text.value) + "</pre>" : md.render(source);
   }
 
   function show(which) {

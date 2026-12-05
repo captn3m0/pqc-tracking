@@ -69,3 +69,14 @@ test("the app JWT is RS256 and verifies", () => {
   assert.equal(createVerify("RSA-SHA256").update(`${head}.${body}`).verify(publicKey, signature, "base64url"), true);
   assert.equal(readKey(pem.replace(/\n/g, "\\n")), pem);
 });
+
+test("news entries are validated", async () => {
+  const { validateNews, validEdit } = await import("../lib/content.mjs");
+  const ok = "# note\n- date: 2026-12-05\n  title: \"A: b\"\n  url: https://example.org/a\n  source: Example\n";
+  assert.equal(validateNews(ok), null);
+  assert.match(validateNews(ok.replace("https://", "http://")), /https/);
+  assert.match(validateNews(ok.replace('"A: b"', "A: b")), /quotes/);
+  assert.match(validateNews(ok + "  extra: x\n"), /not allowed/);
+  assert.equal(validEdit("_data/news.yml"), true);
+  assert.equal(validEdit("_data/proofs.json"), false);
+});

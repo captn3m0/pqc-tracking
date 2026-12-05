@@ -78,3 +78,9 @@ td.st-unplanned { background: #fde0e0; box-shadow: inset 3px 0 #d64545; }
 td.st-unknown { background: #ececef; box-shadow: inset 3px 0 #8a8f98; }
 
 time[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+
+.pqc-news { list-style: none; padding-left: 0; }
+.pqc-news li { margin: 0 0 0.45rem; }
+.pqc-news li::before { content: none; }
+.pqc-news-source { color: $grey-dk-000; font-size: 0.85em; }
+.pqc-news-source::before { content: "· "; }

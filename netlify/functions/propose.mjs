@@ -1,6 +1,6 @@
 // Turns an edit from the site into a pull request, after captcha and spam checks.
 import { createPrivateKey, createSign, randomBytes } from "node:crypto";
-import { addedLines, pageUrl, validPath, validatePage } from "../../lib/content.mjs";
+import { addedLines, pageUrl, validEdit, validateEdit } from "../../lib/content.mjs";
 
 const API = "https://api.github.com";
 const b64url = (input) => Buffer.from(input).toString("base64url");
@@ -84,8 +84,8 @@ export default async function handler(req, context) {
   const name = clean(input?.name, 80) || "Anonymous";
   const email = String(input?.email ?? "").trim();
   if (email && (email.length > 120 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email))) return reply(400, { error: "That email address does not look valid." });
-  if (!validPath(path)) return reply(400, { error: "That page path is not allowed. Use lowercase words and hyphens, like vendor/product." });
-  const problem = validatePage(content);
+  if (!validEdit(path)) return reply(400, { error: "That page path is not allowed. Use lowercase words and hyphens, like vendor/product." });
+  const problem = validateEdit(path, content);
   if (problem) return reply(400, { error: problem });
   if (summary.length < 5) return reply(400, { error: "Add a short summary of the change." });
   if (typeof captcha !== "string" || !(await captchaOk(env("TURNSTILE_SECRET"), captcha, context?.ip))) {
@@ -122,7 +122,7 @@ export default async function handler(req, context) {
 
   const head = await github(token, "GET", `/repos/${repo}/git/ref/heads/main`);
   if (!head.ok) return reply(502, { error: "The main branch could not be read." });
-  const slug = path.replace(/^content\//, "").replace(/\.md$/, "").replace(/[^a-z0-9]+/g, "-");
+  const slug = path.replace(/^(content|_data)\//, "").replace(/\.yml$/, "").replace(/\.md$/, "").replace(/[^a-z0-9]+/g, "-");
   const branch = `edit/${slug}-${randomBytes(4).toString("hex")}`;
   const ref = await github(token, "POST", `/repos/${repo}/git/refs`, { ref: `refs/heads/${branch}`, sha: head.data.object.sha });
   if (!ref.ok) return reply(502, { error: "A branch for the edit could not be created." });

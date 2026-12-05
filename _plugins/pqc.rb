@@ -4,7 +4,7 @@ require "jekyll-timeago"
 require "cgi"
 
 module Pqc
-  SECTIONS = %w[algorithms protocols software platforms guidance proofs contributing].freeze
+  SECTIONS = %w[algorithms protocols software platforms guidance news proofs contributing].freeze
   KEY_ROW = { "tls-server" => "Post-quantum key agreement (KEMs) offered", "ssh-server" => "Post-quantum key exchange offered", "tls-client" => "Post-quantum key share sent" }.freeze
 
   def self.h(text)
@@ -47,7 +47,28 @@ module Pqc
     %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Checked</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
   end
 
-  def self.embed_proofs(text, proofs)
+  def self.news_items(site)
+    (site.data["news"] || []).sort_by { |n| n["date"].to_s }.reverse
+  end
+
+  def self.news(items, limit)
+    rows = (limit ? items.first(limit) : items).map do |n|
+      page = n["page"].to_s.start_with?("/") ? %( · <a href="#{h(n["page"])}">on this site</a>) : ""
+      %(<li>#{h(n["date"])}: <a href="#{h(n["url"])}" rel="noopener">#{h(n["title"])}</a> <span class="pqc-news-source">#{h(n["source"])}</span>#{page}</li>)
+    end
+    %(<ul class="pqc-news">#{rows.join}</ul>)
+  end
+
+  def self.feed(site)
+    items = news_items(site).first(50).map do |n|
+      date = Date.iso8601(n["date"].to_s).strftime("%a, %d %b %Y 00:00:00 +0000")
+      "<item><title>#{h(n["title"])}</title><link>#{h(n["url"])}</link><guid isPermaLink=\"true\">#{h(n["url"])}</guid><pubDate>#{date}</pubDate><author>#{h(n["source"])}</author><description>#{h(n["source"])}</description></item>"
+    end
+    url = site.config["url"]
+    %(<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>pqc.directory news</title><link>#{url}/news/</link><description>Post-quantum cryptography announcements, linked to the first-party source.</description><atom:link href="#{url}/news/feed.xml" rel="self" type="application/rss+xml"/>#{items.join}</channel></rss>\n)
+  end
+
+  def self.embed_proofs(text, proofs, news = [])
     out = []
     fence = nil
     ids = nil
@@ -67,6 +88,9 @@ module Pqc
         fence = nil if marker && marker.length >= fence && line.strip == marker
       elsif marker && line.strip == "```proof"
         ids = []
+      elsif line.strip.match?(/\A```news( \d+)?\z/)
+        out << "\n" + Pqc.news(news, line.strip[/\d+/]&.to_i) + "\n"
+        ids = :skip
       elsif line.strip.match?(/\A```proof-table (tls-server|ssh-server|tls-client)\z/)
         out << "\n" + proof_table(line.strip.split.last, proofs) + "\n"
         ids = :skip
@@ -181,6 +205,10 @@ module Pqc
 
     def generate(site)
       site.config["turnstile_key"] = ENV["TURNSTILE_SITE_KEY"].to_s
+      feed = Jekyll::PageWithoutAFile.new(site, site.source, "news", "feed.xml")
+      feed.content = Pqc.feed(site)
+      feed.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
+      site.pages << feed
       pages = site.pages.select { |p| p.path.start_with?("content/") && p.path.end_with?(".md") }
       titles = {}
       pages.each do |page|
@@ -199,7 +227,8 @@ module Pqc
         dir = File.dirname(rel)
         page.data["permalink"] = index ? (dir == "." ? "/" : "/#{dir}/") : "/#{rel}/"
         page.data["pqc_path"] = page.path
-        page.data["pqc_source"] = File.read(site.in_source_dir(page.path), encoding: "UTF-8")
+        page.data["pqc_path"] = "_data/news.yml" if rel == "news/index"
+        page.data["pqc_source"] = File.read(site.in_source_dir(page.data["pqc_path"]), encoding: "UTF-8")
         parent = index ? File.dirname(dir) : dir
         if index && dir == "."
           page.data["nav_order"] = 0
@@ -220,7 +249,7 @@ end
 
 Jekyll::Hooks.register :pages, :pre_render do |page|
   next unless page.data["pqc_rel"]
-  page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {})
+  page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {}, Pqc.news_items(page.site))
 end
 
 Jekyll::Hooks.register :pages, :post_convert do |page|
