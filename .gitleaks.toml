@@ -1,0 +1,14 @@
+title = "pqc-tracking"
+
+[extend]
+useDefault = true
+
+# Algorithm identifiers look like keys to the generic rule; they are not secrets.
+[allowlist]
+description = "Cryptographic algorithm names"
+regexTarget = "match"
+regexes = [
+  '''(?i)(x25519|secp\d+r1)(mlkem|kyber)\d+''',
+  '''(?i)mlkem\d+(x25519|nistp\d+)-sha\d+''',
+  '''(?i)sntrup761x25519-sha512''',
+]

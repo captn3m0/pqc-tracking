@@ -21,7 +21,7 @@ BoringSSL is the TLS library in Chrome, Chromium and Android. Its README says it
 
 ### TLS key agreement
 
-BoringSSL acts as client or server inside the program that embeds it. The groups it knows are defined as [2]:
+BoringSSL acts as client or server inside the program that embeds it. The groups it knows are defined as:[^2]
 
 ```
 #define SSL_GROUP_SECP256R1 23

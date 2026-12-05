@@ -24,7 +24,7 @@ OpenSSH is the most widely deployed implementation of the [SSH](/protocols/ssh/)
 
 Client and server negotiate a key exchange algorithm at the start of each connection. The client's preference order decides; the server only lists what it permits.[^7][^8]
 
-The default list in both `ssh` and `sshd` is, in order [7][8]:
+The default list in both `ssh` and `sshd` is, in order:[^7][^8]
 
 ```
 mlkem768x25519-sha256,
@@ -78,7 +78,7 @@ Key exchange needs no configuration from 9.0. For 8.9, the hybrid algorithm is i
 KexAlgorithms ^sntrup761x25519-sha512@openssh.com
 ```
 
-To use the hybrid signature algorithm, generate a key of that type (10.6 or later). The 10.4 notes give the key type name for `ssh-keygen` [5]:
+To use the hybrid signature algorithm, generate a key of that type (10.6 or later). The 10.4 notes give the key type name for `ssh-keygen`:[^5]
 
 ```
 ssh-keygen -t mldsa44-ed25519

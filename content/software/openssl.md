@@ -21,7 +21,7 @@ OpenSSL provides the TLS implementation and cryptographic primitives behind a la
 
 ### TLS key agreement
 
-OpenSSL acts as client or server. From 3.5.0 the default TLS group list is [1]:
+OpenSSL acts as client or server. From 3.5.0 the default TLS group list is:[^1]
 
 ```
 ?*X25519MLKEM768 / ?*X25519:?secp256r1 / ?X448:?secp384r1:?secp521r1 / ?ffdhe2048:?ffdhe3072
@@ -59,13 +59,13 @@ The library generates keys, signs and verifies for applications. From 3.5.0 it i
 
 No configuration is needed from 3.5.0 for TLS 1.3 key agreement. TLS 1.2 connections do not use the hybrid groups; see [TLS 1.3](/protocols/tls-1.3/).
 
-To request one group explicitly from the command line [4]:
+To request one group explicitly from the command line:[^4]
 
 ```
 openssl s_client -connect example.com:443 -groups X25519MLKEM768
 ```
 
-To list the TLS 1.3 groups a build supports [4]:
+To list the TLS 1.3 groups a build supports:[^4]
 
 ```
 openssl list -tls1_3 -tls-groups

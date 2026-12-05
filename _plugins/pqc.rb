@@ -15,14 +15,15 @@ module Pqc
       return %(<aside class="proof pending"><p><strong>Proof <code>#{h(id)}</code></strong> has not run yet. <a href="#{recipe}">Recipe</a></p></aside>)
     end
     failed = entry["status"] != "ok"
+    report = entry["report"].to_s.match?(%r{\Aproofs/reports/[a-z0-9.-]+\z}) ? %(<a href="https://github.com/captn3m0/pqc-data/blob/main/#{entry["report"]}">Full report</a> · ) : ""
     rows = (entry["summary"] || []).map { |k, v| "<tr><th>#{h(k)}</th><td>#{h(v)}</td></tr>" }.join
     <<~HTML
       <aside class="proof#{failed ? " failed" : ""}">
       <p class="proof-title"><strong>#{h(entry["title"] || id)}</strong> <span class="proof-tag">#{failed ? "could not check" : "observed"}</span></p>
       <p class="proof-cmd"><code>#{h(entry["command"])}</code></p>
       #{rows.empty? ? "" : "<table>#{rows}</table>"}
-      <details><summary>Raw output</summary><pre>#{h(entry["raw"])}</pre></details>
-      <p class="proof-meta">Checked #{h(entry["checked"].to_s[0, 10])}. Result last changed #{h(entry["changed"].to_s[0, 10])}. <a href="#{recipe}">Recipe</a></p>
+      <details><summary>Report excerpt</summary><pre>#{h(entry["raw"])}</pre></details>
+      <p class="proof-meta">#{entry["tool"] ? "Tool: #{h(entry["tool"])}. " : ""}Checked #{h(entry["checked"].to_s[0, 10])}. Result last changed #{h(entry["changed"].to_s[0, 10])}. #{report}<a href="#{recipe}">Recipe</a></p>
       </aside>
     HTML
   end

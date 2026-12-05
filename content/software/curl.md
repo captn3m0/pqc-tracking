@@ -59,7 +59,7 @@ curl --curves X25519MLKEM768:X25519 https://example.com/
 
 The option takes a colon-separated list, and "is available identically in the OpenSSL s_client and s_server utilities".[^1]
 
-In an application using libcurl [2]:
+In an application using libcurl:[^2]
 
 ```c
 curl_easy_setopt(curl, CURLOPT_SSL_EC_CURVES, "X25519MLKEM768:X25519");
