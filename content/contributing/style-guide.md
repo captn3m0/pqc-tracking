@@ -53,6 +53,10 @@ Only `title` is required. `reviewed` is the date someone last checked the whole 
 
 Use these headings, in this order. Leave out a section that has nothing in it, except Summary and References.
 
+### Pages with no post-quantum support
+
+When a product has no post-quantum option at all, keep the page short: a Summary, a Mitigation section and References, and nothing else. The Summary says what the product relies on today and whether an upgrade is planned. Mitigation quotes what the vendor or project itself tells users to do in the meantime, such as a pre-shared key or a setting, with the exact command. If upstream has published no mitigation, say so in one line with the date checked. Do not write advice of your own.
+
 ### Summary
 
 Three to six bullets that answer the four questions directly. A reader should be able to stop here.
