@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://www.cloudflare.com/
 ---
 
-## Summary
+[Cloudflare](https://www.cloudflare.com/) runs a network that sits in front of websites and origin servers, with tunnels, a zero trust client, DNS, email security and a Workers platform.
 
-- Key agreement is hybrid ([X25519MLKEM768](/algorithms/x25519mlkem768/)) by default on visitor connections, connections to origins, Cloudflare Tunnel, the Cloudflare One Client and Email Security, when the other side supports it.[^1]
-- Authentication is post-quantum in one place only: [ML-DSA](/algorithms/ml-dsa/) certificates between Cloudflare and origin servers. Elsewhere the documentation lists signatures as "Not yet" or planned.[^1]
-- On 2026-12-03 Cloudflare moved its target for being "fully post-quantum" from 2029 to 2027.[^2][^3]
-- Customers can disable classical key agreement on connections to origins and on the Cloudflare One Client; no setting makes visitors use post-quantum key agreement.
-- Post-quantum features are available on every plan at no additional cost.[^3]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement is the default on visitor connections, connections to origins, Cloudflare Tunnel, the Cloudflare One Client and Email Security, when the other side supports it.[^1] Authentication is post-quantum in one place only: [ML-DSA](/algorithms/ml-dsa/) certificates between Cloudflare and origin servers, while elsewhere the documentation lists signatures as "Not yet" or planned.[^1] Customers can disable classical key agreement on connections to origins and on the Cloudflare One Client, but no setting makes visitors use post-quantum key agreement. These features are on every plan at no additional cost, and on 2026-12-03 Cloudflare moved its target for being "fully post-quantum" from 2029 to 2027.[^2][^3]
 
 {: .target }
 > 2027: "All Cloudflare products and their internal infrastructure are fully post-quantum."[^3]

@@ -6,15 +6,13 @@ website: https://www.libssh2.org/
 purl: pkg:generic/libssh2
 ---
 
-## Summary
+[libssh2](https://www.libssh2.org/) is a client-side C library that implements the SSH protocol. curl and other programs use it.
 
-- No released libssh2 has post-quantum key exchange; the newest release is 1.11.1 (2024-10-16), whose host key types are `ssh-ed25519` ([Ed25519](/algorithms/ed25519/)), ECDSA and `ssh-rsa`, all classical.[^1]
-- In progress: hybrid ML-KEM key exchange (`mlkem768x25519-sha256` and two others) was merged in the development branch (`1.11.2_DEV`) on 2026-04-03, for OpenSSL 3.5 or later only, and is in no release.[^3][^10]
-- `sntrup761x25519-sha512` is requested (issue open since 2023-05-15); no open issue or pull request mentions ML-DSA or post-quantum host keys (checked 2026-12-05).[^7][^9]
+No released libssh2 has post-quantum key exchange. The newest release is 1.11.1 (2024-10-16), and its host key types are `ssh-ed25519` ([Ed25519](/algorithms/ed25519/)), ECDSA and `ssh-rsa`, all classical.[^1] Hybrid ML-KEM key exchange (`mlkem768x25519-sha256` and two others) was merged into the development branch (`1.11.2_DEV`) on 2026-04-03. It works with OpenSSL 3.5 or later only and is in no release.[^3][^10] `sntrup761x25519-sha512` has been requested since 2023-05-15. No open issue or pull request mentions ML-DSA or post-quantum host keys (checked 2026-12-05).[^7][^9]
 
 ## Mitigation
 
-No mitigation is published by the libssh2 project (checked 2026-12-05).
+A program that needs hybrid SSH key exchange today can use [libssh](/software/libssh/), which offers it by default from 0.12.0, or call out to [OpenSSH](/software/openssh/) instead of linking libssh2.
 
 ## References
 

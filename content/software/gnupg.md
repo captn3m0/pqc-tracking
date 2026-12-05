@@ -6,13 +6,9 @@ website: https://gnupg.org/
 purl: pkg:generic/gnupg
 ---
 
-## Summary
+[GnuPG](https://gnupg.org/) implements OpenPGP and S/MIME encryption and signing. Its `gpg` tool handles OpenPGP keys, and `gpgsm` handles S/MIME.
 
-- Encryption: `gpg` 2.5.0 and later can create hybrid Kyber ([ML-KEM](/algorithms/ml-kem/) plus an elliptic curve) encryption subkeys; this is **available**, not **default**, and the key must be created with the algorithm `pqc`.[^3][^5]
-- RFC 9980 ML-KEM keys are **available** since 2.5.23 only with `--allow-9980`, a mode of which the manual says "the use of this option is not suggested"; the 2.4 series, now end-of-life, is **classical**.[^3][^6][^7]
-- Signatures: `gpg` has no [ML-DSA](/algorithms/ml-dsa/) or [SLH-DSA](/algorithms/slh-dsa/) support in any release (checked 2026-12-05); `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only.[^3]
-- Classical algorithms: `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm; nothing restricts signatures to post-quantum algorithms (checked 2026-12-05).[^5]
-- Plans: GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, and nothing responding to the 2026-12-01 NSA advisory (checked 2026-12-05).[^1][^12]
+`gpg` 2.5.0 and later can create hybrid Kyber encryption subkeys, which combine [ML-KEM](/algorithms/ml-kem/) with an elliptic curve. They are not the default, and the key must be created with the algorithm `pqc`.[^3][^5] Since 2.5.23, RFC 9980 ML-KEM keys work only with `--allow-9980`, an option the manual says is "not suggested". The 2.4 series is now end-of-life and classical.[^3][^6][^7] `gpg` has no [ML-DSA](/algorithms/ml-dsa/) or [SLH-DSA](/algorithms/slh-dsa/) support in any release, and `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only.[^3] `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm. Nothing restricts signatures to post-quantum algorithms (checked 2026-12-05).[^5] GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, nor any response to the 2026-12-01 NSA advisory.[^1][^12]
 
 {: .guidance }
 > To create a key with a hybrid Kyber encryption subkey, run `gpg --quick-generate-key "Alice <alice@example.org>" pqc default 2y`.[^5][^8]

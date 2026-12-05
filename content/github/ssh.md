@@ -5,13 +5,9 @@ vendor: GitHub
 website: https://docs.github.com/en/authentication/connecting-to-github-with-ssh
 ---
 
-## Summary
+[GitHub SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) is the SSH access to GitHub for Git operations such as clone and push.
 
-- Key exchange: two hybrid algorithms are offered, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/). They are default: a client that prefers one gets it with no configuration.[^1][^2]
-- Neither is offered in the United States region of GHE.com.[^1][^2]
-- Host keys and user keys are classical. No post-quantum key type is documented or announced (checked 2026-12-05).
-- Classical key exchange cannot be disabled on GitHub's side. A user can restrict their own client.
-- `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed on 2027-01-13.[^2]
+It offers two hybrid key exchanges, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/), by default, so a client that prefers one gets it with no configuration. Neither is offered in the United States region of GHE.com.[^1][^2] Host keys and user keys are classical, and no post-quantum key type is documented or announced (checked 2026-12-05). Classical key exchange cannot be disabled on GitHub's side, though a user can restrict their own client. `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed on 2027-01-13.[^2]
 
 {: .target }
 > 2027-01-13: `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed.[^2]

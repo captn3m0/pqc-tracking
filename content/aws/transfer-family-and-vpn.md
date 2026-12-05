@@ -5,13 +5,9 @@ vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html
 ---
 
-## Summary
+[AWS Transfer Family](https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html) runs managed SFTP servers, and AWS Site-to-Site VPN connects a customer's network to AWS over IPsec tunnels.
 
-- Transfer Family SFTP ([SSH](/protocols/ssh/)): hybrid key exchange `mlkem768x25519-sha256`, `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384`, available through two named security policies.[^1]
-- Site-to-Site VPN ([IKEv2](/protocols/ikev2/)): ML-KEM-512, ML-KEM-768 or ML-KEM-1024 as additional key exchange rounds per RFC 9370, announced 2026-11-19, available.[^2][^3]
-- A VPN round marked required makes the tunnel fail when the customer gateway device lacks support.[^3]
-- Transfer Family host keys and user keys: no post-quantum key type is documented (checked 2026-12-05).[^1]
-- AWS Client VPN: nothing published on post-quantum algorithms (checked 2026-12-05).[^4]
+Transfer Family SFTP offers the hybrid [SSH](/protocols/ssh/) key exchanges `mlkem768x25519-sha256`, `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` through two named security policies.[^1] Site-to-Site VPN supports ML-KEM-512, ML-KEM-768 or ML-KEM-1024 as additional key exchange rounds in [IKEv2](/protocols/ikev2/) per RFC 9370, announced 2026-11-19. A round marked required makes the tunnel fail when the customer gateway device lacks support.[^2][^3] No post-quantum key type is documented for Transfer Family host keys or user keys, and AWS has published nothing on post-quantum algorithms for Client VPN (checked 2026-12-05).[^1][^4]
 
 {: .guidance }
 > Set the Transfer Family server's SSH policy to `TransferSecurityPolicy-2025-03` or `TransferSecurityPolicy-FIPS-2025-03`.[^1]

@@ -3,13 +3,9 @@ title: ML-KEM
 description: Post-quantum key encapsulation mechanism standardised in FIPS 203.
 ---
 
-## Summary
+ML-KEM (previously CRYSTALS-Kyber) is a key encapsulation mechanism used for key agreement, specified by NIST in [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), published 2024-08-13.[^1] It has three parameter sets: ML-KEM-512, ML-KEM-768 and ML-KEM-1024.[^1] It does not sign or authenticate; for that see [ML-DSA](/algorithms/ml-dsa/).
 
-- ML-KEM (previously CRYSTALS-Kyber) is a post-quantum key encapsulation mechanism for key agreement, specified by NIST in FIPS 203, published 2024-08-13.[^1]
-- It has three parameter sets: ML-KEM-512, ML-KEM-768 and ML-KEM-1024.[^1]
-- In deployed protocols it mostly appears in a hybrid with a classical elliptic curve exchange, such as [X25519MLKEM768](/algorithms/x25519mlkem768/) in TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) in SSH.
-- Pre-standard "Kyber" code points are not compatible with ML-KEM and are marked obsolete in the TLS registry.[^2]
-- It does not sign or authenticate; see [ML-DSA](/algorithms/ml-dsa/).
+ML-KEM is post-quantum. In deployed protocols it mostly appears in a hybrid with a classical elliptic curve exchange, such as [X25519MLKEM768](/algorithms/x25519mlkem768/) in TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) in SSH. Pre-standard "Kyber" code points are not compatible with ML-KEM and are marked obsolete in the TLS registry.[^2]
 
 ## Sizes
 

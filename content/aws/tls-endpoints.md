@@ -5,13 +5,9 @@ vendor: Amazon Web Services
 website: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/
 ---
 
-## Summary
+AWS service API endpoints are the HTTPS addresses that SDKs, the CLI and other clients call to use [AWS services](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) such as S3, KMS and IAM.
 
-- Key agreement: hybrid ML-KEM groups are default on the server side; the S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), and only [TLS 1.3](/protocols/tls-1.3/) clients get them.[^1][^2]
-- Clients need updating: "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3]
-- FIPS endpoints are covered for KMS, ACM, Secrets Manager, S3, IAM, STS and others.[^1][^3]
-- No documented setting makes a service endpoint refuse classical key agreement (checked 2026-12-05); AWS documents detection through CloudTrail instead.[^1][^2]
-- Authentication is classical: no post-quantum certificates on service endpoints are described (checked 2026-12-05).
+Hybrid ML-KEM groups are the default on the server side. The S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), and only [TLS 1.3](/protocols/tls-1.3/) clients get them.[^1][^2] AWS says "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3] FIPS endpoints are covered for KMS, ACM, Secrets Manager, S3, IAM, STS and others.[^1][^3] No post-quantum certificates on service endpoints are described, and no documented setting makes an endpoint refuse classical key agreement; AWS documents detection through CloudTrail instead (checked 2026-12-05).[^1][^2]
 
 {: .guidance }
 > Nothing to set on the endpoint; update the client as listed under SDKs and CLI and use TLS 1.3.[^3][^4]

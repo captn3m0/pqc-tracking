@@ -6,13 +6,9 @@ website: https://www.php.net/
 purl: pkg:generic/php
 ---
 
-## Summary
+[PHP](https://www.php.net/) is a server-side scripting language. Its runtime takes TLS and public-key cryptography from OpenSSL, libcurl and libsodium.
 
-- PHP built against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by **default**, because PHP sets no group list; with an earlier OpenSSL it is **classical**.[^1][^2]
-- Streams have no option to choose TLS groups, so classical groups cannot be disabled per stream (checked 2026-12-05); a pull request to add one is open, and the `curl` extension has such an option.[^3][^4]
-- The `openssl` extension defines key types for classical algorithms only; a request for [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) support is open.[^5][^9]
-- The `sodium` extension has ML-KEM-768 and the X-Wing hybrid KEM from PHP 8.6 with libsodium 1.0.22 or later.[^7]
-- The PHP project has published no commitment or roadmap for post-quantum support (checked 2026-12-05).
+PHP sets no group list, so a build against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default. With an earlier OpenSSL it is classical.[^1][^2] Streams have no option for choosing TLS groups, so classical groups cannot be dropped per stream (checked 2026-12-05). A pull request to add one is open, and the `curl` extension already has such an option.[^3][^4] The `openssl` extension defines key types for classical algorithms only, and a request for [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) support is open.[^5][^9] The `sodium` extension has ML-KEM-768 and the X-Wing hybrid KEM from PHP 8.6 with libsodium 1.0.22 or later.[^7] The PHP project has published no commitment or roadmap for post-quantum support.
 
 {: .guidance }
 > For `curl` extension requests, call `curl_setopt($ch, CURLOPT_SSL_EC_CURVES, 'X25519MLKEM768:X25519');` to set groups explicitly.[^3]

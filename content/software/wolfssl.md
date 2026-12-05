@@ -6,13 +6,9 @@ website: https://www.wolfssl.com/
 purl: pkg:github/wolfssl/wolfssl
 ---
 
-## Summary
+[wolfSSL](https://www.wolfssl.com/) is a TLS and cryptography library from wolfSSL Inc, aimed at embedded systems.
 
-- ML-KEM is **default** at build time since 5.9.1, and the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are built by default; an unconfigured client sends a `SecP256r1MLKEM768` key share, or `X25519MLKEM768` when Curve25519 is built in (off in a default `./configure`).[^2][^4][^5]
-- Pure [ML-KEM](/algorithms/ml-kem/) groups (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`) are **available** with `--enable-tls-mlkem-standalone`, off by default.[^2][^4]
-- [ML-DSA](/algorithms/ml-dsa/) (-44, -65, -87) and [SLH-DSA](/algorithms/slh-dsa/) are **available** for TLS 1.3 and DTLS 1.3 handshakes, both off in a default build.[^2][^3][^4]
-- Classical algorithms **can be disabled** at run time with `wolfSSL_CTX_set1_groups_list()` or at build time; since 5.9.4 a TLS 1.3 build with no RSA, ECC or DH is supported.[^2][^7][^8]
-- The latest release is 5.9.4 (2026-09-25); SLH-DSA and ML-DSA code is native wolfCrypt, with liboqs integrations removed in 5.9.2.[^1][^9]
+Since 5.9.1, ML-KEM is built by default, and so are the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/). An unconfigured client sends a `SecP256r1MLKEM768` key share, or `X25519MLKEM768` when Curve25519 is built in, which a default `./configure` does not do.[^2][^4][^5] Pure [ML-KEM](/algorithms/ml-kem/) groups (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`) need `--enable-tls-mlkem-standalone` and are off by default.[^2][^4] [ML-DSA](/algorithms/ml-dsa/) (-44, -65, -87) and [SLH-DSA](/algorithms/slh-dsa/) work in TLS 1.3 and DTLS 1.3 handshakes but are off in a default build.[^2][^3][^4] Classical algorithms can be dropped at run time with `wolfSSL_CTX_set1_groups_list()` or at build time, and since 5.9.4 a TLS 1.3 build with no RSA, ECC or DH is supported.[^2][^7][^8] The latest release is 5.9.4 (2026-09-25). The SLH-DSA and ML-DSA code is native wolfCrypt, with the liboqs integrations removed in 5.9.2.[^1][^9]
 
 {: .guidance }
 > To build without classical algorithms, configure TLS 1.3 with `--disable-rsa --disable-dh --disable-ecc --disable-curve25519` and `--enable-mlkem=1024,make,enc,dec --enable-tls-mlkem-standalone --disable-pqc-hybrids --enable-mldsa=87,sign,verify`.[^8]

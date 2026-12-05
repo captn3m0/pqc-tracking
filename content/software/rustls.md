@@ -6,13 +6,9 @@ website: https://rustls.dev/
 purl: pkg:cargo/rustls
 ---
 
-## Summary
+[rustls](https://rustls.dev/) is a TLS library written in Rust, with pluggable cryptography providers.
 
-- With the `aws-lc-rs` provider, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the first preference by **default** in [TLS 1.3](/protocols/tls-1.3/) from 0.23.27, and from 0.23.48 regardless of crate features.[^2][^6]
-- With the `ring` provider rustls is **classical**; the 0.23.48 notes say ring "does not support post-quantum algorithms" and deprecate its default provider.[^6]
-- [ML-DSA](/algorithms/ml-dsa/) certificates are enabled by default with `aws-lc-rs` from 0.23.44.[^5]
-- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) (from 0.23.28) and ML-KEM-1024 (from 0.23.37) are **available**, not offered by default.[^3][^4]
-- Classical groups **can be disabled** by the program's author with a custom `CryptoProvider`; an end user cannot unless the program exposes a setting.[^3][^6]
+With the `aws-lc-rs` provider, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the first preference in [TLS 1.3](/protocols/tls-1.3/) from 0.23.27, and from 0.23.48 regardless of crate features.[^2][^6] With the `ring` provider rustls is classical. The 0.23.48 notes say ring "does not support post-quantum algorithms" and deprecate its default provider.[^6] [ML-DSA](/algorithms/ml-dsa/) certificates are enabled with `aws-lc-rs` from 0.23.44.[^5] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) (from 0.23.28) and ML-KEM-1024 (from 0.23.37) can be enabled but are not offered by default.[^3][^4] The program's author can drop classical groups with a custom `CryptoProvider`, and an end user cannot unless the program exposes a setting.[^3][^6]
 
 {: .guidance }
 > Use the `aws-lc-rs` provider on rustls 0.23.27 or later; from 0.23.48 no feature flags are involved.[^2][^6]

@@ -6,13 +6,9 @@ website: https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libra
 purl: pkg:github/dotnet/runtime
 ---
 
-## Summary
+[.NET](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libraries) is Microsoft's cross-platform framework for building applications, and its libraries include the cryptography classes.
 
-- .NET 10 has [ML-KEM](/algorithms/ml-kem/) (`MLKem`), [ML-DSA](/algorithms/ml-dsa/) (`MLDsa`), [SLH-DSA](/algorithms/slh-dsa/) (`SlhDsa`) and composite ML-DSA (`CompositeMLDsa`): key encapsulation and signature, no hybrid TLS API.[^1][^2]
-- Availability depends on the OS: OpenSSL 3.5 or newer, or Windows CNG with PQC support; check `IsSupported`.[^2]
-- SLH-DSA and composite ML-DSA are marked `[Experimental]` (diagnostic `SYSLIB5006`).[^1][^2]
-- TLS key agreement is left to the OS stack (`SslStream`, Kestrel); on Windows Schannel the hybrid groups are available and not default.[^3]
-- ML-DSA certificates work with `SslStream` on TLS 1.3 when the OS and peer support them; ML-KEM certificates cannot be used for TLS.[^1]
+.NET 10 has [ML-KEM](/algorithms/ml-kem/) (`MLKem`), [ML-DSA](/algorithms/ml-dsa/) (`MLDsa`), [SLH-DSA](/algorithms/slh-dsa/) (`SlhDsa`) and composite ML-DSA (`CompositeMLDsa`), as key encapsulation and signature types, with no hybrid TLS API.[^1][^2] They depend on the OS, which needs OpenSSL 3.5 or newer or Windows CNG with PQC support, so check `IsSupported`. SLH-DSA and composite ML-DSA are marked `[Experimental]` (diagnostic `SYSLIB5006`).[^1][^2] TLS key agreement is left to the OS stack (`SslStream`, Kestrel), and on Windows Schannel the hybrid groups are available and not default.[^3] ML-DSA certificates work with `SslStream` on TLS 1.3 when the OS and peer support them, but ML-KEM certificates cannot be used for TLS.[^1]
 
 {: .guidance }
 > Enable TLS hybrid groups in the OS, on Windows with `Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0`; disabling classical groups is also an OS setting, not .NET code.[^3]

@@ -5,13 +5,9 @@ vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
 ---
 
-## Summary
+[AWS Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) terminates TLS for customer applications on Application and Network Load Balancers, and CloudFront is AWS's content delivery network.
 
-- ALB and NLB: policies with `PQ` in the name offer hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/), available since 2025-11-21; the customer must update each listener.[^1][^2][^3]
-- ALB only: three listener or backend policies named `CNSA2` use pure `MLKEM1024`, with classical `secp384r1` still listed.[^2]
-- CloudFront: X25519MLKEM768 and SecP256r1MLKEM768 are default on all existing viewer policies since 2025-09-05.[^4][^5]
-- Every post-quantum policy also lists a classical group; none accepts only post-quantum groups (checked 2026-12-05).[^2][^5]
-- CloudFront to origin: "support is coming soon".[^6]
+ALB and NLB security policies with `PQ` in the name offer hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) since 2025-11-21, and the customer must update each listener.[^1][^2][^3] Three `CNSA2` policies, on ALB only, use pure `MLKEM1024` with classical `secp384r1` still listed.[^2] CloudFront offers X25519MLKEM768 and SecP256r1MLKEM768 by default on all existing viewer policies since 2025-09-05, but its connection to the origin is "coming soon".[^4][^5][^6] Every post-quantum policy also lists a classical group, and none accepts only post-quantum groups (checked 2026-12-05).[^2][^5]
 
 {: .guidance }
 > Select a `PQ` policy on the ALB or NLB listener; CLI, CloudFormation and CDK default to `ELBSecurityPolicy-2016-08`, which has no hybrid group.[^1][^2][^3]

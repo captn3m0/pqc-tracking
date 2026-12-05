@@ -5,13 +5,9 @@ vendor: Apple
 website: https://developer.apple.com/documentation/cryptokit/secureenclave
 ---
 
-## Summary
+The [Secure Enclave](https://developer.apple.com/documentation/cryptokit/secureenclave) is the separate processor in Apple devices that generates and holds private keys so that apps can use them without reading them.
 
-- Security framework: the Secure Enclave key type documented is NIST P-256 only, signatures and ECDH key agreement; `kSecAttrTokenIDSecureEnclave` exists since iOS 9.0 and macOS 10.12.[^1][^2]
-- CryptoKit `SecureEnclave`: `P256` since iOS 13.0 and macOS 10.15; `MLKEM768`, `MLKEM1024`, `MLDSA65` and `MLDSA87` since 26.0 on every platform, all pure, with no hybrid type.[^3][^4][^5][^6]
-- [ML-KEM](/algorithms/ml-kem/) is key encapsulation and [ML-DSA](/algorithms/ml-dsa/) is signature; Apple says the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level".[^7]
-- No Apple document found ties these key types to passkeys, SSH or Apple Pay (checked 2026-12-05); App Attest keys are in the Secure Enclave with no algorithm named.[^8][^9]
-- No setting to disable P-256 Secure Enclave keys is documented; the app chooses the type (checked 2026-12-05).
+Through the Security framework it documents only NIST P-256 keys, for signatures and ECDH key agreement.[^1][^2] CryptoKit's `SecureEnclave` has `P256` since iOS 13.0 and macOS 10.15, and `MLKEM768`, `MLKEM1024`, `MLDSA65` and `MLDSA87` since 26.0 on every platform. These are pure [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) types with no hybrid type, though Apple says the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level".[^3][^4][^5][^6][^7] No Apple document found ties these key types to passkeys, SSH or Apple Pay, and App Attest keys are in the Secure Enclave with no algorithm named (checked 2026-12-05).[^8][^9] No setting to disable P-256 Secure Enclave keys is documented, because the app chooses the type.
 
 {: .blocked }
 > The Security framework article says the Secure Enclave "works only with NIST P-256 elliptic curve keys"; no ML-KEM or ML-DSA `SecKey` type is documented (checked 2026-12-05).[^1][^10]

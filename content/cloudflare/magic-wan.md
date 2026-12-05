@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-wan/
 ---
 
-## Summary
+[Cloudflare Magic WAN](https://developers.cloudflare.com/cloudflare-wan/) joins a company's offices, data centres and devices into one network over IPsec and other tunnels that end at Cloudflare.
 
-- Key agreement with third-party routers: a hybrid of ML-KEM-768 or ML-KEM-1024 with classical Diffie-Hellman group 20 (P-384) is available in [IKEv2](/protocols/ikev2/). The customer's router must support it and be configured for it.[^1]
-- Generally available since 2026-04-30, with Cisco and Fortinet devices validated.[^1][^2]
-- Cloudflare One Appliance: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement from appliance version 2026.2.0.[^3]
-- Authentication is by pre-shared key. Cloudflare lists signatures as "Not yet".[^1][^4]
-- Classical key exchange cannot be disabled on the Cloudflare side. A downgrade protection extension is in beta and must be requested per account.[^1]
+For third-party routers it offers a hybrid of ML-KEM-768 or ML-KEM-1024 with classical Diffie-Hellman group 20 (P-384) in [IKEv2](/protocols/ikev2/), generally available since 2026-04-30 with Cisco and Fortinet devices validated. The customer's router must support it and be configured for it.[^1][^2] The Cloudflare One Appliance uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) from appliance version 2026.2.0.[^3] Authentication is by pre-shared key, and Cloudflare lists signatures as "Not yet".[^1][^4] Classical key exchange cannot be disabled on the Cloudflare side, though a downgrade protection extension is in beta and must be requested per account.[^1]
 
 {: .guidance }
 > Configure the router's IKE proposal with ML-KEM-768 (or ML-KEM-1024) as an additional key exchange to DH group 20, with IKEv2 fragmentation enabled.[^1]

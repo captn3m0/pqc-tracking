@@ -5,13 +5,9 @@ vendor: GitLab
 website: https://docs.gitlab.com/user/ssh/
 ---
 
-## Summary
+[GitLab](https://docs.gitlab.com/user/ssh/) serves Git over SSH on GitLab.com and on self-managed instances, using either OpenSSH or its own `gitlab-sshd` server.
 
-- GitLab.com: no key exchange list, no post-quantum statement and no SSH server name is published (checked 2026-12-05); the proof records what the server offers.
-- Self-managed with OpenSSH: [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) are offered by OpenSSH 9.9 or later; GitLab does not install or manage OpenSSH.[^1]
-- Self-managed with `gitlab-sshd`: mlkem768x25519-sha256 is offered from GitLab 18.2.4, and an administrator can set the key exchange, cipher, MAC and user key algorithm lists.[^1][^2]
-- Host keys and user keys are classical: ECDSA, Ed25519 and RSA on GitLab.com; no post-quantum key type is documented (checked 2026-12-05).[^3]
-- GitLab has published nothing on post-quantum algorithms for HTTPS (checked 2026-12-05).
+For GitLab.com, no key exchange list, post-quantum statement or SSH server name is published (checked 2026-12-05); the proof records what the server offers. Self-managed instances with OpenSSH 9.9 or later offer [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), and GitLab does not install or manage OpenSSH.[^1] With `gitlab-sshd`, mlkem768x25519-sha256 is offered from GitLab 18.2.4, and an administrator can set the key exchange, cipher, MAC and user key algorithm lists.[^1][^2] Host keys and user keys are classical: ECDSA, Ed25519 and RSA on GitLab.com, with no post-quantum key type documented.[^3] GitLab has published nothing on post-quantum algorithms for HTTPS.
 
 {: .guidance }
 > On a Linux package install with `gitlab-sshd`, set `gitlab_sshd['kex_algorithms']` in `/etc/gitlab/gitlab.rb` and run `gitlab-ctl reconfigure`.[^2]

@@ -3,14 +3,13 @@ title: SSH agents
 description: Which key types the widely used SSH agents can hold, and whether any holds a post-quantum or hybrid signature key type.
 ---
 
-## Summary
+An SSH agent holds a user's private keys and signs on their behalf when a client authenticates; it takes no part in key exchange, which the SSH client and server do.[^1] This page covers which key types the widely used agents can hold. For key exchange see [OpenSSH](/software/openssh/).
 
-- An SSH agent holds private keys and signs for user authentication; it takes no part in key exchange, which the SSH client and server do (see [OpenSSH](/software/openssh/)).[^1] The question for an agent is which key types it can hold and sign with.
-- The hybrid key type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is in OpenSSH's key type table from 10.6; of the other agents below, only a Win32-OpenSSH preview build defines it, and KeePassXC has an open pull request for it.[^2][^3][^4]
-- Secretive holds pure [ML-DSA](/algorithms/ml-dsa/) keys; no other agent below holds a post-quantum key type (checked 2026-12-05).
-- Where a row says "no issue found", the project's tracker was searched for `mldsa`, `ML-DSA`, `post-quantum` and `ssh-mldsa44-ed25519` on 2026-12-05.
+The hybrid key type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is in OpenSSH's key type table from 10.6. Of the other agents below, only a Win32-OpenSSH preview build defines it, and KeePassXC has an open pull request for it.[^2][^3][^4] Secretive holds pure [ML-DSA](/algorithms/ml-dsa/) keys, and no other agent below holds a post-quantum key type (checked 2026-12-05).
 
 ## Agents
+
+Where a row says "no issue found", the project's tracker was searched for `mldsa`, `ML-DSA`, `post-quantum` and `ssh-mldsa44-ed25519` on 2026-12-05.
 
 | Agent | Key types it can hold | Post-quantum or hybrid key type | Source |
 |---|---|---|---|

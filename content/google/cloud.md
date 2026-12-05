@@ -5,13 +5,9 @@ vendor: Google
 website: https://cloud.google.com/security/resources/post-quantum-cryptography
 ---
 
-## Summary
+[Google Cloud](https://cloud.google.com/security/resources/post-quantum-cryptography) is Google's cloud platform, including load balancers that terminate TLS and Cloud KMS for key management.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default on Application Load Balancers and external proxy Network Load Balancers since October 2026, client-to-load-balancer only.[^1]
-- Customers can defer it until October 2027 with an SSL policy setting; "After October 2027" it is "Enabled always".[^1][^2]
-- Cloud KMS offers [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) signing keys, and ML-KEM-768, ML-KEM-1024 and X-Wing key encapsulation keys.[^3][^4]
-- Google lists google.com and `*.googleapis.com` as offering hybrid ML-KEM.[^5]
-- No post-quantum certificate option is documented for load balancers (checked 2026-12-05); Google targets Merkle Tree Certificates for Google Trust Services in 2028 and ML-DSA in Certificate Authority Service in 2027.[^5]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on Application Load Balancers and external proxy Network Load Balancers since October 2026, between the client and the load balancer only. Customers can defer it until October 2027 with an SSL policy setting, and "After October 2027" it is "Enabled always".[^1][^2] Cloud KMS offers [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) signing keys, and ML-KEM-768, ML-KEM-1024 and X-Wing key encapsulation keys.[^3][^4] Google lists google.com and `*.googleapis.com` as offering hybrid ML-KEM.[^5] No post-quantum certificate option is documented for load balancers (checked 2026-12-05), and Google targets Merkle Tree Certificates for Google Trust Services in 2028 and ML-DSA in Certificate Authority Service in 2027.[^5]
 
 {: .target }
 > 2029: Google Cloud's roadmap targets "full PQC readiness by 2029".[^5]

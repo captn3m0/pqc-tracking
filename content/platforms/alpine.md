@@ -5,13 +5,9 @@ vendor: Alpine Linux
 website: https://alpinelinux.org/
 ---
 
-## Summary
+[Alpine Linux](https://alpinelinux.org/) is a Linux distribution built around a small base system, and is widely used as the base of container images.
 
-- TLS: all supported releases, 3.22 to 3.25, ship OpenSSL 3.5.10, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** for TLS 1.3 (upstream threshold).[^1]
-- SSH: OpenSSH is 10.0p1 on 3.22, 10.2p1 on 3.23, 10.3p1 on 3.24 and 10.6p2 on 3.25, so [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is **default** on all four; 3.25 also enables [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/).[^2]
-- System-wide policy: no Alpine mechanism that sets post-quantum algorithms for all libraries was found; configuration is per library (checked 2026-12-05).[^6]
-- Alpine 3.21 shipped OpenSSL 3.3.7 (**classical** for TLS key agreement) and reached end of support on 2026-11-01.[^1][^5]
-- Backports and vendor statements: none documented or published (checked 2026-12-05).[^6]
+All supported releases, 3.22 to 3.25, ship OpenSSL 3.5.10, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3, by the upstream threshold.[^1] OpenSSH is 10.0p1 on 3.22, 10.2p1 on 3.23, 10.3p1 on 3.24 and 10.6p2 on 3.25, so [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default on all four, and 3.25 also enables [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/).[^2] Alpine 3.21 shipped OpenSSL 3.3.7, which is classical for TLS key agreement, and reached end of support on 2026-11-01.[^1][^5] No Alpine mechanism that sets post-quantum algorithms for all libraries was found, so configuration is per library. No backports or vendor statements are published (checked 2026-12-05).[^6]
 
 ## Releases
 

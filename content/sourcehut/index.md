@@ -5,13 +5,9 @@ vendor: SourceHut
 website: https://sourcehut.org/
 ---
 
-## Summary
+[SourceHut](https://sourcehut.org/) is a software forge that hosts Git and Mercurial repositories, with git.sr.ht as its Git service.
 
-- SourceHut has published no key exchange list and no post-quantum statement for git.sr.ht (checked 2026-12-05); the proof records what the server offers.
-- Host keys published for git.sr.ht are RSA, ECDSA (P-256) and Ed25519, all classical.[^1]
-- sr.ht "does not support pushing to git repositories over HTTPS with a username+password — SSH keys are mandatory".[^2]
-- The SSH server software of the hosted service is not documented; the installation guide for self-hosted git.sr.ht configures OpenSSH `sshd` (checked 2026-12-05).[^3]
-- Accepted user key types are not documented (checked 2026-12-05).
+It has published no key exchange list and no post-quantum statement for git.sr.ht (checked 2026-12-05); the proof records what the server offers. The host keys published for git.sr.ht are RSA, ECDSA (P-256) and Ed25519, all classical.[^1] The service "does not support pushing to git repositories over HTTPS with a username+password — SSH keys are mandatory".[^2] The SSH server software of the hosted service and the accepted user key types are not documented, though the installation guide for self-hosted git.sr.ht configures OpenSSH `sshd`.[^3]
 
 ## Cryptographic operations
 

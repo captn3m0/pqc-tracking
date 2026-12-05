@@ -6,13 +6,9 @@ website: https://istio.io/
 purl: pkg:github/istio/istio
 ---
 
-## Summary
+[Istio](https://istio.io/) is a service mesh. Sidecars and gateways use [Envoy](/software/envoy/), ambient mode uses ztunnel (Rust, built on [rustls](/software/rustls/)), and its certificate authority, istiod (Go), issues the workload certificates.
 
-- Sidecars and gateways use [Envoy](/software/envoy/), ambient mode uses ztunnel (Rust, built on [rustls](/software/rustls/)), and istiod (Go) issues workload certificates.
-- `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3; it is **available** since 1.27.0 and documented in the source as "experimental".[^1][^2]
-- Without it, sidecar mTLS inherits Envoy defaults: Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy's **default** includes X25519MLKEM768 from 1.40.0; Istio's own documentation of this was not found (checked 2026-12-05).[^3][^4][^5]
-- Ambient: ztunnel offers only X25519MLKEM768 when `COMPLIANCE_POLICY=pqc` is set and it is built with the default `tls-aws-lc` feature; without the variable was not verified.[^6][^7]
-- Workload certificates are **classical** (RSA 2048-bit default, or ECDSA P-256 or P-384); no ML-DSA issuance exists in the source checked (2026-12-05).[^8][^9]
+Setting `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3. It has been available since 1.27.0, and the source calls it "experimental".[^1][^2] Without it, sidecar mTLS inherits Envoy's defaults. Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy offers X25519MLKEM768 by default from 1.40.0, but Istio's own documentation of this was not found (checked 2026-12-05).[^3][^4][^5] In ambient mode ztunnel offers only X25519MLKEM768 when the variable is set and it is built with the default `tls-aws-lc` feature; behaviour without the variable was not verified.[^6][^7] Workload certificates are classical: RSA 2048-bit by default, or ECDSA P-256 or P-384, and the source checked has no ML-DSA issuance.[^8][^9]
 
 {: .guidance }
 > To enforce the hybrid group on every path, set `COMPLIANCE_POLICY=pqc` on istiod, the proxies and (ambient) ztunnel; for gateways and non-mesh TLS use `ecdhCurves`.[^1][^2][^11]

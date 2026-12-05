@@ -3,13 +3,9 @@ title: Wi-Fi link security
 description: Which parts of WEP, WPA, WPA2 and WPA3 use public-key cryptography, and what post-quantum work exists for each.
 ---
 
-## Summary
+Wi-Fi security is the set of schemes that protect wireless networks: WEP, WPA, WPA2 and WPA3, standardised by IEEE 802.11 and certified by the [Wi-Fi Alliance](https://www.wi-fi.org/discover-wi-fi/security). WEP and WPA/WPA2-Personal use a shared secret with no public-key step, as the 4-way handshake derives keys from a pre-shared key and nonces.[^1][^2][^3] Public-key cryptography appears in WPA3-Personal (SAE, a Diffie-Hellman-style exchange), Enhanced Open (OWE, Diffie-Hellman) and Enterprise (TLS inside EAP, with certificates).[^4][^5][^6][^7]
 
-- WEP and WPA/WPA2-Personal use a shared secret with no public-key step: the 4-way handshake derives keys from a pre-shared key and nonces.[^1][^2][^3]
-- Public-key cryptography appears in WPA3-Personal (SAE, a Diffie-Hellman-style exchange over elliptic-curve or finite-field groups), Enhanced Open (OWE, Diffie-Hellman) and Enterprise (TLS inside EAP, with certificates).[^4][^5][^6][^7]
-- No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a post-quantum option for any of these (checked 2026-12-05).
-- Work in progress: IEEE P802.11bt (task group TGbt) is at Draft 1.0 in letter ballot, and the IETF EMU working group has `draft-ietf-emu-pqc-eap-tls-04` for TLS-based EAP methods.[^8][^9]
-- hostapd and wpa_supplicant have an experimental `CONFIG_PQC` build option for P802.11bt/D1.0; it is not in the v2.12 ChangeLog.[^10][^11][^12]
+No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a post-quantum option for any of these (checked 2026-12-05). IEEE P802.11bt is at Draft 1.0 in letter ballot, and the IETF EMU working group has `draft-ietf-emu-pqc-eap-tls-04` for TLS-based EAP methods.[^8][^9] hostapd and wpa_supplicant have an experimental `CONFIG_PQC` build option for P802.11bt/D1.0, which is not in the v2.12 ChangeLog.[^10][^11][^12]
 
 {: .blocked }
 > No post-quantum group is defined for SAE or OWE in any published specification (checked 2026-12-05).[^8][^13]

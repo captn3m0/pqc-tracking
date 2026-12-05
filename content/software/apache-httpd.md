@@ -6,13 +6,9 @@ website: https://httpd.apache.org/
 purl: pkg:generic/apache-httpd
 ---
 
-## Summary
+The [Apache HTTP Server](https://httpd.apache.org/) is a web server whose `mod_ssl` module handles HTTPS using OpenSSL, so its post-quantum behaviour follows the OpenSSL it is built against.
 
-- Frontend key agreement in [TLS 1.3](/protocols/tls-1.3/) is inherited from OpenSSL: built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default** (derived from OpenSSL's documentation; httpd's does not say so), and with earlier OpenSSL it is **classical**.[^1][^2]
-- No `mod_ssl` directive lists groups; `SSLOpenSSLConfCmd` passes OpenSSL's `Groups` command through, and no httpd changelog entry mentions ML-KEM, Kyber or hybrid groups (checked 2026-12-05, CHANGES_2.4 through 2.4.71).[^1][^3]
-- Classical groups **can be disabled** for the frontend with `SSLOpenSSLConfCmd Groups`, per server or virtual host.[^1][^2]
-- Backend connections (`mod_proxy` with SSL): no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the server context only (checked 2026-12-05).[^4]
-- Certificates: `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only; no [ML-DSA](/algorithms/ml-dsa/) value is documented (checked 2026-12-05).[^1]
+Built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default; this comes from OpenSSL's documentation, as httpd's own does not say so. With an earlier OpenSSL, key agreement is classical.[^1][^2] No httpd changelog entry through 2.4.71 mentions ML-KEM, Kyber or hybrid groups (checked 2026-12-05).[^1][^3] No `mod_ssl` directive lists groups, but `SSLOpenSSLConfCmd Groups` passes the setting to OpenSSL and so can switch off the classical groups for a server or virtual host.[^1][^2] For connections to backends through `mod_proxy`, no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the server context only.[^4] `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only, and no [ML-DSA](/algorithms/ml-dsa/) value appears.[^1]
 
 {: .guidance }
 > To require the hybrid group on the frontend, set `SSLOpenSSLConfCmd Groups X25519MLKEM768`; clients that do not offer it cannot handshake.[^1][^2]

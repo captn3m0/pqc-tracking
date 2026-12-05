@@ -5,13 +5,9 @@ vendor: Apple
 website: https://support.apple.com/guide/security/welcome/web
 ---
 
-## Summary
+Apple's [platform security documentation](https://support.apple.com/guide/security/welcome/web) describes how iOS, iPadOS, macOS, watchOS, tvOS and visionOS protect data, including their network connections, messaging and developer cryptography APIs.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is advertised by default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, for apps using URLSession or Network framework; see [Platforms](/apple/platforms/).[^1][^2]
-- iMessage uses PQ3, a hybrid of P-256 and ML-KEM (Apple calls it Kyber) since iOS 17.4 and macOS 14.4, with classical [ECDSA P-256](/algorithms/ecdsa-p256/) signatures; see [iMessage](/apple/imessage/).[^3]
-- Apple's summary: "Apple is adopting hybrid cryptography"; it also covers VPN (IKEv2), SSH on macOS 26 and iPhone to Apple Watch connections.[^2]
-- Authentication: CryptoKit offers [ML-DSA](/algorithms/ml-dsa/) APIs for developers; no post-quantum certificates in TLS are documented (checked 2026-12-05).[^2][^4]
-- No setting to disable classical key agreement and no dated Apple commitment on further migration were found (checked 2026-12-05).
+Apps using URLSession or the Network framework advertise hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26; see [Platforms](/apple/platforms/).[^1][^2] iMessage uses PQ3, a hybrid of P-256 and ML-KEM, since iOS 17.4 and macOS 14.4, with classical [ECDSA P-256](/algorithms/ecdsa-p256/) signatures; see [iMessage](/apple/imessage/).[^3] Apple's summary says "Apple is adopting hybrid cryptography" and also covers IKEv2 VPN, SSH on macOS 26 and iPhone to Apple Watch connections.[^2] CryptoKit offers [ML-DSA](/algorithms/ml-dsa/) APIs to developers, but no post-quantum certificates in TLS are documented.[^2][^4] No setting to turn off classical key agreement and no dated Apple commitment on further migration were found (checked 2026-12-05).
 
 ## Cryptographic operations
 

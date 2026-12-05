@@ -6,13 +6,9 @@ website: https://openquantumsafe.org/
 purl: pkg:github/open-quantum-safe/liboqs
 ---
 
-## Summary
+[liboqs](https://openquantumsafe.org/) is a C library of post-quantum algorithms, and oqs-provider is its provider for [OpenSSL](/software/openssl/) 3. Both are Open Quantum Safe projects under the Post-Quantum Cryptography Alliance.[^1]
 
-- liboqs is a primitive C library with pure [ML-KEM](/algorithms/ml-kem/) (key agreement), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) (signatures) and others; it has no TLS, no hybrids and no classical algorithms to disable.[^1]
-- oqs-provider is an [OpenSSL](/software/openssl/) 3 provider exposing liboqs algorithms and hybrids; liboqs and oqs-provider are Open Quantum Safe projects under the Post-Quantum Cryptography Alliance.[^1]
-- Both state: "WE DO NOT CURRENTLY RECOMMEND RELYING ON THIS LIBRARY IN A PRODUCTION ENVIRONMENT OR TO PROTECT ANY SENSITIVE DATA." (liboqs) and, for oqs-provider, "cannot recommend any use beyond experimentation purposes".[^1][^6]
-- Latest liboqs is 0.16.0 (2026-07-09), with 0.17.0 as a release candidate (2026-12-01); oqs-provider 0.12.0 is dated 2026-10-08, and on OpenSSL 3.5 or later it turns off every algorithm OpenSSL's default provider already implements.[^3][^6][^7][^8]
-- In progress: oqs-provider maintainers proposed removing standardized algorithms and splitting out hybrids (open, checked 2026-12-05).[^9]
+liboqs holds pure [ML-KEM](/algorithms/ml-kem/) for key agreement, [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) for signatures, and others. It has no TLS, no hybrids and no classical algorithms to disable, while oqs-provider exposes its algorithms and hybrids to OpenSSL.[^1] Both projects advise against relying on them: liboqs says "WE DO NOT CURRENTLY RECOMMEND RELYING ON THIS LIBRARY IN A PRODUCTION ENVIRONMENT OR TO PROTECT ANY SENSITIVE DATA", and oqs-provider says it "cannot recommend any use beyond experimentation purposes".[^1][^6] The latest liboqs is 0.16.0 (2026-07-09), with 0.17.0 a release candidate (2026-12-01). oqs-provider 0.12.0 is dated 2026-10-08, and on OpenSSL 3.5 or later it turns off every algorithm OpenSSL's default provider already implements.[^3][^6][^7][^8] Its maintainers have proposed removing standardized algorithms and splitting out hybrids; that proposal is open (checked 2026-12-05).[^9]
 
 {: .blocked }
 > On OpenSSL 3.5 or later no setting keeps the liboqs ML-KEM or ML-DSA implementation; oqs-provider issue 871 asks for an opt-in (open, checked 2026-12-05).[^11]

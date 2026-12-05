@@ -3,13 +3,9 @@ title: IKEv2 and IPsec
 description: Where post-quantum algorithms fit into IKEv2, the key exchange protocol for IPsec.
 ---
 
-## Summary
+IKEv2 is the protocol that sets up the keys for IPsec tunnels. It negotiates a key exchange method and authenticates the two peers.
 
-- IKEv2 sets up the keys for IPsec tunnels: it negotiates a key exchange method and authenticates the two peers.
-- **Key agreement**: RFC 9370 (May 2023, Standards Track) lets peers run more than one key exchange and combine them.[^1] [ML-KEM](/algorithms/ml-kem/) has method numbers 35 to 37, defined by draft-ietf-ipsecme-ikev2-mlkem-09.[^2][^3]
-- **Authentication**: post-quantum signatures are an Internet-Draft, draft-ietf-ipsecme-ikev2-pqc-auth-12.[^4]
-- **Pre-shared keys**: RFC 8784 (June 2020, Standards Track) mixes a pre-shared key into the exchange to resist a quantum computer, without any post-quantum algorithm.[^5]
-- **Downgrade prevention** is also an Internet-Draft.[^6]
+[RFC 9370](https://www.rfc-editor.org/rfc/rfc9370.html) (May 2023, Standards Track) lets peers run more than one key exchange and combine them.[^1] [ML-KEM](/algorithms/ml-kem/) has method numbers 35 to 37, defined by draft-ietf-ipsecme-ikev2-mlkem-09, which is still a draft.[^2][^3] Post-quantum signatures for authentication are also a draft, draft-ietf-ipsecme-ikev2-pqc-auth-12, and so is downgrade prevention.[^4][^6] RFC 8784 (June 2020, Standards Track) takes another route: it mixes a pre-shared key into the exchange so it resists a quantum computer, without any post-quantum algorithm.[^5]
 
 ## Where public-key cryptography is used
 

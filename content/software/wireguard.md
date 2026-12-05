@@ -6,23 +6,22 @@ website: https://www.wireguard.com/
 purl: pkg:generic/wireguard
 ---
 
-## Summary
+[WireGuard](https://www.wireguard.com/) is a VPN with a fixed handshake. Every handshake uses [X25519](/algorithms/x25519/) for key agreement and peer authentication, with no negotiation and no setting to change it.[^1]
 
-- WireGuard relies on elliptic-curve cryptography: every handshake uses [X25519](/algorithms/x25519/) for key agreement and peer authentication, with no negotiation and no setting to change it. It is **classical** (checked 2026-12-05).[^1]
-- A post-quantum WireGuard v2 protocol is **planned**: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date.[^2]
-- Until then, upstream's mitigation is the optional 256-bit pre-shared key; see below.
+That makes WireGuard classical (checked 2026-12-05). A post-quantum WireGuard v2 protocol is planned: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date.[^2] Until then, upstream's suggested mitigation is the optional 256-bit pre-shared key described below.
 
 {: .progress }
 > 2026-12-02: "this is to inform you that things are in the works"; no WireGuard v2 specification or date is published.[^2]
 
 ## Mitigation
 
-Upstream guidance, from the maintainer on 2026-12-02:[^2]
+If you can share a key with each peer out of band, set a 256-bit pre-shared key on every peer. The maintainer's guidance on 2026-12-02 was:[^2]
 
 > WireGuard has a 256-bit pre-shared key option. If you have the ability to use this, and you're worried about the implications of the various advances being made, you might consider using it. If you can actually pre-share a key over a secure offline means, the security of the WireGuard protocol comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen, rather than any asymmetric primitive.
 
-1. **Share the pre-shared key out of band.** The quotation above depends on a key shared "over a secure offline means". If that is not possible, the maintainer's alternative is to "run a variety of PQ key exchanges ... through an established WireGuard tunnel, and then pop the result into the pre-shared key slot".[^2] The known-limitations page says the same: "The best bet for post-quantum security is to run a truly post-quantum handshake on top of WireGuard, and then insert that key into WireGuard's pre-shared key slot."[^3] Mullvad documents this for its VPN: its "Quantum-resistant tunnel" setting negotiates the pre-shared key with Classic McEliece and ML-KEM-1024 ("The default value is cme-mlkem").[^5]
-2. **Use a full 256-bit key.** Generate it with `wg genpsk`, which "Generates a random preshared key in base64", and set it for each peer.[^4]
+The quotation above depends on a key shared "over a secure offline means". If that is not possible, the maintainer's alternative is to "run a variety of PQ key exchanges ... through an established WireGuard tunnel, and then pop the result into the pre-shared key slot".[^2] The known-limitations page says the same: "The best bet for post-quantum security is to run a truly post-quantum handshake on top of WireGuard, and then insert that key into WireGuard's pre-shared key slot."[^3] Mullvad documents this for its VPN: its "Quantum-resistant tunnel" setting negotiates the pre-shared key with Classic McEliece and ML-KEM-1024 ("The default value is cme-mlkem").[^5]
+
+Generate the key with `wg genpsk`, which "Generates a random preshared key in base64", and set it for each peer.[^4]
 
 ```
 wg genpsk > peer.psk

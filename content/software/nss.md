@@ -6,13 +6,9 @@ website: https://firefox-source-docs.mozilla.org/security/nss/index.html
 purl: pkg:generic/nss
 ---
 
-## Summary
+[NSS](https://firefox-source-docs.mozilla.org/security/nss/index.html), short for Network Security Services, is Mozilla's cryptographic library. Firefox and many Linux tools use it.
 
-- The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/), called `mlkem768x25519` in NSS, is **default** from 3.118; the release notes say "Make mlkem768x25519 the default."[^3]
-- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are **available** from 3.118 and are in the default group table.[^3][^8]
-- A pure [ML-KEM](/algorithms/ml-kem/) group, `MLKEM1024`, is supported from 3.126 but off by policy; an application must opt in.[^4][^5][^9]
-- [ML-DSA](/algorithms/ml-dsa/) keys and signatures are in NSS from 3.116 to 3.118, TLS tests landed in 3.128 and certificate chain validation in 3.134; no NSS bug mentions [SLH-DSA](/algorithms/slh-dsa/) (checked 2026-12-05).[^2][^3][^6][^7][^13]
-- Classical groups **can be disabled** per application with `SSL_NamedGroupConfig` or system-wide with policy `disallow` and `allow`; pre-standard Kyber is **removed** in 3.129.[^5][^8][^10][^11]
+NSS calls the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) `mlkem768x25519`, and it has been the default since 3.118; the release notes say "Make mlkem768x25519 the default."[^3] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are available from 3.118 and sit in the default group table.[^3][^8] A pure [ML-KEM](/algorithms/ml-kem/) group, `MLKEM1024`, is supported from 3.126 but off by policy, so an application must opt in. Pre-standard Kyber was removed in 3.129.[^4][^5][^9][^10] [ML-DSA](/algorithms/ml-dsa/) keys and signatures arrived between 3.116 and 3.118, TLS tests in 3.128 and certificate chain validation in 3.134. No NSS bug mentions [SLH-DSA](/algorithms/slh-dsa/) (checked 2026-12-05).[^2][^3][^6][^7][^13] An application can drop classical groups with `SSL_NamedGroupConfig`, or a system can with the policy settings `disallow` and `allow`.[^5][^8][^10][^11]
 
 {: .guidance }
 > To leave only the hybrid group, pass only `ssl_grp_kem_mlkem768x25519` to `SSL_NamedGroupConfig`, which "enables all groups in |groups| while disabling all other groups".[^10]

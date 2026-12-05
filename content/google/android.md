@@ -5,13 +5,9 @@ vendor: Google
 website: https://developer.android.com/
 ---
 
-## Summary
+[Android](https://developer.android.com/) is Google's mobile operating system, and this page covers its platform signing and key storage and the TLS stack that apps use.
 
-- Signatures: announced 2026-03-25, Android 17 integrates [ML-DSA](/algorithms/ml-dsa/) in Android Verified Boot, KeyMint certificate chains and Android Keystore, which exposes ML-DSA-65 and ML-DSA-87.[^1]
-- App signing: Google Play will generate hybrid signature blocks combining classical and ML-DSA keys.[^1]
-- Key encapsulation is on the roadmap for KeyMint, Key Attestation and Remote Key Provisioning; no algorithm is named.[^1]
-- TLS from apps: upstream Conscrypt supports hybrid X25519MLKEM768 and pure MLKEM1024 as named groups but enables only X25519, P-256 and P-384 by default; Android's own documentation does not say which platform release offers them (checked 2026-12-05).[^2][^3][^6][^7]
-- Classical algorithms: an app can set the named-group list; no platform-wide setting is documented (checked 2026-12-05).[^7]
+Announced on 2026-03-25, Android 17 integrates [ML-DSA](/algorithms/ml-dsa/) in Android Verified Boot, KeyMint certificate chains and Android Keystore, which exposes ML-DSA-65 and ML-DSA-87. Google Play will generate hybrid signature blocks that combine classical and ML-DSA keys, and key encapsulation is on the roadmap for KeyMint, Key Attestation and Remote Key Provisioning with no algorithm named.[^1] For TLS from apps, upstream Conscrypt supports hybrid X25519MLKEM768 and pure MLKEM1024 as named groups but enables only X25519, P-256 and P-384 by default, and Android's documentation does not say which platform release offers them.[^2][^3][^6][^7] An app can set the named-group list, but no platform-wide setting is documented (checked 2026-12-05).[^7]
 
 {: .progress }
 > "Android 17 marks the first phase of Android's post-quantum transition."[^1]

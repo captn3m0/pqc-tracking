@@ -3,15 +3,13 @@ title: Messaging Layer Security (MLS)
 description: The ciphersuites registered for MLS (RFC 9420) and the state of post-quantum and hybrid ciphersuite drafts.
 ---
 
-## Summary
+Messaging Layer Security ([MLS](https://www.rfc-editor.org/rfc/rfc9420.html)) is the protocol for end-to-end encrypted group messaging defined in RFC 9420. A ciphersuite fixes the key exchange, signature and hash algorithms a group uses.
 
-- MLS is RFC 9420; its mandatory-to-implement ciphersuite is `MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519`, using [X25519](/algorithms/x25519/) and [Ed25519](/algorithms/ed25519/).[^1]
-- The IANA registry lists seven ciphersuites (0x0001 to 0x0007), all classical; none is post-quantum or hybrid (checked 2026-12-05).[^2]
-- In progress: `draft-ietf-mls-pq-ciphersuites-08` (2026-11-18) defines ML-KEM and hybrid ML-KEM ciphersuites; it is with the IESG, is not an RFC, and nothing is registered from it yet.[^3][^4]
+The mandatory-to-implement ciphersuite is `MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519`, which uses [X25519](/algorithms/x25519/) and [Ed25519](/algorithms/ed25519/).[^1] The IANA registry lists seven ciphersuites (0x0001 to 0x0007), all classical (checked 2026-12-05).[^2] The draft `draft-ietf-mls-pq-ciphersuites-08` defines ML-KEM and hybrid ML-KEM ciphersuites. It is with the IESG, is not yet an RFC, and nothing is registered from it.[^3][^4]
 
 ## Mitigation
 
-No mitigation is published by the IETF MLS working group (checked 2026-12-05). RCS end-to-end encryption is built on MLS; see [RCS messaging](/protocols/rcs/).
+There is no post-quantum MLS ciphersuite to turn on yet, so the choice is between the registered classical ones. RCS end-to-end encryption is built on MLS; see [RCS messaging](/protocols/rcs/).
 
 ## References
 

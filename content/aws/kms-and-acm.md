@@ -5,13 +5,9 @@ vendor: Amazon Web Services
 website: https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html
 ---
 
-## Summary
+[AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html) creates and holds cryptographic keys for AWS customers, ACM issues and manages their TLS certificates, and Private CA runs private certificate authorities.
 
-- Signature: KMS creates [ML-DSA](/algorithms/ml-dsa/) keys (`ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`) since 2025-06-13, chosen at key creation.[^1][^2]
-- Key establishment: KMS creates [ML-KEM](/algorithms/ml-kem/) keys (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`), announced 2026-10-26, pure, not hybrid.[^3][^4]
-- Authentication: Private CA creates ML-DSA certificate authorities and issues ML-DSA certificates, announced 2025-11-10.[^5][^6]
-- ACM: no ML-DSA is documented for ACM-issued certificates (checked 2026-12-05).[^7]
-- Classical key specs remain available; no documented setting removes them (checked 2026-12-05).
+KMS creates [ML-DSA](/algorithms/ml-dsa/) signing keys (`ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`) since 2025-06-13, and [ML-KEM](/algorithms/ml-kem/) keys (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`), announced 2026-10-26. The ML-KEM keys are pure, not hybrid, and the algorithm is chosen when the key is created.[^1][^2][^3][^4] Private CA creates ML-DSA certificate authorities and issues ML-DSA certificates, announced 2025-11-10.[^5][^6] No ML-DSA is documented for ACM-issued certificates.[^7] Classical key specs remain available, and no documented setting removes them (checked 2026-12-05).
 
 {: .guidance }
 > Choose an ML-DSA or ML-KEM key spec in `CreateKey`, or an ML-DSA algorithm for a Private CA; nothing is on by default.[^1][^3][^5]

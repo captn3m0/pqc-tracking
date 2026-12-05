@@ -6,12 +6,9 @@ website: https://boringssl.googlesource.com/boringssl/
 purl: pkg:github/google/boringssl
 ---
 
-## Summary
+[BoringSSL](https://boringssl.googlesource.com/boringssl/) is Google's fork of OpenSSL. It is used in Chrome, Android and other software that bundles it.
 
-- [TLS 1.3](/protocols/tls-1.3/) key agreement: the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is first in the **default** group list at commit `28b35f3` (main head on 2026-12-04); BoringSSL has no numbered releases, so each embedding program has whichever commit it was built with.[^1][^3]
-- The pure group `MLKEM1024` is **available** and not in the default list.[^2]
-- The header defines TLS signature identifiers for [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87; how they are enabled was not checked (2026-12-05).[^4]
-- Classical groups **can be disabled** by the embedding program through the group list API; an end user can do so only if the program exposes a setting.[^2]
+BoringSSL has no numbered releases, so each program embedding it has whichever commit it was built with. At commit `28b35f3` (main head on 2026-12-04) the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is first in the default [TLS 1.3](/protocols/tls-1.3/) group list.[^1][^3] The pure group `MLKEM1024` can be enabled but is not in the default list.[^2] The header defines TLS signature identifiers for [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87, and how they are switched on was not checked (2026-12-05).[^4] The embedding program can drop the classical groups through the group list API, and an end user can do so only if the program exposes a setting.[^2]
 
 {: .guidance }
 > To drop classical groups, the embedding program passes only `SSL_GROUP_X25519_MLKEM768` (and optionally `SSL_GROUP_MLKEM1024`) to `SSL_CTX_set1_group_ids`.[^2]

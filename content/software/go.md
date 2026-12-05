@@ -6,13 +6,9 @@ website: https://go.dev/
 purl: pkg:golang/stdlib
 ---
 
-## Summary
+[Go](https://go.dev/) is a programming language whose standard library includes TLS and cryptography packages, plus the `golang.org/x/crypto/ssh` package for SSH.
 
-- Statically linked Go programs, including the [GitHub CLI](/github/cli/), take TLS from `crypto/tls`, so the Go version in the program's `go.mod` (not only the build toolchain) decides support.[^6]
-- [TLS 1.3](/protocols/tls-1.3/) key agreement: the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** from Go 1.24; [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are default from Go 1.26.[^2][^3]
-- [ML-DSA](/algorithms/ml-dsa/) signatures in TLS 1.3 are **available** from Go 1.27; `crypto/mlkem` from 1.24, `crypto/mldsa` from 1.27.[^2][^4]
-- Classical groups **can be disabled** by the program's author with `Config.CurvePreferences`; a user of a compiled program cannot unless the program exposes a setting.[^5]
-- SSH (`golang.org/x/crypto/ssh`): hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is first in the default key exchange list.[^7]
+Statically linked Go programs, including the [GitHub CLI](/github/cli/), take TLS from `crypto/tls`. The Go version in the program's `go.mod`, and not only the build toolchain, decides what is supported.[^6] In [TLS 1.3](/protocols/tls-1.3/) the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default from Go 1.24, and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) join it from Go 1.26.[^2][^3] [ML-DSA](/algorithms/ml-dsa/) signatures in TLS 1.3 can be used from Go 1.27. The `crypto/mlkem` package arrived in 1.24 and `crypto/mldsa` in 1.27.[^2][^4] The program's author can drop classical groups with `Config.CurvePreferences`, but a user of a compiled program cannot unless the program exposes a setting.[^5] In SSH, `golang.org/x/crypto/ssh` lists the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) first by default.[^7]
 
 {: .guidance }
 > To drop classical groups, set `Config.CurvePreferences` to only `tls.X25519MLKEM768`, `tls.SecP256r1MLKEM768` and `tls.SecP384r1MLKEM1024`.[^5]

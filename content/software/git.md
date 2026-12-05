@@ -6,13 +6,9 @@ website: https://git-scm.com/
 purl: pkg:generic/git
 ---
 
-## Summary
+[Git](https://git-scm.com/) is a distributed version control system. It has no cryptography of its own for transport: HTTPS goes through libcurl and its TLS library, SSH through the system `ssh`, and signing through `gpg`, `gpgsm` or `ssh-keygen`.
 
-- Git has no TLS or SSH implementation: HTTPS goes through libcurl and its TLS library (see [curl](/software/curl/), [OpenSSL](/software/openssl/)), SSH through the system `ssh` (see [OpenSSH](/software/openssh/)), and Git has no setting for key exchange groups (checked 2026-12-05).[^2][^3][^4]
-- Signing runs [`gpg`](/software/gnupg/), `gpgsm` or `ssh-keygen`, chosen with `gpg.format` (`openpgp`, `x509`, `ssh`); Git accepts whatever key types the program supports and documents no post-quantum signature type (checked 2026-12-05).[^5][^6]
-- Restricting algorithms: pass options to `ssh` with `core.sshCommand`; for HTTPS Git offers only `http.sslVersion` and `http.sslCipherList`.[^3][^4]
-- Nothing planned, in progress or requested in Git was found (checked 2026-12-05); the latest release is 2.56.1 (2026-10-26).[^1]
-- Elsewhere: `gpgsm` has ML-DSA signing in its development branch only, and OpenSSH `ssh-keygen` lists the hybrid key type `mldsa44-ed25519`; see [Commit and tag signing](#commit-and-tag-signing).[^10][^12]
+For HTTPS see [curl](/software/curl/) and [OpenSSL](/software/openssl/), and for SSH see [OpenSSH](/software/openssh/). Git has no setting for key exchange groups (checked 2026-12-05).[^2][^3][^4] The `gpg.format` setting (`openpgp`, `x509` or `ssh`) picks the signing program, and Git accepts whatever key types that program supports. It documents no post-quantum signature type.[^5][^6] Nothing planned, in progress or requested in Git was found, and the latest release is 2.56.1 (2026-10-26).[^1] Two of the signing programs have work to report. `gpgsm` has ML-DSA signing in its development branch only, and OpenSSH `ssh-keygen` lists the hybrid key type `mldsa44-ed25519`; see [Commit and tag signing](#commit-and-tag-signing).[^10][^12]
 
 {: .guidance }
 > To restrict SSH key exchange, run `git config core.sshCommand "ssh -o KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512"`; Git has no equivalent for HTTPS groups.[^3][^4][^9]

@@ -3,16 +3,13 @@ title: RCS messaging
 description: Which layers of Rich Communication Services use public-key cryptography, what the GSMA end-to-end encryption specification says, and what post-quantum work exists.
 ---
 
-## Summary
+Rich Communication Suite (RCS) is the GSMA's messaging standard, with end-to-end encryption specified in [RCC.16](https://media.gsma.com/assets/2026/rcs/RCC.16+v3.0.pdf). It uses TLS between client and servers and, since GSMA Universal Profile 3.0, an optional end-to-end layer based on [MLS](/protocols/mls/).
 
-- RCS uses TLS between client and servers and, since GSMA Universal Profile 3.0, an optional end-to-end layer based on [MLS](/protocols/mls/), whose registered ciphersuites are all classical; RCC.16 certificate profiles specify ECDSA keys on secp256r1, secp384r1 and secp521r1.[^2][^3][^4]
-- Before that, Google Messages used the Signal protocol (X3DH on Curve25519 keys, Double Ratchet) for RCS between Google Messages users; the paper describes no post-quantum algorithm.[^3]
-- GSMA RCC.16 v3.0 (2026-02-19) says MLS "supports post-quantum encryption" but names no MLS ciphersuite; nothing post-quantum is specified for RCS (checked 2026-12-05).[^2]
-- Apple and Google began rolling out end-to-end encrypted RCS in beta on 2026-05-11; neither vendor page read mentions post-quantum protection, and no plan is published (checked 2026-12-05).[^6][^7][^8]
+The registered MLS ciphersuites are all classical, and RCC.16 certificate profiles specify ECDSA keys on secp256r1, secp384r1 and secp521r1.[^2][^3][^4] GSMA RCC.16 v3.0 (2026-02-19) says MLS "supports post-quantum encryption" but names no MLS ciphersuite, and nothing post-quantum is specified for RCS (checked 2026-12-05).[^2] Before that, Google Messages used the Signal protocol (X3DH on Curve25519 keys, Double Ratchet) between Google Messages users, and the paper describes no post-quantum algorithm.[^3] Apple and Google began rolling out end-to-end encrypted RCS in beta on 2026-05-11. Neither vendor page read mentions post-quantum protection, and no plan is published.[^6][^7][^8]
 
 ## Mitigation
 
-No mitigation is published by GSMA, Apple or Google (checked 2026-12-05). The end-to-end layer is MLS; see [MLS](/protocols/mls/) for its ciphersuites and drafts.
+There is nothing to configure on the user's side. The end-to-end layer is MLS; see [MLS](/protocols/mls/) for its ciphersuites and drafts.
 
 ## References
 

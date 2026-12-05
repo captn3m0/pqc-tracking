@@ -6,13 +6,9 @@ website: https://tailscale.com/
 purl: pkg:github/tailscale/tailscale
 ---
 
-## Summary
+[Tailscale](https://tailscale.com/) is a mesh VPN built on WireGuard.
 
-- Device-to-device key agreement is hybrid [X25519](/algorithms/x25519/) plus ML-KEM-768, **default** between two devices that both run v1.106 or later (released 2026-12-02); older peers fall back to the classical WireGuard handshake.[^1][^2][^3]
-- The control plane (device to coordination server) uses a Noise-based protocol with X25519 and is **classical**; Tailscale "is working on adding post-quantum key exchange to this connection".[^1]
-- Signatures are **classical**: Tailnet Lock uses Ed25519 and `tailscale cert` uses an ECDSA P-256 key.[^1]
-- Tailscale does not use WireGuard's pre-shared key option: "you can't configure one".[^1]
-- No setting to disable the classical part of the hybrid handshake is documented (checked 2026-12-05).[^1]
+Between two devices that both run v1.106 or later (released 2026-12-02), key agreement is a hybrid of [X25519](/algorithms/x25519/) and ML-KEM-768 by default. Older peers fall back to the classical WireGuard handshake.[^1][^2][^3] The control plane, between a device and the coordination server, uses a Noise-based protocol with X25519 and is classical. Tailscale says it "is working on adding post-quantum key exchange to this connection".[^1] Signatures are classical too: Tailnet Lock uses Ed25519 and `tailscale cert` uses an ECDSA P-256 key.[^1] Tailscale does not use WireGuard's pre-shared key option, and "you can't configure one". No setting to disable the classical part of the hybrid handshake is documented (checked 2026-12-05).[^1]
 
 {: .guidance }
 > Update every device in the tailnet to v1.106 or later; the documentation says "you don't need to change any configuration".[^1]

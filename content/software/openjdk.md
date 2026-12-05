@@ -6,13 +6,9 @@ website: https://openjdk.org/
 purl: pkg:generic/openjdk
 ---
 
-## Summary
+[OpenJDK](https://openjdk.org/) is the open source implementation of the Java platform. It includes the JSSE TLS stack and the ML-KEM and ML-DSA APIs.
 
-- The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** in TLS 1.3 (most preferred, with a client key share) from JDK 27 and from the 25.0.5 update.[^3][^4][^8][^9]
-- The same change is committed for 21.0.14, not released as of 2026-12-05; 21.0.13 and earlier do not have it.[^13][^14]
-- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are **available**, not default.[^3]
-- [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) APIs arrived in JDK 24 and were backported to 21.0.13; ML-DSA in TLS 1.3 and pure ML-KEM TLS groups are fixed in JDK 28, not released; [SLH-DSA](/algorithms/slh-dsa/) is **requested** (open, target 29).[^1][^2][^11][^19][^20][^21][^22]
-- Classical groups **can be disabled** with the `jdk.tls.namedGroups` system property or `SSLParameters.setNamedGroups`.[^8]
+The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in TLS 1.3, most preferred and with a client key share, from JDK 27 and from the 25.0.5 update.[^3][^4][^8][^9] The same change is committed for 21.0.14, which was not released as of 2026-12-05, and 21.0.13 and earlier do not have it.[^13][^14] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) can be enabled but are not default.[^3] The [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) APIs arrived in JDK 24 and were backported to 21.0.13. ML-DSA in TLS 1.3 and pure ML-KEM TLS groups are fixed in JDK 28, which is not released. [SLH-DSA](/algorithms/slh-dsa/) has been requested, with an open issue targeting 29.[^1][^2][^11][^19][^20][^21][^22] The `jdk.tls.namedGroups` system property or `SSLParameters.setNamedGroups` drops classical groups.[^8]
 
 {: .guidance }
 > To restrict key exchange groups, set `-Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"`.[^8]

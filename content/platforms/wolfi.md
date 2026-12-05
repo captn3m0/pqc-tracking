@@ -5,13 +5,9 @@ vendor: Chainguard
 website: https://wolfi.dev/
 ---
 
-## Summary
+[Wolfi](https://wolfi.dev/) is the rolling Linux distribution that Chainguard builds its container images from. This page covers its package versions, Chainguard's published OpenSSL algorithm tables and the FIPS image variants.
 
-- Wolfi's `openssl` package is 3.6.5 and a separate `openssl-4.0` package is 4.0.4, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** for TLS 1.3 on both; Chainguard marks it "First" (most preferred) with `x25519` as "Preshare", the group whose key share is sent in the first ClientHello.[^1][^2][^3]
-- SSH: OpenSSH is 10.6_p2, above the 10.0 threshold for `mlkem768x25519-sha256` and the 10.6 threshold for `ssh-mldsa44-ed25519`.[^1]
-- Chainguard OS ships a crypto policy; the pages say most listed algorithms need "manual overrides, configuration, and reduction of default security level of 2", and do not state the policy file location or syntax (checked 2026-12-05).[^2]
-- The FIPS provider 3.4 for OpenSSL 3.6 lists no post-quantum groups or signatures; the FIPS provider 3.6, listed beside OpenSSL 4.0, has hybrid and pure ML-KEM groups and ML-DSA.[^2][^3]
-- No Chainguard roadmap, commitment or backport statement about post-quantum cryptography was found (checked 2026-12-05).[^6]
+Wolfi's `openssl` package is 3.6.5 and a separate `openssl-4.0` package is 4.0.4, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 on both. Chainguard marks it "First" (most preferred) with `x25519` as "Preshare", the group whose key share is sent in the first ClientHello.[^1][^2][^3] OpenSSH is 10.6_p2, above the 10.0 threshold for `mlkem768x25519-sha256` and the 10.6 threshold for `ssh-mldsa44-ed25519`.[^1] Chainguard OS ships a crypto policy. The pages say most listed algorithms need "manual overrides, configuration, and reduction of default security level of 2", and do not state the policy file location or syntax.[^2] The FIPS provider 3.4 for OpenSSL 3.6 lists no post-quantum groups or signatures, while the FIPS provider 3.6, listed beside OpenSSL 4.0, has hybrid and pure ML-KEM groups and ML-DSA.[^2][^3] No Chainguard roadmap, commitment or backport statement about post-quantum cryptography was found (checked 2026-12-05).[^6]
 
 ## Releases
 

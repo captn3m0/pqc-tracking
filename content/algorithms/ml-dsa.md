@@ -3,12 +3,9 @@ title: ML-DSA
 description: Post-quantum digital signature algorithm standardised in FIPS 204.
 ---
 
-## Summary
+ML-DSA (previously CRYSTALS-Dilithium) is a digital signature algorithm specified by NIST in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), published 2024-08-13.[^1] It has three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.[^2] It signs and verifies, covering authentication and stored signatures, and does not establish keys; for that see [ML-KEM](/algorithms/ml-kem/).
 
-- ML-DSA (previously CRYSTALS-Dilithium) is a post-quantum digital signature algorithm, specified by NIST in FIPS 204, published 2024-08-13.[^1]
-- It has three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.[^2]
-- Identifiers exist for X.509, TLS 1.3, JOSE and COSE, SSH and DNSSEC; several are still defined by Internet-Drafts.
-- It signs and verifies (authentication and stored signatures); it does not establish keys, see [ML-KEM](/algorithms/ml-kem/).
+ML-DSA is post-quantum. Identifiers exist for X.509, TLS 1.3, JOSE and COSE, SSH and DNSSEC, and several of them are still defined by Internet-Drafts.
 
 ## Sizes
 

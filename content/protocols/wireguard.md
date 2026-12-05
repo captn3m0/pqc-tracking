@@ -3,11 +3,9 @@ title: WireGuard protocol
 description: What the WireGuard handshake relies on, and the upstream post-quantum statements.
 ---
 
-## Summary
+[WireGuard](https://www.wireguard.com/) is a VPN protocol that uses a small fixed set of cryptographic algorithms. Its handshake is `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`, and [Curve25519](/algorithms/x25519/) is used "for ECDH", so there is no algorithm negotiation.[^1]
 
-- The handshake is fixed: `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`, with [Curve25519](/algorithms/x25519/) used "for ECDH"; key agreement and peer authentication are **classical**, and there is no algorithm negotiation (checked 2026-12-05).[^1]
-- A post-quantum WireGuard v2 protocol is **planned**: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date.[^2]
-- Nothing is standardised and no draft was found (checked 2026-12-05).
+Key agreement and peer authentication are classical (checked 2026-12-05).[^1] A post-quantum WireGuard v2 protocol is planned. On 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", and gave no release date.[^2] Nothing is standardised and no draft was found.
 
 ## Mitigation
 

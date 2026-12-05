@@ -6,13 +6,9 @@ website: https://cli.github.com/
 purl: pkg:github/cli/cli
 ---
 
-## Summary
+The [GitHub CLI](https://cli.github.com/), `gh`, is the command-line tool for working with GitHub pull requests, issues and other features from a terminal.
 
-- `gh` is a TLS client. What it offers is decided by [Go](/software/go/), not by `gh`.
-- At commit `a2e5290` (2026-12-04) the source declares `go 1.27.0` and `toolchain go1.27.4`.[^1]
-- Go has offered the hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement by default since Go 1.24.[^2] `gh` sets nothing that would turn it off in its `go.mod` at that commit.[^1]
-- A hybrid key agreement is used only if the server also supports it. GitHub has not published whether its HTTPS endpoints do; see [HTTPS](/github/https/).
-- Attestation verification uses Sigstore and is classical.
+It is a TLS client, and what it offers is decided by [Go](/software/go/), not by `gh`. At commit `a2e5290` (2026-12-04) the source declares `go 1.27.0` and `toolchain go1.27.4`.[^1] Go has offered hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement by default since Go 1.24, and `gh` sets nothing in its `go.mod` at that commit that would turn it off.[^1][^2] It is used only if the server also supports it, and GitHub has not published whether its HTTPS endpoints do; see [HTTPS](/github/https/). Attestation verification uses Sigstore and is classical.
 
 ## Cryptographic operations
 

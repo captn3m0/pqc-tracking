@@ -3,12 +3,9 @@ title: RSA
 description: Classical public-key algorithm used for signatures and, in older protocols, key transport.
 ---
 
-## Summary
+RSA is a public-key algorithm specified in [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html) (PKCS #1). It is used mainly for signatures on certificates, TLS handshakes, SSH keys, DNSSEC records and JSON Web Tokens, and it can also encrypt a key to a recipient, although TLS 1.3 "does not use RSA key transport".[^1]
 
-- RSA is a classical public-key algorithm; it is not post-quantum.
-- It is used mainly for signatures (certificates, TLS handshakes, SSH keys, DNSSEC records, JSON Web Tokens) and can also encrypt a key to a recipient; TLS 1.3 "does not use RSA key transport".[^1]
-- Guidance about RSA is always about a modulus size (2048, 3072 or 4096 bits); CNSA 1.0 sets a "Minimum 3072-bit modulus".[^2]
-- It is not in the [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) table.[^2]
+RSA is classical, so it is not post-quantum. Guidance about it is always about a modulus size (2048, 3072 or 4096 bits), and CNSA 1.0 sets a "Minimum 3072-bit modulus".[^2] It is not in the [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) table.[^2]
 
 ## Identifiers
 

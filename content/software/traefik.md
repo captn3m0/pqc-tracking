@@ -6,13 +6,9 @@ website: https://traefik.io/
 purl: pkg:golang/github.com/traefik/traefik/v3
 ---
 
-## Summary
+[Traefik](https://traefik.io/) is a reverse proxy and ingress controller written in Go. It takes its TLS from the Go standard library.
 
-- With no `curvePreferences` set, Traefik uses the Go defaults, which include the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) for [TLS 1.3](/protocols/tls-1.3/) clients that offer them: this is the **default**.[^1][^2]
-- The pure group `MLKEM1024` is **available** only when listed in `curvePreferences`.[^2]
-- Classical groups **can be disabled** with the `curvePreferences` TLS option; setting it replaces the defaults, and from 3.8.1 Traefik logs a warning when the list has no post-quantum group.[^1][^2][^3]
-- Connections to backends offer the hybrid groups to TLS 1.3 backends; "the key exchange offered to the backends is not configurable".[^1]
-- Traefik serves ML-DSA certificates, with the private key in the PKCS #8 seed format; clients without ML-DSA support cannot connect to those.[^1]
+With no `curvePreferences` set, Traefik uses the Go defaults. For [TLS 1.3](/protocols/tls-1.3/) clients that offer them, those include the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/).[^1][^2] The pure group `MLKEM1024` is available only when listed in `curvePreferences`.[^2] Setting `curvePreferences` replaces the defaults and so drops classical groups, and from 3.8.1 Traefik logs a warning when the list has no post-quantum group.[^1][^2][^3] Connections to TLS 1.3 backends offer the hybrid groups, and "the key exchange offered to the backends is not configurable".[^1] Traefik can also serve ML-DSA certificates with the private key in PKCS #8 seed format, but clients without ML-DSA support cannot connect to those.[^1]
 
 {: .guidance }
 > To refuse clients without a hybrid group, set `curvePreferences` to the hybrid names on the `default` TLS option (from 3.8.1).[^2]

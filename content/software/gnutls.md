@@ -6,13 +6,9 @@ website: https://www.gnutls.org/
 purl: pkg:generic/gnutls
 ---
 
-## Summary
+[GnuTLS](https://www.gnutls.org/) is the TLS library from the GNU project, used by many Linux tools.
 
-- Post-quantum support is compiled in only with `--with-leancrypto`, which is off unless a builder enables it.[^1][^2]
-- Key agreement: the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are **available** from 3.8.8 and 3.8.9 in leancrypto builds, need a priority string, and are not in `NORMAL`.[^3][^5][^6]
-- Pure [ML-KEM](/algorithms/ml-kem/) cannot be used alone: the project's test expects a handshake with standalone `MLKEM768` or `MLKEM1024` to fail.[^6]
-- [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 can sign TLS handshakes from 3.8.10 and are first in the default signature list in the source; [SLH-DSA](/algorithms/slh-dsa/) was not found (checked 2026-12-05).[^1][^4][^7][^11]
-- Classical groups **can be disabled** with the priority string `-GROUP-ALL` or system-wide with `disabled-curve` and `tls-disabled-group`.[^6][^8]
+Post-quantum support is compiled in only when a builder passes `--with-leancrypto`, which is off unless enabled.[^1][^2] In such builds the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) work from 3.8.8 and 3.8.9, but they need a priority string and are not in `NORMAL`.[^3][^5][^6] Pure [ML-KEM](/algorithms/ml-kem/) cannot be used alone, since the project's test expects a handshake with standalone `MLKEM768` or `MLKEM1024` to fail.[^6] From 3.8.10, [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 can sign TLS handshakes and are first in the default signature list in the source. [SLH-DSA](/algorithms/slh-dsa/) was not found (checked 2026-12-05).[^1][^4][^7][^11] The priority string `-GROUP-ALL` drops classical groups, as do the system-wide settings `disabled-curve` and `tls-disabled-group`.[^6][^8]
 
 {: .guidance }
 > To enable a hybrid group, use the priority string `NORMAL:-GROUP-ALL:+GROUP-X25519-MLKEM768` in a leancrypto build.[^6]

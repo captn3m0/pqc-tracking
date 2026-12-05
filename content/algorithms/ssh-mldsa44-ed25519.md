@@ -3,12 +3,9 @@ title: ssh-mldsa44-ed25519
 description: Composite SSH signature algorithm combining ML-DSA-44 and Ed25519.
 ---
 
-## Summary
+`ssh-mldsa44-ed25519` is a signature algorithm and key type for [SSH](/protocols/ssh/) that combines [ML-DSA-44](/algorithms/ml-dsa/) with [Ed25519](/algorithms/ed25519/). It is for authentication (host keys, user keys, SSH certificates), not key exchange. It is defined by [draft-ietf-sshm-composite-sigs-00](https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/00/) (2026-08-21, intended status Standards Track), which replaces the expired individual draft draft-miller-sshm-mldsa44-ed25519-composite-sigs-00.[^1][^3]
 
-- `ssh-mldsa44-ed25519` is a hybrid signature algorithm and key type for [SSH](/protocols/ssh/), combining post-quantum [ML-DSA-44](/algorithms/ml-dsa/) with classical [Ed25519](/algorithms/ed25519/).
-- It is defined by draft-ietf-sshm-composite-sigs-00 (2026-08-21, intended status Standards Track), not yet an RFC; it replaces the expired individual draft draft-miller-sshm-mldsa44-ed25519-composite-sigs-00.[^1][^3]
-- The name is registered in the IANA SSH public key algorithm registry against that draft.[^2]
-- It is for authentication (host keys, user keys, SSH certificates), not key exchange.
+It is hybrid, but still a draft and not yet an RFC. The name is registered in the IANA SSH public key algorithm registry against that draft.[^2]
 
 ## What it does
 

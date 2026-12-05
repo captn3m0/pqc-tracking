@@ -5,13 +5,9 @@ vendor: Apple
 website: https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web
 ---
 
-## Summary
+[Apple's platform cryptography](https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web) covers the TLS stack that apps get through URLSession and the Network framework, and the CryptoKit library that developers call directly.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 for URLSession or Network framework; the Platform Security guide gives the same for tvOS 26 and watchOS 26.[^1][^2][^3]
-- CryptoKit from 26.0: [ML-KEM](/algorithms/ml-kem/) 768 and 1024, X-Wing (hybrid ML-KEM-768 with X25519), ML-DSA-65 and ML-DSA-87; the application must call them.[^3][^4]
-- Safari "and other built-in apps" are "rolling out" support; no version is given.[^2]
-- Custom networking stacks that do not use URLSession or Network framework do not get it automatically.[^2]
-- No setting to disable classical key agreement is documented (checked 2026-12-05).
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 for apps using URLSession or the Network framework. The Platform Security guide gives the same for tvOS 26 and watchOS 26.[^1][^2][^3] CryptoKit from 26.0 has [ML-KEM](/algorithms/ml-kem/) 768 and 1024, X-Wing (ML-KEM-768 with X25519), ML-DSA-65 and ML-DSA-87, which an application has to call itself.[^3][^4] Safari "and other built-in apps" are "rolling out" support, with no version given, and custom networking stacks do not get it automatically.[^2] No setting to disable classical key agreement is documented (checked 2026-12-05).
 
 {: .guidance }
 > Apps need nothing beyond URLSession or Network framework; servers must support X25519MLKEM768.[^2]

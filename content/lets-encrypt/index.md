@@ -5,12 +5,9 @@ vendor: Internet Security Research Group
 website: https://letsencrypt.org/
 ---
 
-## Summary
+[Let's Encrypt](https://letsencrypt.org/) is a free certificate authority that issues TLS certificates to websites through the ACME protocol.
 
-- All Let's Encrypt keys are classical: ISRG Root X1 and Root YR use [RSA](/algorithms/rsa/) 4096, ISRG Root X2 and Root YE use ECDSA P-384, intermediates use ECDSA P-384 (YE1, YE2, YE3) or RSA 2048 (YR1, YR2, YR3).[^1]
-- Planned: Merkle Tree Certificates using [ML-DSA](/algorithms/ml-dsa/); no ML-DSA X.509 certificate is announced as available (checked 2026-12-05), though Let's Encrypt is "tracking" ML-DSA in X.509 and TLS.[^2][^3]
-- The ACME server's TLS groups are recorded by the proof below; the documentation does not state them (checked 2026-12-05).
-- Of ten standalone ACME clients checked, one has an ML-DSA key type in a release (lego), ten support profiles and none support Merkle Tree Certificates (checked 2026-12-05); see ACME clients.
+All its keys are classical. ISRG Root X1 and Root YR use [RSA](/algorithms/rsa/) 4096, ISRG Root X2 and Root YE use ECDSA P-384, and intermediates use ECDSA P-384 (YE1, YE2, YE3) or RSA 2048 (YR1, YR2, YR3).[^1] Merkle Tree Certificates using [ML-DSA](/algorithms/ml-dsa/) are planned, and no ML-DSA X.509 certificate is announced as available, though Let's Encrypt is "tracking" ML-DSA in X.509 and TLS.[^2][^3] The documentation does not state the ACME server's TLS groups, and the proof below records them (checked 2026-12-05). Of ten standalone ACME clients checked, one has an ML-DSA key type in a release (lego), ten support profiles and none support Merkle Tree Certificates; see ACME clients.
 
 {: .target }
 > 2026-12-03: Let's Encrypt is "aiming to make MTCs generally available in early February 2027", with no committed timeline.[^2]

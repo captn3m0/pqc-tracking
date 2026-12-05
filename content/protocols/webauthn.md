@@ -3,13 +3,9 @@ title: WebAuthn and FIDO
 description: Which signature algorithms a relying party can request in WebAuthn, and where post-quantum COSE algorithms stand in the W3C and FIDO specifications.
 ---
 
-## Summary
+[WebAuthn](https://www.w3.org/TR/webauthn-3/) is the web standard for passkeys and security keys. It registers a credential key pair on an authenticator and later checks signatures made with it, so it has signatures only and no key agreement.
 
-- WebAuthn registers a credential key pair on an authenticator and later checks signatures made with it; it has signatures only, no key agreement.
-- A relying party chooses algorithms with COSE identifiers in `pubKeyCredParams`; the specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed."[^1]
-- [ML-DSA](/algorithms/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by RFC 9964 (May 2026, Standards Track).[^2][^3]
-- The W3C WebAuthn Level 3 Recommendation (2026-08-25) and the FIDO CTAP 2.3 specification do not mention ML-DSA, Dilithium or "quantum" (checked 2026-12-05).[^1][^4]
-- The W3C WebAuthn repository has open post-quantum issues and pull requests (checked 2026-12-05).[^5]
+A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed."[^1] [ML-DSA](/algorithms/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by RFC 9964 (May 2026, Standards Track).[^2][^3] The W3C WebAuthn Level 3 Recommendation (2026-08-25) and the FIDO CTAP 2.3 specification do not mention ML-DSA, Dilithium or "quantum" (checked 2026-12-05).[^1][^4] The W3C WebAuthn repository has open post-quantum issues and pull requests.[^5]
 
 {: .blocked }
 > Authenticator and browser support for ML-DSA credentials: no first-party statement was found (checked 2026-12-05).

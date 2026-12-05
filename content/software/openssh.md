@@ -6,13 +6,9 @@ website: https://www.openssh.com/
 purl: pkg:generic/openssh
 ---
 
-## Summary
+[OpenSSH](https://www.openssh.com/) is the SSH client and server from the OpenBSD project.
 
-- Hybrid key exchange is the **default**: [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.[^1][^3]
-- The hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled from 10.6 for host keys, user keys and, from 10.6p2, CA signatures; keys of this type must be generated.[^6]
-- Classical key exchange **can be disabled** with `KexAlgorithms`, and classical signatures with `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms`.[^7][^8]
-- The client warns since 10.1, and the server logs since 10.6, when a connection does not use post-quantum key agreement.[^4][^6]
-- All post-quantum algorithms in OpenSSH are hybrid; no pure post-quantum algorithm is offered (checked 2026-12-05).
+Hybrid key exchange is the default. [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.[^1][^3] Since 10.6 the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled for host keys and user keys, and from 10.6p2 for CA signatures; keys of this type must be generated.[^6] The client warns since 10.1, and the server logs since 10.6, when a connection does not use post-quantum key agreement.[^4][^6] `KexAlgorithms` can drop classical key exchange, and `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms` can drop classical signatures.[^7][^8] All post-quantum algorithms in OpenSSH are hybrid, and no pure post-quantum algorithm is offered (checked 2026-12-05).
 
 {: .guidance }
 > To allow only hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com` in `ssh_config` or `sshd_config`.[^7][^8]

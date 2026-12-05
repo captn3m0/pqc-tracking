@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
 ---
 
-## Summary
+An origin server is the customer's own web server that [Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/) fetches content from when it is not in the cache. This page covers the TLS connection from Cloudflare to that server.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on all plans when the origin supports it over TLS 1.3.[^1]
-- Authentication: [ML-DSA](/algorithms/ml-dsa/) certificates are available in both directions, through Authenticated Origin Pulls and Custom Origin Trust Store. Both need configuration.[^2]
-- Classical key agreement can be disabled by the customer: the "Post-quantum hybrid" compliance requirement allows only hybrid groups, and origins that cannot comply fail with error 525.[^1]
-- Classical authentication can be disabled by the customer, by trusting only ML-DSA certificate authorities on each side. There is no single switch.[^2]
-- Origin CA certificates and the shared Global Authenticated Origin Pulls certificate remain classical or unstated.[^2][^3]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on all plans when the origin supports it over TLS 1.3.[^1] [ML-DSA](/algorithms/ml-dsa/) certificates are available in both directions through Authenticated Origin Pulls and Custom Origin Trust Store, and both need configuration.[^2] Origin CA certificates and the shared Global Authenticated Origin Pulls certificate remain classical or unstated, and ML-DSA for Global Authenticated Origin Pulls "will be prioritized at a later date", with no date given.[^2][^3][^5] A customer can disable classical key agreement with the "Post-quantum hybrid" compliance requirement, which allows only hybrid groups and makes origins that cannot comply fail with error 525.[^1] Classical authentication is disabled by trusting only ML-DSA certificate authorities on each side, with no single switch.[^2]
 
 {: .guidance }
 > To allow only hybrid key agreement, set the zone's compliance requirement to **Post-quantum hybrid** (API value `["pqh"]`).[^1]

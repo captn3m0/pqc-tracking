@@ -6,13 +6,9 @@ website: https://www.postfix.org/
 purl: pkg:generic/postfix
 ---
 
-## Summary
+[Postfix](https://www.postfix.org/) is a mail transfer agent. Its SMTP client and server take their TLS from OpenSSL.
 
-- When built against [OpenSSL](/software/openssl/) 3.5 or later, the Postfix default group list is "a minor adjustment of the OpenSSL compiled-in default setting", so the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default**; with an earlier OpenSSL it is **classical**.[^1]
-- The client "delays generation of the hybrid post-quantum X25519MLKEM768 key-share until it is explicitly requested by the server", to avoid trouble with servers that cannot handle a large Client Hello.[^1]
-- Postfix 3.10 (2025-02-16) and 3.9.2, 3.8.8, 3.7.13 and 3.6.17 allow empty `tls_eecdh_auto_curves` and `tls_ffdhe_auto_groups`, so groups can be set in an OpenSSL configuration file.[^2][^3]
-- Classical groups **can be disabled** only through that OpenSSL configuration path; Postfix documents no hybrid-only setting and recommends against restricting groups for opportunistic TLS (checked 2026-12-05).[^1]
-- The documentation describes a test of SNI-selected [ML-DSA](/algorithms/ml-dsa/) keys (OpenSSL 3.5 or later), which "will become relevant once certification authorities start to issue post-quantum certificates".[^4]
+When built against [OpenSSL](/software/openssl/) 3.5 or later, Postfix's default group list is "a minor adjustment of the OpenSSL compiled-in default setting", so the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is in the default. With an earlier OpenSSL it is classical.[^1] The client "delays generation of the hybrid post-quantum X25519MLKEM768 key-share until it is explicitly requested by the server", to avoid trouble with servers that cannot handle a large Client Hello.[^1] Postfix 3.10 (2025-02-16) and 3.9.2, 3.8.8, 3.7.13 and 3.6.17 allow empty `tls_eecdh_auto_curves` and `tls_ffdhe_auto_groups`, so groups can be set in an OpenSSL configuration file.[^2][^3] That is the only way to drop classical groups. Postfix documents no hybrid-only setting and recommends against restricting groups for opportunistic TLS (checked 2026-12-05).[^1] The documentation also describes a test of SNI-selected [ML-DSA](/algorithms/ml-dsa/) keys with OpenSSL 3.5 or later, which "will become relevant once certification authorities start to issue post-quantum certificates".[^4]
 
 {: .guidance }
 > To control groups, set `tls_config_file` and `tls_config_name` and leave `tls_eecdh_auto_curves` and `tls_ffdhe_auto_groups` empty, with a `Groups` line in the OpenSSL configuration.[^1]

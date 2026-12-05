@@ -5,13 +5,9 @@ vendor: Canonical
 website: https://launchpad.net/
 ---
 
-## Summary
+[Launchpad](https://launchpad.net/) is the software hosting service run by Canonical, with Git repositories served at `git.launchpad.net`.
 
-- Canonical documents SSH access to `git.launchpad.net` but publishes no key exchange list and no post-quantum statement (checked 2026-12-05); the proof records what the server offers.
-- Launchpad "supports RSA, ECDSA and ED25519 key types" for user keys; all classical.[^1]
-- Host keys are published as fingerprints of type RSA for `git.launchpad.net`.[^2]
-- The Git hosting service is "turnip"; the SSH server software is not named (checked 2026-12-05).[^3]
-- Clones over HTTPS are supported for read-only access; TLS is terminated by haproxy and nothing is published on post-quantum algorithms (checked 2026-12-05).[^3][^4]
+Canonical documents SSH access to it but publishes no key exchange list and no post-quantum statement (checked 2026-12-05); the proof records what the server offers. Launchpad "supports RSA, ECDSA and ED25519 key types" for user keys, all classical, and its host keys are published as RSA fingerprints.[^1][^2] The Git hosting service is "turnip", and the SSH server software is not named.[^3] Clones over HTTPS are supported for read-only access, with TLS terminated by haproxy, and nothing is published on post-quantum algorithms for it.[^3][^4]
 
 ## Cryptographic operations
 

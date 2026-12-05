@@ -6,12 +6,9 @@ website: https://nginx.org/
 purl: pkg:generic/nginx
 ---
 
-## Summary
+[nginx](https://nginx.org/) is a web server and reverse proxy that takes its TLS from OpenSSL or a compatible library.
 
-- nginx takes TLS from the library it is built against; built against [OpenSSL](/software/openssl/) 3.5 or later it offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default** in [TLS 1.3](/protocols/tls-1.3/), and with an earlier OpenSSL it is **classical**.[^1]
-- No nginx release added post-quantum support of its own; the changelog does not mention ML-KEM or a hybrid group (checked 2026-12-05).
-- Classical groups **can be disabled** by the administrator with `ssl_ecdh_curve`.[^1]
-- The documentation mentions RSA and ECDSA server certificates but not [ML-DSA](/algorithms/ml-dsa/) certificates (checked 2026-12-05).[^1]
+Built against [OpenSSL](/software/openssl/) 3.5 or later, nginx offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default. With an earlier OpenSSL it is classical.[^1] No nginx release added post-quantum support of its own, and the changelog does not mention ML-KEM or a hybrid group (checked 2026-12-05). The administrator can drop classical groups with `ssl_ecdh_curve`.[^1] The documentation mentions RSA and ECDSA server certificates but not [ML-DSA](/algorithms/ml-dsa/) certificates.[^1]
 
 {: .guidance }
 > To offer only the hybrid group, set `ssl_ecdh_curve X25519MLKEM768;`, which stops clients without the group from connecting.[^1]

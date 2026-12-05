@@ -6,13 +6,9 @@ website: https://github.com/aws/s2n-tls
 purl: pkg:github/aws/s2n-tls
 ---
 
-## Summary
+[s2n-tls](https://github.com/aws/s2n-tls) is Amazon Web Services' TLS implementation. It relies on [AWS-LC](/software/aws-lc/) for its post-quantum algorithms.
 
-- When built with [AWS-LC](/software/aws-lc/), the **default** security policy offers the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in [TLS 1.3](/protocols/tls-1.3/) since v1.6.0 (2025-10-30).[^1][^2][^3][^4][^5]
-- Pure [ML-KEM](/algorithms/ml-kem/)-1024 key agreement is **available** only through the CNSA 2.0 policies `cnsa_2` and `cnsa_1_2_interop`.[^1][^3]
-- [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 certificates are **available** in `default_pq` and policies derived from it, not in `default`; `cnsa_2` accepts ML-DSA-87 only.[^1][^6][^7]
-- Classical key exchange **can be disabled** only by choosing a policy without it; the only one found is `cnsa_2` (pure ML-KEM-1024, no ECC curves), and no built-in hybrid-only policy was found.[^1][^3][^5]
-- [SLH-DSA](/algorithms/slh-dsa/): nothing found in the repository or tracker (checked 2026-12-05).[^8]
+When built with AWS-LC, the default security policy offers the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in [TLS 1.3](/protocols/tls-1.3/) since v1.6.0 (2025-10-30).[^1][^2][^3][^4][^5] Pure [ML-KEM](/algorithms/ml-kem/)-1024 key agreement is available only through the CNSA 2.0 policies `cnsa_2` and `cnsa_1_2_interop`.[^1][^3] [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 certificates work in `default_pq` and the policies derived from it but not in `default`, and `cnsa_2` accepts ML-DSA-87 only.[^1][^6][^7] Classical key exchange can be dropped only by choosing a policy without it. The only one found is `cnsa_2`, which uses pure ML-KEM-1024 with no ECC curves, and no built-in hybrid-only policy was found.[^1][^3][^5] Nothing about [SLH-DSA](/algorithms/slh-dsa/) turned up in the repository or tracker (checked 2026-12-05).[^8]
 
 {: .guidance }
 > To drop classical key exchange, select the `cnsa_2` policy (numbered `20260219`); it requires pure ML-KEM-1024 and ML-DSA-87.[^1][^3]

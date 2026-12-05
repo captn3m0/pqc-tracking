@@ -5,13 +5,9 @@ vendor: Atlassian
 website: https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/
 ---
 
-## Summary
+[Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/) is Atlassian's Git hosting service, offered as Bitbucket Cloud and as the self-managed Bitbucket Data Center, with SSH and HTTPS access.
 
-- Bitbucket Cloud SSH key exchange: [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is available; Atlassian announced it on 2026-07-06 and has published no full algorithm list (checked 2026-12-05).[^1]
-- Cloud host keys are ECDSA, Ed25519 and RSA; accepted user keys are Ed25519, ECDSA, RSA and DSA; all classical.[^2]
-- Cloud SSH moves from `bitbucket.org` to `ssh.bitbucket.org`, with the old hostname removed on 2026-12-10.[^3]
-- Data Center has its own SSH server and an administrator setting to disable key exchange algorithms; no post-quantum algorithm is documented for it (checked 2026-12-05).[^4][^5]
-- Atlassian has published nothing on post-quantum algorithms for HTTPS (checked 2026-12-05).[^6]
+Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange, announced on 2026-07-06, and Atlassian has published no full algorithm list (checked 2026-12-05).[^1] Cloud host keys are ECDSA, Ed25519 and RSA, and accepted user keys are Ed25519, ECDSA, RSA and DSA, all classical.[^2] Data Center has its own SSH server with an administrator setting to disable key exchange algorithms, but no post-quantum algorithm is documented for it.[^4][^5] Atlassian has published nothing on post-quantum algorithms for HTTPS.[^6] Cloud SSH also moves from `bitbucket.org` to `ssh.bitbucket.org`, with the old hostname removed on 2026-12-10.[^3]
 
 {: .target }
 > 2026-12-10: SSH access through the `bitbucket.org` hostname is removed; use `ssh.bitbucket.org`.[^3]

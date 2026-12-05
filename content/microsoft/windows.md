@@ -6,13 +6,9 @@ website: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-
 purl: pkg:github/microsoft/symcrypt
 ---
 
-## Summary
+[Windows](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) provides TLS to applications through Schannel and cryptographic primitives through CNG and SymCrypt, and issues certificates through Active Directory Certificate Services (AD CS).
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in Schannel for [TLS 1.3](/protocols/tls-1.3/); available, not default.[^2][^3]
-- Pure `MLKEM768` and `MLKEM1024` groups and ML-DSA TLS authentication were added in Schannel, dated to the 2026-10 update.[^4][^5]
-- CNG and SymCrypt carry [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/), generally available since 2025-11.[^6]
-- AD CS issues ML-DSA certificates on new CAs since 2026-05; ML-KEM and composite certificates are "Planned".[^7]
-- An administrator can remove classical groups from the system-wide Schannel group list.[^2][^8]
+Schannel offers hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) for [TLS 1.3](/protocols/tls-1.3/), available but not default.[^2][^3] Pure `MLKEM768` and `MLKEM1024` groups and ML-DSA TLS authentication were added to Schannel, dated to the 2026-10 update.[^4][^5] CNG and SymCrypt carry [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/), generally available since 2025-11.[^6] AD CS issues ML-DSA certificates on new CAs since 2026-05, and ML-KEM and composite certificates are "Planned".[^7] An administrator can remove classical groups from the system-wide Schannel group list.[^2][^8]
 
 {: .guidance }
 > Run `Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0` from an elevated PowerShell prompt to enable hybrid key agreement.[^3]

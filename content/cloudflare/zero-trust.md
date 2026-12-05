@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-one/
 ---
 
-## Summary
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) is Cloudflare's zero trust service, made of a device client, a secure web gateway, an SSH proxy and an access service that issues tokens.
 
-- Device client: hybrid key agreement ([X25519MLKEM768](/algorithms/x25519mlkem768/)) is the default on devices using the MASQUE tunnel protocol, which is itself the default; WireGuard remains selectable and post-quantum cryptography "requires the MASQUE protocol".[^1][^2]
-- Gateway: hybrid key agreement towards a third-party site when that site supports it.[^3]
-- SSH proxy: hybrid key exchange [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) by default; host keys and short-lived certificates are classical.[^1][^4]
-- Access tokens are signed with RS256, which is classical.[^5]
-- Authentication is classical throughout; Cloudflare lists signatures as "Not yet" for the client and has a company-wide target of 2027.[^1][^6]
+The device client uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default on the MASQUE tunnel protocol, which is itself the default. WireGuard remains selectable, and post-quantum cryptography "requires the MASQUE protocol".[^1][^2] The Gateway uses hybrid key agreement towards a third-party site when that site supports it.[^3] The SSH proxy uses hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) by default, with classical host keys and short-lived certificates.[^1][^4] Access tokens are signed with RS256, and Cloudflare lists signatures as "Not yet" for the client, so authentication is classical throughout, against a company-wide target of 2027.[^1][^5][^6]
 
 {: .target }
 > 2027 Q2: "post-quantum JWT tokens and post-quantum encrypted and authenticated TLS and SSH."[^6]

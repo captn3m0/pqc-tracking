@@ -3,11 +3,9 @@ title: SLH-DSA
 description: Stateless hash-based post-quantum signature algorithm standardised in FIPS 205.
 ---
 
-## Summary
+SLH-DSA is a hash-based digital signature algorithm, specified by NIST in [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final), published 2024-08-13, and "based on SPHINCS+".[^1]
 
-- SLH-DSA is a post-quantum, hash-based digital signature algorithm, specified by NIST in FIPS 205, published 2024-08-13, and "based on SPHINCS+".[^1]
-- X.509 identifiers are defined for twelve parameter sets in RFC 9909.[^2]
-- It is not part of [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), which lists [ML-DSA](/algorithms/ml-dsa/) for general signatures.
+It is post-quantum and is used as a pure algorithm, with no classical half. X.509 identifiers are defined for twelve parameter sets in RFC 9909.[^2] It is not part of [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), which lists [ML-DSA](/algorithms/ml-dsa/) for general signatures.
 
 ## Identifiers
 

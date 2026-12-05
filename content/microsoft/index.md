@@ -5,13 +5,9 @@ vendor: Microsoft
 website: https://learn.microsoft.com/en-us/security/saf/foundations/post-quantum-cryptography-readiness
 ---
 
-## Summary
+[Microsoft's post-quantum readiness guidance](https://learn.microsoft.com/en-us/security/saf/foundations/post-quantum-cryptography-readiness) covers its operating system, developer platform and cloud, which are Windows, .NET and Azure.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are available in Windows Schannel but not enabled by default.[^1][^2]
-- Azure Front Door has hybrid groups default for client connections, announced 2026-11-06.[^3]
-- Signature: [ML-DSA](/algorithms/ml-dsa/) is available in Windows CNG, .NET 10 and Active Directory Certificate Services.[^4][^5]
-- Microsoft's stated goal is "to transition products and services to PQC by 2029".[^6]
-- Classical groups can be disabled by a Windows administrator editing the group list, and by Azure Front Door customers through a custom key exchange policy.[^1][^3]
+Windows Schannel has hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/), but they are not enabled by default.[^1][^2] Azure Front Door has hybrid groups as the default for client connections, announced 2026-11-06.[^3] [ML-DSA](/algorithms/ml-dsa/) is available in Windows CNG, .NET 10 and Active Directory Certificate Services.[^4][^5] A Windows administrator can disable classical groups by editing the group list, and Azure Front Door customers can do it through a custom key exchange policy.[^1][^3] Microsoft's stated goal is "to transition products and services to PQC by 2029".[^6]
 
 {: .target }
 > 2029: Microsoft's goal "is to transition products and services to PQC by 2029".[^6]

@@ -5,13 +5,9 @@ vendor: Codeberg e.V.
 website: https://codeberg.org/
 ---
 
-## Summary
+[Codeberg](https://codeberg.org/) is a non-profit Git hosting service that runs the Forgejo forge software, which is covered on [Gitea and Forgejo](/software/gitea/).[^1]
 
-- Codeberg runs Forgejo; the forge software is covered on [Gitea and Forgejo](/software/gitea/).[^1]
-- Codeberg documentation publishes no key exchange list and no post-quantum statement for SSH or HTTPS (checked 2026-12-05); the proofs record what the servers offer.
-- Host keys are RSA, ECDSA and Ed25519, all classical; a host key of type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is requested.[^2][^3]
-- Forgejo does not accept `ssh-mldsa44-ed25519` user keys; the work is in progress upstream.[^4][^5]
-- Codeberg documentation recommends Ed25519 keys and, for hardware keys, `ed25519-sk`.[^6]
+Codeberg documentation publishes no key exchange list and no post-quantum statement for SSH or HTTPS (checked 2026-12-05); the proofs record what the servers offer. Host keys are RSA, ECDSA and Ed25519, all classical, and a host key of type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is requested.[^2][^3] Forgejo does not accept `ssh-mldsa44-ed25519` user keys, and the work is in progress upstream.[^4][^5] Codeberg documentation recommends Ed25519 keys and, for hardware keys, `ed25519-sk`.[^6]
 
 {: .blocked }
 > A Forgejo release that accepts `ssh-mldsa44-ed25519` user keys is waiting on pull request 15521, open on 2026-12-05.[^5]

@@ -5,12 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 ---
 
-## Summary
+Visitor connections are the TLS and HTTP/3 connections that browsers and other clients make to a site served through [Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/).
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan, for TLS 1.3 and HTTP/3, when the client offers it.[^1][^2]
-- Authentication: classical. Certificates are ECDSA or RSA from public certificate authorities.[^3]
-- Planned: [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with first issuance targeted for early 2027.[^4][^5]
-- Classical key agreement cannot be disabled for visitors. No such setting is documented (checked 2026-12-05).
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan for TLS 1.3 and HTTP/3 when the client offers it.[^1][^2] Certificates are ECDSA or RSA from public certificate authorities, so authentication is classical.[^3] Cloudflare plans [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with first issuance targeted for early 2027.[^4][^5] Classical key agreement cannot be disabled for visitors, and no such setting is documented (checked 2026-12-05).
 
 {: .target }
 > "We plan to issue our first MTCs in early 2027"; 2027 Q1 for being "ready to issue post-quantum MTC certificates" (2026-12-03).[^4]

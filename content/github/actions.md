@@ -5,16 +5,13 @@ vendor: GitHub
 website: https://docs.github.com/en/actions
 ---
 
-## Summary
+[GitHub Actions](https://docs.github.com/en/actions) is GitHub's workflow automation, which runs jobs on repository events and gives them OIDC tokens, encrypted secrets and artifact attestations.
 
-- OIDC tokens are signed with RS256 ([RSA](/algorithms/rsa/)), the only algorithm the issuer advertises.[^2]
-- Secrets are encrypted by the client with libsodium sealed boxes, which use "X25519 and XSalsa20-Poly1305" ([X25519](/algorithms/x25519/)).[^3][^7]
-- Artifact attestations use Sigstore; the algorithms are not documented by GitHub.[^4]
-- GitHub has announced no post-quantum option and no commitment for any of these, and there are no settings to change the algorithms (checked 2026-12-05).
+OIDC tokens are signed with RS256 ([RSA](/algorithms/rsa/)), the only algorithm the issuer advertises.[^2] Secrets are encrypted by the client with libsodium sealed boxes, which use "X25519 and XSalsa20-Poly1305" ([X25519](/algorithms/x25519/)).[^3][^7] Artifact attestations use Sigstore, and GitHub does not document the algorithms.[^4] GitHub has announced no post-quantum option and no commitment for any of these, and there are no settings to change the algorithms (checked 2026-12-05).
 
 ## Mitigation
 
-No mitigation is published by GitHub (checked 2026-12-05).
+There is nothing to configure on the user's side: the OIDC signing algorithm, the secret encryption and the attestation algorithms cannot be changed.
 
 ## References
 

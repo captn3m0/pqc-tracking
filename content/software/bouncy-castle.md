@@ -6,13 +6,9 @@ website: https://www.bouncycastle.org/
 purl: pkg:maven/org.bouncycastle/bcprov-jdk18on
 ---
 
-## Summary
+[Bouncy Castle](https://www.bouncycastle.org/) is a pair of cryptography libraries for Java and C#. It includes its own TLS stack for Java, called BCJSSE.
 
-- [ML-KEM](/algorithms/ml-kem/), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) are **available** in the Java library from 1.79 and the C# library from 2.5.0.[^1][^2][^10]
-- Java BCJSSE offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) first with a key share, **default** from 1.87.[^1][^3]
-- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are in the default candidate list from 1.86; pure groups (`MLKEM512`, `MLKEM768`, `MLKEM1024`) are **available** but off unless configured.[^1][^3]
-- TLS authentication with ML-DSA (Java 1.82) and SLH-DSA (Java 1.83) is **available**, off by default.[^1][^3]
-- C# has hybrid ECDHE-MLKEM and ML-DSA/SLH-DSA in TLS 1.3 **available** from 2.7.0, but its default group lists are classical only (checked 2026-12-05).[^10][^11][^12]
+The Java library has [ML-KEM](/algorithms/ml-kem/), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) from version 1.79, and the C# library from 2.5.0.[^1][^2][^10] BCJSSE offers [X25519MLKEM768](/algorithms/x25519mlkem768/) first, with a key share, by default from 1.87.[^1][^3] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) have been in the default candidate list since 1.86, while the pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` stay off unless configured.[^1][^3] TLS authentication with ML-DSA (Java 1.82) and SLH-DSA (Java 1.83) works but is off by default.[^1][^3] The C# library has hybrid ECDHE-MLKEM and ML-DSA/SLH-DSA in TLS 1.3 from 2.7.0, but its default group lists are classical only (checked 2026-12-05).[^10][^11][^12]
 
 {: .guidance }
 > To drop classical groups in BCJSSE, set `-Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"` or call `BCSSLParameters.setNamedGroups()`.[^3]

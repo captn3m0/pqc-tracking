@@ -6,13 +6,9 @@ website: https://github.com/maxgoedjen/secretive
 purl: pkg:github/maxgoedjen/secretive
 ---
 
-## Summary
+[Secretive](https://github.com/maxgoedjen/secretive) is a macOS SSH agent that keeps its keys in the Secure Enclave. Key exchange is left to the SSH client and server; see [OpenSSH](/software/openssh/).[^12]
 
-- An SSH agent holds private keys and signs for user authentication; key exchange is done by the SSH client and server, so the question here is only which signature key types Secretive can hold.[^12] See [OpenSSH](/software/openssh/) for key exchange.
-- Secretive 3.0.0 (2025-09-14) added pure [ML-DSA](/algorithms/ml-dsa/) keys, ML-DSA-65 and ML-DSA-87, created in the Secure Enclave; they are **available** on macOS 26 or later only.[^3][^5]
-- ECDSA P-256 remains the primary Secure Enclave key type; the maintainer wrote on 2026-12-05 that it "will no longer be a good default going forward".[^8]
-- The hybrid [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is **requested** (issue 816, open) and not supported; the maintainer says the Secure Enclave has no ML-DSA-44 and no Ed25519.[^7]
-- Latest release is 4.0.1 (2026-12-04), which needs macOS 15.0.0 or later and changes no key type.[^2]
+Secretive 3.0.0 (2025-09-14) added pure [ML-DSA](/algorithms/ml-dsa/) keys, ML-DSA-65 and ML-DSA-87, created in the Secure Enclave, and they work on macOS 26 or later only.[^3][^5] ECDSA P-256 remains the main Secure Enclave key type, and the maintainer wrote on 2026-12-05 that it "will no longer be a good default going forward".[^8] The hybrid [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) has been requested (issue 816, open) and is not supported, since the maintainer says the Secure Enclave has no ML-DSA-44 and no Ed25519.[^7] The latest release is 4.0.1 (2026-12-04), which needs macOS 15.0.0 or later and changes no key type (checked 2026-12-05).[^2]
 
 {: .progress }
 > 2026-12-05: "Starting with Secretive 4.1 ... `ssh-mldsa87-p384` ... will be the new default secret type"; no release date is published.[^8]

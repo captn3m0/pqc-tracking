@@ -5,13 +5,9 @@ vendor: Microsoft
 website: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy
 ---
 
-## Summary
+[Azure](https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy) is Microsoft's cloud platform. This page covers Front Door, App Service, Key Vault, Application Gateway and Entra ID.
 
-- Azure Front Door: hybrid `X25519MLKEM768` and `SecP256r1MLKEM768` are default in the Standard key exchange policy; a Custom policy can allow only post-quantum groups.[^1][^2]
-- Azure App Service: `X25519MLKEM768` is negotiated automatically for compatible [TLS 1.3](/protocols/tls-1.3/) clients in public Azure; no customer setting enables or requires it.[^3]
-- Key Vault and Managed HSM: no [ML-KEM](/algorithms/ml-kem/) or [ML-DSA](/algorithms/ml-dsa/) key type is documented; AES key wrapping in Key Vault Premium is the post-quantum offering.[^4][^5]
-- Application Gateway and Microsoft Entra ID: no post-quantum group or signature documented (checked 2026-12-05).[^6]
-- Authentication in all of these remains classical certificates, and each hybrid feature covers the client-facing connection only.[^3]
+Azure Front Door uses hybrid `X25519MLKEM768` and `SecP256r1MLKEM768` by default in the Standard key exchange policy, and a Custom policy can allow only post-quantum groups.[^1][^2] Azure App Service negotiates `X25519MLKEM768` automatically with compatible [TLS 1.3](/protocols/tls-1.3/) clients in public Azure, with no customer setting to enable or require it.[^3] Key Vault and Managed HSM document no [ML-KEM](/algorithms/ml-kem/) or [ML-DSA](/algorithms/ml-dsa/) key type, and AES key wrapping in Key Vault Premium is the post-quantum offering.[^4][^5] No post-quantum group or signature is documented for Application Gateway or Microsoft Entra ID (checked 2026-12-05).[^6] Authentication in all of these remains classical certificates, and each hybrid feature covers the client-facing connection only.[^3]
 
 {: .guidance }
 > To accept only post-quantum groups on Front Door, choose a Custom key exchange policy; a policy with only hybrid groups cannot serve TLS 1.2 clients.[^2]

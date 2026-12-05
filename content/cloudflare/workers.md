@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/workers/
 ---
 
-## Summary
+[Cloudflare Workers](https://developers.cloudflare.com/workers/) runs customers' JavaScript and WebAssembly code on Cloudflare's network, answering requests and calling other servers with `fetch()`.
 
-- Inbound: requests reach a Worker over Cloudflare's [visitor connections](/cloudflare/visitor-connections/), so key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default when the client supports it.[^1]
-- Outbound `fetch()` to third-party servers follows the zone's origin connection settings: hybrid key agreement is preferred when the destination supports it.[^1][^2]
-- A zone setting can restrict outbound `fetch()` to hybrid key agreement only. Destinations that cannot comply fail with error 525.[^2]
-- Web Crypto: [ML-KEM](/algorithms/ml-kem/) (768 and 1024) and [ML-DSA](/algorithms/ml-dsa/) (44, 65, 87) are available behind the `webcrypto_modern_algorithms` compatibility flag, since 2026-10-01.[^3][^4]
-- Nothing is published about key agreement for outbound TCP sockets (`connect()` and `startTls()`), checked 2026-12-05.[^5]
+Requests reach a Worker over Cloudflare's [visitor connections](/cloudflare/visitor-connections/), so inbound key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default when the client supports it.[^1] Outbound `fetch()` to third-party servers follows the zone's origin connection settings, so hybrid key agreement is preferred when the destination supports it. A zone setting can restrict it to hybrid only, and destinations that cannot comply fail with error 525.[^1][^2] Web Crypto offers [ML-KEM](/algorithms/ml-kem/) (768 and 1024) and [ML-DSA](/algorithms/ml-dsa/) (44, 65, 87) behind the `webcrypto_modern_algorithms` compatibility flag, since 2026-10-01.[^3][^4] Nothing is published about key agreement for outbound TCP sockets (`connect()` and `startTls()`), as checked on 2026-12-05.[^5]
 
 {: .guidance }
 > Add `"compatibility_flags": ["webcrypto_modern_algorithms"]` to `wrangler.jsonc` to use ML-KEM and ML-DSA in `crypto.subtle`.[^3]

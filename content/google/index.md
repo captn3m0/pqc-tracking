@@ -5,13 +5,9 @@ vendor: Google
 website: https://blog.google/
 ---
 
-## Summary
+[Google](https://blog.google/) makes the Chrome browser, the Android operating system and the Google Cloud platform, besides its own web services. Each has its own page here.
 
-- Google set a 2029 timeline for its own post-quantum migration on 2026-03-25 and said it prioritises migration for authentication services.[^1]
-- Key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) in Chrome, on Google Cloud load balancers and, per Google, on google.com and `*.googleapis.com`; product detail on [Chrome](/google/chrome/), [Google Cloud](/google/cloud/) and [Android](/google/android/).[^2][^3]
-- Post-quantum authentication is not deployed on the public web; Chrome's route is [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), and Google Cloud lists "Google Trust Service: Merkle Tree Certificates" for 2028.[^2]
-- Chrome intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/) on 2027-03-15; the root program is on [Chrome Root Program and post-quantum HTTPS](https://blog.google/security/keeping-https-connections-safe-in-chrome/).[^4]
-- No setting that removes classical key agreement is documented for Chrome or Google Cloud load balancers (checked 2026-12-05).
+On 2026-03-25 Google set a 2029 timeline for its own post-quantum migration and said it prioritises authentication services.[^1] Key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) in Chrome, on Google Cloud load balancers and, per Google, on google.com and `*.googleapis.com`; see [Chrome](/google/chrome/), [Google Cloud](/google/cloud/) and [Android](/google/android/).[^2][^3] Post-quantum authentication is not deployed on the public web. Chrome's route is [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), and Google Cloud lists "Google Trust Service: Merkle Tree Certificates" for 2028.[^2] Chrome intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/) on 2027-03-15; see [Chrome Root Program and post-quantum HTTPS](https://blog.google/security/keeping-https-connections-safe-in-chrome/).[^4] No setting that removes classical key agreement is documented for Chrome or Google Cloud load balancers (checked 2026-12-05).
 
 {: .target }
 > 2026-03-25: "Google's introducing a 2029 timeline to secure the quantum era with post-quantum cryptography (PQC) migration."[^1]

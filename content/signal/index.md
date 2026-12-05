@@ -5,12 +5,9 @@ vendor: Signal Messenger
 website: https://signal.org/
 ---
 
-## Summary
+[Signal](https://signal.org/) is an end-to-end encrypted messaging and calling app, run by the Signal Foundation.
 
-- Session setup: PQXDH combines X25519 with CRYSTALS-Kyber, a hybrid key agreement, announced 2023-09-19 as "already supported in the latest versions of Signal's client applications".[^1]
-- Ongoing messages: the Sparse Post-Quantum Ratchet (SPQR), mixed with the Double Ratchet to form the Triple Ratchet, announced 2025-10-02 and "rolling it out slowly and carefully"; it uses [ML-KEM](/algorithms/ml-kem/) 768 and is hybrid.[^2]
-- Authentication is classical: "Authentication in PQXDH is not quantum-secure."[^3]
-- Users cannot disable classical key agreement; both protocols mix classical and post-quantum secrets, and SPQR can be downgraded per session until Signal enforces it.[^2]
+For session setup it uses PQXDH, a hybrid key agreement that combines X25519 with CRYSTALS-Kyber, announced 2023-09-19 as "already supported in the latest versions of Signal's client applications".[^1] For ongoing messages it adds the Sparse Post-Quantum Ratchet (SPQR), hybrid and using [ML-KEM](/algorithms/ml-kem/) 768, which is mixed with the Double Ratchet to form the Triple Ratchet. It was announced 2025-10-02 and Signal is "rolling it out slowly and carefully".[^2] Authentication is classical: "Authentication in PQXDH is not quantum-secure."[^3] Users cannot disable classical key agreement, since both protocols mix classical and post-quantum secrets, and SPQR can be downgraded per session until Signal enforces it.[^2]
 
 {: .blocked }
 > Enforcing SPQR for all sessions waits until all clients support it, with no date given.[^2]

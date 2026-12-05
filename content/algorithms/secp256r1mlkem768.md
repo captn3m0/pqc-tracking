@@ -3,12 +3,9 @@ title: SecP256r1MLKEM768
 description: Hybrid key agreement for TLS 1.3 combining P-256 ECDH and ML-KEM-768.
 ---
 
-## Summary
+SecP256r1MLKEM768 is a key agreement group for [TLS 1.3](/protocols/tls-1.3/) that combines ECDH on P-256 (see [ECDSA P-256](/algorithms/ecdsa-p256/)) with [ML-KEM-768](/algorithms/ml-kem/). It is defined in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) (August 2026, Standards Track).[^1]
 
-- SecP256r1MLKEM768 is a hybrid key agreement group for [TLS 1.3](/protocols/tls-1.3/), combining ECDH on P-256 (see [ECDSA P-256](/algorithms/ecdsa-p256/)) with [ML-KEM-768](/algorithms/ml-kem/).
-- It is defined in RFC 10024 (August 2026, Standards Track).[^1]
-- Its TLS code point is 4587 (`0x11EB`), listed with Recommended set to `N`.[^2]
-- Products with a FIPS mode sometimes offer it where others offer [X25519MLKEM768](/algorithms/x25519mlkem768/).
+It is hybrid. Its TLS code point is 4587 (`0x11EB`), listed with Recommended set to `N`.[^2] Products with a FIPS mode sometimes offer it where others offer [X25519MLKEM768](/algorithms/x25519mlkem768/).
 
 ## Construction
 

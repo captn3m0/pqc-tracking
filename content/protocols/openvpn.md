@@ -3,13 +3,9 @@ title: OpenVPN protocol
 description: What the OpenVPN protocol itself allows for post-quantum algorithms, which it inherits from TLS.
 ---
 
-## Summary
+[OpenVPN](https://community.openvpn.net/PQCryptoOpenVPN) is a VPN protocol with a control channel, where "authentication and key agreement occurs", and a data channel that "transports the encrypted payload".[^1] The control channel runs a TLS handshake, so key agreement and authentication are those of [TLS 1.3](/protocols/tls-1.3/) in the TLS library.
 
-- OpenVPN has a control channel, where "authentication and key agreement occurs", and a data channel that "transports the encrypted payload".[^1]
-- The control channel runs a TLS handshake, so key agreement and authentication are those of [TLS 1.3](/protocols/tls-1.3/) in the TLS library; a hybrid group such as [X25519MLKEM768](/algorithms/x25519mlkem768/) is possible when the library has it.[^1]
-- The wiki lists three layers: symmetric pre-shared protection of the control channel (`tls-crypt`, `tls-crypt-v2`), post-quantum key agreement, and post-quantum certificates.[^1]
-- The data channel uses symmetric ciphers; the wiki says "No change is necessary in this area."[^1]
-- Versions, defaults and vendor statements are on the [OpenVPN software page](/software/openvpn/).
+A hybrid group such as [X25519MLKEM768](/algorithms/x25519mlkem768/) is possible when the library has it.[^1] The wiki lists three layers: symmetric pre-shared protection of the control channel (`tls-crypt`, `tls-crypt-v2`), post-quantum key agreement, and post-quantum certificates. The data channel uses symmetric ciphers, and the wiki says "No change is necessary in this area."[^1] Versions, defaults and vendor statements are on the [OpenVPN software page](/software/openvpn/).
 
 {: .guidance }
 > To limit the groups used for key exchange, set `--tls-groups`; the wiki's example `tls-groups X25519MLKEM768` "will only allow connections that use" that group.[^1][^2]

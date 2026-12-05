@@ -6,13 +6,9 @@ website: https://openvpn.net/community/
 purl: pkg:generic/openvpn
 ---
 
-## Summary
+[OpenVPN](https://openvpn.net/community/) is a TLS-based VPN. Its control channel takes key agreement from OpenSSL or Mbed TLS, and its data channel is symmetric (AES-GCM or ChaCha20-Poly1305).[^1][^5]
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/) comes from the TLS library (OpenSSL or Mbed TLS); with OpenSSL 3.5 or later the project documents hybrid groups such as [X25519MLKEM768](/algorithms/x25519mlkem768/).[^1]
-- OpenVPN Inc's blog says Access Server and clients "will try to negotiate a post-quantum key exchange mechanism" by default while allowing older peers a non-post-quantum one; which group a community-edition build negotiates by default was not tested.[^2]
-- Classical groups **can be disabled** with `--tls-groups`; the man page's default for `--tls-groups` under OpenSSL 1.1+ has no ML-KEM group (`X25519:secp256r1:X448:secp521r1:secp384r1`), and the source applies the option only when set.[^1][^3][^4]
-- Certificate signature algorithms come from the TLS library; the wiki shows an ML-DSA-65 self-signed certificate with `--peer-fingerprint` and OpenSSL 3.5.0 or later.[^1]
-- The data channel is symmetric (AES-GCM, ChaCha20-Poly1305).[^1][^5]
+In [TLS 1.3](/protocols/tls-1.3/) the group comes from the TLS library. With OpenSSL 3.5 or later the project documents hybrid groups such as [X25519MLKEM768](/algorithms/x25519mlkem768/).[^1] OpenVPN Inc's blog says Access Server and its clients "will try to negotiate a post-quantum key exchange mechanism" by default and let older peers use a non-post-quantum one. Which group a community-edition build negotiates by default was not tested.[^2] `--tls-groups` can drop classical groups. Its man page default under OpenSSL 1.1+ is `X25519:secp256r1:X448:secp521r1:secp384r1`, which has no ML-KEM group, and the source applies the option only when it is set.[^1][^3][^4] Certificate signature algorithms also come from the TLS library, and the wiki shows an ML-DSA-65 self-signed certificate used with `--peer-fingerprint` and OpenSSL 3.5.0 or later.[^1]
 
 {: .guidance }
 > To require a hybrid group, set `tls-groups X25519MLKEM768`; "a connection that cannot fulfill this requirement will fail".[^1][^3]

@@ -6,12 +6,9 @@ website: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cl
 purl: pkg:github/cloudflare/cloudflared
 ---
 
-## Summary
+[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) connects a server to Cloudflare through an outbound connection made by the `cloudflared` program, so the server needs no public address.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on connections that use the `quic` protocol, with fallback to classical if the connection fails.[^1][^2]
-- Classical key agreement can be disabled by whoever runs `cloudflared`: the `--post-quantum` flag allows only post-quantum key agreement, with no fallback.[^1]
-- Post-quantum key agreement is not supported when the tunnel uses the `http2` protocol.[^1]
-- Authentication: classical. Cloudflare lists signatures for Tunnel as "Not yet".[^3]
+On connections using the `quic` protocol, hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement is the default, with fallback to classical if the connection fails.[^1][^2] Whoever runs `cloudflared` can disable classical key agreement with the `--post-quantum` flag, which allows only post-quantum key agreement with no fallback.[^1] It is not supported when the tunnel uses the `http2` protocol.[^1] Authentication is classical, and Cloudflare lists signatures for Tunnel as "Not yet".[^3]
 
 {: .guidance }
 > Run `cloudflared tunnel run --post-quantum <UUID or NAME>` (or set `TUNNEL_POST_QUANTUM`) so `quic` connections use only post-quantum key agreement.[^1]

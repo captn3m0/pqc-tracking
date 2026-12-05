@@ -6,15 +6,9 @@ website: https://www.openssl-library.org/
 purl: pkg:generic/openssl
 ---
 
-OpenSSL is the TLS library behind [curl](/software/curl/), [nginx](/software/nginx/), [PHP](/software/php/), [Node.js](/software/nodejs/) and [Python](/software/python/); their post-quantum support follows the OpenSSL version they build against.
+[OpenSSL](https://www.openssl-library.org/) is a TLS and general-purpose cryptography library. It sits behind [curl](/software/curl/), [nginx](/software/nginx/), [PHP](/software/php/), [Node.js](/software/nodejs/) and [Python](/software/python/), and their post-quantum support follows the OpenSSL version they build against.
 
-## Summary
-
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** from 3.5.0, and a client sends key shares for it and [X25519](/algorithms/x25519/) without configuration.
-- Authentication in TLS 1.3: [ML-DSA](/algorithms/ml-dsa/) signature algorithms are in the default list from 3.5.0; a server needs an ML-DSA certificate and key to use them.
-- Primitives: [ML-KEM](/algorithms/ml-kem/), ML-DSA and [SLH-DSA](/algorithms/slh-dsa/) are **available** from 3.5.0 in the default and FIPS providers.
-- Versions before 3.5 are **classical** unless a third-party provider is loaded.
-- Classical groups **can be disabled** by the application or the administrator with the `Groups` setting.
+From 3.5.0, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in [TLS 1.3](/protocols/tls-1.3/), and a client sends key shares for it and [X25519](/algorithms/x25519/) without any configuration. The default signature list also includes [ML-DSA](/algorithms/ml-dsa/) algorithms, though a server needs an ML-DSA certificate and key to use them. [ML-KEM](/algorithms/ml-kem/), ML-DSA and [SLH-DSA](/algorithms/slh-dsa/) are available from 3.5.0 in the default and FIPS providers. Versions before 3.5 are classical unless a third-party provider is loaded. The application or the administrator can drop classical groups with the `Groups` setting.
 
 {: .guidance }
 > Set `Groups = X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024` to offer hybrid groups only; a peer supporting none of them fails the handshake.[^4]

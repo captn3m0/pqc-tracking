@@ -6,12 +6,9 @@ website: https://www.libressl.org/
 purl: pkg:generic/libressl
 ---
 
-## Summary
+[LibreSSL](https://www.libressl.org/) is the TLS library and `libtls` API that the OpenBSD project forked from OpenSSL.
 
-- The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** in `libssl` from 4.3.0, first in both client and server lists, and first in the `libtls` default curve list from 4.4.0 (4.3.0 `libtls` default was `X25519,P-256,P-384`).[^2][^3][^5][^6][^7]
-- It is the only post-quantum group offered; there is no pure [ML-KEM](/algorithms/ml-kem/) group (checked 2026-12-05).[^5]
-- [ML-DSA](/algorithms/ml-dsa/) exists only as an experimental API in the 4.5.0 development tree, not in a release; [SLH-DSA](/algorithms/slh-dsa/) is not in the source tree (checked 2026-12-05).[^8][^9]
-- Classical groups **can be disabled** with `SSL_CTX_set1_groups_list()` in `libssl` or `tls_config_set_ecdhecurves()` in `libtls`.[^10][^11]
+The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) has been the default in `libssl` since 4.3.0, first in both the client and server lists. In `libtls` it has been first in the default curve list since 4.4.0, while the 4.3.0 `libtls` default was `X25519,P-256,P-384`.[^2][^3][^5][^6][^7] It is the only post-quantum group offered, and there is no pure [ML-KEM](/algorithms/ml-kem/) group (checked 2026-12-05).[^5] [ML-DSA](/algorithms/ml-dsa/) exists only as an experimental API in the 4.5.0 development tree and not in a release, and [SLH-DSA](/algorithms/slh-dsa/) is not in the source tree.[^8][^9] Programs can drop classical groups with `SSL_CTX_set1_groups_list()` in `libssl` or `tls_config_set_ecdhecurves()` in `libtls`.[^10][^11]
 
 {: .guidance }
 > To require the hybrid group, call `SSL_CTX_set1_groups_list(ctx, "X25519MLKEM768")` in `libssl` or `tls_config_set_ecdhecurves(config, "X25519MLKEM768")` in `libtls`.[^10][^11][^12]

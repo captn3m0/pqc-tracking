@@ -6,13 +6,9 @@ website: https://github.com/aws/aws-lc
 purl: pkg:github/aws/aws-lc
 ---
 
-## Summary
+[AWS-LC](https://github.com/aws/aws-lc) is Amazon's general-purpose cryptographic library, derived from BoringSSL and OpenSSL, and it has a FIPS 140-3 validated module.
 
-- [TLS 1.3](/protocols/tls-1.3/) key agreement through `libssl`: the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) lead the **default** group list at the commit checked, ahead of X25519, P-256 and P-384, and have been default since v1.68.0 (2026-02-20).[^3][^6][^7]
-- The pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` are **available** and not in the default list.[^2][^3][^5]
-- [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 are in the default `libssl` signing and verification lists for TLS 1.3 since v5.0.0 (2026-05-29); a server needs an ML-DSA certificate.[^3][^8]
-- [SLH-DSA](/algorithms/slh-dsa/) is **in progress**: the README lists only ML-KEM and ML-DSA (checked 2026-12-05).[^2][^10]
-- Classical groups **can be disabled** by the application; there is no environment variable or configuration file.[^4]
+For [TLS 1.3](/protocols/tls-1.3/) through `libssl`, the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) lead the default group list, ahead of X25519, P-256 and P-384. They have been the default since v1.68.0 (2026-02-20).[^3][^6][^7] The pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` can be enabled but are not in the default list.[^2][^3][^5] Since v5.0.0 (2026-05-29) [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 are in the default signing and verification lists, though a server also needs an ML-DSA certificate.[^3][^8] [SLH-DSA](/algorithms/slh-dsa/) is still in progress, as the README lists only ML-KEM and ML-DSA (checked 2026-12-05).[^2][^10] The application can drop the classical groups; there is no environment variable or configuration file for it.[^4]
 
 {: .guidance }
 > To drop classical groups, call `SSL_CTX_set1_groups_list(ctx, "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024")` or `SSL_CTX_set1_group_ids()`, which replace the default list.[^4][^5]

@@ -6,12 +6,9 @@ website: https://www.libssh.org/
 purl: pkg:generic/libssh
 ---
 
-## Summary
+[libssh](https://www.libssh.org/) is a C library that implements the SSH protocol for both clients and servers.
 
-- Hybrid key exchange is **default** from 0.12.0: the CHANGELOG lists `sntrup761x25519-sha512`, `mlkem768nistp256-sha256`, `mlkem768x25519-sha256` and `mlkem1024nistp384-sha384` and says "These are now preferred"; no pure post-quantum key exchange is offered.[^1][^2]
-- `mlkem1024nistp384-sha384` is only built with OpenSSL 3.5 or later, or libgcrypt.[^1]
-- Host keys, user keys and certificates are classical; requests and a draft merge request for `ssh-mldsa44-ed25519` and pure ML-DSA keys are open (checked 2026-12-05).[^5][^6]
-- Classical key exchange **can be disabled** by the application with `SSH_OPTIONS_KEY_EXCHANGE` (client) or `SSH_BIND_OPTIONS_KEY_EXCHANGE` (server), or `KexAlgorithms` in a configuration file.[^3][^4]
+Hybrid key exchange has been the default since 0.12.0. The CHANGELOG lists `sntrup761x25519-sha512`, `mlkem768nistp256-sha256`, `mlkem768x25519-sha256` and `mlkem1024nistp384-sha384` and says "These are now preferred". No pure post-quantum key exchange is offered.[^1][^2] The `mlkem1024nistp384-sha384` method is built only with OpenSSL 3.5 or later, or libgcrypt.[^1] Host keys, user keys and certificates are classical, and requests and a draft merge request for `ssh-mldsa44-ed25519` and pure ML-DSA keys are open (checked 2026-12-05).[^5][^6] An application can drop classical key exchange with `SSH_OPTIONS_KEY_EXCHANGE` (client) or `SSH_BIND_OPTIONS_KEY_EXCHANGE` (server), or with `KexAlgorithms` in a configuration file.[^3][^4]
 
 {: .guidance }
 > To restrict to hybrids, call `ssh_options_set(session, SSH_OPTIONS_KEY_EXCHANGE, "mlkem768x25519-sha256,sntrup761x25519-sha512")`; the application must expose this.[^3]

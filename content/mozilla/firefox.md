@@ -5,13 +5,9 @@ vendor: Mozilla
 website: https://www.firefox.com/
 ---
 
-## Summary
+[Firefox](https://www.firefox.com/) is Mozilla's web browser, which makes TLS, HTTP/3 and WebRTC connections.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) (Mozilla writes `mlkem768x25519`) is default for TLS on desktop from Firefox 132.[^1][^2]
-- HTTP/3 follows in Firefox 135 or 136 depending on the source; Firefox for Android 145 lists TLS 1.3 and HTTP/3; Firefox 146 sends an ML-KEM key share in the WebRTC DTLS 1.3 handshake.[^3][^4][^5][^6]
-- The `PostQuantumKeyAgreementEnabled` policy switches the hybrid group off; no documented setting removes classical groups or refuses servers that select one (checked 2026-12-05).[^7]
-- ML-KEM-1024 can be enabled with a separate policy from Firefox 154; it is not offered by default.[^8]
-- No post-quantum authentication is documented, and no Mozilla position on Merkle Tree Certificates was found (checked 2026-12-05).
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) (Mozilla writes `mlkem768x25519`) is the default for TLS on desktop from Firefox 132.[^1][^2] HTTP/3 follows in Firefox 135 or 136 depending on the source, Firefox for Android 145 lists TLS 1.3 and HTTP/3, and Firefox 146 sends an ML-KEM key share in the WebRTC DTLS 1.3 handshake.[^3][^4][^5][^6] ML-KEM-1024 can be enabled with a separate policy from Firefox 154 and is not offered by default.[^8] The `PostQuantumKeyAgreementEnabled` policy switches the hybrid group off, and no documented setting removes classical groups or refuses servers that select one.[^7] No post-quantum authentication is documented, and no Mozilla position on Merkle Tree Certificates was found (checked 2026-12-05).
 
 {: .guidance }
 > For ML-KEM-1024, set the policy `CNSA2KeyAgreementEnabled` to `true`.[^8]

@@ -5,13 +5,9 @@ vendor: Red Hat
 website: https://www.redhat.com/
 ---
 
-## Summary
+[Red Hat Enterprise Linux](https://www.redhat.com/) (RHEL) is the commercial Linux distribution from Red Hat. CentOS Stream, AlmaLinux and Rocky Linux are derivatives that follow it, and all of them set cryptographic algorithms system-wide through `crypto-policies`.
 
-- RHEL 10.1 and later: the `LEGACY`, `DEFAULT`, `FUTURE` and `FIPS` policies enable hybrid ML-KEM key agreement and pure [ML-DSA](/algorithms/ml-dsa/) signatures. State: **default**; the `NO-PQ` subpolicy turns them off (**can be disabled**).[^3]
-- RHEL 9.7 and later: the `PQ` subpolicy enables the same algorithms. State: **available**.[^6] RHEL 10.0 had them as a Technology Preview behind `TEST-PQ` in the `crypto-policies-pq-preview` package.[^2]
-- OpenSSL is rebased to 3.5 in RHEL 10.1 and 9.7; RHEL 8 is on OpenSSL 1.1.1k and is **classical**.[^3][^6][^11] On RHEL the policy, not the library version, sets the groups, so upstream thresholds do not apply.
-- OpenSSH on RHEL 10 and 9.8 is 9.9p1 with Red Hat additions: `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` from RHEL 10.2, also in FIPS mode; on 9.8 `mlkem768x25519-sha256` is enabled by the `PQ` subpolicy.[^4][^5][^8]
-- No dated Red Hat commitment was found (checked 2026-12-05); AlmaLinux 10.3 and 9.9, Rocky Linux 10 and CentOS Stream 10 show OpenSSL 3.5.9, OpenSSH 9.9p1, GnuTLS 3.8.10 and NSS 3.124.0.[^9][^10][^12][^13]
+On RHEL 10.1 and later, the `LEGACY`, `DEFAULT`, `FUTURE` and `FIPS` policies enable hybrid ML-KEM key agreement and pure [ML-DSA](/algorithms/ml-dsa/) signatures by default, and the `NO-PQ` subpolicy turns them off.[^3] On RHEL 9.7 and later the `PQ` subpolicy enables the same algorithms, which are available but need configuration.[^6] RHEL 10.0 had them as a Technology Preview behind `TEST-PQ` in the `crypto-policies-pq-preview` package.[^2] OpenSSL is rebased to 3.5 in RHEL 10.1 and 9.7, while RHEL 8 is on OpenSSL 1.1.1k and is classical.[^3][^6][^11] The policy, not the library version, sets the groups, so upstream thresholds do not apply. OpenSSH on RHEL 10 and 9.8 is 9.9p1 with Red Hat additions: `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` from RHEL 10.2, also in FIPS mode, and on 9.8 `mlkem768x25519-sha256` is enabled by the `PQ` subpolicy.[^4][^5][^8] No dated Red Hat commitment was found (checked 2026-12-05). AlmaLinux 10.3 and 9.9, Rocky Linux 10 and CentOS Stream 10 show OpenSSL 3.5.9, OpenSSH 9.9p1, GnuTLS 3.8.10 and NSS 3.124.0.[^9][^10][^12][^13]
 
 {: .guidance }
 > On RHEL 9.7 and later run `update-crypto-policies --set DEFAULT:PQ` to enable the algorithms; on RHEL 10.1 and later run `update-crypto-policies --set DEFAULT:NO-PQ` to turn them off.[^6][^3][^14]

@@ -5,13 +5,9 @@ vendor: Fedora Project
 website: https://fedoraproject.org/
 ---
 
-## Summary
+[Fedora](https://fedoraproject.org/) is a community Linux distribution sponsored by Red Hat, and the upstream for RHEL. It sets cryptographic algorithms system-wide through `crypto-policies`.
 
-- TLS: Fedora 44 ships OpenSSL 3.5.9 and Fedora 45 ships OpenSSL 4.0.3, both at or above the 3.5.0 threshold for [X25519MLKEM768](/algorithms/x25519mlkem768/) as the OpenSSL default; SSH: OpenSSH 10.2p1 on 44 and 10.6p1 on 45 (which enables `ssh-mldsa44-ed25519`) make `mlkem768x25519-sha256` the default.[^1]
-- System-wide policy: `DEFAULT` and `FUTURE` list the hybrid groups `MLKEM768-X25519`, `P256-MLKEM768`, `P384-MLKEM1024` and `MLKEM1024-X448` before the classical groups, and [ML-DSA](/algorithms/ml-dsa/) signatures before ECDSA, EdDSA and RSA. State: **default**.[^2][^3]
-- The subpolicy `NO-PQ` removes the ML-KEM groups, the ML-DSA, SPHINCS and FALCON signatures, and the `SNTRUP` and `KEM-ECDH` key exchange. State: **can be disabled**.[^2][^3]
-- The `CNSA-1.0` policy has "no hybrid PQC".[^4]
-- Backports: no Fedora-specific post-quantum backport is documented (checked 2026-12-05); a Change proposal to sign release artifacts with ML-DSA-87+Ed448 targets Fedora Linux 48 and was a proposal on 2026-11-30.[^8][^10]
+Fedora 44 ships OpenSSL 3.5.9 and Fedora 45 ships OpenSSL 4.0.3, both at or above the 3.5.0 threshold for [X25519MLKEM768](/algorithms/x25519mlkem768/) as the OpenSSL default. OpenSSH is 10.2p1 on 44 and 10.6p1 on 45, which enables `ssh-mldsa44-ed25519`, and `mlkem768x25519-sha256` is the default on both.[^1] The `DEFAULT` and `FUTURE` policies list the hybrid groups `MLKEM768-X25519`, `P256-MLKEM768`, `P384-MLKEM1024` and `MLKEM1024-X448` before the classical groups, and [ML-DSA](/algorithms/ml-dsa/) signatures before ECDSA, EdDSA and RSA.[^2][^3] The subpolicy `NO-PQ` removes the ML-KEM groups, the ML-DSA, SPHINCS and FALCON signatures, and the `SNTRUP` and `KEM-ECDH` key exchange, and the `CNSA-1.0` policy has "no hybrid PQC".[^2][^3][^4] No Fedora-specific backport is documented (checked 2026-12-05). A Change proposal to sign release artifacts with ML-DSA-87+Ed448 targets Fedora Linux 48 and was a proposal on 2026-11-30.[^8][^10]
 
 {: .guidance }
 > To disable the post-quantum algorithms system-wide, run `update-crypto-policies --set DEFAULT:NO-PQ`.[^9]

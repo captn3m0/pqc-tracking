@@ -5,12 +5,9 @@ vendor: openSUSE Project
 website: https://www.opensuse.org/
 ---
 
-## Summary
+[openSUSE](https://www.opensuse.org/) is a community Linux distribution with a rolling release, Tumbleweed, and the Leap releases, which are versioned. This page covers Tumbleweed and Leap 15.6, 16.0 and 16.1.
 
-- TLS: Tumbleweed, Leap 16.0 and Leap 16.1 ship OpenSSL 3.5, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** for TLS 1.3 by the upstream threshold; Leap 15.6 ships OpenSSL 3.1.4, **classical** for TLS key agreement.[^1][^2][^3][^4]
-- SSH: OpenSSH is 10.6p2 on Tumbleweed (also enables `ssh-mldsa44-ed25519`), 10.3p1 on Leap 16.1 and 10.0p2 on Leap 16.0, all with `mlkem768x25519-sha256` as default; Leap 15.6 has 9.6p1 with `sntrup761x25519-sha512`.[^1][^2][^3][^4]
-- System-wide policy: the Leap 16.0 and 16.1 release notes mention neither post-quantum cryptography nor crypto policies (checked 2026-12-05).[^5][^6]
-- Backports and vendor statements: none documented or published; whether SUSE patches change OpenSSL defaults was not checked.
+Tumbleweed, Leap 16.0 and Leap 16.1 ship OpenSSL 3.5, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. Leap 15.6 ships OpenSSL 3.1.4, which is classical for TLS key agreement.[^1][^2][^3][^4] OpenSSH is 10.6p2 on Tumbleweed (which also enables `ssh-mldsa44-ed25519`), 10.3p1 on Leap 16.1 and 10.0p2 on Leap 16.0, all with `mlkem768x25519-sha256` as the default. Leap 15.6 has 9.6p1 with `sntrup761x25519-sha512`.[^1][^2][^3][^4] The Leap 16.0 and 16.1 release notes mention neither post-quantum cryptography nor crypto policies (checked 2026-12-05).[^5][^6] No backports or vendor statements are published, and whether SUSE patches change OpenSSL defaults was not checked.
 
 ## Releases
 

@@ -3,12 +3,9 @@ title: Web PKI
 description: Certificates for public websites, and how post-quantum authentication is planned to reach them.
 ---
 
-## Summary
+The Web PKI is the system of certification authorities (CAs) and browser root stores that lets a browser authenticate a public website. It covers authentication only, while key agreement is negotiated in [TLS](/protocols/tls-1.3/). The statements here are about Chrome, because its documents were the ones read, and are drawn from the [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) page.
 
-- The Web PKI is the system of certification authorities (CAs) and browser root stores that lets a browser authenticate a public website; it concerns authentication only, while key agreement is negotiated in [TLS](/protocols/tls-1.3/).
-- No publicly trusted post-quantum certificates are in production use in Chrome, which will not add traditional X.509 certificates containing post-quantum algorithms to its root store and will use [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) instead.[^1][^2]
-- For private PKIs, ML-DSA in X.509 is standardised and Chrome supports it for private hierarchies from Chrome 150.[^2][^4]
-- Statements here are about Chrome because its documents were the ones read; other root programmes are not yet covered. Dates and quotations are on the [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) page.
+No publicly trusted post-quantum certificates are in production use in Chrome. Chrome will not add traditional X.509 certificates containing post-quantum algorithms to its root store, and will use [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) instead.[^1][^2] For private PKIs, ML-DSA in X.509 is standardised and Chrome supports it for private hierarchies from Chrome 150.[^2][^4] Other root programmes are not yet covered here.
 
 {: .target }
 > 2027: Chrome's plan puts public Merkle Tree Certificates in 2027.[^1][^2]

@@ -6,13 +6,9 @@ website: https://docs.github.com/en/enterprise-server@latest
 purl: pkg:generic/github-enterprise-server
 ---
 
-## Summary
+[GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest) is the version of GitHub that a customer installs and runs on its own infrastructure, with its own SSH and HTTPS interfaces.
 
-- [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange for SSH is planned for version 3.24, which is not yet released.[^1]
-- [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) was announced for version 3.19, but the 3.19 release notes do not mention it (checked 2026-12-05).[^2][^3]
-- An administrator can set the SSH key exchange, signature type, cipher and MAC lists, and the TLS cipher suites, from version 3.19.[^4][^6] This is how classical SSH key exchange can be disabled.
-- Nothing is published about post-quantum key agreement for the HTTPS interface (checked 2026-12-05).
-- SSH host and user authentication are classical.
+Hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange for SSH is planned for version 3.24, which is not yet released.[^1] [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) was announced for version 3.19, but the 3.19 release notes do not mention it (checked 2026-12-05).[^2][^3] From version 3.19 an administrator can set the SSH key exchange, signature type, cipher and MAC lists, and the TLS cipher suites, which is how classical SSH key exchange can be disabled.[^4][^6] SSH host and user authentication are classical, and nothing is published about post-quantum key agreement for the HTTPS interface.
 
 {: .progress }
 > Version 3.24 adds mlkem768x25519-sha256; the other SSH changes take effect in 3.25 (2026-09-22, no release dates).[^1]

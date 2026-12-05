@@ -5,12 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/cloudflare-one/email-security/
 ---
 
-## Summary
+[Cloudflare Email Security](https://developers.cloudflare.com/cloudflare-one/email-security/) filters inbound and outbound mail for phishing and other threats, and connects to other mail servers over SMTP.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) on inbound and outbound SMTP connections, by default, when the other mail server supports it. Since 2026-08-17.[^1]
-- Applies to all Email Security packages: Advantage, Enterprise, and Enterprise + PhishGuard.[^1]
-- Authentication: classical. Cloudflare lists signatures as "Not yet".[^2]
-- Classical key agreement cannot be disabled. Peers without support "continue to connect with classical key exchange".[^1]
+Since 2026-08-17 it uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement by default on inbound and outbound SMTP connections when the other mail server supports it, in all packages: Advantage, Enterprise, and Enterprise + PhishGuard.[^1] Classical key agreement cannot be disabled, and peers without support "continue to connect with classical key exchange".[^1] Authentication is classical, and Cloudflare lists signatures as "Not yet".[^2]
 
 {: .target }
 > All Cloudflare products are to be "fully post-quantum" in 2027; nothing specific to Email Security.[^3]

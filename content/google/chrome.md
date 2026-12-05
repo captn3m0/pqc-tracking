@@ -5,13 +5,9 @@ vendor: Google
 website: https://www.google.com/chrome/
 ---
 
-## Summary
+[Chrome](https://www.google.com/chrome/) is Google's web browser, which makes TLS connections to websites and decides which certificate authorities it trusts.
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default on desktop since Chrome 131; the policy text says "Prior to Chrome 131, the algorithm was Kyber".[^1]
-- Authentication: Chrome supports [ML-DSA](/algorithms/ml-dsa/) in private PKI hierarchies from Chrome 150 and will not add post-quantum X.509 certificates to its public root store.[^2]
-- [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) can be tested in Chrome Canary 152 or later with two flags.[^2]
-- Offering post-quantum key agreement can be disabled by policy until the policies are removed "sometime after Chrome version 145"; no setting makes Chrome refuse classical key agreement (checked 2026-12-05).[^1]
-- Chrome intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/).[^3]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on desktop since Chrome 131, and the policy text says "Prior to Chrome 131, the algorithm was Kyber".[^1] Chrome supports [ML-DSA](/algorithms/ml-dsa/) in private PKI hierarchies from Chrome 150 and will not add post-quantum X.509 certificates to its public root store.[^2] [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) can be tested in Chrome Canary 152 or later with two flags.[^2] Offering post-quantum key agreement can be disabled by policy until the policies are removed "sometime after Chrome version 145", and no setting makes Chrome refuse classical key agreement (checked 2026-12-05).[^1] Chrome also intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/).[^3]
 
 {: .target }
 > 2027-03-15: Chrome "intends to stop trusting Certification Authority (CA) keys using ECDSA P-256".[^3]

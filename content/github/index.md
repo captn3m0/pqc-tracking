@@ -5,13 +5,9 @@ vendor: GitHub
 website: https://github.com/
 ---
 
-## Summary
+[GitHub](https://github.com/) hosts Git repositories and the tools around them: Actions, authentication, commit signing and the GitHub CLI. Customers can also run it themselves as Enterprise Server.
 
-- The only post-quantum capability GitHub has documented is default hybrid key exchange for [SSH](/github/ssh/): [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) since 2026-10-14, when the client prefers them; neither is offered in the United States region of GHE.com.[^1][^2]
-- GitHub has published nothing about post-quantum key agreement or certificates for [HTTPS](/github/https/) (checked 2026-12-05).
-- Authentication and signing are classical everywhere: SSH host and user keys, GitHub App tokens, commit signatures and attestations.
-- The one stated commitment is undated: GitHub will "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS".[^1]
-- Users of github.com cannot disable classical algorithms; an Enterprise Server administrator can restrict the SSH and TLS algorithm lists.[^3]
+The only post-quantum capability GitHub has documented is default hybrid key exchange for [SSH](/github/ssh/): [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) since 2026-10-14, when the client prefers them. Neither is offered in the United States region of GHE.com.[^1][^2] Nothing is published about post-quantum key agreement or certificates for [HTTPS](/github/https/), and authentication and signing are classical everywhere, including SSH host and user keys, GitHub App tokens, commit signatures and attestations. The one stated commitment is undated: GitHub will "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS".[^1] Users of github.com cannot disable classical algorithms, though an Enterprise Server administrator can restrict the SSH and TLS algorithm lists.[^3]
 
 {: .progress }
 > mlkem768x25519-sha256 for Enterprise Server SSH is planned for version 3.24; see [Enterprise Server](/github/enterprise-server/).

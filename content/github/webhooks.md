@@ -5,13 +5,9 @@ vendor: GitHub
 website: https://docs.github.com/en/webhooks
 ---
 
-## Summary
+[GitHub webhooks](https://docs.github.com/en/webhooks) send an HTTP request to a server of the user's choosing when something happens in a repository or organization.
 
-- The payload signature is HMAC-SHA256 with a shared secret. It is symmetric and is not affected by the move to post-quantum public-key algorithms.[^1]
-- Key agreement: a webhook delivery captured on 2026-12-05 offered hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/), and sent an X25519MLKEM768 key share; see Proofs. GitHub has not documented this (checked 2026-12-05).
-- Authentication: the same delivery listed [ML-DSA](/algorithms/ml-dsa/) signature schemes among those it accepts from the receiving server.
-- The receiving server's own configuration decides what is negotiated; classical groups are still offered.
-- No commitment has been published.
+The payload signature is HMAC-SHA256 with a shared secret, which is symmetric and not affected by the move to post-quantum public-key algorithms.[^1] A delivery captured on 2026-12-05 offered hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/), sent an X25519MLKEM768 key share, and listed [ML-DSA](/algorithms/ml-dsa/) signature schemes among those it accepts from the receiving server; see Proofs. GitHub has not documented this, and no commitment has been published. The receiving server's own configuration decides what is negotiated, and classical groups are still offered.
 
 ## Cryptographic operations
 

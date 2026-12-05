@@ -6,13 +6,9 @@ website: https://www.envoyproxy.io/
 purl: pkg:github/envoyproxy/envoy
 ---
 
-## Summary
+[Envoy](https://www.envoyproxy.io/) is a proxy and service mesh data plane. It takes its TLS from [BoringSSL](/software/boringssl/).
 
-- Envoy links [BoringSSL](/software/boringssl/) by default and offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in the **default** [TLS 1.3](/protocols/tls-1.3/) list for downstream and upstream connections from 1.40.0 (2026-10-13), including FIPS builds.[^1][^2][^3]
-- Before 1.40.0 the default was **classical** (no changelog from 1.30.0 to 1.39.0 mentions a hybrid default, checked 2026-12-05).[^4]
-- Classical groups **can be disabled** with `ecdh_curves` in `TlsParameters`; the default can be reverted with runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` set to `false`.[^1][^5]
-- `TlsParameters.compliance_policies` has `CNSA1_202603` and `CNSA2_202603` from 1.39.0; `CNSA2_202603` allows only ML-KEM-1024 (pure).[^6][^7]
-- [ML-DSA](/algorithms/ml-dsa/) certificate support was not verified (nothing found in the TLS documentation, 2026-12-05).
+Since 1.40.0 (2026-10-13), Envoy offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in its default [TLS 1.3](/protocols/tls-1.3/) list for downstream and upstream connections, including FIPS builds.[^1][^2][^3] Before that the default was classical; no changelog from 1.30.0 to 1.39.0 mentions a hybrid default (checked 2026-12-05).[^4] `ecdh_curves` in `TlsParameters` can drop the classical groups, and the runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` set to `false` reverts the new default.[^1][^5] `TlsParameters.compliance_policies` has `CNSA1_202603` and `CNSA2_202603` from 1.39.0, and `CNSA2_202603` allows only pure ML-KEM-1024.[^6][^7] Support for [ML-DSA](/algorithms/ml-dsa/) certificates was not verified, as nothing turned up in the TLS documentation.
 
 {: .guidance }
 > To require the hybrid group, set `ecdh_curves` to `X25519MLKEM768` alone in each downstream and upstream TLS context; a peer that does not offer it cannot handshake.[^8]

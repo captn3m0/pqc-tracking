@@ -6,13 +6,9 @@ website: https://caddyserver.com/
 purl: pkg:golang/github.com/caddyserver/caddy/v2
 ---
 
-## Summary
+[Caddy](https://caddyserver.com/) is a web server and reverse proxy written in [Go](/software/go/). It takes its TLS from the Go standard library.
 
-- Written in [Go](/software/go/) on `crypto/tls`: for clients connecting to Caddy, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** in [TLS 1.3](/protocols/tls-1.3/) from 2.10.0 ("Caddy now supports the standardized `x25519mlkem768` cryptographic group by default").[^1]
-- Upstream connections (`reverse_proxy`): with `tls_curves` unset, Go's default applies, which includes X25519MLKEM768 from Go 1.24 (derived from source and Go's documentation).[^2][^3][^4]
-- Classical groups **can be disabled** by the administrator with `curves` in the `tls` directive and `tls_curves` in the `reverse_proxy` HTTP transport.[^5][^6]
-- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are not accepted as `curves` values; a request is open (checked 2026-12-05).[^7]
-- Certificates Caddy obtains: `key_type` accepts `ed25519`, `p256`, `p384`, `rsa2048` and `rsa4096`; no [ML-DSA](/algorithms/ml-dsa/) value is documented (checked 2026-12-05).[^5]
+For clients connecting to Caddy, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) has been the default in [TLS 1.3](/protocols/tls-1.3/) since 2.10.0; the release notes say "Caddy now supports the standardized `x25519mlkem768` cryptographic group by default".[^1] For upstream connections made by `reverse_proxy`, Go's default applies when `tls_curves` is unset. That default includes X25519MLKEM768 from Go 1.24, as derived from the source and Go's documentation.[^2][^3][^4] The administrator can drop classical groups with `curves` in the `tls` directive and `tls_curves` in the `reverse_proxy` transport.[^5][^6] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are not accepted as `curves` values, and a request for them is open (checked 2026-12-05).[^7] For certificates Caddy obtains, `key_type` takes `ed25519`, `p256`, `p384`, `rsa2048` and `rsa4096`, with no [ML-DSA](/algorithms/ml-dsa/) value documented.[^5]
 
 {: .guidance }
 > To require the hybrid group, set `curves x25519mlkem768` in the `tls` directive and `tls_curves x25519mlkem768` in the `reverse_proxy` transport.[^5][^6]

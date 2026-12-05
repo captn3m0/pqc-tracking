@@ -6,12 +6,9 @@ website: https://curl.se/
 purl: pkg:generic/curl
 ---
 
-## Summary
+[curl](https://curl.se/) is a command-line tool and library (libcurl) for transferring data over HTTPS and many other protocols.
 
-- curl does not implement TLS and sets no group list unless asked, so key agreement in [TLS 1.3](/protocols/tls-1.3/) is the TLS library's: a curl built against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default**, and an earlier OpenSSL is **classical**.[^1][^2]
-- No curl release added post-quantum support of its own; no curl commitment about it was found (checked 2026-12-05).
-- Classical groups **can be disabled** by the user with `--curves`, or by an application with `CURLOPT_SSL_EC_CURVES`, on OpenSSL or wolfSSL builds.[^1][^2]
-- Server certificate authentication is whatever the TLS library accepts; curl has no post-quantum setting for it.
+curl does not implement TLS itself and sets no group list unless asked, so key agreement in [TLS 1.3](/protocols/tls-1.3/) is whatever its TLS library does. A curl built against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by default, and with an earlier OpenSSL it is classical.[^1][^2] On OpenSSL or wolfSSL builds the user can drop classical groups with `--curves`, or an application can with `CURLOPT_SSL_EC_CURVES`.[^1][^2] No curl release added post-quantum support of its own, and no curl commitment about it was found (checked 2026-12-05). Server certificate authentication is whatever the TLS library accepts, and curl has no post-quantum setting for it.
 
 {: .guidance }
 > To require the hybrid group on an OpenSSL 3.5 or later build, run `curl --curves X25519MLKEM768 https://example.com/`.[^1]

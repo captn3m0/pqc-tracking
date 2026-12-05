@@ -3,13 +3,9 @@ title: Merkle Tree Certificates
 description: A certificate format that integrates transparency logging, planned by browsers as the route to post-quantum authentication on the web.
 ---
 
-## Summary
+Merkle Tree Certificates (MTCs) are a certificate format that builds transparency logging into the certificate itself. They are defined by [draft-ietf-plants-merkle-tree-certs-09](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/09/) (2026-12-02, IETF PLANTS working group, intended status Standards Track), which is not yet an RFC.[^1]
 
-- Merkle Tree Certificates (MTCs) are a certificate format, not a signature algorithm; browser vendors name them as the way post-quantum authentication will reach the public web.
-- They are defined by draft-ietf-plants-merkle-tree-certs-09 (2026-12-02, IETF PLANTS working group, intended status Standards Track), not yet an RFC.[^1]
-- Chrome's test programme accepts only [ML-DSA-44](/algorithms/ml-dsa/) cosigner keys.[^2]
-- Chrome has said it will not add traditional X.509 certificates containing post-quantum algorithms to its public root store, and will rely on MTCs instead.[^2][^3]
-- See [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) for dates and [Web PKI](/protocols/web-pki/) for context.
+An MTC is a certificate format, not a signature algorithm. Browser vendors name it as the way post-quantum authentication will reach the public web. Chrome has said it will not add traditional X.509 certificates containing post-quantum algorithms to its public root store, and will rely on MTCs instead.[^2][^3] Chrome's test programme accepts only [ML-DSA-44](/algorithms/ml-dsa/) cosigner keys.[^2] See the [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) for dates and [Web PKI](/protocols/web-pki/) for context.
 
 ## What it does
 

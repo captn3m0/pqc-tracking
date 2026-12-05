@@ -5,13 +5,9 @@ vendor: Cloudflare
 website: https://developers.cloudflare.com/dns/
 ---
 
-## Summary
+[Cloudflare DNS](https://developers.cloudflare.com/dns/) hosts DNS zones and signs them with DNSSEC, and its 1.1.1.1 resolver validates DNSSEC signatures for clients.
 
-- Zone signing: classical. Cloudflare signs hosted zones with DNSSEC algorithm 13, [ECDSA P-256](/algorithms/ecdsa-p256/) with SHA-256.[^1]
-- 1.1.1.1 validates signatures made with ML-DSA-44 ([ML-DSA](/algorithms/ml-dsa/)) by default, since 2026-09-10.[^2]
-- When a parent zone signals a post-quantum algorithm, 1.1.1.1 requires a valid ML-DSA-44 path and does not fall back to a classical one.[^2]
-- Planned, no date: ML-DSA-44 signing for hosted zones and matching DS record support in Cloudflare Registrar.[^2]
-- No other signing algorithm is documented for hosted zones, so the classical algorithm cannot be disabled (checked 2026-12-05).[^1]
+Hosted zones are signed with DNSSEC algorithm 13, [ECDSA P-256](/algorithms/ecdsa-p256/) with SHA-256, which is classical.[^1] Since 2026-09-10 the 1.1.1.1 resolver validates signatures made with [ML-DSA](/algorithms/ml-dsa/)-44 by default, and when a parent zone signals a post-quantum algorithm it requires a valid ML-DSA-44 path and does not fall back to a classical one.[^2] ML-DSA-44 signing for hosted zones and matching DS record support in Cloudflare Registrar are planned with no date.[^2] No other signing algorithm is documented for hosted zones, so the classical algorithm cannot be disabled (checked 2026-12-05).[^1]
 
 {: .target }
 > All Cloudflare products are to be "fully post-quantum" in 2027.[^3]

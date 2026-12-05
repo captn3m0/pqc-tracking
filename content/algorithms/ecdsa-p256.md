@@ -3,12 +3,9 @@ title: ECDSA P-256
 description: Classical elliptic curve signatures and key agreement on the NIST P-256 curve.
 ---
 
-## Summary
+P-256 (also `secp256r1`, `prime256v1` or `nistp256`) is an elliptic curve standardised by NIST, and ECDSA on it is specified in [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final).[^11] It is used for signatures (ECDSA) and for key agreement (ECDH), with identifiers in TLS, SSH, IKEv2, DNSSEC, JOSE and COSE.
 
-- P-256 (also `secp256r1`, `prime256v1`, `nistp256`) is a classical elliptic curve; it is not post-quantum.
-- It is used for signatures (ECDSA) and key agreement (ECDH), with identifiers in TLS, SSH, IKEv2, DNSSEC, JOSE and COSE.
-- It is the classical half of the hybrid [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/).
-- CNSA 1.0 names P-384, not P-256, for ECDH and ECDSA.[^2]
+It is classical, so it is not post-quantum. It also serves as the classical half of the hybrid [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/). CNSA 1.0 names P-384, not P-256, for ECDH and ECDSA.[^2]
 
 {: .target }
 > 2027-03-15: Chrome intends to stop trusting certification authority keys that use ECDSA P-256.[^1]

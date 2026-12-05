@@ -5,13 +5,9 @@ vendor: The FreeBSD Project
 website: https://www.freebsd.org/
 ---
 
-## Summary
+[FreeBSD](https://www.freebsd.org/) is a BSD operating system that ships OpenSSL and OpenSSH in its base system, so their versions follow the release rather than a package repository.
 
-- TLS: FreeBSD 15.1 ships OpenSSL 3.5.9 in the base system, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** for TLS 1.3 by the upstream threshold; 14.5 and 14.4 ship OpenSSL 3.0.22 and are **classical** for TLS key agreement.[^1][^2][^3]
-- SSH: all three supported releases ship OpenSSH 10.0p2 (`FreeBSD-20250801`), whose default key exchange list starts with [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/); it is below 10.6, so `ssh-mldsa44-ed25519` is not enabled.[^1][^2][^3]
-- System-wide policy: none found (checked 2026-12-05); the FreeBSD `openssl.cnf` was not checked.
-- Backports: the 15.1 release notes mention only an erratum "Update OpenSSL to 3.0.20 and 3.5.6" and that "OpenSSL has been updated to version 3.5.6."[^4]
-- Vendor statements: none published (checked 2026-12-05).[^4]
+FreeBSD 15.1 ships OpenSSL 3.5.9, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. Releases 14.5 and 14.4 ship OpenSSL 3.0.22 and are classical for TLS key agreement.[^1][^2][^3] All three supported releases ship OpenSSH 10.0p2 (`FreeBSD-20250801`), whose default key exchange list starts with [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/). That is below 10.6, so `ssh-mldsa44-ed25519` is not enabled.[^1][^2][^3] No system-wide policy was found, though the FreeBSD `openssl.cnf` was not checked. The 15.1 release notes mention only an erratum "Update OpenSSL to 3.0.20 and 3.5.6" and that "OpenSSL has been updated to version 3.5.6", and no vendor statement is published (checked 2026-12-05).[^4]
 
 ## Releases
 

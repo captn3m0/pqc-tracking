@@ -3,13 +3,9 @@ title: TLS 1.3
 description: Where post-quantum algorithms fit into TLS 1.3 key agreement and authentication.
 ---
 
-## Summary
+Transport Layer Security (TLS) 1.3 is the protocol that encrypts most web traffic. It is specified in [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html) (July 2026), which obsoletes RFC 8446.[^1]
 
-- TLS 1.3 is specified in RFC 9846 (July 2026), which obsoletes RFC 8446.[^1]
-- Key agreement and authentication are negotiated separately, so a connection can use a post-quantum hybrid for one and a classical algorithm for the other.
-- **Key agreement**: three hybrid groups are standardised in RFC 10024; [X25519MLKEM768](/algorithms/x25519mlkem768/) is the one marked Recommended.[^2][^3]
-- **Authentication**: [ML-DSA](/algorithms/ml-dsa/) signature schemes have code points, defined by an Internet-Draft.[^4][^5]
-- The groups are defined for TLS 1.3 only; RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript".[^2] Public web certificates: see [Web PKI](/protocols/web-pki/).
+Key agreement and authentication are negotiated separately, so a connection can use a post-quantum hybrid for one and a classical algorithm for the other. Three hybrid key agreement groups are standardised in RFC 10024, and [X25519MLKEM768](/algorithms/x25519mlkem768/) is the one marked Recommended.[^2][^3] [ML-DSA](/algorithms/ml-dsa/) signature schemes have code points, defined by an Internet-Draft.[^4][^5] The groups are defined for TLS 1.3 only, because RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript".[^2] For public web certificates, see [Web PKI](/protocols/web-pki/).
 
 ## Where public-key cryptography is used
 

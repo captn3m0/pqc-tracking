@@ -5,12 +5,9 @@ vendor: Canonical
 website: https://ubuntu.com/
 ---
 
-## Summary
+[Ubuntu](https://ubuntu.com/) is a Debian-based Linux distribution from Canonical, with a new release every six months and long-term support releases every two years.
 
-- Ubuntu 26.04 (resolute) ships OpenSSL 3.5.5 and OpenSSH 10.2p1, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** for TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is **default** for SSH key exchange (upstream thresholds); 26.10 ships OpenSSL 4.0.3.[^1][^2][^5]
-- Ubuntu 22.04 and 24.04 ship OpenSSL 3.0.2 and 3.0.13, **classical** for TLS key agreement.[^3][^4]
-- SSH: 24.04 ships OpenSSH 9.6p1, whose default hybrid is [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/); 22.04 ships 8.9p1, where the hybrid is listed but not preferred.[^4][^3]
-- System-wide policy: none in the sources checked; settings are per library (2026-12-05).[^10]
+Ubuntu 26.04 (resolute) ships OpenSSL 3.5.5 and OpenSSH 10.2p1, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default for SSH key exchange, by the upstream thresholds. Release 26.10 ships OpenSSL 4.0.3.[^1][^2][^5] Ubuntu 22.04 and 24.04 ship OpenSSL 3.0.2 and 3.0.13, which are classical for TLS key agreement.[^3][^4] OpenSSH 9.6p1 on 24.04 defaults to [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), and 8.9p1 on 22.04 lists the hybrid but does not prefer it.[^4][^3] No system-wide policy appears in the sources checked, so settings are per library (checked 2026-12-05).[^10]
 
 {: .blocked }
 > Canonical wrote on 2026-02-28 that there were "no plans to backport PQ algorithms to Noble", so 24.04 stays on its current algorithms.[^10]
