@@ -6,19 +6,15 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- ML-KEM is a key encapsulation mechanism used for key agreement. It is a post-quantum algorithm.
-- It is specified by NIST in FIPS 203, published 2024-08-13.[^1]
+- ML-KEM (previously CRYSTALS-Kyber) is a post-quantum key encapsulation mechanism for key agreement, specified by NIST in FIPS 203, published 2024-08-13.[^1]
 - It has three parameter sets: ML-KEM-512, ML-KEM-768 and ML-KEM-1024.[^1]
-- In deployed protocols it mostly appears inside a hybrid, paired with a classical elliptic curve exchange, such as [X25519MLKEM768](/algorithms/x25519mlkem768/) in TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) in SSH.
-- It was previously known as CRYSTALS-Kyber. Pre-standard "Kyber" code points are not compatible with ML-KEM and are marked obsolete in the TLS registry.[^2]
+- In deployed protocols it mostly appears in a hybrid with a classical elliptic curve exchange, such as [X25519MLKEM768](/algorithms/x25519mlkem768/) in TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) in SSH.
+- Pre-standard "Kyber" code points are not compatible with ML-KEM and are marked obsolete in the TLS registry.[^2]
+- It does not sign or authenticate; see [ML-DSA](/algorithms/ml-dsa/).
 
-## What it does
+## Sizes
 
-ML-KEM lets two parties establish a shared secret over a public channel. One side generates a key pair and sends the encapsulation key; the other returns a ciphertext; both derive the same shared secret. FIPS 203 says its security "is related to the computational difficulty of the Module Learning with Errors problem".[^1]
-
-It does key agreement only. It does not sign or authenticate; see [ML-DSA](/algorithms/ml-dsa/) for signatures.
-
-FIPS 203 lists the parameter sets "in order of increasing security strength and decreasing performance" as ML-KEM-512, ML-KEM-768 and ML-KEM-1024.[^1] Sizes below are the ML-KEM parts of the hybrid shares given in RFC 10024.[^3]
+FIPS 203 lists the parameter sets "in order of increasing security strength and decreasing performance".[^1] Sizes are the ML-KEM parts of the hybrid shares in RFC 10024.[^3]
 
 | Parameter set | Encapsulation key | Ciphertext |
 |---|---|---|
@@ -35,19 +31,17 @@ Pure ML-KEM, without a classical component:
 | IKEv2 key exchange method | `ml-kem-512` (35), `ml-kem-768` (36), `ml-kem-1024` (37) |[^5] |
 | SSH key exchange | `mlkem512-sha256`, `mlkem768-sha256`, `mlkem1024-sha384` |[^6] |
 
-The TLS registry lists the three pure ML-KEM groups with Recommended set to `N`.[^2] The pure SSH names are registered against an individual Internet-Draft with the status MAY.[^6]
+- The TLS registry lists the three pure groups with Recommended set to `N`.[^2]
+- The pure SSH names are registered against an individual Internet-Draft with status MAY.[^6]
 
-Hybrids that contain ML-KEM have their own pages:
+Hybrids containing ML-KEM:
 
 - TLS 1.3: [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/)
 - SSH: [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/)
 
 ## Standards
 
-- FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard, 2024-08-13.[^1]
-- draft-ietf-tls-mlkem-10 (2026-09-02, intended status Informational) defines the pure ML-KEM groups for TLS 1.3.[^4]
-- RFC 10024 defines the TLS 1.3 hybrids.[^3]
-- draft-ietf-ipsecme-ikev2-mlkem-09 (2026-07-05) defines ML-KEM for IKEv2.[^7]
+FIPS 203, 2024-08-13;[^1] draft-ietf-tls-mlkem-10 (2026-09-02, Informational) for pure TLS 1.3 groups;[^4] RFC 10024 for TLS 1.3 hybrids;[^3] draft-ietf-ipsecme-ikev2-mlkem-09 (2026-07-05) for IKEv2.[^7]
 
 ## Where it appears in guidance
 

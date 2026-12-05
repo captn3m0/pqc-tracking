@@ -6,17 +6,12 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- ML-DSA is a digital signature algorithm. It is a post-quantum algorithm.
-- It is specified by NIST in FIPS 204, published 2024-08-13.[^1]
+- ML-DSA (previously CRYSTALS-Dilithium) is a post-quantum digital signature algorithm, specified by NIST in FIPS 204, published 2024-08-13.[^1]
 - It has three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.[^2]
-- Identifiers exist for X.509 certificates, TLS 1.3, JOSE and COSE, SSH and DNSSEC. Several of these are still defined by Internet-Drafts.
-- It was previously known as CRYSTALS-Dilithium.
+- Identifiers exist for X.509, TLS 1.3, JOSE and COSE, SSH and DNSSEC; several are still defined by Internet-Drafts.
+- It signs and verifies (authentication and stored signatures); it does not establish keys, see [ML-KEM](/algorithms/ml-kem/).
 
-## What it does
-
-ML-DSA produces and verifies signatures. It is used for authentication (proving who a peer is during a handshake) and for signatures that are stored (certificates, tokens, signed software, DNS records). It does not establish keys; see [ML-KEM](/algorithms/ml-kem/).
-
-FIPS 204 describes it as "a set of algorithms that can be used to generate and verify digital signatures".[^1]
+## Sizes
 
 | Parameter set | Public key | Signature | Source |
 |---|---|---|---|
@@ -28,24 +23,16 @@ FIPS 204 describes it as "a set of algorithms that can be used to generate and v
 
 | Protocol | Identifier | Reference |
 |---|---|---|
-| X.509 (OID) | `id-ml-dsa-44` `2.16.840.1.101.3.4.3.17`, `id-ml-dsa-65` `2.16.840.1.101.3.4.3.18`, `id-ml-dsa-87` `2.16.840.1.101.3.4.3.19` |[^2] |
-| TLS 1.3 signature scheme | `mldsa44` (`0x0904`), `mldsa65` (`0x0905`), `mldsa87` (`0x0906`) |[^4] |
-| JOSE `alg` | `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` |[^5] |
+| X.509 (OID; RFC 9881, October 2025, Standards Track) | `id-ml-dsa-44` `2.16.840.1.101.3.4.3.17`, `id-ml-dsa-65` `2.16.840.1.101.3.4.3.18`, `id-ml-dsa-87` `2.16.840.1.101.3.4.3.19` |[^2] |
+| TLS 1.3 signature scheme (draft-ietf-tls-mldsa-06, 2026-09-11, intended Informational)[^10] | `mldsa44` (`0x0904`), `mldsa65` (`0x0905`), `mldsa87` (`0x0906`) |[^4] |
+| JOSE `alg` (RFC 9964, May 2026, Standards Track)[^9] | `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` |[^5] |
 | COSE algorithm | `ML-DSA-44` (-48), `ML-DSA-65` (-49), `ML-DSA-87` (-50) |[^6] |
 | SSH public key algorithm | `ssh-mldsa-44`, `ssh-mldsa-65`, `ssh-mldsa-87` |[^7] |
-| DNSSEC algorithm number | 18, `MLDSA44` (ML-DSA-44 only) |[^8] |
+| DNSSEC algorithm number (draft-westerbaan-dnssec-mldsa-03, 2026-08-04) | 18, `MLDSA44` (ML-DSA-44 only) |[^8] |
 
-The TLS registry lists the three ML-DSA signature schemes with Recommended set to `N`.[^4] The DNSSEC registry lists algorithm 18 against an Internet-Draft, with MAY for signing and validation.[^8]
-
-Composite signatures that pair ML-DSA with a classical algorithm have their own identifiers. In SSH see [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/).
-
-## Standards
-
-- FIPS 204, Module-Lattice-Based Digital Signature Standard, 2024-08-13.[^1]
-- RFC 9881 (October 2025, Standards Track) defines the algorithm identifiers for X.509 certificates and CRLs.[^2]
-- RFC 9964 (May 2026, Standards Track) defines ML-DSA for JOSE and COSE.[^9]
-- draft-ietf-tls-mldsa-06 (2026-09-11, intended status Informational) defines ML-DSA for authentication in TLS 1.3.[^10]
-- draft-westerbaan-dnssec-mldsa-03 (2026-08-04) defines ML-DSA-44 for DNSSEC.[^3]
+- The TLS registry lists the three signature schemes with Recommended set to `N`.[^4]
+- The DNSSEC registry lists algorithm 18 against an Internet-Draft, with MAY for signing and validation.[^8]
+- Composite signatures pairing ML-DSA with a classical algorithm have their own identifiers; in SSH see [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/).
 
 ## Where it appears in guidance
 

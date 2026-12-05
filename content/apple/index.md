@@ -6,40 +6,25 @@ website: https://support.apple.com/guide/security/welcome/web
 reviewed: 2026-12-05
 ---
 
-Apple makes iOS, iPadOS, macOS, watchOS, tvOS and visionOS, plus services such as iMessage. This page is the overview. Details are on [Platforms](/apple/platforms/) and [iMessage](/apple/imessage/).
-
 ## Summary
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is advertised by default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, for apps using URLSession or Network framework.[^1][^2]
-- iMessage uses PQ3, a hybrid of P-256 elliptic curve keys and ML-KEM (Apple calls it Kyber), since iOS 17.4 and macOS 14.4. Message signatures stay classical [ECDSA P-256](/algorithms/ecdsa-p256/).[^3]
-- Apple's own summary: "Apple is adopting hybrid cryptography". It also covers VPN (IKEv2), SSH on macOS 26 and iPhone to Apple Watch connections.[^2]
-- Authentication: CryptoKit offers [ML-DSA](/algorithms/ml-dsa/) APIs for developers; Apple does not document post-quantum certificates in TLS (checked 2026-12-05).[^2][^4]
-- No setting to disable classical key agreement is documented (checked 2026-12-05).
-- No dated Apple commitment on further migration was found (checked 2026-12-05).
+- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is advertised by default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, for apps using URLSession or Network framework; see [Platforms](/apple/platforms/).[^1][^2]
+- iMessage uses PQ3, a hybrid of P-256 and ML-KEM (Apple calls it Kyber) since iOS 17.4 and macOS 14.4, with classical [ECDSA P-256](/algorithms/ecdsa-p256/) signatures; see [iMessage](/apple/imessage/).[^3]
+- Apple's summary: "Apple is adopting hybrid cryptography"; it also covers VPN (IKEv2), SSH on macOS 26 and iPhone to Apple Watch connections.[^2]
+- Authentication: CryptoKit offers [ML-DSA](/algorithms/ml-dsa/) APIs for developers; no post-quantum certificates in TLS are documented (checked 2026-12-05).[^2][^4]
+- No setting to disable classical key agreement and no dated Apple commitment on further migration were found (checked 2026-12-05).
 
 ## Cryptographic operations
 
-### TLS and HTTPS
-
-Apple devices are TLS clients. Apple says "TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3", and the ClientHello includes X25519MLKEM768 in `supported_groups` with a key share.[^1] See [Platforms](/apple/platforms/).
-
-### Messaging
-
-iMessage PQ3 combines classical and post-quantum keys for key establishment and rekeying; see [iMessage](/apple/imessage/).
-
-### Developer APIs
-
-CryptoKit exposes ML-KEM-768, ML-KEM-1024, X-Wing, ML-DSA-65 and ML-DSA-87 from OS version 26.0.[^4]
-
-### Other protocols
-
-The Platform Security guide says Apple added quantum-secure encryption to the native VPN client and the IKEv2 APIs in iOS 26 and the 26 releases of the other platforms; upgraded SSH key exchange in macOS 26; and added ML-KEM key exchanges between iPhone and Apple Watch in iOS 26 and watchOS 26. It names no algorithms for these.[^2] See [IKEv2](/protocols/ikev2/) and [SSH](/protocols/ssh/).
+- TLS: Apple devices are clients; "TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3", with X25519MLKEM768 in `supported_groups` and a key share.[^1]
+- CryptoKit exposes ML-KEM-768, ML-KEM-1024, X-Wing, ML-DSA-65 and ML-DSA-87 from OS version 26.0.[^4]
+- The Platform Security guide: quantum-secure encryption in the native VPN client and IKEv2 APIs in iOS 26 and the other 26 releases; upgraded SSH key exchange in macOS 26; ML-KEM key exchanges between iPhone and Apple Watch in iOS 26 and watchOS 26; no algorithms named.[^2] See [IKEv2](/protocols/ikev2/) and [SSH](/protocols/ssh/).
 
 ## Vendor commitments
 
-- **2026-12-03, joint statement.** Google's post lists Apple among the signatories of a statement, quoted on [US joint statement](/guidance/us-joint-statement-2026-12/): "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^5]
-- **2024-02-21, iMessage.** "As we gain operational experience with PQ3 at the massive global scale of iMessage, it will fully replace the existing protocol within all supported conversations this year."[^3]
-- **2024-02-21, authentication.** "we will continue to assess the need for post-quantum authentication". No date.[^3]
+- 2026-12-03, joint statement: Google's post lists Apple among signatories (see [US joint statement](/guidance/us-joint-statement-2026-12/)): "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^5]
+- 2024-02-21, iMessage: PQ3 "will fully replace the existing protocol within all supported conversations this year."[^3]
+- 2024-02-21, authentication: "we will continue to assess the need for post-quantum authentication"; no date.[^3]
 
 ## Proofs
 

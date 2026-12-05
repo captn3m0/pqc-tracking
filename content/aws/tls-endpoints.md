@@ -6,41 +6,30 @@ website: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readin
 reviewed: 2026-12-05
 ---
 
-This page covers the HTTPS endpoints that AWS operates for its APIs, such as `s3.us-east-2.amazonaws.com` and `kms.us-east-2.amazonaws.com`. AWS is the [TLS 1.3](/protocols/tls-1.3/) server and the customer's SDK or CLI is the client. Load balancers and CloudFront are on [their own page](/aws/load-balancing-and-cloudfront/). The server-side library is [s2n-tls](/software/s2n-tls/).
-
 ## Summary
 
-- Key agreement: hybrid ML-KEM groups are default on the server side. The S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) as hybrid values. Only TLS 1.3 clients get them.[^1][^2]
-- Clients need updating: AWS says "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3]
+- Key agreement: hybrid ML-KEM groups are default on the server side; the S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), and only [TLS 1.3](/protocols/tls-1.3/) clients get them.[^1][^2]
+- Clients need updating: "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3]
 - FIPS endpoints are covered for KMS, ACM, Secrets Manager, S3, IAM, STS and others.[^1][^3]
-- No setting is documented that makes a service endpoint refuse classical key agreement (checked 2026-12-05). AWS documents detection through CloudTrail instead.[^1][^2]
-- Authentication is classical: the pages read do not describe post-quantum certificates on service endpoints (checked 2026-12-05).
+- No documented setting makes a service endpoint refuse classical key agreement (checked 2026-12-05); AWS documents detection through CloudTrail instead.[^1][^2]
+- Authentication is classical: no post-quantum certificates on service endpoints are described (checked 2026-12-05).
+
+{: .guidance }
+> Nothing to set on the endpoint; update the client as listed under SDKs and CLI and use TLS 1.3.[^3][^4]
 
 ## Cryptographic operations
 
-### Key agreement on service endpoints
+Scope: endpoints such as `s3.us-east-2.amazonaws.com`; server library [s2n-tls](/software/s2n-tls/); load balancers and CloudFront are on [their own page](/aws/load-balancing-and-cloudfront/).
 
-AWS states that endpoints "transparently enforce use of PQ key exchange for any client that advertises support for ML-KEM".[^3] AWS "generally" uses hybrid key exchange and says it "will evolve toward pure PQ key exchange in the future".[^3]
-
-The S3 documentation lists what CloudTrail records in `tlsDetails.keyExchange`: `X25519MLKEM768` and `SecP256r1MLKEM768` are hybrid, and `x25519`, `secp256r1` and `secp384r1` are classical elliptic curve.[^2] The KMS documentation gives `X25519MLKEM768` as an example value.[^1]
-
-The readiness page marks these services as covered: KMS, ACM, Secrets Manager, Private CA, STS, IAM, IAM Identity Center, IAM Roles Anywhere, CloudHSM (control plane) and S3 in FIPS and non-FIPS endpoints in commercial and US GovCloud regions.[^3] S3 coverage includes regional S3, S3 Tables, S3 Express One Zone, S3 Vectors and AWS PrivateLink for S3 interface endpoints.[^3] Multi-Region Access Points are excluded.[^2]
-
-Many other services are listed as "On the control plane, hybrid PQ key exchange launched in endpoints in commercial and US GovCloud regions with FIPS as applicable", with CloudTrail showing the key exchange "coming soon".[^3] Direct Connect is listed for API endpoints only.[^3]
-
-A KMS endpoint note: larger handshake messages may be blocked by "legacy intermediate hosts, proxies, or firewalls with deep packet inspection".[^1]
-
-### Verifying
-
-CloudTrail records `keyExchange` for KMS and S3 calls. For KMS, AWS gives a CloudWatch metric filter that finds calls where the field is missing or does not contain `MLKEM`.[^1] S3 server access logs record TLS version and cipher suite but not the key exchange.[^2]
-
-### Symmetric operations
-
-KMS says its hybrid cipher suites are used only in transit, and that it encrypts under KMS keys with AES-256-GCM, which is symmetric and not covered here.[^1]
+- Endpoints "transparently enforce use of PQ key exchange for any client that advertises support for ML-KEM"; "generally" hybrid, with pure PQ in future.[^3]
+- CloudTrail `tlsDetails.keyExchange`: `X25519MLKEM768`, `SecP256r1MLKEM768` hybrid; `x25519`, `secp256r1`, `secp384r1` classical.[^2] KMS gives `X25519MLKEM768` as an example.[^1]
+- Covered, FIPS and non-FIPS, commercial and US GovCloud: KMS, ACM, Secrets Manager, Private CA, STS, IAM, IAM Identity Center, IAM Roles Anywhere, CloudHSM (control plane), S3 (regional, Tables, Express One Zone, Vectors, PrivateLink interface endpoints).[^3] Multi-Region Access Points are excluded.[^2]
+- Many other services: hybrid launched on control-plane endpoints, CloudTrail display "coming soon"; Direct Connect API endpoints only.[^3]
+- KMS: larger handshakes may be blocked by "legacy intermediate hosts, proxies, or firewalls with deep packet inspection".[^1]
+- Verifying: a KMS CloudWatch metric filter finds calls where `keyExchange` is missing or lacks `MLKEM`;[^1] S3 access logs record TLS version and cipher suite, not key exchange.[^2]
+- Symmetric: KMS uses hybrid suites only in transit and encrypts with AES-256-GCM.[^1]
 
 ## SDKs and CLI
-
-Which clients offer ML-KEM is set by the TLS library each SDK uses.[^4]
 
 | Client | Behaviour | Source |
 |---|---|---|
@@ -56,7 +45,8 @@ Which clients offer ML-KEM is set by the TLS library each SDK uses.[^4]
 | .NET | Linux relies on system OpenSSL; AWS states Windows and macOS need .NET 10 and Windows 11 |[^4] |
 | SDK for Swift, SDK for SAP, Tools for Windows PowerShell | "There are currently no plans to support" |[^4] |
 
-For Amazon Linux 2023.12 or later, AWS gives `sudo update-crypto-policies --set DEFAULT:PQ`.[^4] On Windows, Microsoft's Schannel lists its ML-KEM groups as not enabled by default, which the AWS statement for .NET on Windows does not mention; see [Windows](/microsoft/windows/).
+- Amazon Linux 2023.12+: `sudo update-crypto-policies --set DEFAULT:PQ`.[^4]
+- Schannel lists its ML-KEM groups as not enabled by default, which the AWS .NET statement does not mention; see [Windows](/microsoft/windows/).
 
 ## Versions
 
@@ -66,19 +56,13 @@ For Amazon Linux 2023.12 or later, AWS gives `sudo update-crypto-policies --set 
 | Hybrid ML-KEM on S3 regional, Tables, Express One Zone | 2025-11-19 | all Regions |[^6] |
 | Secrets Manager caching clients prefer hybrid by default | 2026-04 | current client versions |[^3] |
 
-## Configuration
+## Disabling classical algorithms
 
-### Enabling PQC
-
-Nothing to set on the endpoint. Update the client as above and use TLS 1.3.[^3][^4]
-
-### Disabling classical algorithms
-
-AWS documents no endpoint-side or account-side setting to refuse classical key agreement on service API endpoints (checked 2026-12-05). The customer can alert on classical connections with the CloudTrail filter above.[^1] The readiness page says IAM condition keys can enforce TLS use on S3 buckets, which does not select the key exchange.[^3]
+- No endpoint-side or account-side setting refuses classical key agreement (checked 2026-12-05); alert with the CloudTrail filter above.[^1] IAM condition keys can enforce TLS on S3 buckets but do not select the key exchange.[^3]
 
 ## Vendor commitments
 
-See the [AWS overview](/aws/). The 2025-04-07 post states AWS "plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints".[^5]
+- 2025-04-07: AWS "plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints"; see the [AWS overview](/aws/).[^5]
 
 ## Proofs
 

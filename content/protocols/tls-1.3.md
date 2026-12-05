@@ -8,30 +8,13 @@ reviewed: 2026-12-05
 
 - TLS 1.3 is specified in RFC 9846 (July 2026), which obsoletes RFC 8446.[^1]
 - Key agreement and authentication are negotiated separately, so a connection can use a post-quantum hybrid for one and a classical algorithm for the other.
-- **Key agreement**: three hybrid groups are standardised in RFC 10024. [X25519MLKEM768](/algorithms/x25519mlkem768/) is the one marked Recommended.[^2][^3]
+- **Key agreement**: three hybrid groups are standardised in RFC 10024; [X25519MLKEM768](/algorithms/x25519mlkem768/) is the one marked Recommended.[^2][^3]
 - **Authentication**: [ML-DSA](/algorithms/ml-dsa/) signature schemes have code points, defined by an Internet-Draft.[^4][^5]
-- **Certificates** on the public web are a separate question. See [Web PKI](/protocols/web-pki/).
-- The post-quantum groups are defined for TLS 1.3 only. RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript".[^2]
+- The groups are defined for TLS 1.3 only; RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript".[^2] Public web certificates: see [Web PKI](/protocols/web-pki/).
 
 ## Where public-key cryptography is used
 
-### Key agreement
-
-The client lists the groups it supports in the `supported_groups` extension and sends public values for some of them in `key_share`. The server picks one group both sides support. The result protects the confidentiality of the session.[^1]
-
-This is the part exposed to recording traffic now and decrypting it later.
-
-### Peer authentication
-
-The server proves it holds the private key for its certificate by signing the handshake in the `CertificateVerify` message. The client lists the signature schemes it accepts in `signature_algorithms`. Client certificates work the same way in the other direction.[^1]
-
-### Certificate chain
-
-Each certificate in the chain is signed by its issuer's key. A separate extension, `signature_algorithms_cert`, lets a peer state which algorithms it accepts for signatures inside certificates.[^1] The algorithm of the server's own key and the algorithm of the CA's key need not match.
-
-### Stored signatures
-
-None in the protocol itself. Certificates are signed objects with a lifetime; see [Web PKI](/protocols/web-pki/).
+The client lists groups in `supported_groups` and sends public values for some in `key_share`, and the server picks one both support; this is the part exposed to recording traffic now and decrypting it later. The server signs the handshake in `CertificateVerify` (client schemes are listed in `signature_algorithms`), and `signature_algorithms_cert` states which algorithms a peer accepts inside certificates.[^1]
 
 ## Post-quantum options
 
@@ -44,9 +27,7 @@ None in the protocol itself. Certificates are signed objects with a lifetime; se
 | [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) | 4589 | hybrid | RFC 10024; Recommended `N` |
 | `MLKEM512`, `MLKEM768`, `MLKEM1024` | 512, 513, 514 | pure | draft-ietf-tls-mlkem-10, intended status Informational; Recommended `N` |
 
-Sources:[^2][^3][^6]. The general hybrid construction is in RFC 9954 (July 2026, Informational).[^7]
-
-The registry also lists other hybrids registered against individual drafts, and two pre-standard Kyber groups marked obsolete.[^3]
+Sources:[^2][^3][^6]. The general hybrid construction is RFC 9954 (July 2026, Informational).[^7] The registry also lists other hybrids registered against individual drafts, and two pre-standard Kyber groups marked obsolete.[^3]
 
 ### Peer authentication
 
@@ -60,17 +41,14 @@ Sources:[^4][^5]. No hybrid or composite signature scheme is in the TLS Signatur
 ### Certificate chain
 
 - RFC 9881 defines ML-DSA in X.509 certificates.[^8]
-- For the public web, browser vendors plan to use [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), which are still an Internet-Draft.
+- For the public web, browser vendors plan to use [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), still an Internet-Draft.
 
 ## Downgrade and enforcement
 
-TLS 1.3 protects the negotiation itself. RFC 9846 says: "For all handshake modes, the Finished MAC (and, where present, the signature) prevents downgrade attacks."[^1] An attacker cannot make two peers that both support a hybrid group fall back to a classical one without breaking the handshake.
-
-That protection covers what both sides offered. It does not stop a connection from using a classical group when one side offers nothing else. The protocol has no message that says "post-quantum required". An endpoint enforces it by configuration: offering or accepting only the groups it wants, and failing the connection otherwise.
-
-For authentication the limit is wider than one connection. The Chromium roadmap puts it this way: without removing classical options, "an attacker can always target the client's weakest supported authentication option".[^9] A site using a post-quantum certificate is still exposed while clients trust any classical CA.
-
-A profile that enforces a single choice exists for US national security systems. The [CNSA 2.0](/guidance/cnsa-2.0/) TLS profile draft permits only `MLKEM1024` and `mldsa87`.
+- TLS 1.3 protects the negotiation: "For all handshake modes, the Finished MAC (and, where present, the signature) prevents downgrade attacks."[^1] Two peers that both support a hybrid group cannot be made to fall back to a classical one without breaking the handshake.
+- That covers what both sides offered. The protocol has no message that says "post-quantum required"; an endpoint enforces it by offering or accepting only the groups it wants and failing otherwise.
+- For authentication, without removing classical options "an attacker can always target the client's weakest supported authentication option"; a site with a post-quantum certificate stays exposed while clients trust any classical CA.[^9]
+- The [CNSA 2.0](/guidance/cnsa-2.0/) TLS profile draft permits only `MLKEM1024` and `mldsa87`.
 
 ## References
 

@@ -6,25 +6,21 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- The US National Security Agency published a cybersecurity advisory, "Immediate Actions to Push Toward Post-Quantum", document PP-26-4956, version 1.0, dated December 2026.[^1]
-- It lists six actions, ordered "to emphasize quick wins with the broadest reach first".
-- It tells readers to inventory algorithms and check for those "not approved in CNSA 2.0 or CNSA 1.0".
-- For TLS it says to enable post-quantum settings where available, and to configure any hybrid key exchange according to [RFC 10024](/guidance/rfc-10024/).
-- It names CNSA 1.0 algorithms as an interim option for systems that cannot yet move.
-- It does not describe any attack, and it does not name P-256, Curve25519, X25519 or Ed25519.
-- It gives no deadlines.
+- The US National Security Agency issued the cybersecurity advisory "Immediate Actions to Push Toward Post-Quantum", PP-26-4956, version 1.0, December 2026; it is issued by the NSA alone.[^1]
+- It lists six actions, ordered "to emphasize quick wins with the broadest reach first", starting with an inventory of algorithms not "approved in CNSA 2.0 or CNSA 1.0".
+- For TLS it says to enable post-quantum settings where available and to configure any hybrid key exchange according to [RFC 10024](/guidance/rfc-10024/); it names CNSA 1.0 algorithms as an interim option for systems that cannot yet move.
+- It gives no deadlines, describes no attack, and does not name P-256, Curve25519, X25519, Ed25519 or any specific RFC 10024 group.
+- This page reports what the advisory says; it does not interpret it.
 
-This page reports what the advisory says. It does not interpret it.
+{: .guidance }
+> "Enabling PQC settings where available; otherwise configure to the strongest approved classical options."[^1]
 
-## Who issued it and scope
+## Scope
 
-The advisory is issued by the NSA alone. A footnote defines its use of "PQC":[^1]
-
-> The Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) is the suite of post-quantum cryptography (PQC) approved for national security systems (NSS). When noting PQC throughout, CNSA 2.0 is the guidance specific for NSS.
-
-Its purpose statement says it was developed in furtherance of the NSA's missions, "including its responsibilities to identify and disseminate threats to National Security Systems, Department of War, and Defense Industrial Base information systems", and that "this information may be shared broadly to reach all appropriate stakeholders".[^1]
-
-It says the actions "need to be part of the organization's planned, coordinated effort in accelerating PQC transition in line with Executive Order 14412".[^1]
+- A footnote defines its use of "PQC": "The Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) is the suite of post-quantum cryptography (PQC) approved for national security systems (NSS). When noting PQC throughout, CNSA 2.0 is the guidance specific for NSS."[^1]
+- It was developed in furtherance of the NSA's missions, "including its responsibilities to identify and disseminate threats to National Security Systems, Department of War, and Defense Industrial Base information systems", and "may be shared broadly to reach all appropriate stakeholders".[^1]
+- The actions "need to be part of the organization's planned, coordinated effort in accelerating PQC transition in line with Executive Order 14412".[^1]
+- The download path is dated 2026-12-01; the tables below come from CNSS Policy 15 (CNSA 1.0 from 2016-10, CNSA 2.0 from 2025-03).[^1]
 
 ## What it says
 
@@ -42,13 +38,12 @@ It says the actions "need to be part of the organization's planned, coordinated 
 - "If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications."
 - "Removing all weaker elliptic-curve and deprecated DH options (e.g., IKE groups 22-24) from cipher suite and key exchange preferences."
 - "Where TLS 1.3 is not possible, ensure use of TLS 1.2 and follow CNSA suite 1.0 guidelines."
-
-A footnote adds: "TLS 1.3 selects algorithms differently than TLS 1.2. In particular, the key establishment mechanism must be separately configured."
+- Footnote: "TLS 1.3 selects algorithms differently than TLS 1.2. In particular, the key establishment mechanism must be separately configured."
 
 ### 3. Stand up PQC Certificate Authorities and roots of trust
 
 - "For organizations who do not manage their own infrastructure, engage with the relevant provider on updated certificate authorities (CAs) and roots of trust."
-- "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure." A footnote adds: "2K may be required for legacy support in certain instances."
+- "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure." Footnote: "2K may be required for legacy support in certain instances."
 
 ### 4. Replace or reconfigure certificates, PKI, and code signing
 
@@ -95,21 +90,7 @@ Table II, "CNSA 1.0 algorithms from CNSS Policy 15 (October 2016)":[^1]
 
 ### What the advisory does not say
 
-These are observations about the text, checked against the full document on 2026-12-05:
-
-- The strings "P-256", "25519" and "secp256r1" do not appear. The only elliptic curves named are P-384 and P-521.
-- No attack, vulnerability or research result is described or cited.
-- No date or deadline is given for any action.
-- No specific RFC 10024 group is named.
-- The inventory example mentions P-521, which is not in either appendix table.
-
-## Dates
-
-| Date | Event |
-|---|---|
-| 2016-10 | CNSS Policy 15 version from which the advisory takes its CNSA 1.0 table. |
-| 2025-03 | CNSS Policy 15 version from which the advisory takes its CNSA 2.0 table. |
-| 2026-12 | Advisory published, version 1.0. The download path is dated 2026-12-01. |
+Checked 2026-12-05: "P-256", "25519" and "secp256r1" do not appear; the only elliptic curves named are P-384 and P-521, and the inventory example's P-521 is not in either appendix table. No specific RFC 10024 group is named.
 
 ## Related
 

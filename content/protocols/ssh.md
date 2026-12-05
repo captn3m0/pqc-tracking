@@ -6,31 +6,18 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- SSH negotiates key exchange and host key algorithms separately, and user authentication is a third, independent step.
-- **Key exchange**: two hybrid methods are published as RFCs, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) (RFC 9941) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) (RFC 10042). Both are Informational.[^1][^2]
+- SSH negotiates key exchange and host key algorithms separately; user authentication is a third, independent step.
+- **Key exchange**: two hybrid methods are published as Informational RFCs, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) (RFC 9941) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) (RFC 10042).[^1][^2]
 - **Host and user keys**: the composite [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) has a registered name but is still an Internet-Draft.[^3][^4]
-- Either side can restrict what it accepts by configuration. The protocol has no built-in way to demand post-quantum algorithms from a peer.
+- Either side can restrict what it accepts by configuration; the protocol has no built-in way to demand post-quantum algorithms from a peer.
+
+{: .blocked }
+> No post-quantum SSH signature algorithm is specified in an RFC (checked 2026-12-05).[^3][^4]
 
 ## Where public-key cryptography is used
 
-### Key agreement
-
-Each side sends a list of key exchange methods in order of preference. RFC 4253 sets the rule: "Iterate over client's kex algorithms, one at a time. Choose the first algorithm" that the server also supports.[^5] The client's order decides.
-
-This is the part exposed to recording traffic now and decrypting it later.
-
-### Peer authentication
-
-- **Host keys**: the server signs the exchange with its host key, so the client knows which server it reached. The host key algorithm is negotiated in the same message as the key exchange method.[^5]
-- **User keys**: the user proves possession of a private key whose public half the server has on file.
-
-### Certificate chain
-
-SSH does not use X.509 chains by default. Implementations such as [OpenSSH](/software/openssh/) have their own certificate format, in which a certificate authority key signs host or user keys. The CA's signature algorithm is then a separate thing to check.
-
-### Stored signatures
-
-SSH keys are also used to sign files and Git commits outside the protocol. Those signatures are stored and verified later, with the same key types.
+- **Key agreement**: the server must "Choose the first algorithm" from the client's list of key exchange methods that it also supports, so the client's order decides; this is the part exposed to recording traffic now and decrypting it later.[^5]
+- **Authentication**: the server signs the exchange with its host key (negotiated in the same message as the key exchange method) and the user proves possession of a private key; [OpenSSH](/software/openssh/)-style SSH certificates are a separate format whose CA signature algorithm is a further thing to check.[^5]
 
 ## Post-quantum options
 
@@ -54,15 +41,13 @@ Sources:[^1][^2][^6].
 | `ssh-mldsa87-p384` | composite (hybrid) | same draft |
 | `ssh-mldsa-44`, `ssh-mldsa-65`, `ssh-mldsa-87` | pure | individual draft `draft-sfluhrer-ssh-mldsa-08` |
 
-Sources:[^3][^4]. No post-quantum SSH signature algorithm is specified in an RFC (checked 2026-12-05).
+Sources:[^3][^4].
 
 ## Downgrade and enforcement
 
-Enforcement is by configuration on each side. A client that lists only hybrid key exchange methods cannot be given a classical one, because the server must choose from the client's list. A server that lists only hybrid methods refuses clients that have none.[^5]
-
-The same applies to host key algorithms and to the key types a server accepts for user authentication. How to set these lists is implementation-specific; see [OpenSSH](/software/openssh/).
-
-Nothing in the protocol tells a user that a classical method was chosen. Any warning is a feature of the implementation.
+- A client that lists only hybrid key exchange methods cannot be given a classical one, because the server must choose from the client's list; a server that lists only hybrid methods refuses clients that have none.[^5]
+- The same applies to host key algorithms and to the key types accepted for user authentication. How to set the lists is implementation-specific; see [OpenSSH](/software/openssh/).
+- The protocol does not tell a user that a classical method was chosen; any warning is an implementation feature.
 
 ## References
 

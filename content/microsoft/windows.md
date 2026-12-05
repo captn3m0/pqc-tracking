@@ -7,35 +7,26 @@ purl: pkg:github/microsoft/symcrypt
 reviewed: 2026-12-05
 ---
 
-Windows is the TLS server and client through Schannel, the issuer through Active Directory Certificate Services (AD CS), and the library host through CNG. SymCrypt is the cryptographic library underneath.[^1] Applications on top, such as [.NET](/microsoft/dotnet/), inherit what is enabled here.
-
 ## Summary
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in Schannel for [TLS 1.3](/protocols/tls-1.3/). Available, not default.[^2][^3]
-- Pure `MLKEM768` and `MLKEM1024` groups and ML-DSA TLS authentication were added in Schannel; Microsoft dates them to the 2026-10 update.[^4][^5]
+- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in Schannel for [TLS 1.3](/protocols/tls-1.3/); available, not default.[^2][^3]
+- Pure `MLKEM768` and `MLKEM1024` groups and ML-DSA TLS authentication were added in Schannel, dated to the 2026-10 update.[^4][^5]
 - CNG and SymCrypt carry [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/), generally available since 2025-11.[^6]
 - AD CS issues ML-DSA certificates on new CAs since 2026-05; ML-KEM and composite certificates are "Planned".[^7]
-- Classical groups can be removed from the Schannel group list by an administrator; the setting is system-wide.[^2][^8]
+- An administrator can remove classical groups from the system-wide Schannel group list.[^2][^8]
+
+{: .guidance }
+> Run `Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0` from an elevated PowerShell prompt to enable hybrid key agreement.[^3]
 
 ## Cryptographic operations
 
-### Schannel TLS key agreement
-
-Schannel is both client and server. Defaults for Windows 11 24H2 and later: `curve25519`, `nistP256`, `nistP384`, in that order. Supported but not enabled by default: `x25519_mlkem768`, `secp256r1_mlkem768`, `secp384r1_mlkem1024`, `mlkem512`, `mlkem768`, `mlkem1024`, and other classical curves. All six ML-KEM groups are TLS 1.3 only and listed "No" for the legacy FIPS mode column.[^2] Microsoft says: "Earlier versions of TLS, including TLS 1.0, TLS 1.1, and TLS 1.2, do not and will not support post-quantum key establishment."[^3] The first three ML-KEM groups are hybrid; the `mlkem*` groups are pure ML-KEM. The authentication certificate stays classical unless an ML-DSA certificate is deployed.[^3]
-
-If one side lacks support, "the connection may still succeed using another mutually supported TLS 1.3 key establishment group, for example X25519, but it will not use hybrid PQC protection".[^3] Remote Desktop and Kestrel on Schannel use the same setting.[^8][^9]
-
-### Schannel authentication
-
-The protocol profile document records "ML-DSA certificate authentication and signature schemes (MLDSA-44, MLDSA-65, and MLDSA-87)" in TLS 1.3, dated 2026-09-08, and "ML-KEM key exchange and ML-DSA authentication in TLS 1.3 on Windows Server 2025", dated 2026-09-28.[^4] Microsoft wrote on 2026-11-17: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."[^5] Microsoft says a classical server certificate with hybrid key agreement is by design.[^3]
-
-### CNG and SymCrypt
-
-CNG exposes ML-KEM (parameter sets 512, 768, 1024) through `BCRYPT_MLKEM_ALG_HANDLE` and ML-DSA (44, 65, 87).[^6][^10] Composite ML-KEM and composite ML-DSA follow IETF drafts, with ECDSA or ECDHE as the classical part.[^7] SymCrypt also implements stateful hash-based signatures LMS and XMSS.[^11]
-
-### Active Directory Certificate Services
-
-AD CS is the issuer. ML-DSA-44, ML-DSA-65 and ML-DSA-87 are "Available (Phase 1)"; ML-KEM, composite ML-DSA and composite ML-KEM are "Planned (Phase 2)".[^7] Requirements: CNG key storage providers only, Windows Server 2025 with KB5087539 (2026-05) or later, clients on Windows 11 24H2 or 25H2 with KB5067036 or later.[^12] "PQC support requires newly deployed CAs (as existing CAs cannot be upgraded in place)".[^13]
+- Schannel is client and server. Defaults on Windows 11 24H2 and later: `curve25519`, `nistP256`, `nistP384`. Supported, not default: `x25519_mlkem768`, `secp256r1_mlkem768`, `secp384r1_mlkem1024`, `mlkem512`, `mlkem768`, `mlkem1024`, and other classical curves. All six ML-KEM groups are TLS 1.3 only.[^2] The first three are hybrid; `mlkem*` are pure.[^3]
+- "Earlier versions of TLS, including TLS 1.0, TLS 1.1, and TLS 1.2, do not and will not support post-quantum key establishment."[^3]
+- If one side lacks support, "the connection may still succeed using another mutually supported TLS 1.3 key establishment group, for example X25519, but it will not use hybrid PQC protection".[^3] Remote Desktop and Kestrel on Schannel use the same setting.[^8][^9]
+- Authentication stays classical unless an ML-DSA certificate is deployed; a classical server certificate with hybrid key agreement is by design.[^3]
+- MS-TLSP records "ML-DSA certificate authentication and signature schemes (MLDSA-44, MLDSA-65, and MLDSA-87)" in TLS 1.3 (2026-09-08) and "ML-KEM key exchange and ML-DSA authentication in TLS 1.3 on Windows Server 2025" (2026-09-28).[^4] 2026-11-17: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."[^5]
+- SymCrypt is the cryptographic library underneath CNG.[^1] CNG exposes ML-KEM (512, 768, 1024) through `BCRYPT_MLKEM_ALG_HANDLE` and ML-DSA (44, 65, 87).[^6][^10] Composite ML-KEM and ML-DSA follow IETF drafts, with ECDSA or ECDHE as the classical part.[^7] SymCrypt also implements LMS and XMSS.[^11]
+- AD CS is the issuer: ML-DSA-44/65/87 "Available (Phase 1)"; ML-KEM, composite ML-DSA, composite ML-KEM "Planned (Phase 2)".[^7] Needs CNG key storage providers, Server 2025 with KB5087539 (2026-05) or later, clients on Windows 11 24H2 or 25H2 with KB5067036 or later.[^12] "PQC support requires newly deployed CAs (as existing CAs cannot be upgraded in place)".[^13]
 
 ## Versions
 
@@ -53,29 +44,18 @@ AD CS is the issuer. ML-DSA-44, ML-DSA-65 and ML-DSA-87 are "Available (Phase 1)
 | Composite algorithms in CNG | 2026-07-14 | Windows 11 KB5095093, Server 2025 KB5099536 |[^7] |
 | Pure ML-KEM and ML-DSA in TLS | 2026-10 update | Windows 11 24H2 and later, Server 2025 |[^5] |
 
-The FAQ also names the preview KB5120998 (2026-08-27) for an ML-KEM-only Schannel update; the KB page itself could not be fetched.[^3]
+- The FAQ also names preview KB5120998 (2026-08-27) for an ML-KEM-only Schannel update; the KB page could not be fetched.[^3]
 
 ## Configuration
 
-### Enabling PQC
-
-From an elevated PowerShell prompt:[^3]
-
-```
-Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
-```
-
-"Note that -Position 0 is important". Group Policy "ECC Curve Order" under Computer Configuration, Administrative Templates, Network, SSL Configuration Settings, or MDM can set the list instead; "Group Policy will override this setting".[^2][^3] No restart of the service is needed; the order is read at connection time.[^8]
-
-### Disabling classical algorithms
-
-An administrator sets the group list. The RDP post shows a server listing two hybrid groups and three classical ones, and says "You could drop the bottom three, but you may get regressions until more services adopt PQC", and that the ordering "affects all services on the system".[^8] Clients without TLS 1.3 and ML-KEM cannot then connect. No per-application group setting is documented for Schannel (checked 2026-12-05).
+- Note "-Position 0 is important". Group Policy "ECC Curve Order" (Computer Configuration, Administrative Templates, Network, SSL Configuration Settings) or MDM can set the list instead; "Group Policy will override this setting".[^2][^3] No service restart is needed.[^8]
+- Disabling classical: the RDP post shows a server with two hybrid and three classical groups: "You could drop the bottom three, but you may get regressions until more services adopt PQC"; ordering "affects all services on the system".[^8] Clients without TLS 1.3 and ML-KEM then cannot connect. No per-application group setting is documented for Schannel (checked 2026-12-05).
 
 ## Vendor commitments
 
-- 2025-11-12: "SymCrypt will continue to incorporate additional quantum-resistant algorithms" and PQC for TLS "proceeding in alignment with IETF standards".[^6]
+- 2025-11-12: "SymCrypt will continue to incorporate additional quantum-resistant algorithms"; PQC for TLS "proceeding in alignment with IETF standards".[^6]
 - 2026-06-02: IPsec, Wi-Fi, Kerberos, Windows Hello, BitLocker, firmware and software signing on the roadmap; "additional advancements planned for 2027".[^7]
-- Superseded: the 2026-06-02 text said TLS hybrid exchange "will become generally available ... in the coming months"; Microsoft's 2026-07-14 update says it is available.[^7]
+- Superseded: the 2026-06-02 text said TLS hybrid exchange "will become generally available ... in the coming months"; the 2026-07-14 update says it is available.[^7]
 
 ## References
 

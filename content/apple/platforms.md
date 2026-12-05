@@ -6,46 +6,32 @@ website: https://support.apple.com/guide/security/quantum-secure-cryptography-ap
 reviewed: 2026-12-05
 ---
 
-This page covers the operating systems as TLS clients and as a source of cryptographic APIs. iMessage is on [iMessage](/apple/imessage/). Overview: [Apple](/apple/).
-
 ## Summary
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, for connections made through URLSession or Network framework.[^1][^2]
-- Apple's Platform Security guide gives the same for tvOS 26 and watchOS 26.[^3]
-- CryptoKit from 26.0: [ML-KEM](/algorithms/ml-kem/) 768 and 1024, X-Wing (hybrid ML-KEM-768 with X25519), ML-DSA-65 and ML-DSA-87. All need the application to call them.[^3][^4]
-- Safari "and other built-in apps" are described as "rolling out" support; no version is given.[^2]
-- Classical key agreement: no setting to disable it is documented (checked 2026-12-05).
+- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default in TLS 1.3 from iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 for URLSession or Network framework; the Platform Security guide gives the same for tvOS 26 and watchOS 26.[^1][^2][^3]
+- CryptoKit from 26.0: [ML-KEM](/algorithms/ml-kem/) 768 and 1024, X-Wing (hybrid ML-KEM-768 with X25519), ML-DSA-65 and ML-DSA-87; the application must call them.[^3][^4]
+- Safari "and other built-in apps" are "rolling out" support; no version is given.[^2]
 - Custom networking stacks that do not use URLSession or Network framework do not get it automatically.[^2]
+- No setting to disable classical key agreement is documented (checked 2026-12-05).
+
+{: .guidance }
+> Apps need nothing beyond URLSession or Network framework; servers must support X25519MLKEM768.[^2]
 
 ## Cryptographic operations
 
-### TLS client
-
-Apple is the client in [TLS 1.3](/protocols/tls-1.3/). Key agreement is hybrid. "The ClientHello message from iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26 devices will include X25519MLKEM768 in the supported_groups extension ... along with a corresponding key share in the key_share extension. Servers can select X25519MLKEM768 if they support it, or use another group advertised in the ClientHello message."[^1]
-
-The Platform Security guide: "Apple supports quantum-secure encryption in TLS in the developer networking APIs URLSession and Network frameworks in iOS 26, iPadOS 26, macOS 26, tvOS 26, and watchOS 26. These APIs enable it by default for all systems services and apps that use them." It adds: "Systems support quantum encryption only when they connect to supporting servers."[^3]
-
-WWDC25 session "Get ahead with quantum-secure cryptography": "Starting in iOS 26, quantum-secure encryption in TLS is enabled by default on Apple operating systems, for the recommended networking APIs, URLSession, and Network.framework." Of apps that use their own stack: "Custom networking stacks can be more challenging to upgrade."[^2]
-
-Compatibility: Apple warns that devices "may fail to connect to some legacy servers due to an incorrect TLS implementation that fails to read large ClientHello messages."[^1]
-
-To test a server from macOS Tahoe 26:[^1]
+- TLS client ([TLS 1.3](/protocols/tls-1.3/)): "The ClientHello message from iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26 devices will include X25519MLKEM768 in the supported_groups extension ... along with a corresponding key share in the key_share extension. Servers can select X25519MLKEM768 if they support it, or use another group advertised in the ClientHello message."[^1]
+- Platform Security guide: enabled by default in URLSession and Network frameworks "for all systems services and apps that use them"; "Systems support quantum encryption only when they connect to supporting servers."[^3]
+- WWDC25: enabled by default "for the recommended networking APIs, URLSession, and Network.framework"; "Custom networking stacks can be more challenging to upgrade."[^2]
+- Apple warns devices "may fail to connect to some legacy servers due to an incorrect TLS implementation that fails to read large ClientHello messages."[^1]
+- Test from macOS Tahoe 26; a supporting server returns `Negotiated TLS key exchange group (name): X25519MLKEM768`:[^1]
 
 ```
 nscurl --tls-diagnostics https://test.example
 ```
 
-A server with support returns `Negotiated TLS key exchange group (name): X25519MLKEM768`.[^1]
-
-No post-quantum certificate verification in TLS is documented, so certificate authentication is classical as far as the sources say (checked 2026-12-05).[^1][^3]
-
-### Safari
-
-WWDC25: "Apple built-in apps that handle sensitive user data, such as Safari, Weather, and Maps, are also rolling out support for quantum-secure encryption in TLS."[^2] The Safari release notes were not checked, so no Safari version is stated (checked 2026-12-05).
-
-### CryptoKit
-
-The CryptoKit documentation lists these types, each introduced at 26.0 on iOS, iPadOS, Mac Catalyst, macOS, tvOS, visionOS and watchOS: `MLKEM768`, `MLKEM1024`, `XWingMLKEM768X25519`, `MLDSA65` and `MLDSA87`.[^4]
+- No post-quantum certificate verification in TLS is documented; certificate authentication is classical as far as the sources say (checked 2026-12-05).[^1][^3]
+- Safari: WWDC25 says built-in apps such as "Safari, Weather, and Maps, are also rolling out support"; Safari release notes were not checked (checked 2026-12-05).[^2]
+- CryptoKit types, each introduced at 26.0 on iOS, iPadOS, Mac Catalyst, macOS, tvOS, visionOS and watchOS:[^4]
 
 | Type | Job | Kind |
 |---|---|---|
@@ -53,7 +39,7 @@ The CryptoKit documentation lists these types, each introduced at 26.0 on iOS, i
 | `XWingMLKEM768X25519` | key encapsulation | hybrid |
 | `MLDSA65`, `MLDSA87` ([ML-DSA](/algorithms/ml-dsa/)) | signature | pure |
 
-Apple's recommendation is hybrid: "For quantum-secure signing, you should use Post-quantum Hybrid Signatures." The session says the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level", so the hybrid is built by the app, and that both ML-KEM and ML-DSA have Secure Enclave support.[^2] CryptoKit's ML-DSA-44 type is not listed (checked 2026-12-05).[^4]
+- Apple recommends hybrid: "For quantum-secure signing, you should use Post-quantum Hybrid Signatures"; the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level", so the app builds the hybrid; ML-KEM and ML-DSA have Secure Enclave support.[^2] ML-DSA-44 is not listed (checked 2026-12-05).[^4]
 
 ## Versions
 
@@ -65,19 +51,13 @@ Apple's recommendation is hybrid: "For quantum-secure signing, you should use Po
 | Quantum-secure VPN, IKEv2 APIs | iOS 26 and the other 26 releases |[^3] |
 | SSH key exchange upgrade | macOS 26 |[^3] |
 
-## Configuration
+## Disabling classical algorithms
 
-### Enabling PQC
-
-None for apps using URLSession or Network framework. Servers must support it.[^2]
-
-### Disabling classical algorithms
-
-No setting is documented that removes classical groups or requires hybrid key agreement (checked 2026-12-05).[^1][^3] Apple's article says servers without support continue to work.[^1]
+- No setting removes classical groups or requires hybrid key agreement (checked 2026-12-05); servers without support continue to work.[^1][^3]
 
 ## Vendor commitments
 
-None dated beyond the shipped versions (checked 2026-12-05). See [Apple](/apple/) for the 2026-12-03 joint statement.
+- None dated beyond the shipped versions (checked 2026-12-05); see [Apple](/apple/) for the 2026-12-03 joint statement.
 
 ## References
 

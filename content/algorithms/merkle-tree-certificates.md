@@ -6,9 +6,9 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- Merkle Tree Certificates (MTCs) are a certificate format, not a signature algorithm. They are listed here because browser vendors name them as the way post-quantum authentication will reach the public web.
-- They are defined by an Internet-Draft in the IETF PLANTS working group: draft-ietf-plants-merkle-tree-certs-09, dated 2026-12-02, intended status Standards Track. It is not yet an RFC.[^1]
-- The signatures inside an MTC deployment are made with a post-quantum algorithm. Chrome's test programme accepts only [ML-DSA-44](/algorithms/ml-dsa/) cosigner keys.[^2]
+- Merkle Tree Certificates (MTCs) are a certificate format, not a signature algorithm; browser vendors name them as the way post-quantum authentication will reach the public web.
+- They are defined by draft-ietf-plants-merkle-tree-certs-09 (2026-12-02, IETF PLANTS working group, intended status Standards Track), not yet an RFC.[^1]
+- Chrome's test programme accepts only [ML-DSA-44](/algorithms/ml-dsa/) cosigner keys.[^2]
 - Chrome has said it will not add traditional X.509 certificates containing post-quantum algorithms to its public root store, and will rely on MTCs instead.[^2][^3]
 - See [Chrome Root Program](/guidance/chrome-root-program/) for dates and [Web PKI](/protocols/web-pki/) for context.
 
@@ -18,23 +18,17 @@ An MTC authenticates a server to a client, as an X.509 certificate chain does to
 
 > Each CA maintains logs of everything it issues, signing views of its logs to assert it has issued the contents. The CA signature is combined with cosignatures from other parties who verify correct operation and optionally mirror the logs. These signatures, together with an inclusion proof for an individual entry, constitute a certificate.
 
-The motivation given is size. The draft notes that "ML-DSA-44 uses 1,312 bytes per public key and 2,420 bytes per signature", and that with today's design "two SCTs and a leaf certificate signature add 7,260 bytes of authentication overhead with ML-DSA-44".[^1]
-
-The draft defines two forms:[^1]
-
-- **Standalone certificates** carry the CA signature and cosignatures.
-- **Landmark-relative certificates** are "an optional size optimization that avoids the need for any signatures, assuming an up-to-date client that has some predistributed log information".
-
-An MTC covers the certificate. The key the server itself holds, and uses to sign the TLS handshake, is a separate choice; Chrome's testing page says there is no key restriction on test subscriber certificates.[^2]
+- The draft's stated motivation is size: "ML-DSA-44 uses 1,312 bytes per public key and 2,420 bytes per signature", and today's design with "two SCTs and a leaf certificate signature add 7,260 bytes of authentication overhead with ML-DSA-44".[^1]
+- Two forms: standalone certificates carry the CA signature and cosignatures; landmark-relative certificates are "an optional size optimization that avoids the need for any signatures, assuming an up-to-date client that has some predistributed log information".[^1]
+- The key the server holds to sign the TLS handshake is a separate choice; Chrome's testing page says there is no key restriction on test subscriber certificates.[^2]
 
 ## Identifiers
 
-MTCs do not have a single code point comparable to a TLS group. Chrome's testing page names the signature it expects to show for a test connection as `ML-DSA-44`, with OID `2.16.840.1.101.3.4.3.17` for cosigner keys.[^2]
+MTCs have no single code point comparable to a TLS group. Chrome's testing page names the signature it expects for a test connection as `ML-DSA-44`, with OID `2.16.840.1.101.3.4.3.17` for cosigner keys.[^2]
 
 ## Standards
 
-- draft-ietf-plants-merkle-tree-certs-09, 2026-12-02, expires 2027-06-05.[^1]
-- The draft changes between revisions in incompatible ways. Chrome's test root store requires new CA cosigners to follow at least revision -07, still supports -05 "for some time", and "will not support -06".[^2]
+draft-ietf-plants-merkle-tree-certs-09 expires 2027-06-05.[^1] The draft changes between revisions in incompatible ways: Chrome's test root store requires new CA cosigners to follow at least revision -07, still supports -05 "for some time", and "will not support -06".[^2]
 
 ## Where it appears in guidance
 

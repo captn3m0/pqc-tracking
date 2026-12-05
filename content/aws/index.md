@@ -6,27 +6,23 @@ website: https://aws.amazon.com/security/post-quantum-cryptography/
 reviewed: 2026-12-05
 ---
 
-AWS splits post-quantum work into what it does on its own endpoints and what customers must opt into on resources they configure. This page holds the company-wide plan and a map of services. Details are on the pages listed at the end. The TLS library AWS uses on its endpoints is covered on [s2n-tls](/software/s2n-tls/).
-
 ## Summary
 
-- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is available on service API endpoints, default on the server side for any client that offers it. Clients must be updated.[^1][^2]
-- Authentication: [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA, and ML-DSA trust anchors in IAM Roles Anywhere are available. All need customer configuration.[^2][^3]
+- Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is default on the server side of AWS service API endpoints for any client that offers it; clients must be updated.[^1][^2]
+- Authentication: [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM Roles Anywhere are available with customer configuration.[^2][^3]
 - Customer-managed resources (load balancers, Transfer Family, API Gateway, databases) are opt-in through a TLS or SSH policy.[^2]
-- Classical key agreement cannot be turned off on AWS service API endpoints by any setting the pages read document (checked 2026-12-05). See [TLS endpoints](/aws/tls-endpoints/).
-- AWS has published no completion date for its migration in the pages read (checked 2026-12-05).[^1][^3]
+- Classical key agreement cannot be turned off on service API endpoints by any documented setting (checked 2026-12-05); see [TLS endpoints](/aws/tls-endpoints/).
+- AWS has published no completion date for its migration (checked 2026-12-05).[^1][^3]
 
 ## Published plan
 
-The plan was published on 2024-12-05 and last updated on 2026-12-02. It names four workstreams: inventory and standards, hybrid key agreement on public endpoints, post-quantum signing in AWS cryptographic services for long-lived roots of trust, and post-quantum signatures for session authentication such as certificate validation.[^1] The workstream pages say the fourth is "less urgent in relative priority" because "authentication cannot be retroactively compromised by a future quantum computer".[^4]
-
-AWS describes the state of the second workstream as: "ML-KEM deployment is underway across all customer-facing service endpoints, and related client-side SDKs and builder tools."[^4]
-
-The 2026-12-02 note on the plan says: "We are aware of a recently published paper by Anthropic which proposes new quantum algorithms for several lattice problems, including module learning with errors (MLWE). The results do not give a practical method to break the NIST-standardized post-quantum cryptography (PQC) algorithms. This research does not change our PQC migration strategy."[^1]
+- Published 2024-12-05, updated 2026-12-02; workstreams: inventory and standards, hybrid key agreement on public endpoints, post-quantum signing for long-lived roots of trust, and post-quantum session-authentication signatures.[^1]
+- The fourth is "less urgent in relative priority" because "authentication cannot be retroactively compromised by a future quantum computer".[^4]
+- "ML-KEM deployment is underway across all customer-facing service endpoints, and related client-side SDKs and builder tools."[^4]
+- 2026-12-02: a recent Anthropic lattice paper "does not change our PQC migration strategy".[^1]
+- Endpoint TLS library: [s2n-tls](/software/s2n-tls/).
 
 ## Service map
-
-The status column is AWS's own wording from its readiness page and service documents.[^2]
 
 | Service | Operation | Algorithm | State | Details |
 |---|---|---|---|---|
@@ -39,13 +35,14 @@ The status column is AWS's own wording from its readiness page and service docum
 | Site-to-Site VPN | IKEv2 additional key exchange | ML-KEM-512/768/1024 | available | [Transfer Family and VPN](/aws/transfer-family-and-vpn/) |
 | Classic Load Balancer | Server accepts key agreement | none | AWS lists "No PQC plan" |[^2] |
 
-Other rows on the readiness page, each opt-in: Aurora MySQL needs MySQL 8.4.8 or later, Aurora PostgreSQL needs PostgreSQL 18 or later with SSL groups updated, RDS for MySQL needs 8.4.11 or later, RDS for MariaDB needs 12.3.3 or later, DocumentDB needs 8.0.3 or later.[^2] Cognito custom domains can use TLS policies that prefer hybrid key exchange.[^2] CloudHSM supports ML-DSA key generation and signatures.[^3] IAM Roles Anywhere accepts ML-DSA trust anchors, announced 2026-03-09.[^5]
+- Other opt-in rows:[^2] Aurora MySQL 8.4.8+, Aurora PostgreSQL 18+ with SSL groups updated, RDS for MySQL 8.4.11+, RDS for MariaDB 12.3.3+, DocumentDB 8.0.3+, Cognito custom domains (TLS policies preferring hybrid).
+- CloudHSM: ML-DSA key generation and signatures.[^3] IAM Roles Anywhere: ML-DSA trust anchors, 2026-03-09.[^5]
 
 ## Vendor commitments
 
-- 2025-04-07, endpoints: "AWS plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints." No date.[^6]
-- 2025-04-07, pre-standard algorithm: "Support for CRYSTALS-Kyber will continue through 2025, but will be removed across all AWS service endpoints in 2026 in favor of ML-KEM." Whether the removal has happened is not stated in the pages read (checked 2026-12-05).[^6]
-- AWS says it is migrating "ahead of timelines specified by regulations like CNSA 2.0".[^3] See [CNSA 2.0](/guidance/cnsa-2.0/).
+- 2025-04-07: "AWS plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints"; no date.[^6]
+- 2025-04-07: CRYSTALS-Kyber "will be removed across all AWS service endpoints in 2026 in favor of ML-KEM"; removal status not stated (checked 2026-12-05).[^6]
+- Migrating "ahead of timelines specified by regulations like CNSA 2.0"; see [CNSA 2.0](/guidance/cnsa-2.0/).[^3]
 
 ## References
 

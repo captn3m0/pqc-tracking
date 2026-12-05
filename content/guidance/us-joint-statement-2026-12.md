@@ -6,21 +6,14 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- On 2026-12-02 three US government bodies released a "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities".[^1]
-- It says American companies "have disclosed discoveries that impact the security of some cryptography currently in use".
-- It says the current assessment is that recent advances "do not present an immediate and widespread threat to that cryptography".
+- On 2026-12-02 the Office of the National Cyber Director (ONCD), the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA) released a press release, "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities"; the copy read is on CISA's website.[^1]
+- It says American companies "have disclosed discoveries that impact the security of some cryptography currently in use", and that the current assessment is that recent advances "do not present an immediate and widespread threat to that cryptography".
 - It calls for industry and government to "expeditiously upgrade our digital infrastructure".
-- It names no algorithm, no product and no deadline.
+- It names no algorithm, no product and no deadline; this page reports what the statement says and does not interpret it.
 
-This page reports what the statement says. It does not interpret it.
+## Scope
 
-## Who issued it and scope
-
-The statement is a press release from the Office of the National Cyber Director (ONCD), the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA). The copy read for this page is the one on CISA's website.[^1]
-
-It is addressed to the public and to industry in general. It refers to "leading companies in technology, communications, financial services, energy, healthcare, and other critical sectors".
-
-The statement uses the term "Super Intelligence (SI)" for the systems it discusses.
+It is addressed to the public and industry in general, referring to "leading companies in technology, communications, financial services, energy, healthcare, and other critical sectors". It uses the term "Super Intelligence (SI)" for the systems it discusses.[^1]
 
 ## What it says
 
@@ -40,19 +33,7 @@ It says the Administration is "substantially increasing its engagement" with cri
 
 ### What the statement does not say
 
-Checked against the full text on 2026-12-05:
-
-- It does not name any algorithm, curve, key size or protocol.
-- It does not say which companies made disclosures, or what was disclosed.
-- It gives no dates other than "In June" for the Executive Order.
-- It does not link to the Executive Order, to NIST standards or to the NSA advisory.
-
-## Dates
-
-| Date | Event |
-|---|---|
-| 2026-06 | Executive Order 14412 signed, according to the statement. |
-| 2026-12-02 | Statement released. |
+Checked 2026-12-05: it names no algorithm, curve, key size or protocol; does not say which companies made disclosures or what was disclosed; gives no date other than "In June" for Executive Order 14412 (2026-06 per the statement); and does not link to the Executive Order, NIST standards or the NSA advisory.
 
 ## Related
 

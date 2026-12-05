@@ -6,15 +6,14 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- SecP384r1MLKEM1024 is a hybrid key agreement group for [TLS 1.3](/protocols/tls-1.3/).
-- It combines ECDH on the P-384 curve with [ML-KEM-1024](/algorithms/ml-kem/).
+- SecP384r1MLKEM1024 is a hybrid key agreement group for [TLS 1.3](/protocols/tls-1.3/), combining ECDH on P-384 with [ML-KEM-1024](/algorithms/ml-kem/).
 - It is defined in RFC 10024 (August 2026, Standards Track).[^1]
-- Its TLS code point is 4589 (`0x11ED`). The IANA registry lists it with Recommended set to `N`.[^2]
-- Both components use the parameter sizes that CNSA 1.0 (P-384) and CNSA 2.0 (ML-KEM-1024) name, but the CNSA 2.0 TLS profile draft does not permit any hybrid. See below.
+- Its TLS code point is 4589 (`0x11ED`), listed with Recommended set to `N`.[^2]
+- Both components use the sizes that CNSA 1.0 (P-384) and CNSA 2.0 (ML-KEM-1024) name, but the CNSA 2.0 TLS profile draft does not permit any hybrid.[^5]
 
-## What it does
+## Construction
 
-It works like [X25519MLKEM768](/algorithms/x25519mlkem768/), with larger components and the elliptic curve part placed first.
+The elliptic curve part is placed first, as in [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/); RFC 10024 says the ECDHE implementation is the one that must be FIPS-certified.[^1]
 
 | Item | Size | Composition |
 |---|---|---|
@@ -22,19 +21,12 @@ It works like [X25519MLKEM768](/algorithms/x25519mlkem768/), with larger compone
 | Server share | 1665 bytes | secp384r1 share (97) then ML-KEM-1024 ciphertext (1568) |
 | Shared secret | 80 bytes | ECDHE secret (48) then ML-KEM secret (32) |
 
-As with [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), RFC 10024 says the ECDHE implementation is the one that must be FIPS-certified for this group.[^1]
-
 ## Identifiers
 
 | Protocol | Identifier | Reference |
 |---|---|---|
 | TLS 1.3 supported group | `SecP384r1MLKEM1024`, 4589 (`0x11ED`) |[^2] |
-| SSH key exchange (separate construction) | `mlkem1024nistp384-sha384` |[^3] |
-
-## Standards
-
-- RFC 10024, August 2026.[^1] See [RFC 10024](/guidance/rfc-10024/).
-- RFC 10042 (August 2026, Informational) defines the SSH method `mlkem1024nistp384-sha384`.[^4]
+| SSH key exchange (separate construction) | `mlkem1024nistp384-sha384` (RFC 10042, August 2026, Informational)[^4] |[^3] |
 
 ## Where it appears in guidance
 

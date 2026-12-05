@@ -6,21 +6,15 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- On 2026-12-03 the US National Institute of Standards and Technology (NIST) published a "Statement on Implications of Recent Research on Cryptographic Security".[^1]
+- On 2026-12-03 the US National Institute of Standards and Technology (NIST), publisher of FIPS 203 ([ML-KEM](/algorithms/ml-kem/)), FIPS 204 ([ML-DSA](/algorithms/ml-dsa/)) and FIPS 205 ([SLH-DSA](/algorithms/slh-dsa/)), all published 2024-08-13,[^2] published a "Statement on Implications of Recent Research on Cryptographic Security", addressed to "the private and public sectors".[^1]
 - NIST says it "remains confident in the security of our post-quantum cryptography standards".
 - It says organisations "should aggressively accelerate their planned transition to post quantum cryptography".
-- It says NIST "will soon release a revised and more aggressive deprecation timeline" for quantum-vulnerable algorithms. No date is given.
-- It names no algorithm and no deadline.
-
-This page reports what the statement says. It does not interpret it.
-
-## Who issued it and scope
-
-NIST publishes the US federal standards for post-quantum cryptography: FIPS 203 ([ML-KEM](/algorithms/ml-kem/)), FIPS 204 ([ML-DSA](/algorithms/ml-dsa/)) and FIPS 205 ([SLH-DSA](/algorithms/slh-dsa/)). The statement appears in the post-quantum cryptography section of its website and addresses "the private and public sectors".[^1]
+- It says NIST "will soon release a revised and more aggressive deprecation timeline" for quantum-vulnerable algorithms; no date is given.
+- It names no algorithm and no deadline; this page reports what the statement says and does not interpret it.
 
 ## What it says
 
-The statement is one paragraph. In full:[^1]
+The statement is one paragraph; paragraph breaks below are added for reading. In full:[^1]
 
 > Recent reports from Anthropic and the NSA have highlighted the critical need for organizations to ensure they are using the latest, best available cryptography to protect their data and systems. NIST has assessed the recent research results reported by Anthropic and remains confident in the security of our post-quantum cryptography standards.
 >
@@ -28,26 +22,9 @@ The statement is one paragraph. In full:[^1]
 >
 > NIST, along with others, has produced PQC migration guidance that should be used to drive and speed up the process. NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.
 
-The paragraph breaks above are added for reading; the original is a single block.
-
 ### What the statement does not say
 
-Checked against the full text on 2026-12-05:
-
-- It does not name any algorithm, curve or key size.
-- It does not describe the research it refers to, or link to it.
-- It does not say when the revised deprecation timeline will be published, or what it will contain.
-- It does not link to the migration guidance it mentions.
-
-## Dates
-
-| Date | Event |
-|---|---|
-| 2024-08-13 | FIPS 203, 204 and 205 published.[^2] |
-| 2026-12-03 | Statement published. |
-| Not stated | Revised deprecation timeline, described as coming "soon". |
-
-When NIST publishes the revised timeline it should get its own page.
+Checked 2026-12-05: it names no algorithm, curve or key size; does not describe or link to the research; does not say when the revised timeline will appear or what it will contain; and does not link to the migration guidance.
 
 ## Related
 

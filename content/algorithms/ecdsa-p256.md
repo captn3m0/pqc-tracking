@@ -6,18 +6,13 @@ reviewed: 2026-12-05
 
 ## Summary
 
-- P-256 (also written `secp256r1`, `prime256v1` and `nistp256`) is a classical elliptic curve. It is not post-quantum.
-- It is used for signatures (ECDSA) and for key agreement (ECDH). This page covers both, because guidance treats the curve as a whole.
-- It is one of the most widely registered algorithms: it has identifiers in TLS, SSH, IKEv2, DNSSEC, JOSE and COSE.
-- Chrome intends to stop trusting certification authority keys that use ECDSA P-256 on 2027-03-15.[^1]
+- P-256 (also `secp256r1`, `prime256v1`, `nistp256`) is a classical elliptic curve; it is not post-quantum.
+- It is used for signatures (ECDSA) and key agreement (ECDH), with identifiers in TLS, SSH, IKEv2, DNSSEC, JOSE and COSE.
+- It is the classical half of the hybrid [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/).
 - CNSA 1.0 names P-384, not P-256, for ECDH and ECDSA.[^2]
 
-## What it does
-
-- **ECDSA with P-256** signs: certificates, TLS handshakes, SSH host and user keys, DNSSEC records, JSON Web Tokens.
-- **ECDH with P-256** agrees keys: the `secp256r1` group in TLS, `ecdh-sha2-nistp256` in SSH, group 19 in IKEv2.
-
-It also appears as the classical half of the hybrid [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/).
+{: .target }
+> 2027-03-15: Chrome intends to stop trusting certification authority keys that use ECDSA P-256.[^1]
 
 ## Identifiers
 
@@ -33,18 +28,13 @@ It also appears as the classical half of the hybrid [SecP256r1MLKEM768](/algorit
 | JOSE `alg` | `ES256` |[^9] |
 | COSE algorithm | `ESP256` (-9); `ES256` (-7) is marked deprecated |[^10] |
 
-## Standards
+Standards: FIPS 186-5 (2023-02-03, superseding FIPS 186-4);[^11] RFC 5656 (SSH), RFC 6605 (DNSSEC), RFC 7518 (JOSE), RFC 9846 (TLS 1.3).
 
-- FIPS 186-5, Digital Signature Standard, 2023-02-03, which superseded FIPS 186-4.[^11]
-- RFC 5656 for SSH; RFC 6605 for DNSSEC; RFC 7518 for JOSE; RFC 9846 for TLS 1.3.
+## Guidance
 
-## Where it appears in guidance
-
-- [Chrome Root Program](/guidance/chrome-root-program/): "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)." The same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".[^1]
-- [NSA advisory of December 2026](/guidance/nsa-immediate-actions/): the inventory step tells readers to check for algorithms not approved in CNSA 2.0 or CNSA 1.0, giving as one example "elliptic curves other than P-384 or P-521 for ECDH or ECDSA". The advisory does not name P-256.[^2]
-- CNSA 1.0, as tabulated in that advisory: "Use Curve P-384 for all classification levels" for both ECDH and ECDSA.[^2]
-- The IANA DNSSEC registry lists algorithm 13 as RECOMMENDED for signing and MUST implement (as of 2026-12-05).[^8]
-- The IANA JOSE registry lists `ES256` as "Recommended+" (as of 2026-12-05).[^9]
+- [Chrome Root Program](/guidance/chrome-root-program/): the same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".[^1]
+- [NSA advisory of December 2026](/guidance/nsa-immediate-actions/): the inventory step gives "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" as not approved in CNSA 2.0 or CNSA 1.0, without naming P-256; CNSA 1.0 says "Use Curve P-384 for all classification levels".[^2]
+- Registry status as of 2026-12-05: DNSSEC algorithm 13 is RECOMMENDED for signing and MUST implement;[^8] JOSE `ES256` is "Recommended+".[^9]
 
 ## References
 
