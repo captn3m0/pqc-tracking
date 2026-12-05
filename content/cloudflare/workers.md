@@ -27,8 +27,8 @@ reviewed: 2026-12-05
 
 | With `webcrypto_modern_algorithms`[^4] | Operations |
 |---|---|
-| ML-DSA-44, ML-DSA-65, ML-DSA-87 | sign, verify, generate, import, export |
-| ML-KEM-768, ML-KEM-1024 | encapsulate, decapsulate, generate, import, export |
+| ML-DSA-44, ML-DSA-65, ML-DSA-87 | {green}sign, verify, generate, import, export |
+| ML-KEM-768, ML-KEM-1024 | {green}encapsulate, decapsulate, generate, import, export |
 | ML-KEM-512 | not supported (BoringSSL version does not expose it)[^3] |
 
 - Pure algorithms, not hybrids. The API follows a draft and "may change as the draft evolves".[^6] SHA-3, ChaCha20-Poly1305 and HPKE from the same proposal are not implemented.[^3]

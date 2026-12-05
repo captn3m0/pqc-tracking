@@ -42,7 +42,7 @@ reviewed: 2026-12-05
 | Item | State on 2026-12-05 |
 |---|---|
 | Codeberg Community 3336, "Add ssh-mldsa44-ed25519 hostkey and increase bit length of RSA hostkey to 3072", opened 2026-12-03 | requested; a reply from Gusted on 2026-12-05: "Will bring it up internally about doing this"[^3] |
-| Codeberg Community 3343, adding an `ssh-mldsa44-ed25519` key fails | closed 2026-12-04; reply: "Forgejo doesn't support mldsa44-ed25519 for auth yet"[^4] |
+| Codeberg Community 3343, adding an `ssh-mldsa44-ed25519` key fails | {red}closed 2026-12-04; reply: "Forgejo doesn't support mldsa44-ed25519 for auth yet"[^4] |
 | Forgejo issue 14049, `ssh-mldsa44-ed25519` public keys rejected | open; labelled bug/confirmed[^7] |
 | Forgejo pull request 15521, "support ssh-mldsa44-ed25519 keys" | in progress; open, updated to `golang.org/x/crypto` v0.60.0[^5][^7] |
 

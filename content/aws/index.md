@@ -36,8 +36,8 @@ reviewed: 2026-12-05
 | CloudFront | Viewer connections | X25519MLKEM768, SecP256r1MLKEM768 | default | [Load balancing](/aws/load-balancing-and-cloudfront/) |
 | Transfer Family (SFTP) | Server accepts key exchange | Hybrid ML-KEM SSH methods | available | [Transfer Family and VPN](/aws/transfer-family-and-vpn/) |
 | Site-to-Site VPN | IKEv2 additional key exchange | ML-KEM-512/768/1024 | available | [Transfer Family and VPN](/aws/transfer-family-and-vpn/) |
-| CodeCommit Git over SSH | Server accepts key exchange | none documented | see page | [CodeCommit SSH](/aws/codecommit/) |
-| Classic Load Balancer | Server accepts key agreement | none | AWS lists "No PQC plan" |[^2] |
+| CodeCommit Git over SSH | Server accepts key exchange | {plain}none documented | {grey}see page | [CodeCommit SSH](/aws/codecommit/) |
+| Classic Load Balancer | Server accepts key agreement | {plain}none | {red}AWS lists "No PQC plan" |[^2] |
 
 - Other opt-in rows:[^2] Aurora MySQL 8.4.8+, Aurora PostgreSQL 18+ with SSL groups updated, RDS for MySQL 8.4.11+, RDS for MariaDB 12.3.3+, DocumentDB 8.0.3+, Cognito custom domains (TLS policies preferring hybrid).
 - CloudHSM: ML-DSA key generation and signatures.[^3] IAM Roles Anywhere: ML-DSA trust anchors, 2026-03-09.[^5]

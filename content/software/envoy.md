@@ -28,9 +28,9 @@ reviewed: 2026-12-05
 
 | Policy | Key agreement | Added |
 |---|---|---|
-| `FIPS_202205` | P-256 or P-384 | not dated on this page |
-| `CNSA1_202603` | ML-KEM-1024 or P-384, preferring ML-KEM-1024 if the client supports it | 1.39.0 |
-| `CNSA2_202603` | ML-KEM-1024 only (pure) | 1.39.0 |
+| `FIPS_202205` | {red}P-256 or P-384 | not dated on this page |
+| `CNSA1_202603` | {green}ML-KEM-1024 or P-384, preferring ML-KEM-1024 if the client supports it | 1.39.0 |
+| `CNSA2_202603` | {green}ML-KEM-1024 only (pure) | 1.39.0 |
 
 - Both CNSA policies "aid with compliance with CNSA requirements but do not guarantee it".[^8]
 - **Observing the group**: 1.39.0 added `%DOWNSTREAM_TLS_GROUP%` and `%UPSTREAM_TLS_GROUP%`, which "may be used to discern if a TLS connection used a post quantum safe key exchange (e.g. X25519MLKEM768)".[^7]

@@ -37,10 +37,10 @@ Post-quantum content at the development head, commit 607cae9 of 2026-12-04:[^2]
 
 | Policy | Post-quantum content |
 |---|---|
-| `DEFAULT` | `group` lists `MLKEM768-X25519 P256-MLKEM768 P384-MLKEM1024 MLKEM1024-X448` before `X25519 SECP256R1 X448 SECP521R1 SECP384R1`; `sign` lists `MLDSA44 MLDSA65 MLDSA87` first |
-| `FUTURE` | the same hybrid groups and `MLDSA` entries, with 3072-bit minimums |
-| `FIPS` | the hybrid groups; for `openssl` `group@openssl = +P256-MLKEM768` "deprioritize X25519-MLKEM768"; for OpenSSH `group@openssh = -MLKEM768-X25519` |
-| `CNSA-1.0` | "Curves: P-384 only (no Bernstein curves, no hybrid PQC)"; the page calls CNSA 2.0 with post-quantum algorithms "the recommended successor"[^4] |
+| `DEFAULT` | {green}`group` lists `MLKEM768-X25519 P256-MLKEM768 P384-MLKEM1024 MLKEM1024-X448` before `X25519 SECP256R1 X448 SECP521R1 SECP384R1`; `sign` lists `MLDSA44 MLDSA65 MLDSA87` first |
+| `FUTURE` | {green}the same hybrid groups and `MLDSA` entries, with 3072-bit minimums |
+| `FIPS` | {green}the hybrid groups; for `openssl` `group@openssl = +P256-MLKEM768` "deprioritize X25519-MLKEM768"; for OpenSSH `group@openssh = -MLKEM768-X25519` |
+| `CNSA-1.0` | {red}"Curves: P-384 only (no Bernstein curves, no hybrid PQC)"; the page calls CNSA 2.0 with post-quantum algorithms "the recommended successor"[^4] |
 
 - `DEFAULT` carries the same group and signature lines at crypto-policies 20251128 for Fedora 44 (commit 19878fe) and 20260713 for Fedora 45 (commit c42da77); both have `NO-PQ` and `TEST-PQ`.[^3][^7]
 - `NO-PQ`: "A subpolicy that's meant to disable everything TEST-PQ enables." It sets `group = -*MLKEM*`, `sign = -*SPHINCS* -*FALCON* -*MLDSA* -*SLHDSA*` and `key_exchange = -SNTRUP -KEM-ECDH`; the comment adds "May disappear with the next update."[^2]

@@ -35,10 +35,10 @@ reviewed: 2026-12-05
 |---|---|
 | Does the GSMA profile specify a post-quantum or hybrid ciphersuite? | No. RCC.16 v3.0 (19 February 2026) says ciphersuites "are defined in [RFC 9420]" and the KDS picks a common one from the lists clients upload; it names none.[^2] |
 | What does GSMA say about post-quantum? | "MLS is a formally verified standard that ... supports post-quantum encryption."[^2] |
-| MLS ciphersuites registered | seven classical suites; none post-quantum (see [MLS](/protocols/mls/))[^4][^10] |
-| IETF post-quantum MLS work | `draft-ietf-mls-pq-ciphersuites-08`, "ML-KEM and Hybrid Cipher Suites for Messaging Layer Security", Standards Track, with the IESG; `draft-ietf-mls-combiner-02`, expired[^5][^11] |
-| Google statement for RCS | nothing found on the Google Messages help pages, the 2026-05-11 blog post or the technical paper (checked 2026-12-05)[^3][^6][^9][^12] |
-| Apple statement for RCS | nothing found on the Apple newsroom post or the two support pages read (checked 2026-12-05)[^7][^8][^13] |
+| MLS ciphersuites registered | {red}seven classical suites; none post-quantum (see [MLS](/protocols/mls/))[^4][^10] |
+| IETF post-quantum MLS work | {orange}`draft-ietf-mls-pq-ciphersuites-08`, "ML-KEM and Hybrid Cipher Suites for Messaging Layer Security", Standards Track, with the IESG; `draft-ietf-mls-combiner-02`, expired[^5][^11] |
+| Google statement for RCS | {grey}nothing found on the Google Messages help pages, the 2026-05-11 blog post or the technical paper (checked 2026-12-05)[^3][^6][^9][^12] |
+| Apple statement for RCS | {grey}nothing found on the Apple newsroom post or the two support pages read (checked 2026-12-05)[^7][^8][^13] |
 
 - RCC.16 history: version 1.0 28 February 2025, 2.0 18 July 2025, 3.0 19 February 2026.[^2]
 - GSMA announced on 2025-03-14 "new GSMA specifications for RCS that include end-to-end encryption (E2EE) based on the Messaging Layer Security (MLS) protocol", the "cornerstone" of RCS Universal Profile 3.0.[^1]

@@ -87,7 +87,7 @@ OpenSSL series shipped by distributions, checked 2026-12-05. The yes/no column i
 | [Ubuntu 26.10 (stonking)](/platforms/ubuntu/) | 4.0.3 | yes | | [^14] |
 | [RHEL 10.3](/platforms/rhel/) | 3.5.9 | yes | crypto-policies set the groups; hybrid groups are in `DEFAULT`, `NO-PQ` removes them. Version is from AlmaLinux and Rocky. | [^15] |
 | [RHEL 10.1](/platforms/rhel/) | 3.5 | yes | Same policy behaviour as 10.3. | [^18] |
-| [RHEL 10.0](/platforms/rhel/) | not stated | not derivable | Post-quantum algorithms are a Technology Preview behind `TEST-PQ`. | [^20] |
+| [RHEL 10.0](/platforms/rhel/) | not stated | {grey}not derivable | Post-quantum algorithms are a Technology Preview behind `TEST-PQ`. | [^20] |
 | [RHEL 9.9](/platforms/rhel/) | 3.5.9 | yes | crypto-policies: enable with `update-crypto-policies --set DEFAULT:PQ`. Version is from AlmaLinux. | [^16] |
 | [RHEL 9.8](/platforms/rhel/) | 3.5 | yes | As 9.9; the 3.5 series since 9.7. | [^19] |
 | [RHEL 9.7](/platforms/rhel/) | 3.5 | yes | As 9.9. | [^19] |

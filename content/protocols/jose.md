@@ -20,9 +20,9 @@ Signed tokens are verified against the issuer's public key, usually fetched as a
 
 | `alg` | COSE value | Status in the IANA registries |
 |---|---|---|
-| `ML-DSA-44` | -48 | RFC 9964; JOSE "Optional" |
-| `ML-DSA-65` | -49 | RFC 9964; JOSE "Optional" |
-| `ML-DSA-87` | -50 | RFC 9964; JOSE "Optional" |
+| `ML-DSA-44` | -48 | {green}RFC 9964; JOSE "Optional" |
+| `ML-DSA-65` | -49 | {green}RFC 9964; JOSE "Optional" |
+| `ML-DSA-87` | -50 | {green}RFC 9964; JOSE "Optional" |
 
 Sources:[^1][^2][^3].
 

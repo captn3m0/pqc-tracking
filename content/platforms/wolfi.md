@@ -30,7 +30,7 @@ Chainguard defines "Default" as "negotiated by default under the shipped Chaingu
 
 | Algorithm | Job | OpenSSL 3.6 | OpenSSL 4.0 |
 |---|---|---|---|
-| `X25519MLKEM768` | hybrid key agreement | First | First |
+| `X25519MLKEM768` | hybrid key agreement | {green}First | {green}First |
 | `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` | hybrid key agreement | Default | Default |
 | `MLKEM1024` | pure key agreement | Default | Default |
 | `MLKEM512`, `MLKEM768` | pure key agreement | Available | Available |
@@ -45,7 +45,7 @@ Chainguard defines "Default" as "negotiated by default under the shipped Chaingu
 | Algorithm | FIPS provider 3.4 (with OpenSSL 3.6) | FIPS provider 3.6 (with OpenSSL 4.0) |
 |---|---|---|
 | `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` | not listed | Default |
-| `MLKEM1024` | not listed | First |
+| `MLKEM1024` | not listed | {green}First |
 | `mldsa44`, `mldsa65`, `mldsa87` | not listed | Default |
 
 [^2] [^3]

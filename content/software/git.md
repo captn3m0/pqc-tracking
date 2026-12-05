@@ -28,7 +28,7 @@ reviewed: 2026-12-05
 | `gpg.format` | Program | Post-quantum state |
 |---|---|---|
 | `openpgp` | `gpg` | classical in released GnuPG |
-| `x509` | `gpgsm` | ML-DSA signing in the development branch, unreleased |
+| `x509` | `gpgsm` | {orange}ML-DSA signing in the development branch, unreleased |
 | `ssh` | `ssh-keygen -Y sign` | lists hybrid key type `mldsa44-ed25519`; whether `-Y sign` accepts it is not documented |
 
 - **GnuPG**: unreleased 2.5.25 NEWS lists "gpgsm: Support for importing ML-DSA signed certificates" and "gpgsm: Support for ML-DSA signing and verification"; the newest release is 2.5.24 (2026-09-23). `gpg` has composite Kyber+ECC keys since 2.5.0 and ML-KEM encryption in 2.5.23 behind `--allow-9980`, which Git does not use; no post-quantum signature for `gpg`.[^10]

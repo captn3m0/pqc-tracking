@@ -21,8 +21,8 @@ Peers negotiate a Key Exchange Method (Transform Type 4, formerly the Diffie-Hel
 | Method | Number | Status |
 |---|---|---|
 | `ml-kem-512` | 35 | draft-ietf-ipsecme-ikev2-mlkem-09 (2026-07-05) |
-| `ml-kem-768` | 36 | same draft |
-| `ml-kem-1024` | 37 | same draft |
+| `ml-kem-768` | 36 | {orange}same draft |
+| `ml-kem-1024` | 37 | {orange}same draft |
 
 Source:[^2][^3]. The draft "specifies how to use ML-KEM by itself or as an additional key exchange in IKEv2 along with a traditional key exchange".[^3]
 

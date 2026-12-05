@@ -33,7 +33,7 @@ reviewed: 2026-12-05
 
 | Draft | Revision | Status (checked 2026-12-05) |
 |---|---|---|
-| `draft-ietf-mls-pq-ciphersuites` | -08, 18 November 2026 | Standards Track; WG state "Submitted to IESG for Publication", IESG state "Waiting for AD Go-Ahead", IESG telechat 2026-12-17; IANA review state "IANA - Not OK"[^3][^4] |
+| `draft-ietf-mls-pq-ciphersuites` | -08, 18 November 2026 | {orange}Standards Track; WG state "Submitted to IESG for Publication", IESG state "Waiting for AD Go-Ahead", IESG telechat 2026-12-17; IANA review state "IANA - Not OK"[^3][^4] |
 | `draft-ietf-mls-combiner` | -02, 20 October 2025 | Standards Track; datatracker state "Expired"[^5][^6] |
 
 - Proposed suites in -08 (codepoints are "RFCXXXX" placeholders, not registered): hybrid `MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519` (0x0010), `MLS_128_MLKEM768P256_AES128GCM_SHA256_P256` (0x0012), `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384` (0x0014); pure ML-KEM 0x0015 to 0x0017.[^3]

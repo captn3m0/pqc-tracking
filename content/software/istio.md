@@ -33,9 +33,9 @@ reviewed: 2026-12-05
 
 | Value | Policy | Key agreement | Added |
 |---|---|---|---|
-| `fips-140-2` | TLS 1.2 only, four ECDHE AES-GCM suites | P-256 | before 1.27.0 |
-| `fips-140-3` | TLS 1.2 or 1.3, AES-GCM | P-256 or P-384 | 1.31.0 |
-| `pqc` | TLS 1.3, `TLS_AES_128_GCM_SHA256` and `TLS_AES_256_GCM_SHA384` | `X25519MLKEM768` only (hybrid) | 1.27.0 |
+| `fips-140-2` | TLS 1.2 only, four ECDHE AES-GCM suites | {red}P-256 | before 1.27.0 |
+| `fips-140-3` | TLS 1.2 or 1.3, AES-GCM | {red}P-256 or P-384 | 1.31.0 |
+| `pqc` | TLS 1.3, `TLS_AES_128_GCM_SHA256` and `TLS_AES_256_GCM_SHA384` | {green}`X25519MLKEM768` only (hybrid) | 1.27.0 |
 
 - Source: "Setting compliance policy in the control plane is a necessary but not a sufficient requirement to achieve compliance."; `pqc` "is experimental."[^1] The 1.27.0 note: "To enable this compliance policy in ambient mode, it must be set in pilot and ztunnel containers."; it covers mTLS between Envoy proxies and ztunnels, downstream and upstream TLS of Envoy proxies, and the istiod xDS server.[^2] `fips-140-2` is not applied to ztunnel.[^26]
 - **Vendors**: Tetrate says its distributions "include a FIPS-validated build of Istio", with no post-quantum mention;[^27] no first-party statement from Solo.io or Red Hat OpenShift Service Mesh (checked 2026-12-05).

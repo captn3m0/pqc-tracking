@@ -31,12 +31,12 @@ reviewed: 2026-12-05
 
 | Area | Key agreement | Signature | Page |
 |---|---|---|---|
-| Windows Schannel TLS | hybrid and pure ML-KEM groups, available | ML-DSA authentication, available from the 2026-10 update | [Windows](/microsoft/windows/) |
-| Windows CNG, AD CS, SymCrypt | ML-KEM-512/768/1024 | ML-DSA-44/65/87 | [Windows](/microsoft/windows/) |
+| Windows Schannel TLS | hybrid and pure ML-KEM groups, available | {green}ML-DSA authentication, available from the 2026-10 update | [Windows](/microsoft/windows/) |
+| Windows CNG, AD CS, SymCrypt | {green}ML-KEM-512/768/1024 | {green}ML-DSA-44/65/87 | [Windows](/microsoft/windows/) |
 | Azure Front Door, App Service | hybrid, default | classical certificates | [Azure](/microsoft/azure/) |
 | Key Vault | no ML-KEM key type documented | no ML-DSA key type documented | [Azure](/microsoft/azure/) |
-| .NET 10 | `MLKem` class | `MLDsa`, `SlhDsa` classes | [.NET](/microsoft/dotnet/) |
-| Azure DevOps SSH | none documented | see page | [Azure DevOps SSH](/microsoft/azure-devops/) |
+| .NET 10 | {green}`MLKem` class | {green}`MLDsa`, `SlhDsa` classes | [.NET](/microsoft/dotnet/) |
+| Azure DevOps SSH | none documented | {grey}see page | [Azure DevOps SSH](/microsoft/azure-devops/) |
 
 ## Vendor commitments
 

@@ -37,8 +37,8 @@ reviewed: 2026-12-05
 | Body | What exists | Status (checked 2026-12-05) |
 |---|---|---|
 | IEEE 802.11 task group TGbt | "TGbt - Post-Quantum Cryptography (PQC)", project P802.11bt | Draft 1.0 in Letter Ballot 297, 650 comments received, 232 resolved, editor told to start Draft 1.1 (September 2026 report)[^8][^23] |
-| IEEE 802.11 PQC study group | Preceded TGbt; goals include updating "SAE, OWE, AP PeerKey, FILS, or PASN" | PAR and CSD approved (May and July 2025 reports)[^24] |
-| Wi-Fi Alliance | no statement or program found on its security, WPA3, Enhanced Open, Easy Connect pages or newsroom listing | nothing specified[^25] |
+| IEEE 802.11 PQC study group | Preceded TGbt; goals include updating "SAE, OWE, AP PeerKey, FILS, or PASN" | {orange}PAR and CSD approved (May and July 2025 reports)[^24] |
+| Wi-Fi Alliance | no statement or program found on its security, WPA3, Enhanced Open, Easy Connect pages or newsroom listing | {grey}nothing specified[^25] |
 | IETF EMU | `draft-ietf-emu-pqc-eap-tls-04` (30 October 2026, intended Standards Track) | Internet-Draft[^9] |
 
 - TGbt scope: "authentication and key management (AKM) suites for PQC, digital signature and key establishment algorithms that use PQC, a password authenticated key exchange that uses PQC, and modifications to key handshake protocols for PQC".[^8]

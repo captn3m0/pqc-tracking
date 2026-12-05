@@ -25,10 +25,10 @@ reviewed: 2026-12-05
 
 | Method | Kind | Status in the IANA registry |
 |---|---|---|
-| [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) | hybrid | RFC 9941 (April 2026, Informational); SHOULD |
-| [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) | hybrid | RFC 10042 (August 2026, Informational); SHOULD |
-| `mlkem768nistp256-sha256` | hybrid | RFC 10042; SHOULD |
-| `mlkem1024nistp384-sha384` | hybrid | RFC 10042; SHOULD |
+| [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) | hybrid | {green}RFC 9941 (April 2026, Informational); SHOULD |
+| [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) | hybrid | {green}RFC 10042 (August 2026, Informational); SHOULD |
+| `mlkem768nistp256-sha256` | hybrid | {green}RFC 10042; SHOULD |
+| `mlkem1024nistp384-sha384` | hybrid | {green}RFC 10042; SHOULD |
 | `mlkem512-sha256`, `mlkem768-sha256`, `mlkem1024-sha384` | pure | individual draft `draft-harrison-mlkem-ssh-01`; MAY |
 
 Sources:[^1][^2][^6].
@@ -37,8 +37,8 @@ Sources:[^1][^2][^6].
 
 | Algorithm | Kind | Status |
 |---|---|---|
-| [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) | composite (hybrid) | draft-ietf-sshm-composite-sigs-00, 2026-08-21 |
-| `ssh-mldsa87-p384` | composite (hybrid) | same draft |
+| [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) | {green}composite (hybrid) | draft-ietf-sshm-composite-sigs-00, 2026-08-21 |
+| `ssh-mldsa87-p384` | {green}composite (hybrid) | same draft |
 | `ssh-mldsa-44`, `ssh-mldsa-65`, `ssh-mldsa-87` | pure | individual draft `draft-sfluhrer-ssh-mldsa-08` |
 
 Sources:[^3][^4].

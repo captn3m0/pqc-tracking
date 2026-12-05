@@ -22,9 +22,9 @@ The client lists groups in `supported_groups` and sends public values for some i
 
 | Group | Code point | Kind | Status |
 |---|---|---|---|
-| [X25519MLKEM768](/algorithms/x25519mlkem768/) | 4588 | hybrid | RFC 10024, Standards Track; registry Recommended `Y` |
-| [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) | 4587 | hybrid | RFC 10024; Recommended `N` |
-| [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) | 4589 | hybrid | RFC 10024; Recommended `N` |
+| [X25519MLKEM768](/algorithms/x25519mlkem768/) | 4588 | hybrid | {green}RFC 10024, Standards Track; registry Recommended `Y` |
+| [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) | 4587 | hybrid | {green}RFC 10024; Recommended `N` |
+| [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) | 4589 | hybrid | {green}RFC 10024; Recommended `N` |
 | `MLKEM512`, `MLKEM768`, `MLKEM1024` | 512, 513, 514 | pure | draft-ietf-tls-mlkem-10, intended status Informational; Recommended `N` |
 
 Sources:[^2][^3][^6]. The general hybrid construction is RFC 9954 (July 2026, Informational).[^7] The registry also lists other hybrids registered against individual drafts, and two pre-standard Kyber groups marked obsolete.[^3]

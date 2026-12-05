@@ -30,8 +30,8 @@ Newest version with published documentation: 3.22 (checked 2026-12-05).
 
 | Change | Version | Package URL | State | Source |
 |---|---|---|---|---|
-| SSH and TLS algorithm lists configurable | 3.19 | `pkg:generic/github-enterprise-server@3.19` | released |[^6] |
-| SHA-1 `ssh-rsa` no longer advertised for host keys | 3.19 | `pkg:generic/github-enterprise-server@3.19` | released |[^3] |
+| SSH and TLS algorithm lists configurable | 3.19 | `pkg:generic/github-enterprise-server@3.19` | {green}released |[^6] |
+| SHA-1 `ssh-rsa` no longer advertised for host keys | 3.19 | `pkg:generic/github-enterprise-server@3.19` | {green}released |[^3] |
 | sntrup761x25519-sha512 key exchange | 3.19 | `pkg:generic/github-enterprise-server@3.19` | announced; not in the release notes |[^2][^3] |
 | mlkem768x25519-sha256 key exchange | 3.24 | `pkg:generic/github-enterprise-server@3.24` | planned |[^1] |
 | SHA-1 `ssh-rsa` signature type removed | 3.25 | `pkg:generic/github-enterprise-server@3.25` | planned |[^1] |

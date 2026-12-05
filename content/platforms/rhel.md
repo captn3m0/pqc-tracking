@@ -47,10 +47,10 @@ RHEL 10.2 (2026-05-19) is not a row: its release notes give no version for these
 
 | Subpolicy | Release | Effect |
 |---|---|---|
-| `TEST-PQ` | 10.0 | Enables post-quantum algorithms as a Technology Preview; needs `crypto-policies-pq-preview`.[^2] |
+| `TEST-PQ` | 10.0 | {orange}Enables post-quantum algorithms as a Technology Preview; needs `crypto-policies-pq-preview`.[^2] |
 | `NO-PQ` | 10.1 | "simplifies turning off the PQC algorithms".[^3] |
 | `TEST-PQ` | 10.1 and later | "no longer enables PQC algorithms as a Technology Preview, but you can use it to enable pure ML-KEM in OpenSSL".[^3] |
-| `PQ` | 9.7 and later | Enables hybrid ML-KEM and pure ML-DSA in LEGACY, DEFAULT, FUTURE and FIPS.[^6] |
+| `PQ` | 9.7 and later | {green}Enables hybrid ML-KEM and pure ML-DSA in LEGACY, DEFAULT, FUTURE and FIPS.[^6] |
 
 - Subpolicies are applied to a base policy with a colon, e.g. `update-crypto-policies --set DEFAULT:TEST-PQ`; the 9.7 and 10.0 notes show the syntax,[^2][^6] and on 10.1 and later `NO-PQ` follows the same syntax.[^3][^14] The 10.0 notes tell the administrator to reboot after switching.[^2]
 - FIPS: the `FIPS` policy enables hybrid ML-KEM and pure ML-DSA from RHEL 10.1;[^3] with 10.1 and 9.7, "OpenSSL is able to fetch the Elliptic Curve Diffie-Hellman (ECDH) part of the new hybrid post-quantum groups from the FIPS provider";[^3][^6] since 10.2 it enables the NIST-curve ML-KEM hybrids for OpenSSH, used "if the other peer also supports and prefers them".[^4]

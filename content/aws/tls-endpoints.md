@@ -38,12 +38,12 @@ Scope: endpoints such as `s3.us-east-2.amazonaws.com`; server library [s2n-tls](
 | AWS SDK for Java | CRT HTTP client default from 2.35.11; default clients on [OpenJDK](/software/openjdk/) 27 or later |[^4] |
 | AWS SDK for Rust | Default for service crates released after 2025-08-29 |[^4] |
 | AWS SDK for Kotlin | Default on Linux from 1.5.78 |[^4] |
-| AWS SDK for C++ | Opt-in: CRT HTTP client from 1.11.673; default client uses system libcurl |[^4] |
+| AWS SDK for C++ | {green}Opt-in: CRT HTTP client from 1.11.673; default client uses system libcurl |[^4] |
 | AWS CLI v2 | Default on Linux from 2.34.54, which bundles OpenSSL 3.5.6; macOS needs Homebrew OpenSSL 3.5 or later |[^4] |
 | Boto3 | Needs OpenSSL 3.5 or later; python.org installers bundle it from [Python](/software/python/) 3.14.6; on Linux the system crypto policy must include post-quantum groups |[^4] |
 | PHP, Ruby | Rely on system OpenSSL 3.5 or later ([OpenSSL](/software/openssl/)) |[^4] |
 | .NET | Linux relies on system OpenSSL; AWS states Windows and macOS need .NET 10 and Windows 11 |[^4] |
-| SDK for Swift, SDK for SAP, Tools for Windows PowerShell | "There are currently no plans to support" |[^4] |
+| SDK for Swift, SDK for SAP, Tools for Windows PowerShell | {red}"There are currently no plans to support" |[^4] |
 
 - Amazon Linux 2023.12+: `sudo update-crypto-policies --set DEFAULT:PQ`.[^4]
 - Schannel lists its ML-KEM groups as not enabled by default, which the AWS .NET statement does not mention; see [Windows](/microsoft/windows/).

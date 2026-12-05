@@ -44,7 +44,7 @@ reviewed: 2026-12-05
 | Item | State | Wording and date |
 |---|---|---|
 | YubiKey 5, firmware 5.8 | classical | CTAP 2.3 `attestationFormats` is "future proofing"; "there are no standard post-quantum attestation formats defined"[^3][^13] |
-| Prototype, 2025-10-21 | prototype | "an early prototype of post-quantum (PQ) signatures running on a hardware security key"; "Prototype ≠ product"[^10] |
+| Prototype, 2025-10-21 | {orange}prototype | "an early prototype of post-quantum (PQ) signatures running on a hardware security key"; "Prototype ≠ product"[^10] |
 | Next-generation YubiKey | in progress | beta: ML-DSA (FIPS 204) signatures, ML-KEM (FIPS 203) key encapsulation, "a new secure element"[^7] |
 | Beta test scope | in progress | passkeys based on ML-DSA, PIV x.509 credentials backed by ML-DSA and ML-KEM[^7] |
 | Release date, pricing | nothing published | checked 2026-12-05[^7][^8][^15] |

@@ -107,12 +107,12 @@ Checked 2026-12-05; backports may not change the version number. The last two co
 
 | Distribution | OpenSSH | Hybrid key exchange default | `ssh-mldsa44-ed25519` | Source |
 |---|---|---|---|---|
-| Debian 12 (bookworm) | 9.2p1 | sntrup761 | no |[^9] |
-| Debian 13 (trixie) | 10.0p1 | mlkem768 | no |[^10] |
+| Debian 12 (bookworm) | 9.2p1 | {green}sntrup761 | no |[^9] |
+| Debian 13 (trixie) | 10.0p1 | {green}mlkem768 | no |[^10] |
 | Ubuntu 22.04 (jammy) | 8.9p1 | no (listed, not preferred) | no |[^11] |
-| Ubuntu 24.04 (noble) | 9.6p1 | sntrup761 | no |[^12] |
-| Ubuntu 26.04 (resolute) | 10.2p1 | mlkem768 | no |[^13] |
-| Alpine 3.25 | 10.6p2 | mlkem768 | yes |[^14] |
+| Ubuntu 24.04 (noble) | 9.6p1 | {green}sntrup761 | no |[^12] |
+| Ubuntu 26.04 (resolute) | 10.2p1 | {green}mlkem768 | no |[^13] |
+| Alpine 3.25 | 10.6p2 | {green}mlkem768 | yes |[^14] |
 
 ## References
 
