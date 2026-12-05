@@ -51,4 +51,4 @@ command: curl -sk https://capture:8443/
 
 For a client proof, `command` must make one TLS connection to `https://capture:8443/`. The capture endpoint records the connection's opening message and closes it.
 
-Recipes are reviewed like any other change. Only public endpoints and public images are accepted, and each endpoint is contacted once per run.
+Recipes are reviewed like any other change. Only public endpoints and public images are accepted. A server proof makes a handful of short connections per run.
