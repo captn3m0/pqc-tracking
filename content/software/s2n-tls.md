@@ -8,17 +8,17 @@ purl: pkg:github/aws/s2n-tls
 
 [s2n-tls](https://github.com/aws/s2n-tls) is Amazon Web Services' TLS implementation. It relies on [AWS-LC](/software/aws-lc/) for its post-quantum algorithms.
 
-When built with AWS-LC, the default security policy offers the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in [TLS 1.3](/protocols/tls-1.3/) since v1.6.0 (2025-10-30).[^1][^2][^3][^4][^5] Pure [ML-KEM](/algorithms/ml-kem/)-1024 key agreement is available only through the CNSA 2.0 policies `cnsa_2` and `cnsa_1_2_interop`.[^1][^3] [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 certificates work in `default_pq` and the policies derived from it but not in `default`, and `cnsa_2` accepts ML-DSA-87 only.[^1][^6][^7] Classical key exchange can be dropped only by choosing a policy without it. The only one found is `cnsa_2`, which uses pure ML-KEM-1024 with no ECC curves, and no built-in hybrid-only policy was found.[^1][^3][^5] Nothing about [SLH-DSA](/algorithms/slh-dsa/) turned up in the repository or tracker.[^8]
+When built with AWS-LC, the default security policy offers the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) in [TLS 1.3](/protocols/tls-1.3/) since v1.6.0 ([2025-10-30](https://github.com/aws/s2n-tls/releases)). Pure [ML-KEM](/algorithms/ml-kem/)-1024 key agreement is available only through the CNSA 2.0 policies `cnsa_2` and [`cnsa_1_2_interop`](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md). [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 certificates work in `default_pq` and the policies derived from it but not in `default`, and `cnsa_2` [accepts ML-DSA-87 only](https://github.com/aws/s2n-tls/releases/tag/v1.5.19). Classical key exchange can be dropped only by choosing a policy without it. The only one found is `cnsa_2`, which uses pure ML-KEM-1024 with no ECC curves, and no built-in hybrid-only [policy was found](https://github.com/aws/s2n-tls/releases/tag/v1.6.0). Nothing about [SLH-DSA](/algorithms/slh-dsa/) turned up in the [repository or tracker](https://github.com/aws/s2n-tls/issues?q=SLH-DSA).
 
 {: .guidance }
-> To drop classical key exchange, select the `cnsa_2` policy (numbered `20260219`); it requires pure ML-KEM-1024 and ML-DSA-87.[^1][^3]
+> To drop classical key exchange, select the `cnsa_2` policy (numbered `20260219`); it requires pure ML-KEM-1024 and ML-DSA-87.
 
 {: .blocked }
-> A built-in policy with hybrid groups only has not been found.[^3]
+> A built-in policy with hybrid groups only has not been found.
 
 ## Cryptographic operations
 
-- **TLS key agreement** (client or server): the policy sets the groups in order; "s2n-tls must be built with aws-lc to use post-quantum algorithms".[^1] Source KEM group lists:[^4]
+- **TLS key agreement** (client or server): [the policy sets the groups in order](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md); "s2n-tls must be built with aws-lc to use post-quantum algorithms". Source [KEM group lists](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/tls/s2n_kem_preferences.c):
 
 | List | Groups | Used by |
 |---|---|---|
@@ -26,72 +26,56 @@ When built with AWS-LC, the default security policy offers the hybrid groups [X2
 | `pq_kem_groups_ietf_2025_07` | `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` | `default` (`20251014`), `default_fips` (`20251015`), `default_pq` (`20250721`) |
 | `pq_kem_groups_cnsa2_2026_02` | pure `MLKEM1024` | `cnsa_2` (`20260219`) |
 
-- `default` `20251014` has TLS 1.2 as its minimum version.[^3][^4] If the peer lacks a hybrid, "s2n-tls will fall back to a classical option" under `default_pq` (secp256r1, x25519, secp384r1, secp521r1).[^1]
-- Warning: "An s2n-tls server that enables post-quantum cryptography will mandate post-quantum key exchange with any client advertising post-quantum algorithms. This can result in a retry and an extra round trip if the client does not initially send a post-quantum key share."[^1]
-- **TLS authentication**: ML-DSA is a certificate type like RSA or ECDSA; the `default` signature list (`20240501`) has no ML-DSA, `default_pq` (`20250512`) adds ML-DSA-44, -65, -87 first, `cnsa_2` has ML-DSA-87 only; needs AWS-LC 1.50.0 or later (API version 33).[^1][^3][^6]
-- `s2n_connection_get_kem_group_name` reports whether a handshake used post-quantum key exchange.[^1]
+- `default` `20251014` has TLS 1.2 as its [minimum version](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/tls/s2n_security_policies.c). If the peer lacks a hybrid, "s2n-tls will fall back to a classical option" under `default_pq` (secp256r1, x25519, secp384r1, secp521r1).
+- Warning: "An s2n-tls server that enables post-quantum cryptography will mandate post-quantum key exchange with any client advertising post-quantum algorithms. This can result in a retry and an extra round trip if the client does not initially send a post-quantum key share."
+- **TLS authentication**: ML-DSA is a certificate type like RSA or ECDSA; the `default` signature list (`20240501`) has no ML-DSA, `default_pq` (`20250512`) adds ML-DSA-44, -65, -87 first, `cnsa_2` has ML-DSA-87 only; needs AWS-LC 1.50.0 or later (API version 33).
+- `s2n_connection_get_kem_group_name` reports whether a handshake used post-quantum key exchange.
 
 ## Versions
 
-Latest release v1.7.15 (2026-12-04).[^2]
+Latest release v1.7.15 ([2026-12-04](https://github.com/aws/s2n-tls/releases)).
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| Initial MLKEM768 support and new ML-KEM TLS policies; `default_pq` becomes `20241001` | v1.5.6 | 2024-10-23 | `pkg:github/aws/s2n-tls@v1.5.6` |[^1][^2] |
-| "Adds support for post-quantum ML-DSA certificates"; `default_pq` becomes `20250512` | v1.5.19 | 2025-05-22 | `pkg:github/aws/s2n-tls@v1.5.19` |[^1][^2] |
-| Hybrid group `secp384r1_mlkem_1024` added; `default_pq` becomes `20250721` | v1.5.23 | 2025-07-24 | `pkg:github/aws/s2n-tls@v1.5.23` |[^1][^2] |
-| Default policy gains TLS 1.3 and "Post-Quantum key exchange"; PQ-only policies | v1.6.0 | 2025-10-30 | `pkg:github/aws/s2n-tls@v1.6.0` |[^2] |
-| Pure ML-KEM-1024: "`s2n_pure_mlkem_1024` KEM group is now negotiable" | v1.6.1 | 2025-11-20 | `pkg:github/aws/s2n-tls@v1.6.1` |[^2] |
-| Kyber code deleted; minor version bumped | v1.7.0 | 2026-01-31 | `pkg:github/aws/s2n-tls@v1.7.0` |[^2] |
-| "Added the strict CNSA 2.0 TLS policy and a transitional policy from CNSA 1.0 to 2.0" | v1.7.2 | 2026-04-01 | `pkg:github/aws/s2n-tls@v1.7.2` |[^2] |
+| Initial MLKEM768 support and new ML-KEM TLS policies; `default_pq` becomes `20241001` | v1.5.6 | 2024-10-23 | `pkg:github/aws/s2n-tls@v1.5.6` | [docs](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md) |
+| "Adds support for post-quantum ML-DSA certificates"; `default_pq` becomes `20250512` | v1.5.19 | 2025-05-22 | `pkg:github/aws/s2n-tls@v1.5.19` | [docs](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md) |
+| Hybrid group `secp384r1_mlkem_1024` added; `default_pq` becomes `20250721` | v1.5.23 | 2025-07-24 | `pkg:github/aws/s2n-tls@v1.5.23` | [docs](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md) |
+| Default policy gains TLS 1.3 and "Post-Quantum key exchange"; PQ-only policies | v1.6.0 | 2025-10-30 | `pkg:github/aws/s2n-tls@v1.6.0` | [release notes](https://github.com/aws/s2n-tls/releases) |
+| Pure ML-KEM-1024: "`s2n_pure_mlkem_1024` KEM group is now negotiable" | v1.6.1 | 2025-11-20 | `pkg:github/aws/s2n-tls@v1.6.1` | [release notes](https://github.com/aws/s2n-tls/releases) |
+| Kyber code deleted; minor version bumped | v1.7.0 | 2026-01-31 | `pkg:github/aws/s2n-tls@v1.7.0` | [release notes](https://github.com/aws/s2n-tls/releases) |
+| "Added the strict CNSA 2.0 TLS policy and a transitional policy from CNSA 1.0 to 2.0" | v1.7.2 | 2026-04-01 | `pkg:github/aws/s2n-tls@v1.7.2` | [release notes](https://github.com/aws/s2n-tls/releases) |
 
-Policy history: `default_pq` was `20250721` from v1.5.23, `20250512` from v1.5.19, `20241001` from v1.5.6, `20240730` from v1.5.0; `default` was `20251014` from v1.6.0.[^1]
+Policy history: `default_pq` was `20250721` from v1.5.23, `20250512` from v1.5.19, `20241001` from v1.5.6, `20240730` from v1.5.0; `default` was [`20251014` from v1.6.0](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md).
 
 ## Configuration
 
 ### Enabling PQC
 
-Build against AWS-LC; the default policy needs no further configuration. For ML-DSA certificates use `default_pq` via `s2n_config_set_cipher_preferences()` and load an ML-DSA certificate.[^1] Command line client:[^9]
+Build against AWS-LC; the default policy needs no further configuration. For ML-DSA certificates use `default_pq` via `s2n_config_set_cipher_preferences()` and load an [ML-DSA certificate](https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md). [Command line client](https://aws.amazon.com/blogs/security/aws-lc-fips-3-0-first-cryptographic-library-to-include-ml-kem-in-fips-140-3-validation/):
 
 ```
 s2nc -c default_pq -i <hostname> <port>
 ```
 
-Numbered `20250721` is the fixed equivalent of `default_pq`; named policies may change with library updates, numbered ones do not.[^1]
+Numbered `20250721` is the fixed equivalent of `default_pq`; named policies may change with library updates, numbered ones do not.
 
 ### Disabling classical algorithms
 
-No per-algorithm setting; the policy decides.[^1]
+No per-algorithm setting; the policy decides.
 
-- `cnsa_2` (`20260219`): "a TLS 1.3 PQ only policy that requires pure ML-KEM-1024 for key exchange and ML-DSA-87 for signature and certificate verification." "the \"cnsa_2\" policy only allows ML-KEM-1024, thus there is no fallback to classic key exchange." Source: minimum TLS 1.3, no ECC preferences.[^1][^3]
-- `cnsa_1_2_interop` combines `cnsa_2` and `rfc9151`, so secp384r1 remains available.[^1]
-- v1.6.0 notes: PQ-only policies "should not include classical ECC curves" and "only works on libcryptos that support TLS 1.3 and PQ kem groups."[^2]
+- `cnsa_2` (`20260219`): "a TLS 1.3 PQ only policy that requires pure ML-KEM-1024 for key exchange and ML-DSA-87 for signature and certificate verification." "the \"cnsa_2\" policy only allows ML-KEM-1024, thus there is no fallback to classic key exchange." Source: minimum TLS 1.3, no ECC preferences.
+- `cnsa_1_2_interop` combines `cnsa_2` and `rfc9151`, so secp384r1 remains available.
+- [v1.6.0 notes](https://github.com/aws/s2n-tls/releases): PQ-only policies "should not include classical ECC curves" and "only works on libcryptos that support TLS 1.3 and PQ kem groups."
 - Peers without pure ML-KEM-1024 and ML-DSA-87 cannot connect under `cnsa_2`; the failure mode was not tested.
 
 ## Vendor commitments
 
-No dated, forward-looking post-quantum commitment found in the usage guide or release notes.[^1][^2]
+No dated, forward-looking post-quantum commitment found in the usage guide or [release notes](https://github.com/aws/s2n-tls/releases).
 
 ## Open work
 
-- PR 6038 (2026-08-14): "feat: deprecate default tls13, pq policies".[^10]
-- Issue 5222 (2025-03-26): "Perform 2-RTT Upgrade for MLKEM-standalone Key Agreements".[^11]
-- Issue 6132 (2026-10-19): "Support TLS Client Key Share Learning".[^12]
-- PR 6155 (2026-10-30): "fix: support ML-DSA signing with async private key operations".[^13]
-- A tracker search for SLH-DSA returned nothing.[^8]
-
-## References
-
-[^1]: s2n-tls usage guide, "Post Quantum (PQ) Support" and "Security Policies", at commit a03bb96. https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch16-post-quantum.md and https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/docs/usage-guide/topics/ch06-security-policies.md (accessed 2026-12-05)
-[^2]: s2n-tls release notes. https://github.com/aws/s2n-tls/releases (tags v1.5.6, v1.5.19, v1.5.23, v1.6.0, v1.6.1, v1.7.0, v1.7.2, v1.7.15; accessed 2026-12-05)
-[^3]: s2n-tls `tls/s2n_security_policies.c` at commit a03bb96 (policies `20251014`, `20250721`, `20260219`; names `default`, `default_pq`, `cnsa_2`). https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/tls/s2n_security_policies.c (accessed 2026-12-05)
-[^4]: s2n-tls `tls/s2n_kem_preferences.c` at commit a03bb96. https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/tls/s2n_kem_preferences.c (accessed 2026-12-05)
-[^5]: s2n-tls release v1.6.0, 2025-10-30. https://github.com/aws/s2n-tls/releases/tag/v1.6.0 (accessed 2026-12-05)
-[^6]: s2n-tls `tls/s2n_signature_scheme.c` at commit a03bb96 (signature preference lists `20240501`, `20250512`, `20260219`). https://github.com/aws/s2n-tls/blob/a03bb96115e8399b5e558b76e87b58ab601a3441/tls/s2n_signature_scheme.c (accessed 2026-12-05)
-[^7]: s2n-tls release v1.5.19, 2025-05-22. https://github.com/aws/s2n-tls/releases/tag/v1.5.19 (accessed 2026-12-05)
-[^8]: s2n-tls issue and pull request search for "SLH-DSA", run through the GitHub search API; no results. https://github.com/aws/s2n-tls/issues?q=SLH-DSA (accessed 2026-12-05)
-[^9]: AWS Security Blog, "AWS-LC FIPS 3.0: First cryptographic library to include ML-KEM in FIPS 140-3 validation". https://aws.amazon.com/blogs/security/aws-lc-fips-3-0-first-cryptographic-library-to-include-ml-kem-in-fips-140-3-validation/ (accessed 2026-12-05)
-[^10]: s2n-tls pull request 6038. https://github.com/aws/s2n-tls/pull/6038 (accessed 2026-12-05)
-[^11]: s2n-tls issue 5222. https://github.com/aws/s2n-tls/issues/5222 (accessed 2026-12-05)
-[^12]: s2n-tls issue 6132. https://github.com/aws/s2n-tls/issues/6132 (accessed 2026-12-05)
-[^13]: s2n-tls pull request 6155. https://github.com/aws/s2n-tls/pull/6155 (accessed 2026-12-05)
+- [PR 6038](https://github.com/aws/s2n-tls/pull/6038) (2026-08-14): "feat: deprecate default tls13, pq policies".
+- [Issue 5222](https://github.com/aws/s2n-tls/issues/5222) (2025-03-26): "Perform 2-RTT Upgrade for MLKEM-standalone Key Agreements".
+- [Issue 6132](https://github.com/aws/s2n-tls/issues/6132) (2026-10-19): "Support TLS Client Key Share Learning".
+- [PR 6155](https://github.com/aws/s2n-tls/pull/6155) (2026-10-30): "fix: support ML-DSA signing with async private key operations".
+- A tracker search for [SLH-DSA returned nothing](https://github.com/aws/s2n-tls/issues?q=SLH-DSA).

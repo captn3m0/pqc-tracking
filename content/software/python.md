@@ -8,22 +8,22 @@ purl: pkg:generic/python
 
 [Python](https://www.python.org/) is a programming language. Its reference implementation, CPython, wraps OpenSSL in the `ssl` module.
 
-Python linked against [OpenSSL](/software/openssl/) 3.5 or later uses OpenSSL's default group list, which starts with the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/). With an earlier OpenSSL it is classical. From Python 3.15, `SSLContext.set_groups()` lets the program choose groups, so its author can drop classical groups, while before 3.15 the `ssl` module has no such method for clients.[^1] The standard library has no public-key signing API of its own. The Python project has published no commitment about post-quantum support.
+Python linked against [OpenSSL](/software/openssl/) 3.5 or later uses OpenSSL's default group list, which starts with the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/). With an earlier OpenSSL it is classical. From Python 3.15, `SSLContext.set_groups()` lets the program choose groups, so its author can drop classical groups, while before 3.15 the `ssl` module has no such [method for clients](https://docs.python.org/3/library/ssl.html). The standard library has no public-key signing API of its own. The Python project has published no commitment about post-quantum support.
 
 {: .guidance }
-> On Python 3.15 or later, call `ctx.set_groups("X25519MLKEM768")` to allow only the hybrid group.[^1]
+> On Python 3.15 or later, call `ctx.set_groups("X25519MLKEM768")` to allow only the hybrid group.
 
 ## Cryptographic operations
 
-- **TLS connections** (client or server, `ssl.SSLContext`): from 3.15, `set_groups(groups)` will "set the groups allowed for key agreement for sockets created with this context. It should be a string in the OpenSSL group list format." `SSLSocket.group()` returns "the group used for doing key agreement on this connection".[^1]
-- `SSLContext.set_ecdh_curve()` takes one curve name; "this setting doesn't apply to client sockets".[^1]
+- **TLS connections** (client or server, `ssl.SSLContext`): from 3.15, `set_groups(groups)` will "set the groups allowed for key agreement for sockets created with this context. It should be a string in the OpenSSL group list format." [`SSLSocket.group()`](https://docs.python.org/3/library/ssl.html) returns "the group used for doing key agreement on this connection".
+- `SSLContext.set_ecdh_curve()` takes one curve name; "this setting doesn't apply to client sockets".
 - With no groups set, OpenSSL's default list applies.
 
 ## Versions
 
 | Change | Version | Package URL | Source |
 |---|---|---|---|
-| `SSLContext.set_groups()`, `get_groups()` and `SSLSocket.group()` added | 3.15 | `pkg:generic/python@3.15.0` |[^1] |
+| `SSLContext.set_groups()`, `get_groups()` and `SSLSocket.group()` added | 3.15 | `pkg:generic/python@3.15.0` | [docs](https://docs.python.org/3/library/ssl.html) |
 
 Check the OpenSSL in use: `python3 -c 'import ssl; print(ssl.OPENSSL_VERSION)'`.
 
@@ -54,7 +54,3 @@ Servers without the group fail the handshake. Before 3.15 there is no way to set
 ```proof
 python-3-slim
 ```
-
-## References
-
-[^1]: Python documentation, `ssl` module, `SSLContext.set_groups`, `SSLContext.set_ecdh_curve` and `SSLSocket.group`. https://docs.python.org/3/library/ssl.html (accessed 2026-12-05)
