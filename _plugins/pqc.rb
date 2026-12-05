@@ -111,11 +111,17 @@ module Pqc
     "done" => /\A(yes|available|default|deployed|hybrid|pure|supported|can be disabled|removed)\b/,
   }.freeze
 
+  MARKS = { "green" => "done", "orange" => "progress", "red" => "unplanned", "grey" => "unknown" }.freeze
+
   def self.colour(html)
     html.gsub(%r{<td((?:\s[^>]*)?)>(.*?)</td>}m) do
       attrs, inner = $1, $2
       text = inner.gsub(%r{<sup.*?</sup>}m, "").gsub(/<[^>]+>/, "").strip.downcase
       state = text.include?("symmetric") ? nil : STATES.find { |_, re| text.match?(re) }&.first
+      if (mark = inner.match(/\A\s*\{(green|orange|red|grey|plain)\}\s*/))
+        inner = mark.post_match
+        state = MARKS[mark[1]]
+      end
       state ? %(<td#{attrs} class="st-#{state}">#{inner}</td>) : %(<td#{attrs}>#{inner}</td>)
     end
   end

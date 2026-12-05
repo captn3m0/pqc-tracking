@@ -162,6 +162,8 @@ Table cells are coloured by the word they start with, so put the state first in 
 | Red | no, none, classical, requested, declined, not supported |
 | Grey | unknown, not stated, not documented, not listed, not checked, nothing published |
 
+When a cell does not start with one of these words, set the colour by hand: start the cell with `{green}`, `{orange}`, `{red}` or `{grey}`. Start it with `{plain}` to remove a colour that was applied automatically. The marker is not shown.
+
 Other rules for wording:
 
 - Name the exact algorithm: `X25519MLKEM768`, not "Kyber" or "a PQC cipher". Link it on first mention.

@@ -94,7 +94,7 @@
         return '<aside class="proof pending"><p>Proof <code>' + md.utils.escapeHtml(token.content.trim()) + "</code> is filled in when the page is built.</p></aside>";
       };
     }
-    const source = body(text.value.replace(/\r\n/g, "\n")).replace(/^\{: \.(guidance|target|blocked) \}\n> ?/gm, (m, kind) => "> **" + { guidance: "Guidance", target: "Target date", blocked: "Blocked" }[kind] + ":** ");
+    const source = body(text.value.replace(/\r\n/g, "\n")).replace(/\| *\{(green|orange|red|grey|plain)\} */g, "| ").replace(/^\{: \.(guidance|target|blocked) \}\n> ?/gm, (m, kind) => "> **" + { guidance: "Guidance", target: "Target date", blocked: "Blocked" }[kind] + ":** ");
     preview.innerHTML = md.render(source);
   }
 
