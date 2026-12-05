@@ -4,7 +4,7 @@ require "jekyll-timeago"
 require "cgi"
 
 module Pqc
-  SECTIONS = %w[algorithms protocols software platforms news proofs contributing].freeze
+  SECTIONS = %w[vendors algorithms protocols software platforms news proofs contributing].freeze
   KEY_ROW = { "tls-server" => "Post-quantum key agreement (KEMs) offered", "ssh-server" => "Post-quantum key exchange offered", "tls-client" => "Post-quantum key share sent" }.freeze
 
   def self.h(text)
@@ -259,12 +259,15 @@ module Pqc
           page.data["nav_order"] = 0
         elsif parent == "."
           page.data["nav_order"] = SECTIONS.include?(dir) ? 900 + SECTIONS.index(dir) : 100 + (vendors.index(dir) || 99)
+          page.data["parent"] = titles["vendors"] unless SECTIONS.include?(dir)
         elsif titles[parent]
           page.data["parent"] = titles[parent]
           grand = File.dirname(parent)
           page.data["grand_parent"] = titles[grand] if grand != "." && titles[grand]
+          page.data["grand_parent"] = titles["vendors"] if grand == "." && !SECTIONS.include?(parent)
         else
           page.data["nav_order"] = 100 + (vendors.index(rel) || 99)
+          page.data["parent"] = titles["vendors"]
         end
         page.data["has_children"] = true if index && dir != "." && pages.any? { |other| other != page && other.data["pqc_rel"].start_with?("#{dir}/") }
         page.data["edited"] = edits[page.data["pqc_path"]]
