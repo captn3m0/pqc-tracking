@@ -2,7 +2,7 @@
 require "cgi"
 
 module Pqc
-  SECTIONS = %w[algorithms protocols software guidance contributing].freeze
+  SECTIONS = %w[algorithms protocols software platforms guidance contributing].freeze
 
   def self.h(text)
     CGI.escapeHTML(text.to_s)

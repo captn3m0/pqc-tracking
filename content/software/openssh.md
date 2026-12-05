@@ -15,6 +15,7 @@ OpenSSH is the most widely deployed implementation of the [SSH](/protocols/ssh/)
 - Authentication: the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled from 10.6 for host keys, user keys and, from 10.6p2, certificate authority signatures. Keys of this type must be generated; existing keys are unchanged.
 - Classical key exchange **can be disabled** by the administrator or the user with `KexAlgorithms`. Classical signature algorithms can be disabled with `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms`.
 - Since 10.1 the client warns, and since 10.6 the server logs, when a connection does not use a post-quantum key agreement.
+- In progress, not released: OpenBSD -current prefers the hybrid signature algorithm by default and adds a second hybrid, `ssh-mldsa87-p384`. See [Open work](#open-work).
 - All post-quantum algorithms in OpenSSH are hybrid. No pure post-quantum key exchange or signature is offered (checked 2026-12-05).
 
 ## Cryptographic operations
@@ -112,6 +113,16 @@ A peer that supports none of the listed algorithms cannot connect.
 - 2025-10-06, in the 10.1 release notes: "We expect to implement a new post-quantum signature scheme in the near future." [4] Met by the experimental support in 10.4 and enabled in 10.6. [5][6]
 - 2025-10-06, in the 10.1 release notes, on `WarnWeakCrypto`: "This option is likely to control additional weak crypto warnings in the future." [4] Open.
 
+## Open work
+
+These changes are in OpenBSD -current and are in progress: they are not in any OpenSSH release (checked 2026-12-05). The newest release is 10.6p2.
+
+- 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default. The commit message reads "switch default key type generated to ECDSA NISTP384". [15]
+- 2026-12-03: the default signature algorithm preference order changes "to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384". See [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/). [16]
+- 2026-12-04: a second hybrid signature type is added, "composite ML-DSA 87 / ECDSA p384 signatures based on draft-ietf-sshm-composite-sigs-01 as \"ssh-mldsa87-p384\" with the corresponding \"ssh-mldsa87-p384-cert\" certificate type". The commit message says it is "Not yet enabled by default." [17]
+
+The OpenBSD Journal summarised the three commits on 2026-12-05. [18]
+
 ## Distributions
 
 Versions shipped by distributions, checked 2026-12-05. A distribution may backport fixes without changing the upstream version number.
@@ -143,3 +154,7 @@ The last two columns are derived from the upstream version in the Versions table
 12. Ubuntu package openssh-client in noble. https://packages.ubuntu.com/noble/openssh-client (accessed 2026-12-05)
 13. Ubuntu package openssh-client in resolute. https://packages.ubuntu.com/resolute/openssh-client (accessed 2026-12-05)
 14. Alpine package openssh, branch v3.25. https://pkgs.alpinelinux.org/packages?name=openssh&branch=v3.25&arch=x86_64 (accessed 2026-12-05)
+15. OpenBSD CVS commit by Damien Miller, `ssh-keygen.c`, 2026-12-03. https://marc.info/?l=openbsd-cvs&m=179629061268047&w=2 (accessed 2026-12-05)
+16. OpenBSD CVS commit by Damien Miller, `myproposal.h`, 2026-12-03. https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2 (accessed 2026-12-05)
+17. OpenBSD CVS commit by Damien Miller, composite ML-DSA 87 / ECDSA P-384 signatures, 2026-12-04. https://marc.info/?l=openbsd-cvs&m=179643138352662&w=2 (accessed 2026-12-05)
+18. OpenBSD Journal, "Cryptography changes in OpenSSH (in OpenBSD -current)", 2026-12-05. https://www.undeadly.org/cgi?action=article;sid=20261205121940 (accessed 2026-12-05)
