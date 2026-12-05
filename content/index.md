@@ -27,6 +27,55 @@ In the first week of December 2026 several primary sources asked for the migrati
 - 2026-12-03: Chrome set 2027-03-15 as the date it intends to stop trusting ECDSA P-256 certificate authority keys; see the [Chrome root program](/guidance/chrome-root-program/).[^5]
 - 2026-12-05: [Anthropic and OpenAI](/guidance/anthropic-openai-statement-2026-12/) said their researchers found "weaknesses in some of the cryptography that protects the internet", that these "do not affect NIST's post-quantum standards", and that both companies are moving their own migration to the first half of 2027.[^6]
 
+## At a glance
+
+What the pages on this site record, as of 2026-12-05. Each row links to the page that carries the sources and the detail. Green is available or deployed (hybrid counts), orange is in progress, red is classical with nothing planned, grey is not documented.
+
+### Protocols
+
+| Protocol | Key agreement | Authentication and signatures |
+|---|---|---|
+| [TLS 1.3](/protocols/tls-1.3/) | {green}hybrid groups standardised (RFC 10024) | {orange}ML-DSA schemes in an Internet-Draft |
+| [SSH](/protocols/ssh/) | {green}two hybrid methods published as RFCs | {orange}composite ML-DSA key type in an Internet-Draft |
+| [IKEv2 and IPsec](/protocols/ikev2/) | {orange}ML-KEM in an Internet-Draft | {orange}Internet-Draft |
+| [Web PKI](/protocols/web-pki/) | {plain}not applicable | {orange}Merkle Tree Certificates planned for 2027; no public post-quantum certificates |
+| [DNSSEC](/protocols/dnssec/) | {plain}not applicable | {orange}ML-DSA-44 assigned algorithm 18 against an Internet-Draft |
+| [WebAuthn and FIDO](/protocols/webauthn/) | {plain}not applicable | {orange}ML-DSA identifiers registered; not in WebAuthn Level 3 or CTAP 2.3 |
+| [MLS](/protocols/mls/) and [RCS](/protocols/rcs/) | {orange}hybrid ciphersuites in an Internet-Draft | {orange}same draft |
+| [Wi-Fi](/protocols/wi-fi/) | {orange}nothing published; IEEE P802.11bt in ballot | {orange}Internet-Draft for TLS-based EAP |
+| [WireGuard](/protocols/wireguard/) | {red}classical; optional pre-shared key | {red}classical |
+
+### Software and platforms
+
+| Product | Key agreement | Authentication and signatures | Classical can be turned off |
+|---|---|---|---|
+| [OpenSSL](/software/openssl/) | {green}hybrid, default from 3.5.0 | {green}ML-DSA available from 3.5.0 | {green}yes, `Groups` setting |
+| [OpenSSH](/software/openssh/) | {green}hybrid, default since 9.0 | {green}hybrid ML-DSA key type available from 10.6 | {green}yes, by configuration |
+| [Go](/software/go/) | {green}hybrid, default from 1.24 | {green}ML-DSA in TLS available from 1.27 | {green}yes, by the program's author |
+| [OpenJDK](/software/openjdk/) | {green}hybrid, default from JDK 27 and 25.0.5 | {orange}ML-DSA in TLS fixed in JDK 28, not released | {green}yes, `jdk.tls.namedGroups` |
+| [nginx](/software/nginx/) and [curl](/software/curl/) | {green}hybrid, default when built against OpenSSL 3.5 or later | {grey}not documented | {green}yes, `ssl_ecdh_curve` and `--curves` |
+| [GnuPG](/software/gnupg/) | {green}hybrid Kyber encryption keys available from 2.5.0 | {red}none in a `gpg` release | {orange}for encryption only, `--require-pqc-encryption` |
+| [WireGuard](/software/wireguard/) | {red}classical; optional pre-shared key | {red}classical | {red}no |
+| [Chrome](/google/chrome/) | {green}hybrid, default since Chrome 131 | {orange}ML-DSA for private PKI from Chrome 150; Merkle Tree Certificates in Canary | {red}no setting |
+| [Firefox](/mozilla/firefox/) | {green}hybrid, default from Firefox 132 | {grey}not documented | {grey}not documented |
+| [Apple platforms](/apple/platforms/) | {green}hybrid, default from iOS 26 and macOS 26 | {green}ML-DSA available in CryptoKit from 26.0 | {grey}not documented |
+| [Windows](/microsoft/windows/) | {green}hybrid available in Schannel, not default | {green}ML-DSA in TLS available from the 2026-10 update | {green}yes, by an administrator |
+| [Android](/google/android/) | {grey}not documented for app TLS | {orange}ML-DSA in Keystore and Verified Boot announced for Android 17 | {grey}not documented |
+| [YubiKey](/yubico/yubikey/) | {red}classical on YubiKey 5 | {orange}classical on YubiKey 5; ML-DSA key in beta | {plain}not applicable |
+
+### Services
+
+| Service | Key agreement | Authentication and signatures | Classical can be turned off |
+|---|---|---|---|
+| [Cloudflare visitor connections](/cloudflare/visitor-connections/) | {green}hybrid, default on every plan | {orange}classical certificates; Merkle Tree Certificates targeted for early 2027 | {red}no |
+| [AWS service endpoints](/aws/tls-endpoints/) | {green}hybrid, default on the server side | {red}classical; no post-quantum certificates described | {grey}not documented |
+| [GitHub SSH](/github/ssh/) | {green}hybrid, default; not in the GHE.com United States region | {red}classical host and user keys | {red}no |
+| [GitHub HTTPS](/github/https/) | {red}no hybrid group offered (proof); nothing published | {red}classical certificates (proof) | {red}no setting |
+| [GitHub webhooks](/github/webhooks/) | {green}hybrid offered by the delivery client (proof) | {plain}set by the receiving server | {plain}set by the receiving server |
+| [Let's Encrypt](/lets-encrypt/) | {plain}not applicable | {orange}all keys classical; Merkle Tree Certificates aimed at early 2027 | {plain}not applicable |
+| [Signal](/signal/) | {green}hybrid, PQXDH and SPQR | {red}classical | {red}no |
+| [iMessage](/apple/imessage/) | {green}hybrid, PQ3 since iOS 17.4 | {red}classical, ECDSA P-256 | {grey}not documented |
+
 ## Where to start
 
 - [Protocols](/protocols/) explains where PQC fits into TLS, SSH and others.
