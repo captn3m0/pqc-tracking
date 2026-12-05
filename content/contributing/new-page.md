@@ -13,3 +13,5 @@ Before you start:
 - Have at least one first-party source ready. A page with no references will not be accepted.
 
 The [style guide](/contributing/style-guide/) explains each section of the template. A page does not need every section filled in to be useful. An honest "nothing published" with a link to the current documentation is a good start.
+
+This line is an end-to-end test of the editor and will be closed.
