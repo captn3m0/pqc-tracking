@@ -182,6 +182,10 @@
     loadCaptcha();
   }
 
+  function lock(on) {
+    for (const el of $("editor-form").querySelectorAll("textarea, input, button[type=submit]")) el.disabled = on;
+  }
+
   async function send(event) {
     event.preventDefault();
     const content = text.value.replace(/\r\n/g, "\n");
@@ -189,7 +193,8 @@
     const token = window.turnstile && captcha !== null ? window.turnstile.getResponse(captcha) : "";
     if (!token) return say("Complete the check above first.", true);
     const path = isNew ? "content/" + $("editor-path").value.trim().replace(/^\/+|\/+$/g, "") + ".md" : data.path;
-    submit.disabled = true;
+    const fields = { summary: $("editor-summary").value, name: $("editor-name").value, email: $("editor-email").value };
+    lock(true);
     say("Sending…");
     try {
       const res = await fetch("/api/propose", {
@@ -199,9 +204,9 @@
           path,
           content,
           base: isNew ? null : await blobSha(data.source),
-          summary: $("editor-summary").value,
-          name: $("editor-name").value,
-          email: $("editor-email").value,
+          summary: fields.summary,
+          name: fields.name,
+          email: fields.email,
           captcha: token,
         }),
       });
@@ -222,11 +227,11 @@
       const main = document.getElementById("main-content") || document.body;
       main.prepend(note);
       note.scrollIntoView({ block: "center" });
-      submit.disabled = false;
+      lock(false);
       if (window.turnstile && captcha !== null) window.turnstile.reset(captcha);
     } catch (err) {
       say(err.message, true);
-      submit.disabled = false;
+      lock(false);
       if (window.turnstile && captcha !== null) window.turnstile.reset(captcha);
     }
   }
