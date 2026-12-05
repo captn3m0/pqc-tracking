@@ -15,7 +15,7 @@ reviewed: 2026-12-05
 - Nothing is published about post-quantum key agreement for the HTTPS interface (checked 2026-12-05).
 - SSH host and user authentication are classical.
 
-{: .target }
+{: .progress }
 > Version 3.24 adds mlkem768x25519-sha256; the other SSH changes take effect in 3.25 (2026-09-22, no release dates).[^1]
 
 ## Cryptographic operations

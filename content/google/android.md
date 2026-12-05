@@ -14,7 +14,7 @@ reviewed: 2026-12-05
 - TLS from apps: upstream Conscrypt supports hybrid X25519MLKEM768 and pure MLKEM1024 as named groups but enables only X25519, P-256 and P-384 by default; Android's own documentation does not say which platform release offers them (checked 2026-12-05).[^2][^3][^6][^7]
 - Classical algorithms: an app can set the named-group list; no platform-wide setting is documented (checked 2026-12-05).[^7]
 
-{: .target }
+{: .progress }
 > "Android 17 marks the first phase of Android's post-quantum transition."[^1]
 
 ## Cryptographic operations

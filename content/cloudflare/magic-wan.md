@@ -17,7 +17,7 @@ reviewed: 2026-12-05
 {: .guidance }
 > Configure the router's IKE proposal with ML-KEM-768 (or ML-KEM-1024) as an additional key exchange to DH group 20, with IKEv2 fragmentation enabled.[^1]
 
-{: .target }
+{: .progress }
 > Downgrade protection will be enabled for all accounts "after sufficient beta testing" (2026-09-29, no date).[^6]
 
 ## Cryptographic operations

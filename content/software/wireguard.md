@@ -14,7 +14,7 @@ reviewed: 2026-12-05
 - **Available**, needs configuration: an optional 256-bit pre-shared key is mixed into the handshake; upstream says it adds "an additional layer of symmetric-key cryptography ... for post-quantum resistance".[^1][^3]
 - Classical key agreement cannot be disabled: X25519 is part of every handshake (checked 2026-12-05).[^1]
 
-{: .target }
+{: .progress }
 > 2026-12-02: the maintainer wrote he has "already begun investigating updating the protocol for a WireGuard v2", with no release date.[^4]
 
 {: .guidance }

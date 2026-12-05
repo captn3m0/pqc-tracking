@@ -17,7 +17,7 @@ reviewed: 2026-12-05
 {: .blocked }
 > "Once programmed, YubiKeys cannot be updated to another version."[^9]
 
-{: .target }
+{: .progress }
 > 2026-11-03: Yubico's PQC Beta Program, with ML-DSA and ML-KEM in a next-generation YubiKey, opens to developers and early adopters.[^7]
 
 ## Applications

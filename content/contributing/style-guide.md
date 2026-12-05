@@ -118,11 +118,14 @@ Pages are reference material, not articles. Keep them short.
 
 ## Callouts
 
-Use a callout for the one line a reader must not miss. There are three kinds:
+Use a callout for the one line a reader must not miss. There are four kinds:
 
 ```
 {: .target }
 > 2027 Q1: Cloudflare says it will be ready to issue Merkle Tree Certificates.[^3]
+
+{: .progress }
+> A beta of the next-generation key with ML-DSA opened on 2026-11-03; no release date is published.[^4]
 
 {: .blocked }
 > No post-quantum host key type can be offered until the server supports one.[^5]
@@ -131,7 +134,8 @@ Use a callout for the one line a reader must not miss. There are three kinds:
 > To require a hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256`.[^7]
 ```
 
-- `target`: a dated commitment or deadline from the vendor or a named body.
+- `target`: a commitment or deadline from the vendor or a named body that has a date in the future. If there is no date, it is not a target.
+- `progress`: work that has started or been announced with no date for when it lands: a beta, a preview, a plan tied to a version with no release date.
 - `blocked`: something that cannot be done yet, and what it is waiting on.
 - `guidance`: the single setting or action that answers "how do I turn this on" or "how do I turn the old one off".
 

@@ -21,6 +21,9 @@ callouts:
   target:
     title: Target date
     color: green
+  progress:
+    title: In progress
+    color: yellow
   blocked:
     title: Blocked
     color: red

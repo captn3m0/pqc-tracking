@@ -14,7 +14,7 @@ reviewed: 2026-12-05
 - The one stated commitment is undated: GitHub will "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS".[^1]
 - Users of github.com cannot disable classical algorithms; an Enterprise Server administrator can restrict the SSH and TLS algorithm lists.[^3]
 
-{: .target }
+{: .progress }
 > mlkem768x25519-sha256 for Enterprise Server SSH is planned for version 3.24; see [Enterprise Server](/github/enterprise-server/).
 
 ## Deployments
