@@ -55,12 +55,15 @@ What the pages on this site record, as of 2026-12-05. Each row links to the page
 | [Signal](/signal/) | {green}hybrid, PQXDH and SPQR | {red}classical | {red}no |
 | [iMessage](/apple/imessage/) | {green}hybrid, PQ3 since iOS 17.4 | {red}classical, ECDSA P-256 | {grey}no setting found |
 
-## Recent Events (Subscribe over [RSS](/news/feed.xml) or [Email](https://rss.app/rss-feed?url=https%3A%2F%2Fpqc.directory%2Fnews%2Ffeed.xml))
+## Recent Events (Subscribe over [RSS](/news/feed.xml) or [Email](#subscribe))
 
 ```news 10
 ```
 
 All events are on the [News](/news/) page.
+
+```subscribe
+```
 
 ## Where to start
 

@@ -84,3 +84,5 @@ time[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
 .pqc-news li::before { content: none; }
 .pqc-news-source { color: $grey-dk-000; font-size: 0.85em; }
 .pqc-news-source::before { content: "· "; }
+
+.pqc-subscribe { margin: $sp-4 0; max-width: 32rem; }

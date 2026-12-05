@@ -47,6 +47,10 @@ module Pqc
     %(<div class="table-wrapper"><table><thead><tr><th>Proof</th><th>#{h(KEY_ROW[kind])}</th><th>Checked</th><th></th></tr></thead><tbody>#{body}</tbody></table></div>)
   end
 
+  class << self
+    attr_accessor :widget
+  end
+
   def self.news_items(site)
     (site.data["news"] || []).sort_by { |n| n["date"].to_s }.reverse
   end
@@ -88,6 +92,9 @@ module Pqc
         fence = nil if marker && marker.length >= fence && line.strip == marker
       elsif marker && line.strip == "```proof"
         ids = []
+      elsif line.strip == "```subscribe"
+        out << %(\n<div id="subscribe" class="pqc-subscribe"><script src="https://sendrss.com/api/v1/widget.js" data-widget="#{h(Pqc.widget)}" async></script></div>\n)
+        ids = :skip
       elsif line.strip.match?(/\A```news( \d+)?\z/)
         out << "\n" + Pqc.news(news, line.strip[/\d+/]&.to_i) + "\n"
         ids = :skip
@@ -205,6 +212,7 @@ module Pqc
 
     def generate(site)
       site.config["turnstile_key"] = ENV["TURNSTILE_SITE_KEY"].to_s
+      Pqc.widget = site.config["sendrss_widget"].to_s
       feed = Jekyll::PageWithoutAFile.new(site, site.source, "news", "feed.xml")
       feed.content = Pqc.feed(site)
       feed.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
