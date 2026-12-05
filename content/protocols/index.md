@@ -23,6 +23,9 @@ Each page explains which parts of the protocol use public-key cryptography, whic
 | Wi-Fi WPA/WPA2-Personal and WEP | symmetric only; nothing to standardise for key establishment | [Wi-Fi link security](/protocols/wi-fi/) |
 | Wi-Fi WPA3-Personal key establishment (SAE) | classical; no post-quantum group defined; IEEE P802.11bt in letter ballot | [Wi-Fi link security](/protocols/wi-fi/) |
 | Wi-Fi Enterprise authentication (EAP-TLS) | draft (draft-ietf-emu-pqc-eap-tls) | [Wi-Fi link security](/protocols/wi-fi/) |
+| RCS transport (client to operator or hub) | SIP and MSRP over TLS (per Google); no post-quantum option specified in the documents read | [RCS messaging](/protocols/rcs/) |
+| RCS end-to-end encryption | MLS (RFC 9420) in GSMA RCC.16 v3.0; no post-quantum ciphersuite specified | [RCS messaging](/protocols/rcs/) |
+| MLS ciphersuites | seven registered, all classical; hybrid ML-KEM ciphersuite draft with the IESG | [MLS](/protocols/mls/) |
 | OpenVPN control channel | inherits TLS from the library | [OpenVPN protocol](/protocols/openvpn/) |
 | JOSE and JWT signatures | ML-DSA standardised (RFC 9964) | [JOSE and JWT](/protocols/jose/) |
 
