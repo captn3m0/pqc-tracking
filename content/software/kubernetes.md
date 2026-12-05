@@ -7,75 +7,52 @@ purl: pkg:github/kubernetes/kubernetes
 reviewed: 2026-12-05
 ---
 
-Kubernetes components such as `kube-apiserver` and `kubelet` are written in [Go](/software/go/) and use its `crypto/tls` package. The Go version a release is built with decides which key agreement groups are available. Kubernetes sets no group list of its own unless an administrator passes one.[^1]
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** from Kubernetes 1.33, because that release is built with Go 1.24 and Kubernetes does not set `Config.CurvePreferences`.[^1] The project's own blog post says: "Kubernetes v1.33, by virtue of using Go 1.24, supports hybrid post-quantum" key exchange.[^1]
-- Releases 1.35, 1.36 and 1.37 are built with Go 1.26.11 at their latest patch releases.[^2][^3][^4] See [Go](/software/go/) for which hybrid groups that Go version enables by default.
-- Classical groups **can be disabled** from 1.36 with `--tls-curve-preferences` on servers that use the shared serving options, and with `tlsCurvePreferences` in the kubelet configuration file.[^5][^6][^7]
-- Authentication: certificates and service account keys are classical. `kubeadm` generates `RSA-2048` by default; `RSA-3072`, `RSA-4096`, `ECDSA-P256` and `ECDSA-P384` can be chosen.[^8] No post-quantum signature option was found in the documentation (checked 2026-12-05).
-- Service account tokens are signed with the key given by `--service-account-signing-key-file`; the verification key file is documented as holding "RSA or ECDSA" keys.[^11]
-- No Kubernetes enhancement proposal for post-quantum work was found. A maintainer wrote in 2026 that core Kubernetes relies on the Go standard library (checked 2026-12-05).[^10][^16]
+- Components are written in [Go](/software/go/) and set no group list unless an administrator does, so hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** in [TLS 1.3](/protocols/tls-1.3/) from Kubernetes 1.33, built with Go 1.24: "Kubernetes v1.33, by virtue of using Go 1.24, supports hybrid post-quantum" key exchange.[^1]
+- Releases 1.35, 1.36 and 1.37 are built with Go 1.26.11 at their latest patches; see [Go](/software/go/) for which hybrids that enables.[^2][^3][^4]
+- Classical groups **can be disabled** from 1.36 with `--tls-curve-preferences` on servers using the shared serving options and `tlsCurvePreferences` in the kubelet configuration file.[^5][^6][^7]
+- Certificates and service account keys are classical: `kubeadm` generates `RSA-2048` by default, with `RSA-3072`, `RSA-4096`, `ECDSA-P256` and `ECDSA-P384` selectable; no post-quantum signature option was found (checked 2026-12-05).[^8][^11]
+- No enhancement proposal for post-quantum work was found; a maintainer wrote in 2026 that core Kubernetes relies on the Go standard library (checked 2026-12-05).[^10][^16]
+
+{: .guidance }
+> From 1.36, `kube-apiserver --tls-curve-preferences=4588` (X25519MLKEM768, 0x11EC in the IANA registry) limits key exchange to that group; not tested here.[^6][^14]
 
 ## Cryptographic operations
 
-### API server and kubelet serving
-
-`kube-apiserver` and `kubelet` are TLS servers. Clients include `kubectl`, other components and workloads. With no curve flag, Go picks the groups. A group is only used if the client also offers it, so a client built with an older Go negotiates a classical group. The 2025 blog post warns of "Go version mismatches leading to downgrades and issues with Client Hello packet sizes".[^1]
-
-Cipher suites are set with `--tls-cipher-suites`; when omitted "the default Go cipher suites will be used". TLS 1.3 suites are not configurable.[^11][^6] The minimum version is set with `--tls-min-version`.[^11] These are not group settings.
-
-### Cluster certificates
-
-`kubeadm` creates the cluster certificate authority and component certificates. `ClusterConfiguration.encryptionAlgorithm` "holds the type of asymmetric encryption algorithm used for keys and certificates. Can be one of "RSA-2048" (default), "RSA-3072", "RSA-4096", "ECDSA-P256" or "ECDSA-P384"."[^8] The field was added in kubeadm API v1beta4, and `ECDSA-P384` in Kubernetes 1.34.[^8] All of these are classical ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/)).
-
-`kube-controller-manager` signs certificates for CSRs with a "PEM-encoded RSA or ECDSA private key".[^12]
-
-### Service account tokens
-
-The API server issues JWTs ([JOSE](/protocols/jose/)) to service accounts and signs them with the private key from `--service-account-signing-key-file`.[^11] Verification keys are supplied with `--service-account-key-file` as "PEM-encoded x509 RSA or ECDSA" keys.[^11] The documentation read for this page does not list the JWT algorithm names (checked 2026-12-05). OpenID Connect authentication has a separate `--oidc-signing-algs` list accepting RS256, RS384, RS512, ES256, ES384, ES512, PS256, PS384 and PS512, all classical.[^9]
+- **API server and kubelet serving**: TLS servers; with no curve flag Go picks groups, and a client with an older Go negotiates a classical one. The 2025 blog warns of "Go version mismatches leading to downgrades and issues with Client Hello packet sizes".[^1] Cipher suites: `--tls-cipher-suites` (default "the default Go cipher suites"), TLS 1.3 suites not configurable; `--tls-min-version`.[^11][^6]
+- **Cluster certificates**: kubeadm `encryptionAlgorithm` is "RSA-2048" (default), "RSA-3072", "RSA-4096", "ECDSA-P256" or "ECDSA-P384" (v1beta4; P-384 in 1.34), all classical ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/));[^8] `kube-controller-manager` signs CSRs with a "PEM-encoded RSA or ECDSA private key".[^12]
+- **Service account tokens**: JWTs ([JOSE](/protocols/jose/)) signed with `--service-account-signing-key-file`; verification keys are "PEM-encoded x509 RSA or ECDSA" via `--service-account-key-file`;[^11] OIDC `--oidc-signing-algs` accepts RS256, RS384, RS512, ES256, ES384, ES512, PS256, PS384, PS512, all classical.[^9]
 
 ## Versions
 
 | Change | Version | Package URL | Source |
 |---|---|---|---|
-| Built with Go 1.24; X25519MLKEM768 on by default in `crypto/tls`, so in API server and kubelet | 1.33 | `pkg:github/kubernetes/kubernetes@v1.33.0` |[^1] |
 | `kubeadm` `encryptionAlgorithm` (RSA-2048 default, RSA-3072, RSA-4096, ECDSA-P256) | 1.31 | `pkg:github/kubernetes/kubernetes@v1.31.0` |[^8] |
+| Built with Go 1.24; X25519MLKEM768 on by default in API server and kubelet | 1.33 | `pkg:github/kubernetes/kubernetes@v1.33.0` |[^1] |
 | `ECDSA-P384` added to `encryptionAlgorithm` | 1.34 | `pkg:github/kubernetes/kubernetes@v1.34.0` |[^8] |
 | `--tls-curve-preferences` flag added (PR 137115, merged 2026-03-13) | 1.36 | `pkg:github/kubernetes/kubernetes@v1.36.0` |[^5][^7] |
 | Latest patch built with Go 1.26.11 | 1.35.11 | `pkg:github/kubernetes/kubernetes@v1.35.11` |[^3] |
 | Latest patch built with Go 1.26.11 | 1.36.7 | `pkg:github/kubernetes/kubernetes@v1.36.7` |[^2] |
 | Latest patch built with Go 1.26.11 | 1.37.3 | `pkg:github/kubernetes/kubernetes@v1.37.3` |[^4] |
 
-The 1.36 release notes read: "Added the `--tls-curve-preferences` flag for configuring TLS key exchange mechanism."[^5] The 1.35 and 1.36 releases are in the project's supported set with 1.37.[^13]
+1.36 notes: "Added the `--tls-curve-preferences` flag for configuring TLS key exchange mechanism." 1.35 and 1.36 are in the supported set with 1.37.[^5][^13] No earlier group setting was found (checked 2026-12-05).
 
 ## Configuration
 
-### Enabling PQC
-
-Nothing to enable from 1.33; run a release built with Go 1.24 or later and do not set a curve list that omits the hybrid group. A connection uses the hybrid group only if the client offers it: `kubectl`, controllers and workloads must also be built with Go 1.24 or later or another library that offers the group.[^1]
-
-### Disabling classical algorithms
-
-From 1.36, `kube-apiserver` takes a comma-separated list of "numeric Go crypto/tls CurveID values". "The order of the list is ignored, and key exchange mechanisms are chosen by Go from this list using an internal preference order."[^6] The IANA TLS Supported Groups registry assigns `X25519MLKEM768` the value 4588 (0x11EC).[^14] To allow only that group:
+- Enable: nothing from 1.33 if no curve list omits the hybrid group; the client (`kubectl`, controllers, workloads) must also offer it.[^1]
+- Disable classical (from 1.36; not tested; clients not offering the group cannot connect): a comma-separated list of "numeric Go crypto/tls CurveID values"; "The order of the list is ignored, and key exchange mechanisms are chosen by Go from this list using an internal preference order." "The supported values depend on the Go version used." IANA assigns `X25519MLKEM768` 4588 (0x11EC).[^6][^14]
 
 ```
 kube-apiserver --tls-curve-preferences=4588
 ```
 
-This has not been tested here (2026-12-05), and whether Go accepts the value depends on the Go version. The documentation says "The supported values depend on the Go version used."[^6] Clients that do not offer the group cannot connect.
-
-The PR description says components using `SecureServingOptions` "automatically gain the new flag", naming `kube-scheduler` and `kube-controller-manager`.[^7] The `kubelet` command-line reference read for this page has no such flag; its configuration file field is `tlsCurvePreferences`: "If empty, the default Go curves will be used."[^15] The flag for `kubelet` itself was not found (checked 2026-12-05).
-
-The 1.36 changelog is the first entry found for a group setting; no earlier one was found (checked 2026-12-05).
+- Components using `SecureServingOptions` "automatically gain the new flag", including `kube-scheduler` and `kube-controller-manager`;[^7] `kubelet` uses the configuration field `tlsCurvePreferences` ("If empty, the default Go curves will be used."), no flag found.[^15]
 
 ## Open work
 
-- Issue 136417, "Post-Quantum Cryptography Readiness Observations & Recommendations (Research)", opened January 2026 in `kubernetes/kubernetes`, was open and marked `lifecycle/rotten` on 2026-11-16 (checked 2026-12-05). A maintainer wrote: "In Kubernetes core I'd expect basically all of this to be covered by the Go stdlib. I also wouldn't expect us to deviate much, if any from standard defaults."[^10]
-- A search of `kubernetes/enhancements` issues for "post-quantum" returned no results (checked 2026-12-05).[^16]
-- A post-quantum signature option for `kubeadm` certificates or service account tokens: nothing published (checked 2026-12-05).
-- Not checked: official images on `registry.k8s.io`, managed Kubernetes services and `etcd`.
+- Issue 136417, "Post-Quantum Cryptography Readiness Observations & Recommendations (Research)", opened January 2026, `lifecycle/rotten` on 2026-11-16; a maintainer: "In Kubernetes core I'd expect basically all of this to be covered by the Go stdlib. I also wouldn't expect us to deviate much, if any from standard defaults."[^10]
+- No `kubernetes/enhancements` issue for "post-quantum" (checked 2026-12-05); no post-quantum option for kubeadm certificates or service account tokens; `registry.k8s.io` images, managed services and `etcd` not checked.[^16]
 
 ## References
 

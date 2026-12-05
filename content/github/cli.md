@@ -7,8 +7,6 @@ purl: pkg:github/cli/cli
 reviewed: 2026-12-05
 ---
 
-GitHub CLI (`gh`) is an open source client written in Go. It talks to GitHub's API over HTTPS and verifies attestations. It has no cryptographic settings of its own; its TLS behaviour comes from the Go standard library it is built with.
-
 ## Summary
 
 - `gh` is a TLS client. What it offers is decided by [Go](/software/go/), not by `gh`.
@@ -19,23 +17,10 @@ GitHub CLI (`gh`) is an open source client written in Go. It talks to GitHub's A
 
 ## Cryptographic operations
 
-### API connections
-
-`gh` is the client, over [TLS 1.3](/protocols/tls-1.3/) when the server supports it. It uses Go's `crypto/tls`.
-
-The Go 1.24 release notes say: "The new post-quantum X25519MLKEM768 key exchange mechanism is now supported and is enabled by default when Config.CurvePreferences is nil", and that the `GODEBUG` setting `tlsmlkem=0` reverts the default.[^2] The `go.mod` file of `gh` has no `godebug` line at the cited commit.[^1] Whether `gh` sets curve preferences elsewhere in its code has not been checked for this page. State: default, inherited from Go, subject to that check and to server support.
-
-### Git operations
-
-`gh` calls the user's installed `git` for clones and pushes. Those connections use Git's own TLS library or the user's SSH client, not Go. See [SSH](/github/ssh/).
-
-### Verifying attestations and releases
-
-`gh` is the verifier. `gh attestation verify` checks an artifact against "cryptographically signed attestations".[^3] `gh release verify` checks "that a GitHub Release is accompanied by a valid cryptographically signed attestation".[^4] The source depends on `github.com/sigstore/sigstore-go` v1.4.1 and `github.com/theupdateframework/go-tuf/v2` v2.6.0.[^1] The signature algorithms are those of Sigstore; see [Actions](/github/actions/). State: classical.
-
-### Releases of gh itself
-
-Releases of `gh` carry build provenance attestations: "Since version 2.50.0, `gh` has been producing Build Provenance Attestation", verifiable with `gh attestation verify -R cli/cli` or with Sigstore's `cosign`.[^5]
+- **API connections:** client over [TLS 1.3](/protocols/tls-1.3/) when the server supports it, using Go's `crypto/tls`. Go 1.24: "The new post-quantum X25519MLKEM768 key exchange mechanism is now supported and is enabled by default when Config.CurvePreferences is nil"; `GODEBUG` `tlsmlkem=0` reverts it.[^2] `go.mod` has no `godebug` line at the cited commit;[^1] whether `gh` sets curve preferences elsewhere has not been checked. State: default, inherited from Go, subject to that check and to server support.
+- **Git operations:** `gh` calls the installed `git`; those connections use Git's TLS library or the user's SSH client, not Go. See [SSH](/github/ssh/).
+- **Attestations and releases:** `gh` is the verifier. `gh attestation verify` checks "cryptographically signed attestations";[^3] `gh release verify` checks "that a GitHub Release is accompanied by a valid cryptographically signed attestation".[^4] Depends on `github.com/sigstore/sigstore-go` v1.4.1 and `github.com/theupdateframework/go-tuf/v2` v2.6.0.[^1] Algorithms are Sigstore's; see [Actions](/github/actions/). Classical.
+- **Releases of gh:** "Since version 2.50.0, `gh` has been producing Build Provenance Attestation", verifiable with `gh attestation verify -R cli/cli` or `cosign`.[^5]
 
 ## Versions
 
@@ -48,13 +33,8 @@ Which `gh` release first shipped with Go 1.24 or later has not been traced.
 
 ## Configuration
 
-### Enabling PQC
-
-None in `gh`. A build with Go 1.24 or later offers the hybrid group unless `GODEBUG=tlsmlkem=0` is set in the environment.[^2]
-
-### Disabling classical algorithms
-
-`gh` has no setting for TLS groups.
+- **Enabling PQC:** none in `gh`. Go 1.24 or later offers the hybrid group unless `GODEBUG=tlsmlkem=0` is set.[^2]
+- **Disabling classical:** `gh` has no setting for TLS groups.
 
 ## References
 

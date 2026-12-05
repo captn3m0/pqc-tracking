@@ -7,8 +7,6 @@ purl: pkg:github/cloudflare/cloudflared
 reviewed: 2026-12-05
 ---
 
-Cloudflare Tunnel connects a private server to Cloudflare through `cloudflared`, a connector that runs next to the server and dials out. `cloudflared` is the TLS client and Cloudflare is the server.
-
 ## Summary
 
 - Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on connections that use the `quic` protocol, with fallback to classical if the connection fails.[^1][^2]
@@ -16,56 +14,32 @@ Cloudflare Tunnel connects a private server to Cloudflare through `cloudflared`,
 - Post-quantum key agreement is not supported when the tunnel uses the `http2` protocol.[^1]
 - Authentication: classical. Cloudflare lists signatures for Tunnel as "Not yet".[^3]
 
+{: .guidance }
+> Run `cloudflared tunnel run --post-quantum <UUID or NAME>` (or set `TUNNEL_POST_QUANTUM`) so `quic` connections use only post-quantum key agreement.[^1]
+
+{: .target }
+> Post-quantum authentication for Tunnel "soon"; 2027 Q2 for post-quantum authenticated TLS and SSH on internal and customer-facing interfaces (2026-12-03).[^4]
+
 ## Cryptographic operations
 
-### Tunnel connection
-
-`cloudflared` opens an outbound [TLS 1.3](/protocols/tls-1.3/) connection to Cloudflare, over QUIC by default.
-
-In the default mode the source code offers these groups, in order: X25519MLKEM768, `P256Kyber768Draft00` (a pre-standard hybrid kept "for backward compatibility"), then classical P-256 "as a fallback so peers without PQ support can still negotiate".[^2]
-
-In strict mode, set by `--post-quantum`, only X25519MLKEM768 and `P256Kyber768Draft00` are offered.[^2]
-
-### Authentication of the tunnel
-
-Cloudflare's status table for Tunnel lists signatures as "Not yet".[^3] On 2026-12-03 Cloudflare wrote that Tunnel "tunnels your connection over post-quantum encryption today, and with post-quantum authentication soon".[^4]
-
-### What the tunnel replaces
-
-Traffic between Cloudflare and a server behind a tunnel travels inside the tunnel, so the origin-facing features on [Origin connections](/cloudflare/origin-connections/) do not apply: automatic key exchange excludes zones that connect through Tunnel, and Authenticated Origin Pulls is not compatible with it.[^5][^6] Cloudflare recommends Tunnel for origin servers that do not support post-quantum cryptography themselves.[^3]
+- **Tunnel connection:** `cloudflared` is the [TLS 1.3](/protocols/tls-1.3/) client, over QUIC by default. Default groups in order: X25519MLKEM768, `P256Kyber768Draft00` (pre-standard hybrid), classical P-256 as fallback. `--post-quantum` drops P-256.[^2]
+- **Authentication:** "Not yet".[^3]
+- **Origin features:** automatic key exchange excludes zones using Tunnel and Authenticated Origin Pulls is incompatible with it, so [Origin connections](/cloudflare/origin-connections/) does not apply.[^5][^6] Cloudflare recommends Tunnel for origins without post-quantum support.[^3]
 
 ## Versions
 
 | Change | Version or date | Package URL | Source |
 |---|---|---|---|
-| `--post-quantum` flag added; opt-in, with pre-standard Kyber hybrids | 2022.9.1 | `pkg:github/cloudflare/cloudflared@2022.9.1` |[^7] |
-| Post-quantum key agreement is the default on `quic`, with fallback | not stated | |[^1] |
+| `--post-quantum` flag added; opt-in, pre-standard Kyber hybrids | 2022.9.1 | `pkg:github/cloudflare/cloudflared@2022.9.1` |[^7] |
+| Post-quantum key agreement default on `quic`, with fallback | not stated | |[^1] |
 
-The documentation describes the current default but does not say which release introduced it (checked 2026-12-05). The newest release on that date was 2026.12.0.[^8]
+The release that made it default is not stated; newest release on 2026-12-05 was 2026.12.0.[^8]
 
 ## Configuration
 
-### Enabling PQC
-
-Nothing to enable when the tunnel uses `quic`, which is the default protocol. "By default, Cloudflare Tunnel connections over `quic` are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting."[^1]
-
-### Disabling classical algorithms
-
-Possible, by the operator of `cloudflared`:
-
-```
-cloudflared tunnel run --post-quantum <UUID or NAME>
-```
-
-or set the environment variable `TUNNEL_POST_QUANTUM`. "If the `--post-quantum` flag is provided, `quic` connections are only allowed to use PQ key agreements, with no fallback to non-PQ."[^1]
-
-For a tunnel run as a service from a configuration file, the 2022 announcement gives the equivalent setting as `post-quantum: true`.[^7]
-
-"Post-quantum key agreements are not supported when using `http2` protocol."[^1] A tunnel forced to `http2` therefore uses classical key agreement.
-
-## Vendor commitments
-
-- **Authentication, made 2026-12-03.** Post-quantum authentication for Tunnel "soon"; the company-wide timeline in the same post gives 2027 Q2 for "post-quantum encrypted and authenticated TLS and SSH" on internal and customer-facing interfaces.[^4]
+- Enabling: nothing on `quic`, the default protocol.[^1]
+- Disabling classical: `--post-quantum`; "`quic` connections are only allowed to use PQ key agreements, with no fallback to non-PQ." In a config file: `post-quantum: true`.[^1][^7]
+- A tunnel forced to `http2` uses classical key agreement.[^1]
 
 ## References
 

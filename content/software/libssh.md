@@ -7,21 +7,19 @@ purl: pkg:generic/libssh
 reviewed: 2026-12-05
 ---
 
-libssh is a C library that implements the [SSH](/protocols/ssh/) protocol as both client and server. It is a different project from [libssh2](/software/libssh2/) and from [OpenSSH](/software/openssh/).[^10]
-
 ## Summary
 
-- Key agreement: hybrid post-quantum key exchange is **default** from 0.12.0. The CHANGELOG lists `sntrup761x25519-sha512`, `mlkem768nistp256-sha256`, `mlkem768x25519-sha256` and `mlkem1024nistp384-sha384` and says "These are now preferred". All are hybrid.[^1][^2]
+- Hybrid key exchange is **default** from 0.12.0: the CHANGELOG lists `sntrup761x25519-sha512`, `mlkem768nistp256-sha256`, `mlkem768x25519-sha256` and `mlkem1024nistp384-sha384` and says "These are now preferred"; no pure post-quantum key exchange is offered.[^1][^2]
 - `mlkem1024nistp384-sha384` is only built with OpenSSL 3.5 or later, or libgcrypt.[^1]
-- Authentication: host keys, user keys and certificates are classical. No post-quantum signature algorithm is in a release. Requests and a draft merge request for `ssh-mldsa44-ed25519` and pure ML-DSA keys are open (checked 2026-12-05).[^5][^6]
-- Classical key exchange **can be disabled** by the application with the `SSH_OPTIONS_KEY_EXCHANGE` option (client) or `SSH_BIND_OPTIONS_KEY_EXCHANGE` (server), or by `KexAlgorithms` in a configuration file.[^3][^4]
-- All released post-quantum algorithms are hybrid. No pure post-quantum key exchange is offered (checked 2026-12-05).
+- Host keys, user keys and certificates are classical; requests and a draft merge request for `ssh-mldsa44-ed25519` and pure ML-DSA keys are open (checked 2026-12-05).[^5][^6]
+- Classical key exchange **can be disabled** by the application with `SSH_OPTIONS_KEY_EXCHANGE` (client) or `SSH_BIND_OPTIONS_KEY_EXCHANGE` (server), or `KexAlgorithms` in a configuration file.[^3][^4]
+
+{: .guidance }
+> To restrict to hybrids, call `ssh_options_set(session, SSH_OPTIONS_KEY_EXCHANGE, "mlkem768x25519-sha256,sntrup761x25519-sha512")`; the application must expose this.[^3]
 
 ## Cryptographic operations
 
-### Key exchange
-
-libssh is client and server. Client and server negotiate a key exchange algorithm in each connection, and the list is a property of the session. At the commit checked, the default list in `src/kex.c` is, in order:[^2]
+- **Key exchange**: libssh is a client and server [SSH](/protocols/ssh/) library, distinct from [libssh2](/software/libssh2/) and [OpenSSH](/software/openssh/).[^10] Default list in `src/kex.c` at the commit checked:[^2]
 
 ```
 mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384,
@@ -32,15 +30,9 @@ diffie-hellman-group18-sha512, diffie-hellman-group16-sha512,
 diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256
 ```
 
-The first five entries are hybrid: ML-KEM-768 or ML-KEM-1024 with [X25519](/algorithms/x25519/) or an NIST curve, and Streamlined NTRU Prime 761 with X25519. See [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/). The rest are classical. Entries are left out when the crypto backend lacks support (`HAVE_MLKEM1024`, `HAVE_SNTRUP761`, `HAVE_CURVE25519`, `HAVE_ECC`, `WITH_GEX`).[^2]
-
-### Host and user authentication
-
-The default host key and public key algorithms in the same file are [Ed25519](/algorithms/ed25519/), ECDSA with P-521, P-384 and P-256 ([ECDSA](/algorithms/ecdsa-p256/)), security-key variants, `rsa-sha2-512` and `rsa-sha2-256`, with the matching certificate types. No ML-DSA or other post-quantum name appears in them.[^2] All are classical (checked 2026-12-05).
-
-### Signing arbitrary data with SSH keys
-
-0.12.0 adds "New functions for signing arbitrary data (commits) with SSH keys": `sshsig_sign()` and `sshsig_verify()`.[^1] The CHANGELOG does not say which key types they accept.
+- The first five are hybrid (ML-KEM-768 or -1024 with [X25519](/algorithms/x25519/) or an NIST curve; Streamlined NTRU Prime 761 with X25519); see [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/). The rest are classical. Entries are omitted when the backend lacks support (`HAVE_MLKEM1024`, `HAVE_SNTRUP761`, `HAVE_CURVE25519`, `HAVE_ECC`, `WITH_GEX`).[^2]
+- **Host and user authentication**: defaults are [Ed25519](/algorithms/ed25519/), ECDSA P-521, P-384, P-256 ([ECDSA](/algorithms/ecdsa-p256/)), security-key variants, `rsa-sha2-512`, `rsa-sha2-256`, with matching certificate types; no post-quantum name (checked 2026-12-05).[^2]
+- **Signing data**: 0.12.0 adds `sshsig_sign()` and `sshsig_verify()`, "New functions for signing arbitrary data (commits) with SSH keys"; accepted key types not stated.[^1]
 
 ## Versions
 
@@ -49,46 +41,38 @@ The default host key and public key algorithms in the same file are [Ed25519](/a
 | Hybrid key exchange `sntrup761x25519-sha512`, `sntrup761x25519-sha512@openssh.com`, `mlkem768nistp256-sha256`, `mlkem768x25519-sha256`, `mlkem1024nistp384-sha384` (OpenSSL 3.5+ and libgcrypt only); "These are now preferred" | 0.12.0 | 2026-02-10 | `pkg:generic/libssh@0.12.0` |[^1] |
 | Fix fallback to the default provider when the OpenSSL FIPS provider lacks ML-KEM | 0.12.2 | 2026-07-28 (tag) | `pkg:generic/libssh@0.12.2` |[^7][^8] |
 
-The 0.11 series, including 0.11.4 (2026-02-10) and 0.11.5, has no ML-KEM or sntrup761 entry in the CHANGELOG (checked 2026-12-05).[^1] The newest release is 0.12.2; the date is the tag's commit date.[^8]
+The 0.11 series (including 0.11.4, 2026-02-10, and 0.11.5) has no ML-KEM or sntrup761 CHANGELOG entry (checked 2026-12-05).[^1] 0.12.2 is the newest release; its date is the tag's commit date.[^8]
 
 ## Configuration
 
 ### Enabling PQC
 
-From 0.12.0 no configuration is needed: the hybrid algorithms are first in the default list.[^1][^2]
+None from 0.12.0; hybrids are first in the default list.[^1][^2]
 
 ### Disabling classical algorithms
 
-There is no single switch. The key exchange list can be replaced by the application, or edited with a prefix: "The list can be prepended by +,-,^ which will append, remove or move to the beginning (prioritizing) of the default list respectively."[^3]
-
-Client, in C:
+- No single switch: the application replaces the list or edits it with a prefix: "The list can be prepended by +,-,^ which will append, remove or move to the beginning (prioritizing) of the default list respectively."[^3]
 
 ```
 ssh_options_set(session, SSH_OPTIONS_KEY_EXCHANGE,
     "mlkem768x25519-sha256,sntrup761x25519-sha512");
-```
-
-Server, in C:
-
-```
 ssh_bind_options_set(sshbind, SSH_BIND_OPTIONS_KEY_EXCHANGE,
     "mlkem768x25519-sha256,sntrup761x25519-sha512");
 ```
 
-Both configuration parsers read `KexAlgorithms`.[^4][^9] A peer that offers none of the listed algorithms cannot connect. Whether an application built on libssh exposes these options is up to the application.
-
-For signatures, `SSH_OPTIONS_HOSTKEYS` and `SSH_OPTIONS_PUBLICKEY_ACCEPTED_TYPES` set the algorithm lists, but libssh has no post-quantum signature algorithm to put in them (checked 2026-12-05).[^2][^9]
+- Both configuration parsers read `KexAlgorithms`; a peer offering none of the listed algorithms cannot connect.[^4][^9]
+- `SSH_OPTIONS_HOSTKEYS` and `SSH_OPTIONS_PUBLICKEY_ACCEPTED_TYPES` set signature lists, but there is no post-quantum signature algorithm to list (checked 2026-12-05).[^2][^9]
 
 ## Open work
 
-All checked 2026-12-05 on the project's GitLab.
+Checked 2026-12-05 on the project's GitLab.
 
-- Request, opened 2026-12-04: add `ssh-mldsa44-ed25519` and `ssh-mldsa44-ed25519-cert`, a hybrid signature. Status: requested.[^5]
-- Merge request 902, opened 2026-10-21, "pki: Add support for pure ML-DSA keys". Its description says "This still needs quite a lot of love." Status: in progress.[^6]
-- Issue 378, opened 2026-10-19: a `known_hosts` line with the unrecognised key type `ssh-mldsa44-ed25519` makes `ssh_session_is_known_server()` report the host as unknown. Open.[^11]
-- Merge request 822, opened 2026-04-23, draft: GSSAPI key exchange with hybrid ML-KEM, implementing `draft-kario-gss-keyex-pqc`. In progress.[^12]
-- Merge request 687, opened 2025-11-26 by a contributor, adds HQC-256 key exchange and Falcon-1024 signatures. It is open and has not been merged.[^13]
-- Issue 315, opened 2025-07-25, "Review default cryptographic algorithms", asks for the hybrid algorithms to be preferred. It is still open, although the default list at the commit checked already starts with them.[^14][^2]
+- Work item 589 (2026-12-04): add `ssh-mldsa44-ed25519` and `ssh-mldsa44-ed25519-cert`; requested.[^5]
+- Merge request 902 (2026-10-21), "pki: Add support for pure ML-DSA keys": "This still needs quite a lot of love."; in progress.[^6]
+- Issue 378 (2026-10-19): a `known_hosts` line with unrecognised type `ssh-mldsa44-ed25519` makes `ssh_session_is_known_server()` report the host unknown; open.[^11]
+- Draft merge request 822 (2026-04-23): GSSAPI key exchange with hybrid ML-KEM, `draft-kario-gss-keyex-pqc`; in progress.[^12]
+- Merge request 687 (2025-11-26, contributor): HQC-256 key exchange and Falcon-1024 signatures; open, not merged.[^13]
+- Issue 315 (2025-07-25), "Review default cryptographic algorithms", asks to prefer hybrids; still open although the default list already starts with them.[^14][^2]
 
 ## References
 

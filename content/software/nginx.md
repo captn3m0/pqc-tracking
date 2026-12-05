@@ -7,59 +7,42 @@ purl: pkg:generic/nginx
 reviewed: 2026-12-05
 ---
 
-nginx terminates TLS for a large share of websites. It does not implement TLS itself; it is built against [OpenSSL](/software/openssl/) or a compatible library such as [BoringSSL](/software/boringssl/). The library decides which key agreement groups and signature algorithms are available.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): inherited from the TLS library. The default `ssl_ecdh_curve auto` uses the library's built-in list, so nginx built against OpenSSL 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default**. nginx built against an earlier OpenSSL is **classical**.
-- No nginx release added post-quantum support of its own; nginx's changelog does not mention ML-KEM or a hybrid group (checked 2026-12-05).
-- Classical groups **can be disabled** by the administrator with `ssl_ecdh_curve`.
-- Authentication (server certificates): nginx documents loading RSA and ECDSA certificates. Its documentation does not mention [ML-DSA](/algorithms/ml-dsa/) certificates (checked 2026-12-05).
-- The negotiated group can be logged with the `$ssl_curve` variable.
+- nginx takes TLS from the library it is built against; built against [OpenSSL](/software/openssl/) 3.5 or later it offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default** in [TLS 1.3](/protocols/tls-1.3/), and with an earlier OpenSSL it is **classical**.[^1]
+- No nginx release added post-quantum support of its own; the changelog does not mention ML-KEM or a hybrid group (checked 2026-12-05).
+- Classical groups **can be disabled** by the administrator with `ssl_ecdh_curve`.[^1]
+- The documentation mentions RSA and ECDSA server certificates but not [ML-DSA](/algorithms/ml-dsa/) certificates (checked 2026-12-05).[^1]
+
+{: .guidance }
+> To offer only the hybrid group, set `ssl_ecdh_curve X25519MLKEM768;`, which stops clients without the group from connecting.[^1]
 
 ## Cryptographic operations
 
-### Client connections
-
-nginx is the TLS server. The `ssl_ecdh_curve` directive "sets the list of curves supported by the server". Its default is `auto`, which "instructs nginx to use a list built into the OpenSSL library when using OpenSSL 1.0.2 or higher".[^1]
-
-With OpenSSL 3.5.0 or later, that built-in list starts with X25519MLKEM768; see [OpenSSL](/software/openssl/). A client that offers the hybrid group gets it; other clients fall back to a classical group.
-
-### Server certificates
-
-nginx presents the certificate configured with `ssl_certificate`. "Since version 1.11.0, this directive can be specified multiple times to load certificates of different types, for example, RSA and ECDSA".[^1] The documentation gives no example with a post-quantum certificate.
-
-The `$ssl_sigalg` variable, added in 1.29.3, "returns the signature algorithm for the server certificate for an established SSL connection" and "is supported only when using OpenSSL version 3.5 or higher".[^1]
-
-### Connections to upstream servers
-
-When proxying to an HTTPS upstream, nginx is the TLS client. This page has not checked which directives control groups on that side (2026-12-05).
+- **Client connections** (nginx is the TLS server): `ssl_ecdh_curve` defaults to `auto`, which "instructs nginx to use a list built into the OpenSSL library when using OpenSSL 1.0.2 or higher".[^1] From OpenSSL 3.5.0 that list starts with X25519MLKEM768; clients without it fall back to a classical group.
+- **Server certificates**: `ssl_certificate` can be given several times "to load certificates of different types, for example, RSA and ECDSA" since 1.11.0; no post-quantum certificate example is documented.[^1]
+- **`$ssl_sigalg`** (added 1.29.3) "returns the signature algorithm for the server certificate for an established SSL connection" and works only with OpenSSL 3.5 or higher.[^1]
+- **Upstream connections** (nginx as TLS client): directives controlling groups not checked (2026-12-05).
 
 ## Versions
 
 | Change | Version | Package URL | Source |
 |---|---|---|---|
-| `ssl_ecdh_curve` accepts a list; default becomes `auto` (the library's list) | 1.11.0 | `pkg:generic/nginx@1.11.0` |[^1][^2] |
-| `$ssl_curve` variable reports the negotiated group (needs OpenSSL 3.0 or later) | 1.21.5 | `pkg:generic/nginx@1.21.5` |[^1] |
-| `$ssl_sigalg` variable reports the certificate signature algorithm (needs OpenSSL 3.5 or later) | 1.29.3 | `pkg:generic/nginx@1.29.3` |[^1] |
+| `ssl_ecdh_curve` accepts a list; default becomes `auto` | 1.11.0 | `pkg:generic/nginx@1.11.0` |[^1][^2] |
+| `$ssl_curve` reports the negotiated group (OpenSSL 3.0 or later) | 1.21.5 | `pkg:generic/nginx@1.21.5` |[^1] |
+| `$ssl_sigalg` reports the certificate signature algorithm (OpenSSL 3.5 or later) | 1.29.3 | `pkg:generic/nginx@1.29.3` |[^1] |
 
 ## Configuration
 
 ### Enabling PQC
 
-None needed when nginx is built against OpenSSL 3.5 or later and `ssl_ecdh_curve` is not set. A configuration that sets `ssl_ecdh_curve` to a list of classical curves, as many hardening guides do, overrides the default and removes the hybrid group. Either delete the directive or add the group:
+- Nothing needed with OpenSSL 3.5 or later and no `ssl_ecdh_curve`. A classical-only list overrides the default; delete it or add the group:
 
 ```
 ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
 ```
 
-To see which OpenSSL nginx was built with and is running:
-
-```
-nginx -V
-```
-
-To record what each connection negotiated, add `$ssl_curve` to a log format:
+- Check the OpenSSL in use with `nginx -V`; log the negotiated group with:
 
 ```
 log_format tls '$remote_addr $ssl_protocol $ssl_curve';
@@ -67,17 +50,13 @@ log_format tls '$remote_addr $ssl_protocol $ssl_curve';
 
 ### Disabling classical algorithms
 
-List only hybrid groups:
-
 ```
 ssl_ecdh_curve X25519MLKEM768;
 ```
 
-Clients that do not support the group cannot connect. The directive is set per `http` or `server` block.[^1]
+Clients without the group cannot connect. Set per `http` or `server` block.[^1]
 
 ## Distributions
-
-Checked 2026-12-05.
 
 | Distribution | nginx | OpenSSL | Hybrid key agreement with default settings | Source |
 |---|---|---|---|---|
@@ -89,7 +68,7 @@ Checked 2026-12-05.
 | Alpine 3.25 | 1.30.8 | 3.5.10 | yes |[^13][^14] |
 | Docker official image `nginx:mainline` | 1.31.10 | from `debian:trixie-slim` | yes |[^15][^6] |
 
-The last column is derived from the OpenSSL series and nginx's `auto` default, not from the distribution's documentation. It assumes the distribution's own configuration does not set `ssl_ecdh_curve`.
+Checked 2026-12-05. Last column is derived from the OpenSSL series and the `auto` default, assuming the distribution's configuration does not set `ssl_ecdh_curve`.
 
 ## References
 

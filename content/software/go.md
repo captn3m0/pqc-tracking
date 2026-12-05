@@ -7,51 +7,33 @@ purl: pkg:golang/stdlib
 reviewed: 2026-12-05
 ---
 
-Go programs are usually statically linked, and their TLS comes from the standard library package `crypto/tls`, not from the operating system. The Go version a program was built with decides what it supports, wherever the binary runs. This affects every tool written in Go, including the [GitHub CLI](/github/cli/).
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** from Go 1.24. [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are default from Go 1.26.
-- Authentication in TLS 1.3: [ML-DSA](/algorithms/ml-dsa/) signatures are **available** from Go 1.27.
-- Primitives: `crypto/mlkem` from Go 1.24, `crypto/mldsa` from Go 1.27.
-- Classical groups **can be disabled** by the program's author with `Config.CurvePreferences`. A user of a compiled program cannot disable them unless the program exposes a setting.
-- The defaults follow the Go version in the program's `go.mod` file, not only the toolchain used to build it.
-- SSH (`golang.org/x/crypto/ssh`): hybrid key exchange [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is first in the default list.
+- Statically linked Go programs, including the [GitHub CLI](/github/cli/), take TLS from `crypto/tls`, so the Go version in the program's `go.mod` (not only the build toolchain) decides support.[^6]
+- [TLS 1.3](/protocols/tls-1.3/) key agreement: the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** from Go 1.24; [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are default from Go 1.26.[^2][^3]
+- [ML-DSA](/algorithms/ml-dsa/) signatures in TLS 1.3 are **available** from Go 1.27; `crypto/mlkem` from 1.24, `crypto/mldsa` from 1.27.[^2][^4]
+- Classical groups **can be disabled** by the program's author with `Config.CurvePreferences`; a user of a compiled program cannot unless the program exposes a setting.[^5]
+- SSH (`golang.org/x/crypto/ssh`): hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is first in the default key exchange list.[^7]
+
+{: .guidance }
+> To drop classical groups, set `Config.CurvePreferences` to only `tls.X25519MLKEM768`, `tls.SecP256r1MLKEM768` and `tls.SecP384r1MLKEM1024`.[^5]
 
 ## Cryptographic operations
 
-### TLS key agreement
-
-`crypto/tls` acts as client or server. When `Config.CurvePreferences` is empty, the default set is used. The package documentation says: "From Go 1.24, the default includes the X25519MLKEM768 hybrid post-quantum key exchange. To disable it, set CurvePreferences explicitly or use the GODEBUG=tlsmlkem=0 environment variable."[^5]
-
-From Go 1.26 the default also includes the two NIST-curve hybrids.[^3] From Go 1.27 the pure post-quantum group `MLKEM1024` is supported but not in the default set: "It can be enabled by adding it to Config.CurvePreferences."[^4]
-
-The classical groups [X25519](/algorithms/x25519/), P-256, P-384 and P-521 remain supported alongside the hybrids.[^5]
-
-### TLS authentication
-
-From Go 1.27: "crypto/tls now supports ML-DSA signatures in TLS 1.3, with the new MLDSA44, MLDSA65, and MLDSA87 SignatureScheme values", and "crypto/x509 now supports ML-DSA private keys, public keys, and signatures."[^4] A server needs an ML-DSA certificate to use them. Before Go 1.27, TLS authentication in the standard library is classical.
-
-### Keys and signatures
-
-- `crypto/mlkem` implements ML-KEM-768 and ML-KEM-1024, from Go 1.24.[^2]
-- `crypto/hpke` implements HPKE (RFC 9180) "including support for post-quantum hybrid KEMs", from Go 1.26.[^3]
-- `crypto/mldsa` implements ML-DSA (FIPS 204), from Go 1.27.[^4]
-
-### SSH
-
-`golang.org/x/crypto/ssh` is a separate module with its own versions. Its default key exchange list starts with `mlkem768x25519-sha256`, followed by classical algorithms. The source notes that the algorithm "is supported from Go 1.24".[^7]
-
-For signatures, the main branch added ML-DSA key algorithms and the composite [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) algorithm; the latter was committed on 2026-12-04.[^8] This page has not confirmed which tagged release of the module contains them (checked 2026-12-05).
+- **TLS key agreement**: client or server; with empty `Config.CurvePreferences` the default set applies: "From Go 1.24, the default includes the X25519MLKEM768 hybrid post-quantum key exchange. To disable it, set CurvePreferences explicitly or use the GODEBUG=tlsmlkem=0 environment variable."[^5]
+- Go 1.26 adds the two NIST-curve hybrids to the default.[^3] Go 1.27 supports pure `MLKEM1024`, not default: "It can be enabled by adding it to Config.CurvePreferences."[^4] [X25519](/algorithms/x25519/), P-256, P-384 and P-521 stay supported.[^5]
+- **TLS authentication**: Go 1.27 "crypto/tls now supports ML-DSA signatures in TLS 1.3, with the new MLDSA44, MLDSA65, and MLDSA87 SignatureScheme values" and "crypto/x509 now supports ML-DSA private keys, public keys, and signatures"; a server needs an ML-DSA certificate. Earlier it is classical.[^4]
+- **Primitives**: `crypto/mlkem` ML-KEM-768 and ML-KEM-1024 (1.24);[^2] `crypto/hpke` HPKE (RFC 9180) "including support for post-quantum hybrid KEMs" (1.26);[^3] `crypto/mldsa` ML-DSA, FIPS 204 (1.27).[^4]
+- **SSH**: `golang.org/x/crypto/ssh` is a separate module; its default key exchange list starts with `mlkem768x25519-sha256` followed by classical algorithms, "supported from Go 1.24".[^7] Main added ML-DSA key algorithms and the composite [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), the latter committed 2026-12-04; which tagged release contains them was not confirmed (checked 2026-12-05).[^8]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| Pre-standard `X25519Kyber768Draft00` enabled by default in `crypto/tls` | 1.23 | 2024-08-13 | `pkg:golang/stdlib@v1.23.0` |[^1] |
-| `X25519MLKEM768` default in `crypto/tls`; Kyber draft removed; `crypto/mlkem` added | 1.24 | 2025-02-11 | `pkg:golang/stdlib@v1.24.0` |[^2] |
-| `SecP256r1MLKEM768` and `SecP384r1MLKEM1024` default in `crypto/tls`; `crypto/hpke` added | 1.26 | 2026-02-10 | `pkg:golang/stdlib@v1.26.0` |[^3] |
-| ML-DSA in `crypto/tls` and `crypto/x509`; `crypto/mldsa` added; `MLKEM1024` key exchange available | 1.27 | 2026-08-19 | `pkg:golang/stdlib@v1.27.0` |[^4] |
+| Pre-standard `X25519Kyber768Draft00` default in `crypto/tls` | 1.23 | 2024-08-13 | `pkg:golang/stdlib@v1.23.0` |[^1] |
+| `X25519MLKEM768` default; Kyber draft removed; `crypto/mlkem` added | 1.24 | 2025-02-11 | `pkg:golang/stdlib@v1.24.0` |[^2] |
+| `SecP256r1MLKEM768` and `SecP384r1MLKEM1024` default; `crypto/hpke` added | 1.26 | 2026-02-10 | `pkg:golang/stdlib@v1.26.0` |[^3] |
+| ML-DSA in `crypto/tls` and `crypto/x509`; `crypto/mldsa` added; `MLKEM1024` available | 1.27 | 2026-08-19 | `pkg:golang/stdlib@v1.27.0` |[^4] |
 
 Release dates are from the Go release history.[^9]
 
@@ -59,11 +41,8 @@ Release dates are from the Go release history.[^9]
 
 ### Enabling PQC
 
-None needed from Go 1.24, provided the program does not set `CurvePreferences` and its `go.mod` declares Go 1.24 or later.
-
-The second condition matters. Go derives default settings from "the defaults for the Go toolchain used to build the program, amended to match the Go version listed in go.mod".[^6] A program built with a new toolchain but declaring an older Go version keeps the older defaults.
-
-A program that sets `CurvePreferences` must add the hybrid groups itself:
+- None from Go 1.24 if the program does not set `CurvePreferences` and its `go.mod` declares Go 1.24 or later; defaults are "the defaults for the Go toolchain used to build the program, amended to match the Go version listed in go.mod", so a new toolchain with an older `go.mod` keeps older defaults.[^6]
+- A program that sets `CurvePreferences` must add the hybrid itself:
 
 ```go
 cfg := &tls.Config{
@@ -72,8 +51,6 @@ cfg := &tls.Config{
 ```
 
 ### Disabling classical algorithms
-
-The program's author can list only hybrid groups:
 
 ```go
 cfg := &tls.Config{
@@ -85,11 +62,13 @@ cfg := &tls.Config{
 }
 ```
 
-A peer that supports none of them fails the handshake. There is no environment variable that removes the classical groups; the `GODEBUG` settings only go the other way.
+- A peer supporting none fails the handshake. No environment variable removes classical groups; `GODEBUG` only goes the other way.
 
 ### Turning the hybrid groups off
 
-`GODEBUG=tlsmlkem=0` removes X25519MLKEM768 from the default set, and `GODEBUG=tlssecpmlkem=0` removes the two NIST-curve hybrids.[^2][^3] The release notes give the reason: "buggy TLS servers that do not handle large records correctly, causing a timeout during the handshake".[^2] From Go 1.27 these settings apply only to the default set; groups listed explicitly in `CurvePreferences` stay enabled.[^4]
+- `GODEBUG=tlsmlkem=0` removes X25519MLKEM768 from the default set, `GODEBUG=tlssecpmlkem=0` the two NIST-curve hybrids.[^2][^3]
+- Reason given: "buggy TLS servers that do not handle large records correctly, causing a timeout during the handshake".[^2]
+- From Go 1.27 these apply only to the default set; groups listed in `CurvePreferences` stay enabled.[^4]
 
 ## Proofs
 

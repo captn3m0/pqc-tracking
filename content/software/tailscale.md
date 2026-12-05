@@ -7,73 +7,49 @@ purl: pkg:github/tailscale/tailscale
 reviewed: 2026-12-05
 ---
 
-Tailscale joins devices into a private network (a tailnet). Traffic between devices uses [WireGuard](/software/wireguard/), a coordination server handles keys and policy, and DERP relay servers carry traffic when a direct path fails.[^4] The client repository is a Go module; see [Go](/software/go/).[^5][^6]
-
 ## Summary
 
-- Device-to-device key agreement: hybrid [X25519](/algorithms/x25519/) plus ML-KEM-768, **default** between two devices that both run v1.106 or later. Released 2026-12-02. Older peers fall back to the standard, classical WireGuard handshake.[^1][^2][^3]
-- Control plane (device to coordination server): a Noise-based protocol with X25519, **classical**. Tailscale says it "is working on adding post-quantum key exchange to this connection".[^1]
-- Signatures are **classical**: Tailnet Lock uses Ed25519, and `tailscale cert` certificates use an ECDSA P-256 key.[^1]
+- Device-to-device key agreement is hybrid [X25519](/algorithms/x25519/) plus ML-KEM-768, **default** between two devices that both run v1.106 or later (released 2026-12-02); older peers fall back to the classical WireGuard handshake.[^1][^2][^3]
+- The control plane (device to coordination server) uses a Noise-based protocol with X25519 and is **classical**; Tailscale "is working on adding post-quantum key exchange to this connection".[^1]
+- Signatures are **classical**: Tailnet Lock uses Ed25519 and `tailscale cert` uses an ECDSA P-256 key.[^1]
 - Tailscale does not use WireGuard's pre-shared key option: "you can't configure one".[^1]
-- No setting to disable the classical part of the hybrid handshake is documented; the docs say no configuration is needed (checked 2026-12-05).[^1]
+- No setting to disable the classical part of the hybrid handshake is documented (checked 2026-12-05).[^1]
+
+{: .guidance }
+> Update every device in the tailnet to v1.106 or later; the documentation says "you don't need to change any configuration".[^1]
+
+{: .blocked }
+> Post-quantum key exchange on the control plane is stated as in progress by Tailscale with no date, and is not released (checked 2026-12-05).[^1]
 
 ## Cryptographic operations
 
-### Device-to-device tunnels
-
-The data plane uses WireGuard.[^4] Standard WireGuard has no algorithm negotiation. The documentation explains that Tailscale ships the client on both ends, so it "can extend the handshake in its own WireGuard implementation".[^1]
-
-The v1.106 handshake adds "an ephemeral ML-KEM-768 key agreement step" to the WireGuard handshake, and "any attacker would have to break both WireGuard and ML-KEM-768 to recover keys".[^2] This is hybrid key agreement. The changelog names the construction "Noise IKhfs".[^3]
-
-`tailscale status --verbose` shows a `hybrid-pq` label, and `tailscale status --json` reports `"Protocol": "wg-v1-ts-pqh-v1"`, when a connection uses ML-KEM-768. This was added in v1.106.4 on 2026-12-03.[^3]
-
-The data plane's symmetric encryption is not covered by this survey.
-
-### Control plane
-
-"Control plane communication, which includes key exchange and coordinating device connections, employs a custom Noise IK-based protocol with X25519 as described in RFC7748." It can run over plain TCP or be wrapped in TLS.[^4] Which TLS groups the TLS wrapper offers is not documented (checked 2026-12-05).
-
-### DERP relays
-
-Devices authenticate to DERP servers "using a NaCl box construction on top of TLS". DERP servers handle only packets that are already encrypted by WireGuard.[^4] Tailscale has not published post-quantum details for the DERP TLS connection (checked 2026-12-05).[^1][^4]
-
-### Signatures and certificates
-
-- Tailnet Lock signs node keys with Ed25519; no post-quantum signature is used yet.[^1]
-- `tailscale cert` obtains certificates from Let's Encrypt for an ECDSA P-256 key generated on the device.[^1]
+- **Device-to-device tunnels** use [WireGuard](/software/wireguard/), which has no algorithm negotiation; Tailscale "can extend the handshake in its own WireGuard implementation".[^1][^4] v1.106 adds "an ephemeral ML-KEM-768 key agreement step" and "any attacker would have to break both WireGuard and ML-KEM-768 to recover keys" (hybrid; the changelog names it "Noise IKhfs").[^2][^3]
+- `tailscale status --verbose` shows `hybrid-pq`, and `tailscale status --json` shows `"Protocol": "wg-v1-ts-pqh-v1"`, for ML-KEM-768 connections (v1.106.4, 2026-12-03).[^3]
+- **Control plane**: "a custom Noise IK-based protocol with X25519 as described in RFC7748", over plain TCP or wrapped in TLS; the TLS groups offered are not documented (checked 2026-12-05).[^4]
+- **DERP relays**: devices authenticate "using a NaCl box construction on top of TLS"; DERP sees only WireGuard-encrypted packets; no post-quantum details published for the DERP TLS connection (checked 2026-12-05).[^1][^4]
+- **Signatures**: Tailnet Lock signs node keys with Ed25519; `tailscale cert` gets Let's Encrypt certificates for an ECDSA P-256 key generated on the device; no statement on post-quantum signatures (checked 2026-12-05).[^1]
+- The client is a Go module; see [Go](/software/go/).[^5][^6]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| Hybrid ML-KEM-768 handshake between peers; v1.106.0 to v1.106.2 were release candidates for testing | 1.106.3 | 2026-12-02 | `pkg:github/tailscale/tailscale@v1.106.3` |[^3] |
-| `hybrid-pq` shown in `tailscale status --verbose`; `Protocol` in `--json` | 1.106.4 | 2026-12-03 | `pkg:github/tailscale/tailscale@v1.106.4` |[^3] |
+| Hybrid ML-KEM-768 handshake; v1.106.0 to v1.106.2 were release candidates | 1.106.3 | 2026-12-02 | `pkg:github/tailscale/tailscale@v1.106.3` |[^3] |
+| `hybrid-pq` in `tailscale status --verbose`; `Protocol` in `--json` | 1.106.4 | 2026-12-03 | `pkg:github/tailscale/tailscale@v1.106.4` |[^3] |
 
 ## Configuration
 
 ### Enabling PQC
 
-Update every device in the tailnet to v1.106 or later. The documentation says "you don't need to change any configuration".[^1]
-
-To check a connection:
-
-```
-tailscale status --verbose
-tailscale status --json
-```
+No configuration; check a connection with `tailscale status --verbose` or `tailscale status --json`.[^1]
 
 ### Disabling classical algorithms
 
-Not possible as documented. The documentation describes the hybrid handshake as an addition to X25519 key exchange, and gives no setting that removes the X25519 part or that refuses a peer that falls back to the standard handshake (checked 2026-12-05).[^1][^2]
+Not possible as documented: no setting removes the X25519 part or refuses a peer that falls back to the standard handshake (checked 2026-12-05).[^1][^2]
 
 ## Vendor commitments
 
-- Undated documentation page, read 2026-12-05: the control plane connection uses classical X25519, and "Tailscale is working on adding post-quantum key exchange to this connection". No date is given.[^1] Open.
-
-## Open work
-
-- Post-quantum control plane key exchange: stated as in progress by Tailscale, not released (checked 2026-12-05).[^1]
-- Post-quantum signatures for Tailnet Lock and for HTTPS certificates: no statement found (checked 2026-12-05).[^1]
+- Undated documentation page, read 2026-12-05: "Tailscale is working on adding post-quantum key exchange to this connection" (control plane); no date given. Open.[^1]
 
 ## Distributions
 

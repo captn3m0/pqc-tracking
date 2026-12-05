@@ -7,33 +7,22 @@ purl: pkg:generic/apache-httpd
 reviewed: 2026-12-05
 ---
 
-Apache HTTP Server (httpd) terminates TLS through the `mod_ssl` module, which "relies on OpenSSL to provide the cryptography engine".[^1] The [OpenSSL](/software/openssl/) version it is built against decides which key agreement groups and signature algorithms exist.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/) for clients: inherited from OpenSSL. No `mod_ssl` directive lists key agreement groups; the generic `SSLOpenSSLConfCmd` passes OpenSSL's `Groups` command through.[^1][^2] With OpenSSL 3.5 or later the default list starts with the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/), so httpd built against it offers it by **default** (derived from OpenSSL's documentation; httpd's own documentation does not say so).[^2] With earlier OpenSSL it is **classical**.
-- No httpd release changelog entry mentions ML-KEM, Kyber or hybrid groups (checked 2026-12-05, CHANGES_2.4 through 2.4.71).[^3]
-- Classical groups **can be disabled** by the administrator for the frontend with `SSLOpenSSLConfCmd Groups`, per server or virtual host.[^1][^2]
-- Connections to backends (`mod_proxy` with SSL): `mod_ssl` documents no setting for key agreement groups; the source applies `SSLOpenSSLConfCmd` to the server context only (checked 2026-12-05).[^4]
-- Authentication (certificates): `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only; no [ML-DSA](/algorithms/ml-dsa/) value is documented (checked 2026-12-05).[^1]
+- Frontend key agreement in [TLS 1.3](/protocols/tls-1.3/) is inherited from OpenSSL: built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default** (derived from OpenSSL's documentation; httpd's does not say so), and with earlier OpenSSL it is **classical**.[^1][^2]
+- No `mod_ssl` directive lists groups; `SSLOpenSSLConfCmd` passes OpenSSL's `Groups` command through, and no httpd changelog entry mentions ML-KEM, Kyber or hybrid groups (checked 2026-12-05, CHANGES_2.4 through 2.4.71).[^1][^3]
+- Classical groups **can be disabled** for the frontend with `SSLOpenSSLConfCmd Groups`, per server or virtual host.[^1][^2]
+- Backend connections (`mod_proxy` with SSL): no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the server context only (checked 2026-12-05).[^4]
+- Certificates: `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only; no [ML-DSA](/algorithms/ml-dsa/) value is documented (checked 2026-12-05).[^1]
+
+{: .guidance }
+> To require the hybrid group on the frontend, set `SSLOpenSSLConfCmd Groups X25519MLKEM768`; clients that do not offer it cannot handshake.[^1][^2]
 
 ## Cryptographic operations
 
-### Client connections
-
-httpd is the TLS server. `SSLOpenSSLConfCmd` "exposes OpenSSL's SSL_CONF API to mod_ssl", and "the set of available SSLOpenSSLConfCmd commands depends on the OpenSSL version being used". It is available "in httpd 2.4.8 and later, if using OpenSSL 1.0.2 or later" and its context is server config and virtual host.[^1]
-
-OpenSSL's `SSL_CONF_cmd` documents the command `Groups`: "This sets the supported groups ... For servers, it is used to determine which group to use." `Curves` is a synonym.[^2] From OpenSSL 3.5: "the hybrid algorithm X25519MLKEM768 is first in this default list".[^2] When no `Groups` command is configured, the OpenSSL default list applies; httpd's documentation states no default.
-
-Key agreement is hybrid when X25519MLKEM768 is selected, otherwise classical ([X25519](/algorithms/x25519/) or an NIST curve).
-
-### Connections to backend servers
-
-`mod_proxy` connections use `SSLProxy*` directives of `mod_ssl`, for example `SSLProxyCipherSuite` and `SSLProxyProtocol`.[^1] In the 2.4.71 source, `ssl_init_proxy_ctx` initialises the proxy context without calling `SSL_CONF_cmd`; the `SSL_CONF_cmd` loop is in `ssl_init_server_ctx` and uses the server context.[^4] The documentation lists no `SSLProxyOpenSSLConfCmd`. So the backend group list is whatever the OpenSSL library defaults to (derived from source; not tested).
-
-### Server certificates
-
-`SSLCertificateFile` loads the certificate; the documented examples of `SSLOpenSSLConfCmd SignatureAlgorithms` are `RSA+SHA384:ECDSA+SHA256`.[^1] Authentication is classical unless OpenSSL and the certificate provide otherwise.
+- **Client connections**: `SSLOpenSSLConfCmd` is available "in httpd 2.4.8 and later, if using OpenSSL 1.0.2 or later"; "the set of available SSLOpenSSLConfCmd commands depends on the OpenSSL version being used".[^1] OpenSSL documents `Groups` (`Curves` is a synonym); from 3.5 "the hybrid algorithm X25519MLKEM768 is first in this default list".[^2] httpd states no default. Key agreement is hybrid if X25519MLKEM768 is selected, else classical ([X25519](/algorithms/x25519/) or an NIST curve).
+- **Backends**: `mod_proxy` uses `SSLProxy*` directives;[^1] in 2.4.71 `ssl_init_proxy_ctx` does not call `SSL_CONF_cmd` and no `SSLProxyOpenSSLConfCmd` is documented, so OpenSSL's default applies (derived from source; not tested).[^4]
+- **Certificates**: `SignatureAlgorithms` examples are `RSA+SHA384:ECDSA+SHA256`; authentication is classical unless OpenSSL and the certificate provide otherwise.[^1]
 
 ## Versions
 
@@ -44,29 +33,22 @@ Key agreement is hybrid when X25519MLKEM768 is selected, otherwise classical ([X
 
 ## Configuration
 
-### Enabling PQC
-
-Build or run httpd against OpenSSL 3.5 or later and set nothing; or name the group explicitly, in server config or a virtual host:
+- Enable: build or run against OpenSSL 3.5 or later and set nothing, or (not tested; "the preferred names are those listed in the IANA TLS Supported Groups registry"):[^1][^2]
 
 ```
 SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:secp256r1
 ```
 
-The directive form is from the httpd manual; the group names are OpenSSL's; "the preferred names are those listed in the IANA TLS Supported Groups registry".[^1][^2] This exact line was not tested.
-
-### Disabling classical algorithms
+- Disable classical (frontend only; no backend equivalent documented):[^1][^4]
 
 ```
 SSLOpenSSLConfCmd Groups X25519MLKEM768
 ```
 
-Clients that do not offer the group cannot complete a handshake. This applies to the frontend only; no backend equivalent is documented.[^1][^4]
-
 ## Open work
 
-- A pull request to add a configuration snippet for post-quantum key exchange to the httpd repository was closed by its author, who wrote: "I'm closing the PR because X25519MLKEM768 will become available in OpenSSL 3.5 and the method I described is getting obsolete."[^6]
-- No other issue or pull request mentioning X25519MLKEM768 in `apache/httpd` was found (GitHub search, checked 2026-12-05).[^6]
-- Whether the Apache project has published any plan for ML-KEM or ML-DSA: not found (checked 2026-12-05).
+- A pull request adding a post-quantum key exchange snippet was closed by its author: "I'm closing the PR because X25519MLKEM768 will become available in OpenSSL 3.5 and the method I described is getting obsolete."[^6]
+- No other issue or pull request mentioning X25519MLKEM768 in `apache/httpd` was found, and no Apache plan for ML-KEM or ML-DSA was found (checked 2026-12-05).[^6]
 
 ## Distributions
 

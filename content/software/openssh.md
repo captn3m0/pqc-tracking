@@ -7,24 +7,23 @@ purl: pkg:generic/openssh
 reviewed: 2026-12-05
 ---
 
-OpenSSH is the most widely deployed implementation of the [SSH](/protocols/ssh/) protocol. It provides the `ssh` client, the `sshd` server and tools such as `ssh-keygen`.
-
 ## Summary
 
-- Key agreement: hybrid post-quantum key exchange is the **default**. [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the default list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.
-- Authentication: the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled from 10.6 for host keys, user keys and, from 10.6p2, certificate authority signatures. Keys of this type must be generated; existing keys are unchanged.
-- Classical key exchange **can be disabled** by the administrator or the user with `KexAlgorithms`. Classical signature algorithms can be disabled with `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms`.
-- Since 10.1 the client warns, and since 10.6 the server logs, when a connection does not use a post-quantum key agreement.
-- In progress, not released: OpenBSD -current prefers the hybrid signature algorithm by default and adds a second hybrid, `ssh-mldsa87-p384`. See [Open work](#open-work).
-- All post-quantum algorithms in OpenSSH are hybrid. No pure post-quantum key exchange or signature is offered (checked 2026-12-05).
+- Hybrid key exchange is the **default**: [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.[^1][^3]
+- The hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled from 10.6 for host keys, user keys and, from 10.6p2, CA signatures; keys of this type must be generated.[^6]
+- Classical key exchange **can be disabled** with `KexAlgorithms`, and classical signatures with `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms`.[^7][^8]
+- The client warns since 10.1, and the server logs since 10.6, when a connection does not use post-quantum key agreement.[^4][^6]
+- All post-quantum algorithms in OpenSSH are hybrid; no pure post-quantum algorithm is offered (checked 2026-12-05).
+
+{: .guidance }
+> To allow only hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com` in `ssh_config` or `sshd_config`.[^7][^8]
+
+{: .blocked }
+> OpenBSD -current prefers the hybrid signature by default and adds `ssh-mldsa87-p384`, but neither is in any OpenSSH release (checked 2026-12-05).[^16][^17]
 
 ## Cryptographic operations
 
-### Key exchange
-
-Client and server negotiate a key exchange algorithm at the start of each connection. The client's preference order decides; the server only lists what it permits.[^7][^8]
-
-The default list in both `ssh` and `sshd` is, in order:[^7][^8]
+- **Key exchange**: the client's preference order decides.[^7][^8] Default list in `ssh` and `sshd`; the first two entries are hybrid (ML-KEM-768 or Streamlined NTRU Prime 761, each with [X25519](/algorithms/x25519/)), the rest classical:[^7][^8]
 
 ```
 mlkem768x25519-sha256,
@@ -37,64 +36,46 @@ diffie-hellman-group18-sha512,
 diffie-hellman-group14-sha256
 ```
 
-The first two entries are hybrid: ML-KEM-768 with [X25519](/algorithms/x25519/), and Streamlined NTRU Prime 761 with X25519. The rest are classical. `sshd` also supports `mlkem768nistp256-sha256`, which is not in the default list.[^8]
-
-### Host authentication
-
-The server proves its identity by signing with a host key. The default `HostKeyAlgorithms` list contains [Ed25519](/algorithms/ed25519/), [ECDSA](/algorithms/ecdsa-p256/) (P-256, P-384, P-521), [RSA](/algorithms/rsa/) with SHA-2, security-key variants, and `ssh-mldsa44-ed25519`, which is last in the list.[^7][^8] A server only uses the hybrid algorithm if it has a host key of that type.
-
-### User authentication
-
-The user proves their identity by signing with a private key. The same signature algorithms apply, governed by `PubkeyAcceptedAlgorithms`. DSA keys are **removed** as of 10.0.[^3]
-
-### Certificates
-
-OpenSSH certificates are signed by a certificate authority key. The default `CASignatureAlgorithms` list is `ssh-ed25519`, the three ECDSA curves, the two security-key types, `rsa-sha2-512`, `rsa-sha2-256` and `ssh-mldsa44-ed25519`.[^7][^8]
+- `sshd` also supports `mlkem768nistp256-sha256`, not in the default list.[^8]
+- **Host keys**: default `HostKeyAlgorithms` has [Ed25519](/algorithms/ed25519/), [ECDSA](/algorithms/ecdsa-p256/) (P-256, P-384, P-521), [RSA](/algorithms/rsa/) with SHA-2, security-key variants, and `ssh-mldsa44-ed25519` last; a server uses it only with a host key of that type.[^7][^8]
+- **User keys**: governed by `PubkeyAcceptedAlgorithms`; DSA keys are **removed** as of 10.0.[^3]
+- **Certificates**: default `CASignatureAlgorithms` is `ssh-ed25519`, the three ECDSA curves, the two security-key types, `rsa-sha2-512`, `rsa-sha2-256` and `ssh-mldsa44-ed25519`.[^7][^8]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| `sntrup761x25519-sha512@openssh.com` added to the default key exchange list | 8.9 | 2022-02-23 | `pkg:generic/openssh@8.9p1` |[^1] |
-| `sntrup761x25519-sha512@openssh.com` becomes the default key exchange | 9.0 | 2022-04-08 | `pkg:generic/openssh@9.0p1` |[^1] |
+| `sntrup761x25519-sha512@openssh.com` added to the default list | 8.9 | 2022-02-23 | `pkg:generic/openssh@8.9p1` |[^1] |
+| `sntrup761x25519-sha512@openssh.com` becomes the default | 9.0 | 2022-04-08 | `pkg:generic/openssh@9.0p1` |[^1] |
 | `mlkem768x25519-sha256` added, available by default; sntrup761 gains the name `sntrup761x25519-sha512` | 9.9 | 2024-09-19 | `pkg:generic/openssh@9.9p1` |[^2] |
-| `mlkem768x25519-sha256` becomes the default key exchange; DSA removed | 10.0 | 2025-04-09 | `pkg:generic/openssh@10.0p2` |[^3] |
-| Client warns when a non-post-quantum key agreement is negotiated (`WarnWeakCrypto`); experimental XMSS keys removed | 10.1 | 2025-10-06 | `pkg:generic/openssh@10.1p1` |[^4] |
-| Experimental composite signature of ML-DSA-44 and Ed25519, not enabled by default | 10.4 | 2026-07-06 | `pkg:generic/openssh@10.4p1` |[^5] |
+| `mlkem768x25519-sha256` becomes the default; DSA removed | 10.0 | 2025-04-09 | `pkg:generic/openssh@10.0p2` |[^3] |
+| Client warns on non-post-quantum key agreement (`WarnWeakCrypto`); experimental XMSS keys removed | 10.1 | 2025-10-06 | `pkg:generic/openssh@10.1p1` |[^4] |
+| Experimental ML-DSA-44 and Ed25519 composite signature, not enabled by default | 10.4 | 2026-07-06 | `pkg:generic/openssh@10.4p1` |[^5] |
 | `ssh-mldsa44-ed25519` enabled; `WarnWeakCrypto` added to `sshd` | 10.6 | 2026-10-06 | `pkg:generic/openssh@10.6p1` |[^6] |
 | `ssh-mldsa44-ed25519` allowed as a CA signature algorithm | 10.6p2 | 2026-11-05 | `pkg:generic/openssh@10.6p2` |[^6] |
 
-The 10.0 notes say: "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement."[^3]
-
-The 10.6 notes say the algorithm "no longer uses the "@openssh.com" vendor extension suffix that the previous experimental implementation used. Keys generated with the previous experimental support must be regenerated and/or removed."[^6]
+- 10.0 notes: "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement."[^3]
+- 10.6 notes: the algorithm "no longer uses the "@openssh.com" vendor extension suffix that the previous experimental implementation used. Keys generated with the previous experimental support must be regenerated and/or removed."[^6]
 
 ## Configuration
 
 ### Enabling PQC
 
-Key exchange needs no configuration from 9.0. For 8.9, the hybrid algorithm is in the default list but not preferred; move it to the front in `ssh_config`:
+- Key exchange needs no configuration from 9.0. On 8.9 the hybrid is listed but not preferred; in `ssh_config`:
 
 ```
 KexAlgorithms ^sntrup761x25519-sha512@openssh.com
 ```
 
-To use the hybrid signature algorithm, generate a key of that type (10.6 or later). The 10.4 notes give the key type name for `ssh-keygen`:[^5]
+- Hybrid signature (10.6 or later): generate a key,[^5] add it as a `HostKey` in `sshd_config`,[^8] and add the public key to `authorized_keys`.
 
 ```
 ssh-keygen -t mldsa44-ed25519
 ```
 
-On a server, add the new host key with a `HostKey` line in `sshd_config`.[^8] On a client, add the public key to `authorized_keys` on the servers you use.
-
 ### Disabling classical algorithms
 
-There is no single switch. Each algorithm list can be replaced with one that contains only hybrid algorithms. A list that begins with `-` removes the named algorithms from the default instead.[^7][^8]
-
-Key exchange, in `ssh_config` (user or administrator) or `sshd_config` (administrator):
-
-```
-KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
-```
+There is no single switch. Replace each list with hybrid-only entries; a list starting with `-` removes the named algorithms from the default.[^7][^8] Peers supporting none of the listed algorithms cannot connect.
 
 Signatures, on 10.6 or later:
 
@@ -104,30 +85,27 @@ PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
 CASignatureAlgorithms ssh-mldsa44-ed25519
 ```
 
-A peer that supports none of the listed algorithms cannot connect.
-
-`WarnWeakCrypto` controls the warning only; it does not block a connection. It is on by default. `WarnWeakCrypto no-pq-kex` turns off the post-quantum key exchange warning, and `WarnWeakCrypto no` turns off all such warnings.[^7][^8]
+`WarnWeakCrypto` only controls the warning and is on by default; `WarnWeakCrypto no-pq-kex` turns off the post-quantum key exchange warning and `WarnWeakCrypto no` all such warnings.[^7][^8]
 
 ## Vendor commitments
 
-- 2025-10-06, in the 10.1 release notes: "We expect to implement a new post-quantum signature scheme in the near future."[^4] Met by the experimental support in 10.4 and enabled in 10.6.[^5][^6]
-- 2025-10-06, in the 10.1 release notes, on `WarnWeakCrypto`: "This option is likely to control additional weak crypto warnings in the future."[^4] Open.
+- 2025-10-06, 10.1 notes: "We expect to implement a new post-quantum signature scheme in the near future."[^4] Met by experimental support in 10.4 and enabled in 10.6.[^5][^6]
+- 2025-10-06, 10.1 notes, on `WarnWeakCrypto`: "This option is likely to control additional weak crypto warnings in the future."[^4] Open.
 
 ## Open work
 
-These changes are in OpenBSD -current and are in progress: they are not in any OpenSSH release (checked 2026-12-05). The newest release is 10.6p2.
+In OpenBSD -current only, not in any release; newest release is 10.6p2 (checked 2026-12-05).
 
-- 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default. The commit message reads "switch default key type generated to ECDSA NISTP384".[^15]
-- 2026-12-03: the default signature algorithm preference order changes "to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384". See [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/).[^16]
-- 2026-12-04: a second hybrid signature type is added, "composite ML-DSA 87 / ECDSA p384 signatures based on draft-ietf-sshm-composite-sigs-01 as \"ssh-mldsa87-p384\" with the corresponding \"ssh-mldsa87-p384-cert\" certificate type". The commit message says it is "Not yet enabled by default."[^17]
-
-The OpenBSD Journal summarised the three commits on 2026-12-05.[^18]
+- 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default: "switch default key type generated to ECDSA NISTP384".[^15]
+- 2026-12-03: default signature preference changes "to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384".[^16]
+- 2026-12-04: "composite ML-DSA 87 / ECDSA p384 signatures based on draft-ietf-sshm-composite-sigs-01 as \"ssh-mldsa87-p384\" with the corresponding \"ssh-mldsa87-p384-cert\" certificate type", "Not yet enabled by default."[^17]
+- The OpenBSD Journal summarised these on 2026-12-05.[^18]
 
 ## Distributions
 
-Versions shipped by distributions, checked 2026-12-05. A distribution may backport fixes without changing the upstream version number.
+Checked 2026-12-05; backports may not change the version number. The last two columns are derived from the upstream version, not distribution documentation.
 
-| Distribution | OpenSSH package version | Hybrid key exchange default | `ssh-mldsa44-ed25519` | Source |
+| Distribution | OpenSSH | Hybrid key exchange default | `ssh-mldsa44-ed25519` | Source |
 |---|---|---|---|---|
 | Debian 12 (bookworm) | 9.2p1 | sntrup761 | no |[^9] |
 | Debian 13 (trixie) | 10.0p1 | mlkem768 | no |[^10] |
@@ -135,8 +113,6 @@ Versions shipped by distributions, checked 2026-12-05. A distribution may backpo
 | Ubuntu 24.04 (noble) | 9.6p1 | sntrup761 | no |[^12] |
 | Ubuntu 26.04 (resolute) | 10.2p1 | mlkem768 | no |[^13] |
 | Alpine 3.25 | 10.6p2 | mlkem768 | yes |[^14] |
-
-The last two columns are derived from the upstream version in the Versions table, not from the distribution's own documentation.
 
 ## References
 

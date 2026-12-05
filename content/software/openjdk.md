@@ -7,35 +7,27 @@ purl: pkg:generic/openjdk
 reviewed: 2026-12-05
 ---
 
-OpenJDK is the open source reference implementation of the Java platform. Its TLS implementation is JSSE (`javax.net.ssl`, provider `SunJSSE`). This page covers the OpenJDK source and the builds made from it; vendor builds such as Temurin and Oracle JDK take the same changes with their own release dates.
-
 ## Summary
 
-- Key agreement in TLS 1.3: the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** (most preferred, and a client sends a key share for it) from JDK 27 and from the 25.0.5 update.[^3][^4][^8][^9]
-- Backport to 21: the same change is committed to the 21 update branch for 21.0.14, which is not released as of 2026-12-05 (checked).[^13][^14] JDK 21 releases up to 21.0.13 do not have it.
+- The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is **default** in TLS 1.3 (most preferred, with a client key share) from JDK 27 and from the 25.0.5 update.[^3][^4][^8][^9]
+- The same change is committed for 21.0.14, not released as of 2026-12-05; 21.0.13 and earlier do not have it.[^13][^14]
 - [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are **available**, not default.[^3]
-- Pure [ML-KEM](/algorithms/ml-kem/) key encapsulation API and [ML-DSA](/algorithms/ml-dsa/) signature API: JDK 24. Both were backported to 21.0.13.[^1][^2][^11]
-- ML-DSA authentication in TLS 1.3, pure ML-KEM TLS groups (`MLKEM768` and others): fixed in JDK 28, not released (checked 2026-12-05).[^20][^21][^22]
-- [SLH-DSA](/algorithms/slh-dsa/): **requested**; the enhancement is open with target 29 (checked 2026-12-05).[^19]
-- Classical groups **can be disabled** by an administrator with the `jdk.tls.namedGroups` system property or by an application with `SSLParameters.setNamedGroups`.[^8]
+- [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) APIs arrived in JDK 24 and were backported to 21.0.13; ML-DSA in TLS 1.3 and pure ML-KEM TLS groups are fixed in JDK 28, not released; [SLH-DSA](/algorithms/slh-dsa/) is **requested** (open, target 29).[^1][^2][^11][^19][^20][^21][^22]
+- Classical groups **can be disabled** with the `jdk.tls.namedGroups` system property or `SSLParameters.setNamedGroups`.[^8]
+
+{: .guidance }
+> To restrict key exchange groups, set `-Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"`.[^8]
+
+{: .target }
+> JDK 28 general availability is scheduled for 2027-03-09, with ML-DSA in TLS 1.3 and pure ML-KEM TLS groups.[^7][^20][^22]
 
 ## Cryptographic operations
 
-### TLS 1.3 key agreement
-
-JSSE is both client and server for [TLS 1.3](/protocols/tls-1.3/). The key exchange establishes session keys. The hybrid groups combine ML-KEM with ECDHE, so they are hybrid, not pure.[^3] The group names are listed in the Java Security Standard Algorithm Names specification.[^16]
-
-[JEP 527](https://openjdk.org/jeps/527) defines three groups: `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.[^3] Its default list is `X25519MLKEM768`, `x25519`, `secp256r1`, `secp384r1`, `secp521r1`, `x448`, `ffdhe2048`, `ffdhe3072` and `ffdhe4096`, and a client offers key shares for `X25519MLKEM768` and `x25519`.[^3] The JDK 27 reference guide shows a handshake debug listing that also includes `ffdhe6144` and `ffdhe8192` after `ffdhe4096`; the JEP and the guide differ by those two entries.[^8]
-
-The JEP says the other two hybrid groups "are not enabled by default".[^3] Pure ML-KEM groups are not offered by JDK 27: the JEP states "It is not a goal to implement non-hybrid key exchange schemes for TLS that use ML-KEM".[^3] See [Open work](#open-work) for JDK 28.
-
-### TLS authentication and certificates
-
-TLS 1.3 authentication with ML-DSA is not in any release (checked 2026-12-05). The ML-DSA JEP lists TLS as out of scope: "It is not a goal to add support for ML-DSA to components of the Java Platform for which the necessary standards do not yet exist. That is the case for, in particular, JAR-file signing as well as the implementation of Transport Layer Security (TLS)".[^2] JAR signing with ML-DSA was fixed in JDK 26.[^17] TLS signature schemes `mldsa44`, `mldsa65` and `mldsa87` are fixed in JDK 28.[^20][^21]
-
-### Signing and key encapsulation APIs
-
-JDK 24 adds `KeyPairGenerator`, `KEM` and `KeyFactory` implementations for ML-KEM-512, ML-KEM-768 and ML-KEM-1024 (key encapsulation)[^1], and `KeyPairGenerator`, `Signature` and `KeyFactory` implementations for ML-DSA-44, ML-DSA-65 and ML-DSA-87 (signature)[^2]. These are used by applications; they do not by themselves change what TLS negotiates. The ML-DSA JEP excludes Pre-Hash ML-DSA and context strings from the first release.[^2]
+- **TLS 1.3 key agreement** (JSSE, client and server; hybrid, not pure): [JEP 527](https://openjdk.org/jeps/527) defines `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.[^3] Group names are in the Standard Algorithm Names spec.[^16]
+- Default list: `X25519MLKEM768`, `x25519`, `secp256r1`, `secp384r1`, `secp521r1`, `x448`, `ffdhe2048`, `ffdhe3072`, `ffdhe4096`; key shares for `X25519MLKEM768` and `x25519`. The JDK 27 guide's handshake listing also has `ffdhe6144` and `ffdhe8192`.[^3][^8]
+- The other two hybrid groups "are not enabled by default".[^3] JEP 527: "It is not a goal to implement non-hybrid key exchange schemes for TLS that use ML-KEM".[^3]
+- **TLS authentication**: ML-DSA in TLS 1.3 is in no release (checked 2026-12-05); the ML-DSA JEP lists TLS as out of scope.[^2] Signature schemes `mldsa44`, `mldsa65`, `mldsa87` are fixed in JDK 28; JAR signing with ML-DSA in JDK 26.[^17][^20][^21]
+- **Signing and KEM APIs** (JDK 24): `KeyPairGenerator`, `KEM`, `KeyFactory` for ML-KEM-512, -768, -1024[^1]; `KeyPairGenerator`, `Signature`, `KeyFactory` for ML-DSA-44, -65, -87[^2]. They do not change what TLS negotiates. Pre-Hash ML-DSA and context strings are excluded from the first release.[^2]
 
 ## Versions
 
@@ -50,51 +42,48 @@ JDK 24 adds `KeyPairGenerator`, `KEM` and `KeyFactory` implementations for ML-KE
 | Hybrid TLS 1.3 key exchange backport | 21.0.14 | not released | `pkg:generic/openjdk@21.0.14` |[^13][^14] |
 | ML-DSA in TLS 1.3; pure ML-KEM TLS groups | 28 | due 2027-03-09 | `pkg:generic/openjdk@28` |[^20][^22][^23] |
 
-JDK 25 reached general availability on 2025-09-16[^6]; it has ML-KEM and ML-DSA from 24, and hybrid TLS from update 25.0.5. The Oracle 25.0.5 release note reads "The X25519MLKEM768 group is enabled by default and is the most preferred group. This feature works out of the box."[^9] Temurin published 25.0.5+8 on 2026-10-22.[^10]
-
-The JDK 25 reference guide mentions `X25519MLKEM768` only as an example value of `jdk.tls.namedGroups`; that is not a statement about support.[^24]
+- JDK 25 reached general availability on 2025-09-16.[^6] Oracle's 25.0.5 note: "The X25519MLKEM768 group is enabled by default and is the most preferred group. This feature works out of the box."[^9] Temurin published 25.0.5+8 on 2026-10-22.[^10]
+- The JDK 25 guide mentions `X25519MLKEM768` only as an example value of `jdk.tls.namedGroups`.[^24]
 
 ## Configuration
 
 ### Enabling PQC
 
-Nothing is needed on JDK 27 and 25.0.5 or later; `X25519MLKEM768` is the first entry of the default list.[^8][^9] To enable another hybrid group in addition, name it in the list. The JDK 27 guide gives this application example, which prefers two classical groups over the default hybrid and adds `SecP256r1MLKEM768`:[^8]
+Nothing needed on JDK 27 and 25.0.5 or later; `X25519MLKEM768` is first in the default list.[^8][^9] The JDK 27 guide's example prefers two classical groups and adds `SecP256r1MLKEM768`:[^8]
 
 ```
 params.setNamedGroups(new String[] {
     "secp256r1", "x25519", "X25519MLKEM768", "SecP256r1MLKEM768" });
 ```
 
-To check what was negotiated, run with `-Djavax.net.debug=ssl:handshake` and look for `"named group": X25519MLKEM768` in the ServerHello `key_share`.[^8][^9]
+Check the negotiated group with `-Djavax.net.debug=ssl:handshake` and look for `"named group": X25519MLKEM768` in the ServerHello `key_share`.[^8][^9]
 
 ### Disabling classical algorithms
 
-There is a system property for key exchange groups, `jdk.tls.namedGroups`. It "contains a comma-separated list within quotation marks of enabled named groups in preference order", and "If this system property is not defined or the value is empty, then the implementation default groups and preferences will be used".[^8] An administrator can set it for a process:
+- `jdk.tls.namedGroups` "contains a comma-separated list within quotation marks of enabled named groups in preference order"; if undefined or empty, the defaults apply.[^8]
 
 ```
 -Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"
 ```
 
-An application can set the same list per connection with `SSLParameters.setNamedGroups(String[])`.[^8] The guide describes both as selecting the key exchange named groups for TLS/DTLS. A peer that supports none of the listed groups cannot complete a TLS 1.3 key exchange with the process. The documentation fetched does not say what happens to TLS 1.2 connections under such a list (not confirmed 2026-12-05).
-
-The property is documented in the JDK 21 and 25 guides too[^18][^24], but groups it names that the build does not implement are not documented to produce an error. A JBS report titled "SSLParameters.setNamedGroups() silently ignores unsupported named groups; no error, no detection API" was closed as a duplicate.[^25] On a build without the hybrid groups, the effect of a list of only hybrid names is not documented there.
-
-The security property `jdk.tls.disabledAlgorithms` in `java.security` also applies to "named groups selection": "Disabled algorithms will not be negotiated for SSL/TLS connections, even if they are enabled explicitly in an application."[^15] An entry from `jdk.disabled.namedCurves` can be included in it to disable elliptic curves by name.[^15] Entries there are algorithm names; the file does not list ML-KEM group names as examples (checked in the 25.0.5 source).
+- An application sets the same list per connection with `SSLParameters.setNamedGroups(String[])`.[^8]
+- A peer supporting none of the listed groups cannot complete a TLS 1.3 key exchange; the effect on TLS 1.2 is not documented in the pages fetched (2026-12-05).
+- The property is also documented in the JDK 21 and 25 guides.[^18][^24] Unsupported names are not documented to raise an error; JBS "SSLParameters.setNamedGroups() silently ignores unsupported named groups; no error, no detection API" was closed as a duplicate.[^25]
+- `jdk.tls.disabledAlgorithms` in `java.security` also applies to "named groups selection", and "Disabled algorithms will not be negotiated for SSL/TLS connections, even if they are enabled explicitly in an application."[^15] `jdk.disabled.namedCurves` entries can be included; the 25.0.5 file lists no ML-KEM group names.[^15]
 
 ## Vendor commitments
 
-None found. The JEP says "We may implement pure ML-KEM schemes in future work" and "We may, however, do that in the future", which are not commitments.[^3] The JDK 28 pure ML-KEM change is recorded under Open work.
+None found. JEP 527 says "We may implement pure ML-KEM schemes in future work", which is not a commitment.[^3]
 
 ## Open work
 
-All checked 2026-12-05 in the OpenJDK issue tracker (JBS).
+All checked 2026-12-05 in JBS.
 
-- Pure ML-KEM TLS 1.3 groups `MLKEM512`, `MLKEM768`, `MLKEM1024` (non-hybrid, key agreement): fixed in JDK 28 and not released. The release note says "The groups are not enabled by default."[^22] A backport CSR for 17, 21 and 25 is approved.[^23]
-- ML-DSA authentication in TLS 1.3 (`mldsa44`, `mldsa65`, `mldsa87`): fixed in JDK 28.[^20][^21]
-- SLH-DSA: enhancement "SLH-DSA post-quantum signature algorithm" is open, target 29.[^19]
-- Composite ML-DSA: "Support Composite ML-DSA signatures in CMS (RFC 10082)" and "Composite ML-DSA for X509 PKI RFC 10073" are open, target 29.[^26]
-- ML-DSA pre-hash mode, context string and external-mu public API: in progress, target 29.[^27]
-- JDK 28 is in rampdown phase one, with general availability scheduled 2027-03-09.[^7]
+- Pure ML-KEM TLS 1.3 groups `MLKEM512`, `MLKEM768`, `MLKEM1024`: fixed in JDK 28, not released; "The groups are not enabled by default."[^22] Backport CSR for 17, 21 and 25 approved.[^23]
+- ML-DSA in TLS 1.3 (`mldsa44`, `mldsa65`, `mldsa87`): fixed in JDK 28.[^20][^21]
+- SLH-DSA: "SLH-DSA post-quantum signature algorithm" open, target 29.[^19]
+- Composite ML-DSA in CMS (RFC 10082) and for X509 PKI (RFC 10073): open, target 29.[^26]
+- ML-DSA pre-hash mode, context string and external-mu API: in progress, target 29.[^27]
 
 ## Proofs
 

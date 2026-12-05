@@ -7,38 +7,24 @@ purl: pkg:github/envoyproxy/envoy
 reviewed: 2026-12-05
 ---
 
-Envoy is an L4/L7 proxy used as an edge proxy, a gateway and the sidecar data plane of service meshes such as [Istio](/software/istio/). It does not implement TLS itself. Its default build links [BoringSSL](/software/boringssl/), and the library decides which groups exist.[^1] Envoy decides which groups it offers by default and which settings expose them.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is in the **default** list for downstream (client-facing) and upstream (backend) connections from 1.40.0, released 2026-10-13, including FIPS builds.[^2][^3] Before 1.40.0 the default was **classical** (checked 2026-12-05, no earlier changelog from 1.30.0 to 1.39.0 mentions a hybrid group in the default list).[^4]
-- Classical groups **can be disabled** by the administrator: `ecdh_curves` in `TlsParameters` restricts the offered groups, for example to `X25519MLKEM768` alone. The default can also be reverted with the runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` set to `false`.[^1][^5]
-- Two compliance policies exist in `TlsParameters.compliance_policies` from 1.39.0: `CNSA1_202603` and `CNSA2_202603`. `CNSA2_202603` allows only ML-KEM-1024 for key agreement (pure, no classical component).[^6][^7]
-- Authentication: this page has not verified whether Envoy accepts [ML-DSA](/algorithms/ml-dsa/) certificates (nothing found in the TLS documentation checked, 2026-12-05).
+- Envoy links [BoringSSL](/software/boringssl/) by default and offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in the **default** [TLS 1.3](/protocols/tls-1.3/) list for downstream and upstream connections from 1.40.0 (2026-10-13), including FIPS builds.[^1][^2][^3]
+- Before 1.40.0 the default was **classical** (no changelog from 1.30.0 to 1.39.0 mentions a hybrid default, checked 2026-12-05).[^4]
+- Classical groups **can be disabled** with `ecdh_curves` in `TlsParameters`; the default can be reverted with runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` set to `false`.[^1][^5]
+- `TlsParameters.compliance_policies` has `CNSA1_202603` and `CNSA2_202603` from 1.39.0; `CNSA2_202603` allows only ML-KEM-1024 (pure).[^6][^7]
+- [ML-DSA](/algorithms/ml-dsa/) certificate support was not verified (nothing found in the TLS documentation, 2026-12-05).
+
+{: .guidance }
+> To require the hybrid group, set `ecdh_curves` to `X25519MLKEM768` alone in each downstream and upstream TLS context; a peer that does not offer it cannot handshake.[^8]
 
 ## Cryptographic operations
 
-### Downstream and upstream TLS connections
-
-Envoy is the TLS server on listeners (`DownstreamTlsContext`) and the TLS client toward backends (`UpstreamTlsContext`). Both use the same group list setting, `ecdh_curves` in `TlsParameters` (reached through `common_tls_context.tls_params`). The API documentation says: "If specified, the TLS connection will only support the specified ECDH curves. If not specified, the default curves will be used."[^8]
-
-The defaults in the source at the time of checking are, in order:[^3]
-
-```
-X25519MLKEM768
-X25519
-P-256
-```
-
-In FIPS builds the default is `X25519MLKEM768` then `P-256`.[^3] The 1.40.0 changelog says: "Added `X25519MLKEM768` (hybrid post-quantum key exchange) to the default ECDH curves for both upstream and downstream TLS connections (including FIPS builds). This can be disabled by setting the runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` to `false`."[^2]
-
-The comment on `ecdh_curves` in the API proto still lists the defaults as `X25519` and `P-256` (non-FIPS) and `P-256` (FIPS). That comment and the 1.40.0 source and changelog disagree; this page relies on the source and the changelog, which are newer.[^8][^2][^3]
-
-The architecture documentation says: "X25519MLKEM768 is included in the default ECDH curves for both downstream and upstream TLS connections (including FIPS builds). Peers that do not support ML-KEM will gracefully fall back to X25519 or P-256 via standard TLS group negotiation." It also says the group "adds approximately 1 KB to the TLS `ClientHello` and `ServerHello`."[^1]
-
-### Compliance policies
-
-`TlsParameters.compliance_policies` accepts at most one policy, applied last, which "may override the other TLS parameters".[^8] The policies in the API are:[^8]
+- **Downstream and upstream TLS**: server on listeners (`DownstreamTlsContext`), client to backends (`UpstreamTlsContext`); both use `ecdh_curves` in `common_tls_context.tls_params`: "If specified, the TLS connection will only support the specified ECDH curves. If not specified, the default curves will be used."[^8]
+- Source defaults, in order: `X25519MLKEM768`, `X25519`, `P-256`; FIPS builds `X25519MLKEM768`, `P-256`.[^3] The 1.40.0 changelog: "Added `X25519MLKEM768` (hybrid post-quantum key exchange) to the default ECDH curves for both upstream and downstream TLS connections (including FIPS builds)."[^2]
+- The API proto comment on `ecdh_curves` still lists `X25519` and `P-256` (non-FIPS) and `P-256` (FIPS); this page relies on the newer source and changelog.[^8][^2][^3]
+- Architecture docs: "Peers that do not support ML-KEM will gracefully fall back to X25519 or P-256 via standard TLS group negotiation"; the group "adds approximately 1 KB to the TLS `ClientHello` and `ServerHello`."[^1]
+- **Compliance policies**: at most one, applied last, and it "may override the other TLS parameters".[^8] See [CNSA 2.0](/guidance/cnsa-2.0/).[^8][^7]
 
 | Policy | Key agreement | Added |
 |---|---|---|
@@ -46,29 +32,21 @@ The architecture documentation says: "X25519MLKEM768 is included in the default 
 | `CNSA1_202603` | ML-KEM-1024 or P-384, preferring ML-KEM-1024 if the client supports it | 1.39.0 |
 | `CNSA2_202603` | ML-KEM-1024 only (pure) | 1.39.0 |
 
-The API text for both CNSA policies says the setting "aids with compliance with CNSA requirements but does not guarantee it". See [CNSA 2.0](/guidance/cnsa-2.0/).[^8][^7]
-
-### Observing the negotiated group
-
-1.39.0 added the substitution commands `%DOWNSTREAM_TLS_GROUP%` and `%UPSTREAM_TLS_GROUP%`. The changelog says the group "may be used to discern if a TLS connection used a post quantum safe key exchange (e.g. X25519MLKEM768)".[^7]
-
-### Server certificates
-
-Certificates are loaded through `tls_certificates`. This page has not checked which certificate key types Envoy accepts beyond the ones in its examples (checked 2026-12-05). The documented example uses PEM files.[^9]
+- Both CNSA policies "aid with compliance with CNSA requirements but do not guarantee it".[^8]
+- **Observing the group**: 1.39.0 added `%DOWNSTREAM_TLS_GROUP%` and `%UPSTREAM_TLS_GROUP%`, which "may be used to discern if a TLS connection used a post quantum safe key exchange (e.g. X25519MLKEM768)".[^7]
+- **Server certificates**: loaded through `tls_certificates`; accepted key types beyond the PEM example were not checked.[^9]
 
 ## Versions
 
 | Change | Version | Date | Package URL | Source |
 |---|---|---|---|---|
-| `CNSA1_202603` and `CNSA2_202603` compliance policies; `%DOWNSTREAM_TLS_GROUP%` and `%UPSTREAM_TLS_GROUP%` | 1.39.0 | 2026-07-14 | `pkg:github/envoyproxy/envoy@v1.39.0` |[^7] |
-| `X25519MLKEM768` added to the default `ecdh_curves`, downstream and upstream, runtime flag to revert | 1.40.0 | 2026-10-13 | `pkg:github/envoyproxy/envoy@v1.40.0` |[^2] |
+| `CNSA1_202603` and `CNSA2_202603` policies; `%DOWNSTREAM_TLS_GROUP%`, `%UPSTREAM_TLS_GROUP%` | 1.39.0 | 2026-07-14 | `pkg:github/envoyproxy/envoy@v1.39.0` |[^7] |
+| `X25519MLKEM768` in default `ecdh_curves`, with runtime flag to revert | 1.40.0 | 2026-10-13 | `pkg:github/envoyproxy/envoy@v1.40.0` |[^2] |
 | AWS-LC removed as a selectable SSL library | 1.40.0 | 2026-10-13 | `pkg:github/envoyproxy/envoy@v1.40.0` |[^2] |
 
 ## Configuration
 
-### Enabling PQC
-
-Nothing is needed from 1.40.0. Before 1.40.0, or when `ecdh_curves` is already set to a classical list, set the groups explicitly. This is the example from the Envoy documentation:[^9]
+- Enable: nothing from 1.40.0; earlier, or with a classical `ecdh_curves`:[^9]
 
 ```yaml
 common_tls_context:
@@ -79,33 +57,14 @@ common_tls_context:
     - P-256
 ```
 
-### Disabling classical algorithms
-
-List only the hybrid group in `ecdh_curves`, on each downstream and upstream TLS context that should enforce it:
-
-```yaml
-common_tls_context:
-  tls_params:
-    ecdh_curves:
-    - X25519MLKEM768
-```
-
-A peer that does not offer the group cannot complete the handshake.[^8] This is the list that [Istio](/software/istio/) installs for its `pqc` compliance policy.[^10] For ML-KEM-1024 alone, set `compliance_policies: [CNSA2_202603]` (1.39.0 or later).[^8]
-
-To remove the hybrid group from the defaults instead, set the runtime flag `envoy.reloadable_features.pqc_default_ecdh_curves` to `false`, or set `ecdh_curves` to a classical list.[^1]
+- Disable classical: list only `X25519MLKEM768` (the list [Istio](/software/istio/) installs for `pqc`);[^8][^10] ML-KEM-1024 alone: `compliance_policies: [CNSA2_202603]` (1.39.0 or later).[^8] To drop the hybrid from defaults, set the runtime flag to `false` or a classical list.[^1]
 
 ## Distributions
 
 Checked 2026-12-05.
 
-- The release container images are built with Bazel from the release binaries. The `envoy`, `envoy-debug`, `envoy-contrib`, `envoy-contrib-debug` and `envoy-tools` images are "based on ubuntu", with packages from an Ubuntu snapshot; the `envoy-distroless` and `envoy-contrib-distroless` images are "based on distroless".[^11]
-- The Ubuntu base layers include the `openssl` package, but the TLS group list of the Envoy binary comes from its statically selected SSL library, not from the base image. This page has not verified how the binary links its SSL library beyond the architecture documentation's reference to "Envoy's BoringSSL backend".[^1][^11]
-- A build with `--config=openssl` exists; the 1.40.0 changelog says ppc64le builds "should now use `--config=openssl`". This page has not checked its group defaults.[^2]
-
-## Not verified
-
-- ML-DSA or other post-quantum certificate support in Envoy.
-- Whether any 1.40.x patch release changed the default list (the 1.40.0 changelog was read as it stands on the main branch).
+- Images `envoy`, `envoy-debug`, `envoy-contrib`, `envoy-contrib-debug`, `envoy-tools` are "based on ubuntu"; `envoy-distroless` and `envoy-contrib-distroless` "based on distroless".[^11]
+- The group list comes from the statically selected SSL library ("Envoy's BoringSSL backend"), not the image's `openssl`; a `--config=openssl` build exists (ppc64le should "now use `--config=openssl`"), its defaults not checked.[^1][^2][^11]
 
 ## References
 

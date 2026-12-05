@@ -7,29 +7,20 @@ purl: pkg:generic/curl
 reviewed: 2026-12-05
 ---
 
-curl and libcurl do not implement TLS. They are built against a TLS library, most often [OpenSSL](/software/openssl/), and can also be built against others such as wolfSSL, GnuTLS, [BoringSSL](/software/boringssl/) or [rustls](/software/rustls/). The TLS library decides which key agreement groups are offered. Many other programs, including [PHP](/software/php/), reach HTTPS through libcurl.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): inherited from the TLS library. curl does not set a group list unless asked, so a curl built against OpenSSL 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default**. A curl built against an earlier OpenSSL is **classical**.
-- No curl release added post-quantum support of its own. The capability arrives with the TLS library.
-- Classical groups **can be disabled** by the user with `--curves`, or by an application with `CURLOPT_SSL_EC_CURVES`, on builds that use OpenSSL or wolfSSL.
-- Authentication (server certificates): whatever the TLS library accepts. curl has no post-quantum setting for it.
-- The curl project has published no commitment about post-quantum support that this page could find (checked 2026-12-05).
+- curl does not implement TLS and sets no group list unless asked, so key agreement in [TLS 1.3](/protocols/tls-1.3/) is the TLS library's: a curl built against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) by **default**, and an earlier OpenSSL is **classical**.[^1][^2]
+- No curl release added post-quantum support of its own; no curl commitment about it was found (checked 2026-12-05).
+- Classical groups **can be disabled** by the user with `--curves`, or by an application with `CURLOPT_SSL_EC_CURVES`, on OpenSSL or wolfSSL builds.[^1][^2]
+- Server certificate authentication is whatever the TLS library accepts; curl has no post-quantum setting for it.
+
+{: .guidance }
+> To require the hybrid group on an OpenSSL 3.5 or later build, run `curl --curves X25519MLKEM768 https://example.com/`.[^1]
 
 ## Cryptographic operations
 
-### HTTPS and other TLS connections
-
-curl is the TLS client. For the key agreement groups, the libcurl documentation gives the default as: "embedded in SSL backend".[^2] The command-line documentation says of `--curves`: "If this option is set, the default curves list built into OpenSSL are ignored."[^1]
-
-So without the option, the TLS library's default list applies. For OpenSSL 3.5.0 and later that list starts with X25519MLKEM768 and sends a key share for it; see [OpenSSL](/software/openssl/). For other TLS libraries, see their pages.
-
-The same option is how a user restricts or reorders groups.
-
-### SFTP and SCP
-
-curl uses a separate SSH library (libssh2 or libssh) for SFTP and SCP. This page has not checked their key exchange support (2026-12-05).
+- **TLS connections**: curl is the TLS client, built against OpenSSL or others such as wolfSSL, GnuTLS, [BoringSSL](/software/boringssl/) or [rustls](/software/rustls/); [PHP](/software/php/) and other programs reach HTTPS through libcurl. libcurl documents the default group list as "embedded in SSL backend";[^2] of `--curves`: "If this option is set, the default curves list built into OpenSSL are ignored."[^1] From OpenSSL 3.5.0 the default list starts with X25519MLKEM768 with a key share; see [OpenSSL](/software/openssl/).
+- **SFTP and SCP**: use a separate SSH library (libssh2 or libssh); their key exchange support was not checked (2026-12-05).
 
 ## Versions
 
@@ -37,49 +28,36 @@ curl uses a separate SSH library (libssh2 or libssh) for SFTP and SCP. This page
 |---|---|---|---|
 | `--curves` and `CURLOPT_SSL_EC_CURVES` added | 7.73.0 | `pkg:generic/curl@7.73.0` |[^1][^2] |
 
-To see which TLS library and version a build uses:
-
-```
-curl -V
-```
-
-The first line lists the TLS library, for example `OpenSSL/3.5.10`.
+`curl -V` lists the TLS library on its first line, for example `OpenSSL/3.5.10`.
 
 ## Configuration
 
 ### Enabling PQC
 
-None needed when curl is built against a TLS library that offers a hybrid group by default.
-
-To request a hybrid group explicitly, on a build that uses OpenSSL 3.5 or later:
+- Nothing is needed when the TLS library offers a hybrid group by default.
+- Explicitly, on OpenSSL 3.5 or later; the option takes a colon-separated list and "is available identically in the OpenSSL s_client and s_server utilities":[^1]
 
 ```
 curl --curves X25519MLKEM768:X25519 https://example.com/
 ```
 
-The option takes a colon-separated list, and "is available identically in the OpenSSL s_client and s_server utilities".[^1]
-
-In an application using libcurl:[^2]
+- libcurl, documented for the OpenSSL and wolfSSL backends:[^2]
 
 ```c
 curl_easy_setopt(curl, CURLOPT_SSL_EC_CURVES, "X25519MLKEM768:X25519");
 ```
 
-The libcurl option is documented for the OpenSSL and wolfSSL backends.[^2]
-
 ### Disabling classical algorithms
-
-List only hybrid groups:
 
 ```
 curl --curves X25519MLKEM768 https://example.com/
 ```
 
-A server that does not support the group fails the handshake. The setting applies to that invocation or handle only. To change it for all programs on a system that use OpenSSL, set the group list in OpenSSL's configuration instead.
+- A server without the group fails the handshake; the setting applies to that invocation or handle only. For all OpenSSL programs on a system, set the group list in OpenSSL's configuration instead.
 
 ## Distributions
 
-Checked 2026-12-05. The OpenSSL series is the distribution's; confirm the TLS library of a particular build with `curl -V`, since distributions can ship curl built against other TLS libraries.
+Checked 2026-12-05. Confirm the TLS library of a build with `curl -V`; distributions can ship curl built against other TLS libraries.
 
 | Distribution | curl | OpenSSL in the distribution | Source |
 |---|---|---|---|

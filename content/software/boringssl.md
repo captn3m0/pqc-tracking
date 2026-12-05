@@ -7,21 +7,19 @@ purl: pkg:github/google/boringssl
 reviewed: 2026-12-05
 ---
 
-BoringSSL is the TLS library in Chrome, Chromium and Android. Its README says it "is not intended for general use, as OpenSSL is", and that "programs ship their own copies of BoringSSL when they use it".[^1] There are no numbered releases to track: each program that embeds BoringSSL has whichever commit it was built with.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is first in the **default** group list at the commit checked.
-- The pure post-quantum group `MLKEM1024` is **available** and not in the default list.
-- Authentication: the header defines TLS signature algorithm identifiers for [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87. This page has not checked how they are enabled (2026-12-05).
-- Classical groups **can be disabled** by the embedding program through the group list API. An end user can only do so if that program exposes a setting.
-- Because there are no versions, the page describes one commit: `28b35f3`, the head of the main branch on 2026-12-04.
+- [TLS 1.3](/protocols/tls-1.3/) key agreement: the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is first in the **default** group list at commit `28b35f3` (main head on 2026-12-04); BoringSSL has no numbered releases, so each embedding program has whichever commit it was built with.[^1][^3]
+- The pure group `MLKEM1024` is **available** and not in the default list.[^2]
+- The header defines TLS signature identifiers for [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87; how they are enabled was not checked (2026-12-05).[^4]
+- Classical groups **can be disabled** by the embedding program through the group list API; an end user can do so only if the program exposes a setting.[^2]
+
+{: .guidance }
+> To drop classical groups, the embedding program passes only `SSL_GROUP_X25519_MLKEM768` (and optionally `SSL_GROUP_MLKEM1024`) to `SSL_CTX_set1_group_ids`.[^2]
 
 ## Cryptographic operations
 
-### TLS key agreement
-
-BoringSSL acts as client or server inside the program that embeds it. The groups it knows are defined as:[^2]
+- **TLS key agreement**: client or server inside the embedding program. Groups defined:[^2]
 
 ```
 #define SSL_GROUP_SECP256R1 23
@@ -32,29 +30,24 @@ BoringSSL acts as client or server inside the program that embeds it. The groups
 #define SSL_GROUP_MLKEM1024 0x0202
 ```
 
-The default list, used when the program sets none, is `X25519MLKEM768`, `X25519`, `P-256`, `P-384`, in that order.[^3]
-
-The hybrid NIST-curve groups [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are not among the defined groups at this commit.[^2]
-
-### TLS authentication
-
-The header defines `SSL_SIGN_ML_DSA_44` (0x0904), `SSL_SIGN_ML_DSA_65` (0x0905) and `SSL_SIGN_ML_DSA_87` (0x0906).[^4] Whether a given program accepts or presents ML-DSA certificates is decided by that program.
+- Default list: `X25519MLKEM768`, `X25519`, `P-256`, `P-384`.[^3]
+- [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) are not defined at this commit.[^2]
+- **TLS authentication**: `SSL_SIGN_ML_DSA_44` (0x0904), `SSL_SIGN_ML_DSA_65` (0x0905), `SSL_SIGN_ML_DSA_87` (0x0906); acceptance of ML-DSA certificates is the program's decision.[^4]
 
 ## Versions
 
-BoringSSL has no release versions. To find out what a program supports, find the BoringSSL commit it bundles. This page has not traced which commit first added each group.
+No release versions; which commit first added each group was not traced.
 
 ## Configuration
 
 ### Enabling PQC
 
-None at the library level: the default list starts with the hybrid group. A program that sets its own list must include it.
+None at library level; a program that sets its own list must include the hybrid group.
 
 ### Disabling classical algorithms
 
-The embedding program sets the group list with `SSL_CTX_set1_group_ids` or `SSL_set1_group_ids`. "Each element of group_ids should be a unique one of the SSL_GROUP_* constants. If group_ids is empty, a default list will be set instead."[^2] Passing only `SSL_GROUP_X25519_MLKEM768` (and optionally `SSL_GROUP_MLKEM1024`) removes the classical groups. Peers that support neither fail the handshake.
-
-There is no configuration file or environment variable.
+- `SSL_CTX_set1_group_ids` or `SSL_set1_group_ids`: "Each element of group_ids should be a unique one of the SSL_GROUP_* constants. If group_ids is empty, a default list will be set instead."[^2]
+- Peers that support neither group fail the handshake. There is no configuration file or environment variable.
 
 ## References
 

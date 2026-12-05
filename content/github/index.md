@@ -6,20 +6,18 @@ website: https://github.com/
 reviewed: 2026-12-05
 ---
 
-GitHub hosts Git repositories and the services around them. It uses public-key cryptography for SSH and HTTPS access, for the tokens and attestations it issues, and for the signatures it verifies on commits.
-
 ## Summary
 
-- The only post-quantum capability GitHub has documented is hybrid key exchange for [SSH](/github/ssh/): [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) since 2026-10-14. Both are default when the client prefers them.[^1][^2]
-- Neither is offered in the United States region of GitHub Enterprise Cloud with data residency.[^1][^2]
+- The only post-quantum capability GitHub has documented is default hybrid key exchange for [SSH](/github/ssh/): [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) since 2025-09-17 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) since 2026-10-14, when the client prefers them; neither is offered in the United States region of GHE.com.[^1][^2]
 - GitHub has published nothing about post-quantum key agreement or certificates for [HTTPS](/github/https/) (checked 2026-12-05).
 - Authentication and signing are classical everywhere: SSH host and user keys, GitHub App tokens, commit signatures and attestations.
-- The one stated commitment is undated. GitHub said in 2025 it would "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS".[^1]
-- Classical algorithms cannot be disabled by users of github.com. An Enterprise Server administrator can restrict the SSH and TLS algorithm lists.[^3]
+- The one stated commitment is undated: GitHub will "update you on our offerings" as its SSH libraries gain further post-quantum algorithms, "including ones that comply with FIPS".[^1]
+- Users of github.com cannot disable classical algorithms; an Enterprise Server administrator can restrict the SSH and TLS algorithm lists.[^3]
+
+{: .target }
+> mlkem768x25519-sha256 for Enterprise Server SSH is planned for version 3.24; see [Enterprise Server](/github/enterprise-server/).
 
 ## Deployments
-
-GitHub's answers differ by deployment. Pages in this section name the deployment each statement applies to.
 
 | Deployment | What it is |
 |---|---|

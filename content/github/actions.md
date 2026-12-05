@@ -6,8 +6,6 @@ website: https://docs.github.com/en/actions
 reviewed: 2026-12-05
 ---
 
-GitHub Actions runs workflows on hosted or self-hosted runners. It issues signed identity tokens to jobs, stores secrets that clients encrypt to a public key, and produces signed attestations for build outputs.
-
 ## Summary
 
 - Every operation on this page is classical. GitHub has announced no post-quantum option for any of them (checked 2026-12-05).
@@ -18,41 +16,15 @@ GitHub Actions runs workflows on hosted or self-hosted runners. It issues signed
 
 ## Cryptographic operations
 
-### OIDC tokens
-
-GitHub is the issuer and signer. A job can request a JSON Web Token ([JOSE](/protocols/jose/)) from `https://token.actions.githubusercontent.com` and present it to a cloud provider, which verifies the signature.[^1]
-
-GitHub's documentation describes the `alg` header only as "The algorithm used by the OIDC provider".[^1] The issuer's discovery document, which the documentation points to, lists one value for `id_token_signing_alg_values_supported`: `RS256` ([RSA](/algorithms/rsa/)).[^2] The key size is not documented. State: classical.
-
-Tokens are short-lived, so this is authentication at the time of use. The party relying on the token decides which algorithms it accepts; it cannot ask GitHub for a different one.
-
-### Secrets
-
-GitHub publishes a public key per repository, organization or environment. A client encrypts each secret before sending it: "To use these endpoints, you must encrypt the secret value using libsodium."[^3] The Node.js example on that page calls `crypto_box_seal`, libsodium's sealed box.[^3] The libsodium documentation says "Sealed boxes leverage the `crypto_box` construction, which uses X25519 and XSalsa20-Poly1305".[^7] That is [X25519](/algorithms/x25519/) key agreement. State: classical.
-
-This is encryption to a stored ciphertext, not a signature. It applies to secrets set through the REST API.
-
-### Artifact attestations
-
-GitHub signs and verifies attestations with Sigstore. "Public repositories that generate artifact attestations use the Sigstore Public Good Instance." Private repositories "use GitHub's Sigstore instance", which "does not have a transparency log and only federates with GitHub Actions".[^4] GitHub does not document the signature algorithms (checked 2026-12-05).
-
-Creating an immutable release "automatically generates a release attestation".[^5] Attestations are verified with the [GitHub CLI](/github/cli/).
-
-Attestations are stored and checked later, so these are signatures at rest.
-
-### Runners
-
-A self-hosted runner is a TLS client. "The host machine must be able to make outbound HTTPS connections over port 443", to hosts including `github.com`, `api.github.com` and `*.actions.githubusercontent.com`.[^6] What those endpoints negotiate is covered on the [HTTPS](/github/https/) page. What the runner offers is not documented.
+- **OIDC tokens:** GitHub is the issuer and signer of a JSON Web Token ([JOSE](/protocols/jose/)) from `https://token.actions.githubusercontent.com`.[^1] The `alg` header is described only as "The algorithm used by the OIDC provider"; the discovery document lists `RS256` ([RSA](/algorithms/rsa/)) for `id_token_signing_alg_values_supported`.[^1][^2] Key size not documented. Classical. The relying party decides what it accepts.
+- **Secrets:** "you must encrypt the secret value using libsodium"; the example calls `crypto_box_seal`.[^3] Sealed boxes use "X25519 and XSalsa20-Poly1305".[^7] That is [X25519](/algorithms/x25519/) key agreement. Classical; applies to secrets set through the REST API.
+- **Artifact attestations:** signed and verified with Sigstore. Public repositories "use the Sigstore Public Good Instance"; private ones "use GitHub's Sigstore instance", which "does not have a transparency log and only federates with GitHub Actions".[^4] Algorithms not documented (checked 2026-12-05). Creating an immutable release "automatically generates a release attestation".[^5] Verify with the [GitHub CLI](/github/cli/). These are signatures at rest.
+- **Runners:** a self-hosted runner is a TLS client making "outbound HTTPS connections over port 443" to hosts including `github.com`, `api.github.com` and `*.actions.githubusercontent.com`.[^6] See [HTTPS](/github/https/); what the runner offers is not documented.
 
 ## Configuration
 
-### Enabling PQC
-
-Not possible. No post-quantum algorithm is offered for tokens, secrets or attestations.
-
-### Disabling classical algorithms
-
-Not possible. There is no alternative to switch to.
+- **Enabling PQC:** not possible; no post-quantum algorithm is offered for tokens, secrets or attestations.
+- **Disabling classical:** not possible; there is nothing to switch to.
 
 ## Vendor commitments
 

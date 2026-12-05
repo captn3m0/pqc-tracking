@@ -7,37 +7,23 @@ purl: pkg:generic/haproxy
 reviewed: 2026-12-05
 ---
 
-HAProxy terminates TLS on its frontends and originates TLS to backend servers. It does not implement TLS itself; it is built against [OpenSSL](/software/openssl/) or another library. The HAProxy wiki lists OpenSSL, QuicTLS, LibreSSL, AWS-LC and wolfSSL as libraries known to build and generally work with current versions.[^9] The library decides which key agreement groups exist; HAProxy only passes a group list to it.
-
 ## Summary
 
-- Key agreement in [TLS 1.3](/protocols/tls-1.3/): inherited from the TLS library. HAProxy's manual and changelog name no post-quantum group (checked 2026-12-05).[^1][^4] Whether a default HAProxy build negotiates the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) when no curve setting is present is **not documented by HAProxy**; the OpenSSL default list from 3.5 puts that group first.[^8]
+- HAProxy builds against [OpenSSL](/software/openssl/) or another library (the wiki lists OpenSSL, QuicTLS, LibreSSL, AWS-LC and wolfSSL) and only passes it a group list; its manual and changelog name no post-quantum group (checked 2026-12-05).[^1][^4][^9]
+- Whether a default build negotiates the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) is **not documented by HAProxy**; the OpenSSL default list from 3.5 puts it first.[^8]
 - A maintainer's position, 2024 and 2025: "it's the SSL library that provides PQC".[^5][^6]
-- Frontend setting: `ssl-default-bind-curves` (global) or `curves` on a `bind` line. Backend setting: `ssl-default-server-curves` or `curves` on a `server` line.[^1]
-- Classical groups **can be disabled** by the administrator by listing only the hybrid group in those settings. The hybrid name string is not shown in HAProxy's manual (see Configuration).
-- Authentication (certificates): HAProxy's manual documents `sigalgs` and `client-sigalgs` lists; it names no [ML-DSA](/algorithms/ml-dsa/) value (checked 2026-12-05).[^1]
+- Classical groups **can be disabled** by listing only the hybrid group in `ssl-default-bind-curves` or `curves` (frontend) and `ssl-default-server-curves` or `curves` (backend); the hybrid name string is not shown in the manual.[^1]
+- `sigalgs` and `client-sigalgs` are documented with no [ML-DSA](/algorithms/ml-dsa/) value (checked 2026-12-05).[^1]
+
+{: .guidance }
+> To restrict groups, set `ssl-default-bind-curves` and `ssl-default-server-curves` in `global`; that HAProxy accepts the string `X25519MLKEM768` there was not tested.[^1]
 
 ## Cryptographic operations
 
-### Client connections (frontend)
-
-HAProxy is the TLS server. `ssl-default-bind-curves` "sets the default string describing the list of elliptic curves algorithms ("curve suite") that are negotiated during the SSL/TLS handshake with ECDHE. The format of the string is a colon-delimited list of curve name."[^1] The same text is given for the `curves` bind option, which overrides it for one `bind` line.[^1] The manual does not state a default list; with no setting the library's own defaults apply (inferred, not stated by HAProxy).
-
-The `bind` option `ecdhe` "sets the named curve (RFC 4492) used to generate ECDH ephemeral keys. By default, used named curve is prime256v1", and "When `curves` is set, `ecdhe` parameter is ignored".[^1] The manual does not say how `ecdhe` interacts with the library's default group list when `curves` is unset, so this page does not claim what a default build offers (checked 2026-12-05).
-
-Key agreement here is classical or hybrid depending on the library and the list; HAProxy performs no key agreement itself.
-
-### Connections to backend servers
-
-HAProxy is the TLS client. `ssl-default-server-curves` and the `curves` server option take the same colon-delimited list.[^1]
-
-### Server certificates
-
-`sigalgs` and `client-sigalgs` (and `ssl-default-bind-sigalgs`, `ssl-default-bind-client-sigalgs`, `ssl-default-server-sigalgs`) set signature algorithm lists; the manual's text for them is generic and names no post-quantum algorithm.[^1] Authentication stays classical unless the library and certificates provide otherwise.
-
-### Reporting what was negotiated
-
-The `ssl_fc_curve` (frontend) and `ssl_bc_curve` (backend) sample fetches return "the name of the curve used in the key agreement". The manual says the output "depends on the HAProxy and SSL library versions" and that "Spelling and case may also vary"; compatibility is OpenSSL 3.0.0 or later and AWS-LC 3.0.0 or later.[^1] Whether they report a hybrid group name was not tested.
+- **Frontend** (TLS server): `ssl-default-bind-curves` "sets the default string describing the list of elliptic curves algorithms ("curve suite") that are negotiated during the SSL/TLS handshake with ECDHE. The format of the string is a colon-delimited list of curve name."; bind `curves` overrides it. No default list is stated, so the library's applies (inferred); `ecdhe` ("By default, used named curve is prime256v1") is ignored when `curves` is set.[^1]
+- **Backends** (TLS client): `ssl-default-server-curves` and server `curves`.[^1]
+- **Certificates**: the `sigalgs` family has generic text naming no post-quantum algorithm; authentication stays classical unless library and certificates provide otherwise.[^1]
+- **Negotiated group**: `ssl_fc_curve` and `ssl_bc_curve` return "the name of the curve used in the key agreement"; output "depends on the HAProxy and SSL library versions" and "Spelling and case may also vary"; OpenSSL 3.0.0 or later and AWS-LC 3.0.0 or later; hybrid names not tested.[^1]
 
 ## Versions
 
@@ -47,13 +33,11 @@ The `ssl_fc_curve` (frontend) and `ssl_bc_curve` (backend) sample fetches return
 | `ssl-default-server-curves` and server `curves` in the manual | 3.0 manual | `pkg:generic/haproxy@3.0` |[^2] |
 | 3.5.0 released; no ML-KEM entry in the changelog | 2026-12-02 | `pkg:generic/haproxy@3.5.0` |[^4] |
 
-The 2.4 and 2.8 rows reflect which keywords the manual of that version documents; earlier versions were not checked. No HAProxy release has a changelog entry naming ML-KEM, Kyber or a hybrid group (checked 2026-12-05).[^4]
+Rows reflect the keywords each manual documents; earlier versions were not checked. No changelog entry names ML-KEM, Kyber or a hybrid group.[^4]
 
 ## Configuration
 
-### Enabling PQC
-
-HAProxy has no switch of its own. The administrator needs a TLS library that offers a post-quantum group, and a curve list that includes it or is left to the library default. In 2024 a maintainer answered a request for X25519Kyber768Draft00 by pointing to loading an OpenSSL provider with `ssl-provider` and setting `curves`.[^6] The wiki example, written for the pre-standard `kyber768` name and the oqsprovider, is:
+- Enable: no HAProxy switch; needs a library offering a post-quantum group and a curve list including it or left to the library default. In 2024 a maintainer pointed to `ssl-provider` and `curves`; the wiki example uses draft-era names from a research provider:[^6][^10]
 
 ```
 global
@@ -62,13 +46,9 @@ listen encrypt
 	bind 0.0.0.0:8443 ssl crt kikyo.pem.rsa curves p384_frodo976shake:p256_frodo640shake:kyber768
 ```
 
-[^10] That example uses draft-era names from a research provider, not X25519MLKEM768. In 2025 the maintainer replied to a request for ML-KEM support with the same position and added: "Just put the ciphers you want in the configuration." [^5]
-
-Frontends that inspect the TLS ClientHello with `req.ssl_sni` need `tcp-request inspect-delay` plus `tcp-request content accept if { req.ssl_hello_type 1 }`. With larger ClientHello messages from X25519MLKEM768 clients, a configuration without them failed intermittently; the maintainer attributed it to the configuration, not to the group.[^7]
-
-### Disabling classical algorithms
-
-List only hybrid groups, for clients and for backends:
+- In 2025: "Just put the ciphers you want in the configuration."[^5]
+- Frontends inspecting the ClientHello with `req.ssl_sni` need `tcp-request inspect-delay` plus `tcp-request content accept if { req.ssl_hello_type 1 }`; larger X25519MLKEM768 ClientHellos failed intermittently without them, attributed by the maintainer to the configuration, not the group.[^7]
+- Disable classical (name acceptance by HAProxy not tested; peers not offering the group would fail):
 
 ```
 global
@@ -76,16 +56,14 @@ global
 	ssl-default-server-curves X25519MLKEM768
 ```
 
-This is the setting from the manual, with the group name written as the IANA registry names it, as [OpenSSL](/software/openssl/) accepts it. That HAProxy accepts the string `X25519MLKEM768` in these keywords was not tested or found in HAProxy's documentation (checked 2026-12-05). Peers that do not offer the group would fail the handshake.
-
 ## Open work
 
-- Request "Post-Quantum Cryptography (PQC) Support", opened 2025-10-24, closed 2025-11-07 after a maintainer said the library provides PQC.[^5]
-- Request "Support X25519Kyber768Draft00 or X25519Kyber768", opened 2024-06-11, closed 2024-08-07 after a wiki example was added.[^6]
+- "Post-Quantum Cryptography (PQC) Support", opened 2025-10-24, closed 2025-11-07 after a maintainer said the library provides PQC.[^5]
+- "Support X25519Kyber768Draft00 or X25519Kyber768", opened 2024-06-11, closed 2024-08-07 after a wiki example was added.[^6]
 
 ## Distributions
 
-Checked 2026-12-05. The Docker official image builds HAProxy from source in a Dockerfile; the version of OpenSSL comes from the base image.
+Checked 2026-12-05. The Docker official image builds from source; OpenSSL comes from the base image.
 
 | Image or package | HAProxy | Built on | Source |
 |---|---|---|---|
@@ -94,7 +72,8 @@ Checked 2026-12-05. The Docker official image builds HAProxy from source in a Do
 | Debian 13 (trixie) package | 3.0.11 | OpenSSL library linkage not verified |[^15] |
 | Alpine 3.24 package | 3.4.9 | OpenSSL library linkage not verified |[^16] |
 
-The Dockerfile comment says "Openssl 3.5+ is available on Debian Trixie and Alpine 3.22 and newer".[^11] The project's `ghcr.io/haproxy/haproxy:aws-lc` image, mentioned in an issue discussion, was not checked.[^5]
+- Dockerfile comment: "Openssl 3.5+ is available on Debian Trixie and Alpine 3.22 and newer".[^11]
+- The `ghcr.io/haproxy/haproxy:aws-lc` image, mentioned in an issue discussion, was not checked.[^5]
 
 ## References
 

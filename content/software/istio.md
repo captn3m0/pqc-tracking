@@ -7,59 +7,29 @@ purl: pkg:github/istio/istio
 reviewed: 2026-12-05
 ---
 
-Istio secures mesh traffic with mutual TLS between workloads. Istio does not implement TLS in one place: sidecars and gateways use [Envoy](/software/envoy/), ambient mode uses ztunnel (Rust, built on [rustls](/software/rustls/)), and istiod, written in Go, serves xDS and issues the workload certificates. This page splits the operations accordingly.
-
 ## Summary
 
-- Key agreement: a single setting, the environment variable `COMPLIANCE_POLICY=pqc`, restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3. It is **available** since 1.27.0 and documented in the source as "experimental".[^1][^2]
-- Without that policy, sidecar mTLS inherits the Envoy defaults. Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy **default** key agreement includes X25519MLKEM768 from 1.40.0.[^3][^4][^5] Istio's own documentation of this was not found (checked 2026-12-05).
-- Ambient mode: ztunnel offers only X25519MLKEM768 when `COMPLIANCE_POLICY=pqc` is set on it and it is built with the default `tls-aws-lc` feature. Whether it offers the group without that variable was not verified.[^6][^7]
-- Authentication: workload certificates are **classical**: RSA (2048-bit default) or ECDSA (P-256 or P-384). No ML-DSA or other post-quantum signature issuance exists in the source checked (checked 2026-12-05).[^8][^9]
-- Classical groups **can be disabled** by the mesh administrator: with `COMPLIANCE_POLICY=pqc` for mesh mTLS; with `ecdhCurves` for gateways and non-mesh TLS.[^1][^10][^11]
+- Sidecars and gateways use [Envoy](/software/envoy/), ambient mode uses ztunnel (Rust, built on [rustls](/software/rustls/)), and istiod (Go) issues workload certificates.
+- `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3; it is **available** since 1.27.0 and documented in the source as "experimental".[^1][^2]
+- Without it, sidecar mTLS inherits Envoy defaults: Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy's **default** includes X25519MLKEM768 from 1.40.0; Istio's own documentation of this was not found (checked 2026-12-05).[^3][^4][^5]
+- Ambient: ztunnel offers only X25519MLKEM768 when `COMPLIANCE_POLICY=pqc` is set and it is built with the default `tls-aws-lc` feature; without the variable was not verified.[^6][^7]
+- Workload certificates are **classical** (RSA 2048-bit default, or ECDSA P-256 or P-384); no ML-DSA issuance exists in the source checked (2026-12-05).[^8][^9]
+
+{: .guidance }
+> To enforce the hybrid group on every path, set `COMPLIANCE_POLICY=pqc` on istiod, the proxies and (ambient) ztunnel; for gateways and non-mesh TLS use `ecdhCurves`.[^1][^2][^11]
 
 ## Cryptographic operations
 
-### Sidecar mTLS via Envoy
-
-Each sidecar is an Envoy process; it is TLS client and server for [TLS 1.3](/protocols/tls-1.3/) connections between workloads, authenticating with a workload certificate and exchanging keys with a group chosen by Envoy.
-
-Istio does not set key agreement groups for mesh mTLS. The `meshMTLS` setting has no `ecdhCurves` support: the mesh config validation rejects it with "mesh TLS does not support ECDH curves configuration", and the API comment says "Mesh mTLS does not respect ECDH curves."[^10][^12] So the groups are the Envoy defaults. The `ecdh_curves` assignments in the pilot code are in the listener path for gateways and `tlsDefaults`, and in the `cluster_tls.go` path for non-mutual upstream TLS, not for mutual-mode mesh traffic.[^13][^14]
-
-The proxy binary comes from the `istio/proxy` repository. The proxy commit pinned by Istio 1.31.0 builds Envoy "1.39.1-dev"; the one pinned by 1.32.0 builds "1.40.3-dev".[^4][^5] Envoy added X25519MLKEM768 to its default groups in 1.40.0, and does not have it in 1.39.0. See [Envoy](/software/envoy/).[^3] This page infers from those three facts that Istio 1.32.0 sidecars offer the hybrid group by default and 1.31.0 sidecars do not; no Istio document states it.
-
-### Ambient mode (ztunnel)
-
-ztunnel is the node-level proxy of ambient mode; it terminates and originates HBONE mTLS. It is written in Rust and "use[s] `rustls` with pluggable crypto modules".[^6] The Cargo features choose the provider: `tls-aws-lc` (the default), `tls-ring`, `tls-boring` (FIPS) and `tls-openssl`.[^7] See [rustls](/software/rustls/) and [AWS-LC](/software/aws-lc/).
-
-When the environment variable `COMPLIANCE_POLICY` equals `pqc`:[^15]
-
-- with `tls-aws-lc`, the key exchange groups are replaced with `X25519MLKEM768` only;[^6]
-- with `tls-openssl`, the same, and ztunnel panics unless compiled and run with OpenSSL 3.5.0 or later;[^6]
-- the `tls-ring` and `tls-boring` code paths do not read the variable (no post-quantum group is set there).[^6]
-
-TLS 1.2 is off unless `TLS12_ENABLED` is `true`.[^15][^6] Without `COMPLIANCE_POLICY=pqc`, the default `aws_lc_rs` provider supplies the groups. ztunnel's `Cargo.toml` sets `rustls` with `default-features = false` and `tls12`, and rustls' own notes say the `prefer-post-quantum` default feature was "easily lost when using default-features = false" before 0.23.48. So whether ztunnel offers X25519MLKEM768 without the variable is not verified.[^7][^16]
-
-ztunnel generates its workload key and certificate signing request with ECDSA, P-256 by default and P-384 with `ECC_CURVE=P384`.[^17][^18]
-
-### Mesh certificate authority (istiod)
-
-istiod runs the mesh CA, issuing workload certificates in response to certificate signing requests from sidecars and ztunnel. This is authentication, not key agreement.
-
-- Self-signed root: generated with `RSAKeySize` and no elliptic-curve option; the size comes from `CITADEL_SELF_SIGNED_CA_RSA_KEY_SIZE`, default 2048.[^19][^20]
-- Plugged-in CA: the operator supplies the signing key in the `cacerts` secret; the key type is the operator's.[^8]
-- Workload keys, sidecar path: pilot-agent generates RSA keys of `WORKLOAD_RSA_KEY_SIZE` bits (default 2048, minimum 2048), or ECDSA when `ECC_SIGNATURE_ALGORITHM` is set, with `ECC_CURVE` of `P256` (default) or `P384`. "Currently only ECDSA is supported" as the elliptic-curve algorithm.[^21][^22][^23]
-- Workload keys, ambient path: see ztunnel above.[^17]
-- Workload identities are SPIFFE URIs in the certificate subject alternative name, which Istio's certificate code parses by the `spiffe://` prefix.[^24]
-
-### Ingress gateway
-
-A gateway is an Envoy proxy configured by `Gateway` resources and mesh config. Group settings apply to server modes `SIMPLE` and `MUTUAL`, in this order: `meshConfig.tlsDefaults`, then the `ecdhCurves` field of the server's `tls` block, which wins.[^13][^11] The field is documented as: "If specified, only support the specified ecdh curves. Otherwise default to the default ecdh list supported by Envoy."[^11] With nothing set the gateway uses the Envoy defaults, as for sidecars. `COMPLIANCE_POLICY` is applied last and overrides both.[^13][^1]
-
-### Mesh-wide settings
-
-- `meshConfig.tlsDefaults.ecdhCurves`: applies to "all traffic except for ISTIO_MUTUAL mode", that is gateways and egress or non-mesh TLS. The accepted names include `X25519MLKEM768` and the pre-standard `X25519Kyber768Draft00`.[^12][^25]
-- `meshConfig.meshMTLS.minProtocolVersion`: sets the minimum TLS version for mesh mTLS. No curve setting.[^12]
-- `COMPLIANCE_POLICY` environment variable, read by istiod, the proxy and other components. Values and effects:[^1]
+- **Sidecar mTLS**: Envoy is client and server for [TLS 1.3](/protocols/tls-1.3/) between workloads. `meshMTLS` has no `ecdhCurves` support (validation: "mesh TLS does not support ECDH curves configuration"; API comment: "Mesh mTLS does not respect ECDH curves."), so groups are Envoy defaults.[^10][^12]
+- The proxy pinned by 1.31.0 builds Envoy "1.39.1-dev" and 1.32.0 builds "1.40.3-dev"; Envoy added X25519MLKEM768 to its defaults in 1.40.0.[^3][^4][^5] This page infers 1.32.0 sidecars offer the hybrid by default and 1.31.0 do not; no Istio document states it.
+- **Ambient (ztunnel)**: Rust on `rustls` "with pluggable crypto modules"; Cargo features `tls-aws-lc` (default), `tls-ring`, `tls-boring` (FIPS), `tls-openssl`. See [AWS-LC](/software/aws-lc/).[^6][^7]
+- With `COMPLIANCE_POLICY=pqc`: `tls-aws-lc` and `tls-openssl` use `X25519MLKEM768` only (`tls-openssl` panics below OpenSSL 3.5.0); `tls-ring` and `tls-boring` do not read the variable. TLS 1.2 is off unless `TLS12_ENABLED` is `true`.[^15][^6]
+- Without it, the `aws_lc_rs` provider supplies groups; `rustls` is set with `default-features = false`, and rustls says `prefer-post-quantum` was "easily lost when using default-features = false" before 0.23.48, so default offering is not verified.[^7][^16]
+- ztunnel generates its workload key and CSR with ECDSA, P-256 (P-384 with `ECC_CURVE=P384`).[^17][^18]
+- **Mesh CA (istiod)**: self-signed root is RSA, `CITADEL_SELF_SIGNED_CA_RSA_KEY_SIZE` default 2048;[^19][^20] plugged-in CA key type is the operator's (`cacerts` secret);[^8] sidecar workload keys are RSA (`WORKLOAD_RSA_KEY_SIZE`, default and minimum 2048) or ECDSA with `ECC_SIGNATURE_ALGORITHM`, `ECC_CURVE` `P256` (default) or `P384` ("Currently only ECDSA is supported");[^21][^22][^23] identities are SPIFFE URIs in the SAN.[^24]
+- **Gateways**: for `SIMPLE` and `MUTUAL`, `meshConfig.tlsDefaults` applies, then the server's `tls.ecdhCurves` ("If specified, only support the specified ecdh curves. Otherwise default to the default ecdh list supported by Envoy."), then `COMPLIANCE_POLICY` overrides both.[^13][^11][^1]
+- `meshConfig.tlsDefaults.ecdhCurves` applies to "all traffic except for ISTIO_MUTUAL mode" and accepts `X25519MLKEM768` and pre-standard `X25519Kyber768Draft00`.[^12][^25]
+- **`COMPLIANCE_POLICY`** values:[^1]
 
 | Value | Policy | Key agreement | Added |
 |---|---|---|---|
@@ -67,35 +37,20 @@ A gateway is an Envoy proxy configured by `Gateway` resources and mesh config. G
 | `fips-140-3` | TLS 1.2 or 1.3, AES-GCM | P-256 or P-384 | 1.31.0 |
 | `pqc` | TLS 1.3, `TLS_AES_128_GCM_SHA256` and `TLS_AES_256_GCM_SHA384` | `X25519MLKEM768` only (hybrid) | 1.27.0 |
 
-The source comment says: "Setting compliance policy in the control plane is a necessary but not a sufficient requirement to achieve compliance."[^1] For `pqc` it says "This policy is experimental."[^1] The 1.27.0 release note says: "To enable this compliance policy in ambient mode, it must be set in pilot and ztunnel containers." and lists the data paths: mTLS between Envoy proxies and ztunnels, regular TLS on the downstream and upstream of Envoy proxies (for example a gateway), and the istiod xDS server.[^2] The `fips-140-2` release note says its restrictions are not applied to ztunnel.[^26]
-
-### Vendor builds
-
-- Tetrate Istio Subscription: documentation says "The Tetrate Istio distributions include a FIPS-validated build of Istio". It does not mention post-quantum algorithms.[^27]
-- Solo.io, Red Hat OpenShift Service Mesh: no first-party statement on post-quantum key agreement or signatures was found (checked 2026-12-05).
+- Source: "Setting compliance policy in the control plane is a necessary but not a sufficient requirement to achieve compliance."; `pqc` "is experimental."[^1] The 1.27.0 note: "To enable this compliance policy in ambient mode, it must be set in pilot and ztunnel containers."; it covers mTLS between Envoy proxies and ztunnels, downstream and upstream TLS of Envoy proxies, and the istiod xDS server.[^2] `fips-140-2` is not applied to ztunnel.[^26]
+- **Vendors**: Tetrate says its distributions "include a FIPS-validated build of Istio", with no post-quantum mention;[^27] no first-party statement from Solo.io or Red Hat OpenShift Service Mesh (checked 2026-12-05).
 
 ## Versions
 
 | Change | Version | Package URL | Source |
 |---|---|---|---|
-| `COMPLIANCE_POLICY=pqc`: TLS 1.3 and X25519MLKEM768 only, in Envoy, istiod, ztunnel | 1.27.0 | `pkg:github/istio/istio@1.27.0` |[^2][^15] |
-| `COMPLIANCE_POLICY=fips-140-3` | 1.31.0 | `pkg:github/istio/istio@1.31.0` |[^28] |
-| Proxy built from Envoy 1.39.1-dev (no hybrid in Envoy default list) | 1.31.0 | `pkg:github/istio/istio@1.31.0` |[^4][^3] |
-| Proxy built from Envoy 1.40.3-dev (hybrid in Envoy default list) | 1.32.0 (2026-11-09) | `pkg:github/istio/istio@1.32.0` |[^5][^3] |
-
-The 1.27.0 row is the first release tag whose tree contains the release note; 1.26.0 does not contain it.[^2][^29]
+| `COMPLIANCE_POLICY=pqc` (TLS 1.3, X25519MLKEM768 only) | 1.27.0 | `pkg:github/istio/istio@1.27.0` |[^2][^15][^29] |
+| `COMPLIANCE_POLICY=fips-140-3`; proxy from Envoy 1.39.1-dev (no hybrid default) | 1.31.0 | `pkg:github/istio/istio@1.31.0` |[^28][^4][^3] |
+| Proxy from Envoy 1.40.3-dev (hybrid in Envoy default list) | 1.32.0 (2026-11-09) | `pkg:github/istio/istio@1.32.0` |[^5][^3] |
 
 ## Configuration
 
-### Enabling PQC
-
-On 1.32.0 or later, nothing for sidecars and gateways, per the inference above. To enforce it on every path, set on istiod, the proxies and (ambient) ztunnel:[^2]
-
-```
-COMPLIANCE_POLICY=pqc
-```
-
-For gateways, per server:
+- Enable: nothing on 1.32.0 or later for sidecars and gateways (inferred); otherwise `COMPLIANCE_POLICY=pqc`. Gateway, per server:[^2]
 
 ```yaml
 tls:
@@ -104,16 +59,11 @@ tls:
     - X25519MLKEM768
 ```
 
-### Disabling classical algorithms
-
-`COMPLIANCE_POLICY=pqc` limits Envoy (`ecdh_curves: [X25519MLKEM768]`, minimum TLS 1.3), istiod's Go TLS (`CurvePreferences` of X25519MLKEM768 only) and ztunnel (aws-lc and OpenSSL providers) to the hybrid group. Peers that do not offer it cannot connect.[^30][^6] A gateway can be limited with `ecdhCurves` alone.[^11] Mesh mTLS cannot be limited with `meshMTLS`.[^12]
+- Disable classical: `COMPLIANCE_POLICY=pqc` limits Envoy (`ecdh_curves: [X25519MLKEM768]`, TLS 1.3 minimum), istiod's Go TLS and ztunnel (aws-lc and OpenSSL providers) to the hybrid; peers not offering it cannot connect.[^30][^6] A gateway can use `ecdhCurves` alone; mesh mTLS cannot be limited with `meshMTLS`.[^11][^12]
 
 ## Not verified
 
-- Istio documentation (istio.io) pages about post-quantum settings: none was found; the evidence here is source code and release notes.
-- Whether ztunnel offers X25519MLKEM768 by default, and which Cargo features the published `istio/ztunnel` images use.
-- Release dates for 1.27.0 and 1.31.0.
-- Solo.io and Red Hat OpenShift Service Mesh post-quantum support; any ML-DSA support in any component.
+- istio.io pages on post-quantum settings; ztunnel default offering and published image features; release dates for 1.27.0 and 1.31.0; any ML-DSA support.
 
 ## References
 
@@ -130,7 +80,6 @@ tls:
 [^11]: Istio API, `networking/v1alpha3/gateway.proto`, `ServerTLSSettings.ecdh_curves`, commit 0b6d841. https://github.com/istio/api/blob/0b6d841b7a80/networking/v1alpha3/gateway.proto#L591-L594 (accessed 2026-12-05)
 [^12]: Istio API, `mesh/v1alpha1/config.proto`, `MeshConfig.TLSConfig`, `meshMTLS`, `tlsDefaults`, commit d3422e9. https://github.com/istio/api/blob/d3422e9dbb9a57a778f81eab06baa6b5966526c7/mesh/v1alpha1/config.proto#L1610-L1668 (accessed 2026-12-05)
 [^13]: Istio source, `pilot/pkg/networking/core/listener.go`, commit 2e4e488. https://github.com/istio/istio/blob/2e4e488045e95e409bc86d6117a3060b78aa1c7e/pilot/pkg/networking/core/listener.go#L195-L233 (accessed 2026-12-05)
-[^14]: Istio source, `pilot/pkg/networking/core/cluster_tls.go`, commit 2e4e488. https://github.com/istio/istio/blob/2e4e488045e95e409bc86d6117a3060b78aa1c7e/pilot/pkg/networking/core/cluster_tls.go#L299-L311 (accessed 2026-12-05)
 [^15]: ztunnel source, `src/lib.rs`, `PQC_ENABLED` and `TLS12_ENABLED`, commit 3d3c9d1. https://github.com/istio/ztunnel/blob/3d3c9d194b17e088f17cf1a41c2b38bb0fbd977e/src/lib.rs#L49-L55 (accessed 2026-12-05)
 [^16]: rustls release notes, 0.23.48 (2026-12-03). https://github.com/rustls/rustls/releases/tag/v/0.23.48 (accessed 2026-12-05)
 [^17]: ztunnel source, `src/tls/csr.rs`, commit 3d3c9d1. https://github.com/istio/ztunnel/blob/3d3c9d194b17e088f17cf1a41c2b38bb0fbd977e/src/tls/csr.rs#L17-L35 (accessed 2026-12-05)

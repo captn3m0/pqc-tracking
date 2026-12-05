@@ -7,65 +7,52 @@ purl: pkg:generic/wireguard
 reviewed: 2026-12-05
 ---
 
-WireGuard is a VPN protocol with implementations in the Linux kernel and in userspace. Peers are identified by [X25519](/algorithms/x25519/) public keys, and the handshake is fixed by the protocol. This page covers the protocol and the upstream `wg` tooling. For a product that extends it, see [Tailscale](/software/tailscale/).
-
 ## Summary
 
-- Key agreement: **classical**. The handshake is `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`, which uses X25519 for key agreement. No post-quantum key agreement is part of the protocol (checked 2026-12-05).[^1]
-- The protocol has no algorithm negotiation: the paper says WireGuard "intentionally lacks cipher and protocol agility".[^2]
-- **Available**, needs configuration: an optional 256-bit symmetric pre-shared key is mixed into the handshake. Upstream says it adds "an additional layer of symmetric-key cryptography ... for post-quantum resistance".[^1][^3]
-- Classical key agreement cannot be disabled: the X25519 operations are part of every handshake and no setting is documented to remove them (checked 2026-12-05).[^1]
-- Vendor commitment: on 2026-12-02 the project's maintainer wrote that he has "already begun investigating updating the protocol for a WireGuard v2".[^4]
+- Key agreement is **classical**: the handshake `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s` uses X25519, and no post-quantum key agreement is part of the protocol (checked 2026-12-05).[^1]
+- The protocol has no algorithm negotiation; the paper says WireGuard "intentionally lacks cipher and protocol agility".[^2]
+- **Available**, needs configuration: an optional 256-bit pre-shared key is mixed into the handshake; upstream says it adds "an additional layer of symmetric-key cryptography ... for post-quantum resistance".[^1][^3]
+- Classical key agreement cannot be disabled: X25519 is part of every handshake (checked 2026-12-05).[^1]
+
+{: .target }
+> 2026-12-02: the maintainer wrote he has "already begun investigating updating the protocol for a WireGuard v2", with no release date.[^4]
+
+{: .guidance }
+> To add a symmetric layer, generate a key with `wg genpsk` and set it per peer as `preshared-key` or `PresharedKey`.[^3]
 
 ## Cryptographic operations
 
-### Handshake between peers
-
-The handshake authenticates both peers by their static X25519 public keys and derives session keys. The protocol page names the construction `Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s` and says Curve25519 is used "for ECDH".[^1] This is key agreement and authentication, both classical.
-
-The paper describes the design choice: "WireGuard is cryptographically opinionated. It intentionally lacks cipher and protocol agility. If holes are found in the underlying primitives, all endpoints will be required to update."[^2] The maintainer's 2026-12-02 message describes the design as "versioned crypto", where a new protocol version replaces the primitives.[^4]
-
-### Pre-shared key
-
-A pre-shared key can be configured per peer. "When pre-shared key mode is not in use, the pre-shared key value used below is assumed to be an all-zero string of 32 bytes."[^1] The paper describes it as an optional hybrid of a symmetric key with the elliptic curve cryptography, and says that completely post-quantum systems were, as of writing, "not practical for use here".[^2]
-
-The upstream "known limitations" page says the key can carry a result from another exchange: "The best bet for post-quantum security is to run a truly post-quantum handshake on top of WireGuard, and then insert that key into WireGuard's pre-shared key slot."[^5] The maintainer repeated this on 2026-12-02: run "a variety of PQ key exchanges ... through an established WireGuard tunnel, and then pop the result into the pre-shared key slot".[^4]
-
-[Rosenpass](https://rosenpass.eu/) is a separate project that follows this approach. On the project mailing list its author described it as using "a PSK, as Jason suggested".[^6] Rosenpass is not part of WireGuard, and this page does not review it.
-
-### Data transport
-
-Transport packets use ChaCha20-Poly1305, which is symmetric and not covered by this survey.[^1][^2]
+- **Handshake** (key agreement and authentication, both classical): peers authenticate by static [X25519](/algorithms/x25519/) public keys; Curve25519 is used "for ECDH".[^1] The paper: "WireGuard is cryptographically opinionated. It intentionally lacks cipher and protocol agility. If holes are found in the underlying primitives, all endpoints will be required to update."[^2] The maintainer calls this "versioned crypto".[^4]
+- **Pre-shared key**: "When pre-shared key mode is not in use, the pre-shared key value used below is assumed to be an all-zero string of 32 bytes."[^1] The paper calls it an optional hybrid of a symmetric key with elliptic curve cryptography and says completely post-quantum systems were "not practical for use here".[^2]
+- Known limitations: "The best bet for post-quantum security is to run a truly post-quantum handshake on top of WireGuard, and then insert that key into WireGuard's pre-shared key slot."[^5] The maintainer repeated this on 2026-12-02.[^4]
+- [Rosenpass](https://rosenpass.eu/) follows this approach; its author described it as using "a PSK, as Jason suggested".[^6] It is not part of WireGuard and not reviewed here.
+- **Data transport**: ChaCha20-Poly1305, symmetric, not covered.[^1][^2]
+- For a product that extends WireGuard, see [Tailscale](/software/tailscale/).
 
 ## Configuration
 
 ### Enabling PQC
 
-There is no setting that adds a post-quantum algorithm to the handshake. The pre-shared key is the only upstream mechanism. Generate one with `wg genpsk` and set it per peer, in `wg set` or as `PresharedKey` in a `wg-quick` configuration.[^3]
+No setting adds a post-quantum algorithm to the handshake; the pre-shared key is the only upstream mechanism.[^3]
 
 ```
 wg genpsk
 wg set wg0 peer <base64-public-key> preshared-key <file-path>
 ```
 
-The `wg` manual page describes `PresharedKey` as optional and generated by `wg genpsk`.[^3]
-
 ### Disabling classical algorithms
 
-Not possible. The handshake construction is fixed, and the protocol page documents no option to remove the X25519 operations.[^1]
+Not possible; the construction is fixed and no option removes the X25519 operations.[^1]
 
 ## Vendor commitments
 
-- 2026-12-02, maintainer message on the WireGuard mailing list: "I've already begun investigating updating the protocol for a WireGuard v2 ... this is to inform you that things are in the works." No release date is given. The same message calls it "certainly challenging" to preserve WireGuard's properties with the current post-quantum primitives.[^4] Open.
+- 2026-12-02, mailing list: "I've already begun investigating updating the protocol for a WireGuard v2 ... this is to inform you that things are in the works." No release date; the message calls preserving WireGuard's properties with current post-quantum primitives "certainly challenging". Open.[^4]
 
 ## Open work
 
-- No released WireGuard protocol version, kernel module or `wireguard-tools` release has a post-quantum key agreement (checked 2026-12-05).[^1][^4]
-- The protocol page, the paper and the known-limitations page do not mention a WireGuard v2 specification (checked 2026-12-05).[^1][^2][^5]
-
-## Not covered
-
-- Which distributions or kernels ship which WireGuard version: not checked.
+- No released protocol version, kernel module or `wireguard-tools` has a post-quantum key agreement (checked 2026-12-05).[^1][^4]
+- No WireGuard v2 specification is mentioned on the protocol page, in the paper or on the known-limitations page (checked 2026-12-05).[^1][^2][^5]
+- Distribution and kernel versions: not checked.
 
 ## References
 

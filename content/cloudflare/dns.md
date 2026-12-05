@@ -6,8 +6,6 @@ website: https://developers.cloudflare.com/dns/
 reviewed: 2026-12-05
 ---
 
-Cloudflare signs DNSSEC for zones it hosts, validates DNSSEC on its public resolver 1.1.1.1, and runs a domain registrar. The three are at different stages.
-
 ## Summary
 
 - Zone signing: classical. Cloudflare signs hosted zones with DNSSEC algorithm 13, [ECDSA P-256](/algorithms/ecdsa-p256/) with SHA-256.[^1]
@@ -16,29 +14,14 @@ Cloudflare signs DNSSEC for zones it hosts, validates DNSSEC on its public resol
 - Planned, no date: ML-DSA-44 signing for hosted zones and matching DS record support in Cloudflare Registrar.[^2]
 - No other signing algorithm is documented for hosted zones, so the classical algorithm cannot be disabled (checked 2026-12-05).[^1]
 
+{: .target }
+> All Cloudflare products are to be "fully post-quantum" in 2027.[^3]
+
 ## Cryptographic operations
 
-### DNSSEC signing for hosted zones
-
-Cloudflare is the signer for zones on its authoritative DNS. The documentation calls algorithm 13 "Cloudflare's preferred cipher choice", also known as "ECDSA Curve P-256 with SHA-256".[^1] The documentation offers no other signing algorithm. See [DNSSEC](/protocols/dnssec/).
-
-DNSSEC signatures authenticate records and do not encrypt them. Cloudflare notes that DNSSEC "is not subject to 'harvest now, decrypt later' attacks".[^2]
-
-### DNSSEC validation on 1.1.1.1
-
-Cloudflare is the verifier. "1.1.1.1 now validates DNSSEC signatures made with ML-DSA-44". The post says ML-DSA-44 has been assigned DNSSEC algorithm number 18, with a 1,312-byte public key and a 2,420-byte signature.[^2]
-
-The resolver applies a stricter rule than standard validation when a zone's parent publishes a DS record for a post-quantum algorithm: "It requires at least one valid post-quantum validation path; a conventional path is no longer sufficient. If no ML-DSA-44 path validates, validation fails. This is not (yet) normal DNSSEC validation behavior".[^2]
-
-Existing zones signed with classical algorithms "continue to validate as before".[^2]
-
-### Encrypted transport to 1.1.1.1
-
-1.1.1.1 accepts DNS over HTTPS and DNS over TLS. Nothing first-party was found that states the key agreement groups offered on those endpoints (checked 2026-12-05). The proof below records what the DNS over HTTPS endpoint negotiated.
-
-### Registrar
-
-Support for ML-DSA-44 DS records in Cloudflare Registrar is planned and not yet available.[^2]
+- **Signing (Cloudflare signs):** algorithm 13 only; see [DNSSEC](/protocols/dnssec/).[^1] DNSSEC "is not subject to 'harvest now, decrypt later' attacks".[^2]
+- **Validation on 1.1.1.1 (Cloudflare verifies):** ML-DSA-44 is DNSSEC algorithm 18, with a 1,312-byte public key and 2,420-byte signature. If the parent publishes a post-quantum DS record, "a conventional path is no longer sufficient"; classical-signed zones "continue to validate as before".[^2]
+- **DoH/DoT to 1.1.1.1:** key agreement groups not stated first-party (checked 2026-12-05); see the proof.
 
 ## Versions
 
@@ -48,28 +31,16 @@ Support for ML-DSA-44 DS records in Cloudflare Registrar is planned and not yet 
 
 ## Configuration
 
-### Enabling PQC
+{: .guidance }
+> Nothing to enable on 1.1.1.1; test with `dig @1.1.1.1 valid.mldsa44.dnstest.dev +dnssec`.[^2]
 
-Users of 1.1.1.1 need to do nothing: "ML-DSA-44 validation happens automatically when a zone publishes the necessary DNSSEC records".[^2]
-
-To see it work:
-
-```
-dig @1.1.1.1 valid.mldsa44.dnstest.dev +dnssec
-```
-
-Zone owners cannot yet sign a Cloudflare-hosted zone with ML-DSA-44.
-
-### Disabling classical algorithms
-
-**Zone signing: not possible.** Zones are signed with algorithm 13, and no setting to change it is documented (checked 2026-12-05).[^1]
-
-**Validation: decided by the zone's parent, not by the user.** 1.1.1.1 refuses a classical-only answer only for zones whose authenticated DS record set lists a post-quantum algorithm.[^2] Cloudflare describes the limit of this: "The downgrade signal is only post-quantum secure if ML-DSA-44 deployment and downgrade protection extend from the trust anchor through every delegation."[^2]
+- Zone owners cannot yet sign a hosted zone with ML-DSA-44.
+- Disabling classical: not possible for signing (checked 2026-12-05).[^1] Validation strictness is set by the parent's DS records, and holds only if ML-DSA-44 deployment extends "from the trust anchor through every delegation".[^2]
 
 ## Vendor commitments
 
-- **Made 2026-09-10.** "Our next step is adding ML-DSA-44 signing support to Cloudflare Authoritative DNS and corresponding DS record support to Cloudflare Registrar, which will be available to all customers for free." No date.[^2]
-- **Company-wide, made 2026-12-03.** All products "fully post-quantum" in 2027.[^3]
+- 2026-09-10: ML-DSA-44 signing for Authoritative DNS and DS support in Registrar, free, no date.[^2]
+- 2026-12-03: all products "fully post-quantum" in 2027.[^3]
 
 ## Proofs
 

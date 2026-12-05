@@ -6,8 +6,6 @@ website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 reviewed: 2026-12-05
 ---
 
-This page covers the connection from a visitor (a browser, an API client, a mobile app) to Cloudflare for any hostname proxied through Cloudflare. Cloudflare is the TLS server.
-
 ## Summary
 
 - Key agreement: hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan, for TLS 1.3 and HTTP/3, when the client offers it.[^1][^2]
@@ -15,60 +13,50 @@ This page covers the connection from a visitor (a browser, an API client, a mobi
 - Planned: [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with first issuance targeted for early 2027.[^4][^5]
 - Classical key agreement cannot be disabled for visitors. No such setting is documented (checked 2026-12-05).
 
+{: .target }
+> "We plan to issue our first MTCs in early 2027"; 2027 Q1 for being "ready to issue post-quantum MTC certificates" (2026-12-03).[^4]
+
+{: .guidance }
+> Keep TLS 1.3 on under **SSL/TLS > Edge Certificates**; there is "no separate post-quantum setting".[^6]
+
 ## Cryptographic operations
 
 ### Key agreement with visitors
 
-Cloudflare is the server in [TLS 1.3](/protocols/tls-1.3/), including QUIC. The documentation says: "As of October 2022, all websites and APIs served through Cloudflare over TLS 1.3 support post-quantum hybrid key agreement. However, the connection is only post-quantum secured if the client also supports PQC."[^1]
-
-Two hybrid groups are deployed:[^1]
+- Cloudflare is the [TLS 1.3](/protocols/tls-1.3/) server, including QUIC. The connection is post-quantum only if the client supports it; groups are offered only over TLS 1.3 (including HTTP/3).[^1] Others use classical groups such as [X25519](/algorithms/x25519/).
 
 | Group | TLS identifier | Cloudflare's label |
 |---|---|---|
 | X25519MLKEM768 | `0x11ec` | Recommended |
 | X25519Kyber768Draft00 | `0x6399` | Obsolete |
 
-Post-quantum key agreement is offered only over TLS 1.3: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."[^1] Clients that do not offer a hybrid group connect with classical key agreement such as [X25519](/algorithms/x25519/).
-
-Cloudflare lists these as covered by the same deployment: Workers custom domains and `*.workers.dev`, Pages, R2 public buckets, Stream, Images, API Shield, the Cloudflare API and dashboard, and the browser-to-edge leg of Access self-hosted applications.[^2]
+- Same deployment: Workers custom domains and `*.workers.dev`, Pages, R2 public buckets, Stream, Images, API Shield, the Cloudflare API and dashboard, and the browser-to-edge leg of Access self-hosted applications.[^2]
 
 ### Certificates served to visitors
 
-Cloudflare authenticates to visitors with certificates from the public [Web PKI](/protocols/web-pki/). The certificate authorities are Let's Encrypt, Google Trust Services and SSL.com, with Sectigo used only for backup certificates. Universal certificates are ECDSA, and also RSA on paid plans; Advanced, Total TLS and SSL for SaaS certificates are ECDSA and RSA.[^3] The documentation does not state the curve or RSA key size (checked 2026-12-05). See [ECDSA P-256](/algorithms/ecdsa-p256/) and [RSA](/algorithms/rsa/).
-
-No post-quantum certificate is served in production. The product status table lists signatures as "Planned via Merkle Tree Certificates".[^2]
-
-In 2026 Cloudflare ran an experiment with Chrome: "We operated a 'bootstrap CA' (a fake CA that stubbed the issuance pipeline) that issued MTCs backed by a traditional certificate chain for a selection of Cloudflare domains on Cloudflare's 'free' plan and served them to 50% of Chrome Beta 146." Cloudflare began winding the experiment down in August 2026.[^5] The certificates in the experiment carried classical signatures.[^5]
+- [Web PKI](/protocols/web-pki/) certificates from Let's Encrypt, Google Trust Services and SSL.com (Sectigo only for backups). Universal: ECDSA, plus RSA on paid plans; Advanced, Total TLS, SSL for SaaS: ECDSA and RSA.[^3] Curve and key size not stated (checked 2026-12-05). See [ECDSA P-256](/algorithms/ecdsa-p256/) and [RSA](/algorithms/rsa/).
+- No post-quantum certificate is served in production; signatures are "Planned via Merkle Tree Certificates".[^2]
+- 2026 Chrome experiment: a "bootstrap CA" issued MTCs backed by a traditional chain for some free-plan domains, served to 50% of Chrome Beta 146; wound down from August 2026. The certificates carried classical signatures.[^5]
 
 ## Versions
 
 | Change | Date | Source |
 |---|---|---|
 | Hybrid key agreement for all sites and APIs over TLS 1.3 | 2022-10 |[^1] |
-| Key exchange group visible in analytics and logs (`ClientTLSKeyExchangeGroup`) | 2026-09-29 |[^6] |
+| Key exchange group in analytics and logs (`ClientTLSKeyExchangeGroup`) | 2026-09-29 |[^6] |
 | Merkle Tree Certificate experiment with Chrome Beta 146 wound down | 2026-08 |[^5] |
-
-This is a hosted service. The changes apply to all proxied hostnames on all plans.
 
 ## Configuration
 
-### Enabling PQC
-
-There is nothing to enable beyond TLS 1.3. Cloudflare writes: "There is no separate post-quantum setting". If a zone shows no X25519MLKEM768 traffic, check that TLS 1.3 is on under **SSL/TLS > Edge Certificates**.[^6]
-
-To see which group each visitor connection used, enable the `ClientTLSKeyExchangeGroup` field in the HTTP requests Logpush dataset, or open the TLS Key Exchange card under **Observability > Analytics > HTTP Traffic**.[^2][^6]
-
-### Disabling classical algorithms
-
-Not possible for visitor connections. No setting is documented that rejects visitors who do not offer a hybrid group (checked 2026-12-05). Turning TLS 1.3 off removes post-quantum key agreement, because it is offered only over TLS 1.3.[^1]
-
-Cloudflare's stated position is that removing classical support on the public web "is not feasible because not every client (browser) will support post-quantum certificates, and servers need to keep supporting these legacy clients".[^7]
+- Enabling: nothing beyond TLS 1.3. If no X25519MLKEM768 traffic shows, check TLS 1.3 under **SSL/TLS > Edge Certificates**.[^6]
+- Visibility: `ClientTLSKeyExchangeGroup` in the HTTP requests Logpush dataset, or the TLS Key Exchange card under **Observability > Analytics > HTTP Traffic**.[^2][^6]
+- Disabling classical: no setting rejects visitors without a hybrid group (checked 2026-12-05); turning TLS 1.3 off removes post-quantum key agreement.[^1] Cloudflare: removal "is not feasible because not every client (browser) will support post-quantum certificates".[^7]
 
 ## Vendor commitments
 
-- **Merkle Tree Certificates, made 2026-12-03.** "We plan to issue our first MTCs in early 2027, which, as all post-quantum upgrades, will be free. Traffic for hostnames proxied through Cloudflare will be protected with post-quantum certificates." The same post sets 2027 Q1 for being "ready to issue post-quantum MTC certificates".[^4]
-- **Public certificate authority, made 2026-09-29.** Cloudflare announced its intent to become a public certificate authority, has "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs", and states "We are not issuing certificates yet". It plans "the first certificates issued in the first quarter of 2027" as Merkle Tree Certificates.[^8] See [Chrome Root Program](/guidance/chrome-root-program/).
-- **Superseded, made 2026-04-07.** The earlier roadmap gave mid-2027 for visitor authentication using Merkle Tree Certificates.[^7]
+- 2026-12-03: first MTCs in early 2027, free.[^4]
+- 2026-09-29: public certificate authority; "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs"; "We are not issuing certificates yet"; first certificates (MTCs) in 2027 Q1.[^8] See [Chrome Root Program](/guidance/chrome-root-program/).
+- Superseded, 2026-04-07: visitor MTC authentication by mid-2027.[^7]
 
 ## Proofs
 
