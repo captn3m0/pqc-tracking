@@ -37,6 +37,7 @@ Published requirements, statements and timelines, newest first. Each entry quote
 - American companies "have disclosed discoveries that impact the security of some cryptography currently in use".
 - It calls for industry and government to "expeditiously upgrade our digital infrastructure".
 - It names no algorithm, no product and no deadline.
+- The same day Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle published a joint statement supporting it, carried by [Anthropic](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography), [OpenAI](https://openai.com/index/joint-statement-post-quantum-cryptography/), [Google](https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/) and [AWS](https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/).
 
 ### NSA advisory, Immediate Actions to Push Toward Post-Quantum {#nsa-immediate-actions}
 

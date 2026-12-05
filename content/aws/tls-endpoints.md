@@ -52,6 +52,7 @@ Scope: endpoints such as `s3.us-east-2.amazonaws.com`; server library [s2n-tls](
 
 | Change | Date | Applies to | Source |
 |---|---|---|---|
+| Opt-in hybrid TLS to KMS and ACM with pre-standard Round 3 Kyber, BIKE or SIKE | 2022-03-16 | all public Regions |[^20] |
 | Hybrid ML-KEM on KMS, ACM, Secrets Manager (non-FIPS) | 2025-04-07 | aws partition, all Regions |[^5] |
 | Hybrid ML-KEM on S3 regional, Tables, Express One Zone | 2025-11-19 | all Regions |[^6] |
 | Secrets Manager caching clients prefer hybrid by default | 2026-04 | current client versions |[^3] |
@@ -79,3 +80,4 @@ s3-https
 [^4]: AWS SDKs and Tools Reference Guide, "Enabling hybrid post-quantum TLS". https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html (accessed 2026-12-05)
 [^5]: AWS Security Blog, "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager", 2025-04-07. https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/ (accessed 2026-12-05)
 [^6]: AWS What's New, "Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints", 2025-11-19. https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/ (accessed 2026-12-05)
+[^20]: AWS What's New, "AWS KMS and ACM now support the latest hybrid post-quantum TLS ciphers", 2022-03-16, updated 2022-07-21. https://aws.amazon.com/about-aws/whats-new/2022/03/aws-kms-acm-support-latest-hybrid-post-quantum-tls-ciphers/ (accessed 2026-12-05)

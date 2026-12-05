@@ -43,6 +43,7 @@ reviewed: 2026-12-05
 | Change | Date | Source |
 |---|---|---|
 | Hybrid key agreement for all sites and APIs over TLS 1.3 | 2022-10 |[^1] |
+| "over 50% (and rising!) of human traffic is protected against store-now/decrypt-later" | 2025-10-28 |[^20] |
 | Key exchange group in analytics and logs (`ClientTLSKeyExchangeGroup`) | 2026-09-29 |[^6] |
 | Merkle Tree Certificate experiment with Chrome Beta 146 wound down | 2026-08 |[^5] |
 
@@ -75,3 +76,4 @@ cloudflare-pq-test
 [^6]: Cloudflare Blog, post-quantum visibility announcement, 2026-09-29. https://blog.cloudflare.com/post-quantum-visibility/ (accessed 2026-12-05).
 [^7]: Cloudflare Blog, "Cloudflare targets 2029 for full post-quantum security", 2026-04-07. https://blog.cloudflare.com/post-quantum-roadmap/ (accessed 2026-12-05).
 [^8]: Cloudflare Blog, certificate authority announcement, 2026-09-29. https://blog.cloudflare.com/cloudflare-certificate-authority/ (accessed 2026-12-05).
+[^20]: Cloudflare Blog, Bas Westerbaan, "State of the post-quantum Internet in 2025", 2025-10-28. https://blog.cloudflare.com/pq-2025/ (accessed 2026-12-05)

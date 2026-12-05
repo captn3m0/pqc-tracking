@@ -93,12 +93,13 @@ CASignatureAlgorithms ssh-mldsa44-ed25519
 
 - 2025-10-06, 10.1 notes: "We expect to implement a new post-quantum signature scheme in the near future."[^4] Met by experimental support in 10.4 and enabled in 10.6.[^5][^6]
 - 2025-10-06, 10.1 notes, on `WarnWeakCrypto`: "This option is likely to control additional weak crypto warnings in the future."[^4] Open.
+- The project's own post-quantum page still says "OpenSSH will add support for post-quantum signature algorithms in the future" and names none (checked 2026-12-05).[^31]
 
 ## Open work
 
 In OpenBSD -current only, not in any release; newest release is 10.6p2 (checked 2026-12-05).
 
-- 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default: "switch default key type generated to ECDSA NISTP384".[^15]
+- 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default: "switch default key type generated to ECDSA NISTP384".[^15][^30]
 - 2026-12-03: default signature preference changes "to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384".[^16]
 - 2026-12-04: "composite ML-DSA 87 / ECDSA p384 signatures based on draft-ietf-sshm-composite-sigs-01 as \"ssh-mldsa87-p384\" with the corresponding \"ssh-mldsa87-p384-cert\" certificate type", "Not yet enabled by default."[^17]
 - The OpenBSD Journal summarised these on 2026-12-05.[^18]
@@ -136,3 +137,5 @@ Checked 2026-12-05; backports may not change the version number. The last two co
 [^16]: OpenBSD CVS commit by Damien Miller, `myproposal.h`, 2026-12-03. https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2 (accessed 2026-12-05)
 [^17]: OpenBSD CVS commit by Damien Miller, composite ML-DSA 87 / ECDSA P-384 signatures, 2026-12-04. https://marc.info/?l=openbsd-cvs&m=179643138352662&w=2 (accessed 2026-12-05)
 [^18]: OpenBSD Journal, "Cryptography changes in OpenSSH (in OpenBSD -current)", 2026-12-05. https://www.undeadly.org/cgi?action=article;sid=20261205121940 (accessed 2026-12-05)
+[^30]: openssh-portable commit 5b63da2, 2026-12-03. https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8 (accessed 2026-12-05)
+[^31]: OpenSSH, "Post-Quantum Cryptography". https://www.openssh.org/pq.html (accessed 2026-12-05)
