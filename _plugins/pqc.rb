@@ -67,6 +67,20 @@ module Pqc
     {}
   end
 
+  def self.redirects(site, pages)
+    rank = %w[software protocols algorithms platforms]
+    taken = pages.map { |pg| pg.data["pqc_rel"].split("/").first }.uniq
+    short = {}
+    pages.sort_by { |pg| [rank.index(pg.data["pqc_rel"].split("/").first) || 99, pg.data["pqc_rel"]] }.each do |pg|
+      rel = pg.data["pqc_rel"]
+      name = File.basename(rel)
+      next if name == "index" || !rel.include?("/") || taken.include?(name) || rel.start_with?("contributing/")
+      short[name] ||= "/#{rel}/"
+    end
+    fixed = File.read(site.in_source_dir("_redirects.in"), encoding: "UTF-8")
+    fixed + short.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
+  end
+
   def self.news_items(site)
     (site.data["news"] || []).sort_by { |n| n["date"].to_s }.reverse
   end
@@ -245,6 +259,11 @@ module Pqc
       vendors += pages.map { |pg| pg.data["pqc_rel"] }.reject { |rel| File.basename(rel) == "index" || titles[File.dirname(rel)] }
       names = pages.to_h { |pg| [pg.data["pqc_rel"], pg.data["title"]] }
       vendors = vendors.sort_by { |key| (titles[key] || names[key]).to_s.downcase }
+
+      rules = Jekyll::PageWithoutAFile.new(site, site.source, "", "_redirects")
+      rules.content = Pqc.redirects(site, pages)
+      rules.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
+      site.pages << rules
 
       pages.each do |page|
         rel = page.data["pqc_rel"]

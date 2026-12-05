@@ -60,8 +60,6 @@ defaults:
       layout: default
       render_with_liquid: false
 
-include:
-  - _redirects
 exclude:
   - node_modules
   - netlify
