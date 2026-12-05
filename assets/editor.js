@@ -22,8 +22,6 @@
     "",
     "One or two sentences on what this product is and where it uses public-key cryptography.",
     "",
-    "## Summary",
-    "",
     "## Cryptographic operations",
     "",
     "## Versions",
@@ -210,12 +208,22 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || "The edit could not be sent (" + res.status + ").");
       localStorage.removeItem(draftKey);
-      status.classList.remove("error");
-      status.textContent = "Thank you. Your change is waiting for review: ";
+      say("");
+      dialog.close();
+      const note = document.createElement("p");
+      note.className = "pqc-notice";
+      note.setAttribute("role", "status");
+      note.textContent = "Thank you. Your change is waiting for review as ";
       const link = document.createElement("a");
       link.href = out.url;
       link.textContent = "pull request #" + out.number;
-      status.append(link);
+      note.append(link, ". It appears here once a maintainer merges it.");
+      document.querySelector(".pqc-notice")?.remove();
+      const main = document.getElementById("main-content") || document.body;
+      main.prepend(note);
+      note.scrollIntoView({ block: "center" });
+      submit.disabled = false;
+      if (window.turnstile && captcha !== null) window.turnstile.reset(captcha);
     } catch (err) {
       say(err.message, true);
       submit.disabled = false;

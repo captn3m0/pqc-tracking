@@ -1,0 +1,50 @@
+name: Preview link
+on:
+  pull_request:
+    types: [opened]
+    paths: ["content/**", "_data/news.yml"]
+
+permissions: {}
+
+concurrency:
+  group: preview-link-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    name: Comment with the preview page
+    # Runs no code from the pull request: it only reads the file list over the API.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post the link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]+$ ]]
+          mapfile -t files < <(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
+          page='^content/(([a-z0-9]+([.-][a-z0-9]+)*/){0,3})([a-z0-9]+([.-][a-z0-9]+)*)\.md$'
+          path=""
+          if [ "${#files[@]}" -eq 1 ]; then
+            file="${files[0]}"
+            if [ "$file" = "_data/news.yml" ]; then
+              path="news/"
+            elif [[ "$file" =~ $page ]]; then
+              dir="${BASH_REMATCH[1]}"
+              name="${BASH_REMATCH[4]}"
+              if [ "$name" = "index" ]; then path="$dir"; else path="$dir$name/"; fi
+            fi
+          fi
+          base="https://deploy-preview-$PR--pqc-tracking.netlify.app/"
+          if [ -n "$path" ] || [ "${files[0]:-}" = "content/index.md" ]; then
+            body="Preview of the edited page (ready a few minutes after opening): $base$path"
+          else
+            body="Preview of the site with this change (ready a few minutes after opening): $base"
+          fi
+          gh api "repos/$REPO/issues/$PR/comments" -f body="$body" --silent

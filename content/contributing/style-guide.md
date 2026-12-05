@@ -49,15 +49,22 @@ Only `title` is required. There is no date to maintain: each page shows the date
 
 ## Sections of a product or software page
 
-Use these headings, in this order. Leave out a section that has nothing in it, except Summary and References.
+After the introduction, use these headings, in this order. Leave out a section that has nothing in it, except References.
+
+### Introduction
+
+A page has no "Summary" heading. It opens with plain prose, written the way a person would explain it to a colleague:
+
+1. One or two sentences on what the product is and what it does, with a link to it.
+2. One short paragraph on where it stands: what it supports today, what is missing, and what the vendor has said about plans.
+
+No bullets here, no bold status words, and no stock sentences repeated from other pages. Give the date you checked once, not after every clause. A reader should be able to stop after these two paragraphs.
 
 ### Pages with no post-quantum support
 
-When a product has no post-quantum option at all, keep the page short: a Summary, a Mitigation section and References, and nothing else. The Summary says what the product relies on today and whether an upgrade is planned. Mitigation quotes what the vendor or project itself tells users to do in the meantime, such as a pre-shared key or a setting, with the exact command. If upstream has published no mitigation, say so in one line with the date checked. Do not write advice of your own.
+When a product has no post-quantum option at all, keep the page short: the introduction, a Mitigation section and References, and nothing else.
 
-### Summary
-
-Three to six bullets that answer the four questions directly. A reader should be able to stop here.
+Mitigation says in a sentence or two what a user can do today: a setting, a stronger classical option, a different tool. Quote the vendor or project where it has published guidance, with the exact command. Where it has not, a plain practical suggestion is fine; do not claim that anything is safe.
 
 ### Cryptographic operations
 
@@ -121,8 +128,8 @@ Footnotes are numbered on the page in the order they are first cited, whatever l
 
 Pages are reference material, not articles. Keep them short.
 
-- The Summary is at most five bullets, one sentence each, and is the only section shown open. Every other section is collapsed until the reader opens it.
-- Do not repeat in a section what the Summary already says. A section adds detail: the exact identifiers, the table, the setting.
+- The introduction is two short paragraphs and is the only part shown open. Every section below it is collapsed until the reader opens it.
+- Do not repeat in a section what the introduction already says. A section adds detail: the exact identifiers, the table, the setting.
 - Prefer a table or a list to a paragraph. One fact per row or bullet.
 - No introductions, no background on what an algorithm or protocol is (link to its page), no closing remarks.
 - If a section would only say "nothing published", say it in one line with the date checked.
@@ -150,7 +157,7 @@ Use a callout for the one line a reader must not miss. There are four kinds:
 - `blocked`: something that cannot be done yet, and what it is waiting on.
 - `guidance`: the single setting or action that answers "how do I turn this on" or "how do I turn the old one off".
 
-A callout is one sentence with a citation. Use at most three on a page, and put them where they apply: usually one under Summary and the others inside the section they belong to. A callout reports what a source says or what a setting does; it is not a place for advice or opinion.
+A callout is one sentence with a citation. Use at most three on a page, and put them where they apply: usually one under the introduction and the others inside the section they belong to. A callout reports what a source says or what a setting does; it is not a place for advice or opinion.
 
 ## Vocabulary
 
