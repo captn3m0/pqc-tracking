@@ -5,10 +5,10 @@ description: Which parts of WEP, WPA, WPA2 and WPA3 use public-key cryptography,
 
 Wi-Fi security is the set of schemes that protect wireless networks: WEP, WPA, WPA2 and WPA3, standardised by IEEE 802.11 and certified by the [Wi-Fi Alliance](https://www.wi-fi.org/discover-wi-fi/security). WEP and WPA/WPA2-Personal use a shared secret with no public-key step, as the 4-way handshake derives keys from a pre-shared key and nonces.[^1][^2][^3] Public-key cryptography appears in WPA3-Personal (SAE, a Diffie-Hellman-style exchange), Enhanced Open (OWE, Diffie-Hellman) and Enterprise (TLS inside EAP, with certificates).[^4][^5][^6][^7]
 
-No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a post-quantum option for any of these (checked 2026-12-05). IEEE P802.11bt is at Draft 1.0 in letter ballot, and the IETF EMU working group has `draft-ietf-emu-pqc-eap-tls-04` for TLS-based EAP methods.[^8][^9] hostapd and wpa_supplicant have an experimental `CONFIG_PQC` build option for P802.11bt/D1.0, which is not in the v2.12 ChangeLog.[^10][^11][^12]
+No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a post-quantum option for any of these. IEEE P802.11bt is at Draft 1.0 in letter ballot, and the IETF EMU working group has `draft-ietf-emu-pqc-eap-tls-04` for TLS-based EAP methods.[^8][^9] hostapd and wpa_supplicant have an experimental `CONFIG_PQC` build option for P802.11bt/D1.0, which is not in the v2.12 ChangeLog.[^10][^11][^12]
 
 {: .blocked }
-> No post-quantum group is defined for SAE or OWE in any published specification (checked 2026-12-05).[^8][^13]
+> No post-quantum group is defined for SAE or OWE in any published specification.[^8][^13]
 
 ## Where public-key cryptography is used
 
@@ -24,12 +24,12 @@ No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a pos
 
 - WEP, WPA-PSK and WPA2-PSK: the sources read are hostapd and wpa_supplicant code and configuration comments; the IEEE 802.11 text itself is not freely available and was not read.
 - SAE groups: RFC 7664 says ECC groups "MUST have a cofactor of one (1)"; it does not name groups.[^4] The groups used in WPA3 come from IEEE 802.11 and the WPA3 specification, which was not retrieved (see below).
-- WPA3-Enterprise 192-bit: the Wi-Fi Alliance press release says it "offers the equivalent of 192-bit cryptographic strength".[^22] The curve and RSA sizes in the table are from hostapd and wpa_supplicant, not from the Wi-Fi Alliance specification, whose download page returned an HTML form instead of a document (checked 2026-12-05).[^17][^23]
+- WPA3-Enterprise 192-bit: the Wi-Fi Alliance press release says it "offers the equivalent of 192-bit cryptographic strength".[^22] The curve and RSA sizes in the table are from hostapd and wpa_supplicant, not from the Wi-Fi Alliance specification, whose download page returned an HTML form instead of a document.[^17][^23]
 - This is the area the NSA advisory lists: it names Wi-Fi among the systems to inventory, see [NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) and [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF).
 
 ## Post-quantum options
 
-| Body | What exists | Status (checked 2026-12-05) |
+| Body | What exists | Status |
 |---|---|---|
 | IEEE 802.11 task group TGbt | "TGbt - Post-Quantum Cryptography (PQC)", project P802.11bt | Draft 1.0 in Letter Ballot 297, 650 comments received, 232 resolved, editor told to start Draft 1.1 (September 2026 report)[^8][^23] |
 | IEEE 802.11 PQC study group | Preceded TGbt; goals include updating "SAE, OWE, AP PeerKey, FILS, or PASN" | {orange}PAR and CSD approved (May and July 2025 reports)[^24] |
@@ -48,7 +48,7 @@ No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a pos
 - Which SAE and OWE groups an access point accepts is set by configuration; each side lists the groups it allows.[^15][^18]
 - hostapd `transition_disable` can set a "Transition Disable KDE" with bit 2 for WPA3-Enterprise and bit 3 for Enhanced Open (require OWE).[^27]
 - For post-quantum profiles, wpa_supplicant says "only the explicit configuration can be used" for cases where only a PQC security profile is allowed.[^28]
-- Nothing in the sources read lets a network require a post-quantum SAE or OWE group, because none is defined (checked 2026-12-05).
+- Nothing in the sources read lets a network require a post-quantum SAE or OWE group, because none is defined.
 
 ## Implementations
 
@@ -65,7 +65,7 @@ Pinned to hostap commit `1a3ad180d47e98fcefd0bf153acc74c57a03da85`, read 2026-12
 
 - `CONFIG_PQC=y` in the defconfig: "Post quantum cryptography (IEEE P802.11bt). Note: These features are experimental and still changing; do not enable for production use." It is commented out.[^11]
 - In-progress commits (October 2026) add ML-KEM APIs and "PQC" support for IEEE 802.1X over Authentication frames with AKM suites 31 and 32; the log search for "PQC" lists them and the v2.12 ChangeLog does not.[^10][^12][^26]
-- The commits read cover ML-KEM with ECDH groups in 802.1X over Authentication frames; no SAE or OWE post-quantum group was seen in the files read (checked 2026-12-05).
+- The commits read cover ML-KEM with ECDH groups in 802.1X over Authentication frames; no SAE or OWE post-quantum group was seen in the files read.
 
 {: .guidance }
 > With wpa_supplicant built against an OpenSSL that supports hybrid groups, a network block can set `openssl_ecdh_curves=X25519MLKEM768:P-384` for EAP-TLS.[^29]

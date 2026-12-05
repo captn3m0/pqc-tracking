@@ -8,7 +8,7 @@ purl: pkg:generic/git
 
 [Git](https://git-scm.com/) is a distributed version control system. It has no cryptography of its own for transport: HTTPS goes through libcurl and its TLS library, SSH through the system `ssh`, and signing through `gpg`, `gpgsm` or `ssh-keygen`.
 
-For HTTPS see [curl](/software/curl/) and [OpenSSL](/software/openssl/), and for SSH see [OpenSSH](/software/openssh/). Git has no setting for key exchange groups (checked 2026-12-05).[^2][^3][^4] The `gpg.format` setting (`openpgp`, `x509` or `ssh`) picks the signing program, and Git accepts whatever key types that program supports. It documents no post-quantum signature type.[^5][^6] Nothing planned, in progress or requested in Git was found, and the latest release is 2.56.1 (2026-10-26).[^1] Two of the signing programs have work to report. `gpgsm` has ML-DSA signing in its development branch only, and OpenSSH `ssh-keygen` lists the hybrid key type `mldsa44-ed25519`; see [Commit and tag signing](#commit-and-tag-signing).[^10][^12]
+For HTTPS see [curl](/software/curl/) and [OpenSSL](/software/openssl/), and for SSH see [OpenSSH](/software/openssh/). Git has no setting for key exchange groups.[^2][^3][^4] The `gpg.format` setting (`openpgp`, `x509` or `ssh`) picks the signing program, and Git accepts whatever key types that program supports. It documents no post-quantum signature type.[^5][^6] Nothing planned, in progress or requested in Git was found, and the latest release is 2.56.1 (2026-10-26).[^1] Two of the signing programs have work to report. `gpgsm` has ML-DSA signing in its development branch only, and OpenSSH `ssh-keygen` lists the hybrid key type `mldsa44-ed25519`; see [Commit and tag signing](#commit-and-tag-signing).[^10][^12]
 
 {: .guidance }
 > To restrict SSH key exchange, run `git config core.sshCommand "ssh -o KexAlgorithms=mlkem768x25519-sha256,sntrup761x25519-sha512"`; Git has no equivalent for HTTPS groups.[^3][^4][^9]
@@ -38,7 +38,7 @@ For HTTPS see [curl](/software/curl/) and [OpenSSL](/software/openssl/), and for
 | SSH keys can sign objects and push certificates (`gpg.format ssh`) | 2.34 | `pkg:generic/git@2.34.0` |[^13] |
 | Latest release (2026-10-26); no post-quantum entry in its notes | 2.56.1 | `pkg:generic/git@2.56.1` |[^1][^16] |
 
-No release notes mention ML-KEM, ML-DSA or SLH-DSA (checked 2026-12-05 for 2.56.0).[^16]
+No release notes mention ML-KEM, ML-DSA or SLH-DSA (as of 2.56.0).[^16]
 
 ## Configuration
 
@@ -53,7 +53,7 @@ git config core.sshCommand "ssh -o KexAlgorithms=mlkem768x25519-sha256,sntrup761
 
 ## Open work
 
-- No open issue or pull request about post-quantum algorithms on `gitgitgadget/git`; the `lore.kernel.org` archive refused the request (checked 2026-12-05).[^17]
+- No open issue or pull request about post-quantum algorithms on `gitgitgadget/git`; the `lore.kernel.org` archive refused the request.[^17]
 
 ## Distributions
 

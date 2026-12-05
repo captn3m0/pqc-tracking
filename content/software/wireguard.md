@@ -8,7 +8,7 @@ purl: pkg:generic/wireguard
 
 [WireGuard](https://www.wireguard.com/) is a VPN with a fixed handshake. Every handshake uses [X25519](/algorithms/x25519/) for key agreement and peer authentication, with no negotiation and no setting to change it.[^1]
 
-That makes WireGuard classical (checked 2026-12-05). A post-quantum WireGuard v2 protocol is planned: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date.[^2] Until then, upstream's suggested mitigation is the optional 256-bit pre-shared key described below.
+That makes WireGuard classical. A post-quantum WireGuard v2 protocol is planned: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date.[^2] Until then, upstream's suggested mitigation is the optional 256-bit pre-shared key described below.
 
 {: .progress }
 > 2026-12-02: "this is to inform you that things are in the works"; no WireGuard v2 specification or date is published.[^2]

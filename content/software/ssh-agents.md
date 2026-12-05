@@ -5,7 +5,7 @@ description: Which key types the widely used SSH agents can hold, and whether an
 
 An SSH agent holds a user's private keys and signs on their behalf when a client authenticates; it takes no part in key exchange, which the SSH client and server do.[^1] This page covers which key types the widely used agents can hold. For key exchange see [OpenSSH](/software/openssh/).
 
-The hybrid key type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is in OpenSSH's key type table from 10.6. Of the other agents below, only a Win32-OpenSSH preview build defines it, and KeePassXC has an open pull request for it.[^2][^3][^4] Secretive holds pure [ML-DSA](/algorithms/ml-dsa/) keys, and no other agent below holds a post-quantum key type (checked 2026-12-05).
+The hybrid key type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is in OpenSSH's key type table from 10.6. Of the other agents below, only a Win32-OpenSSH preview build defines it, and KeePassXC has an open pull request for it.[^2][^3][^4] Secretive holds pure [ML-DSA](/algorithms/ml-dsa/) keys, and no other agent below holds a post-quantum key type.
 
 ## Agents
 
@@ -19,10 +19,10 @@ Where a row says "no issue found", the project's tracker was searched for `mldsa
 | Windows OpenSSH agent (Win32-OpenSSH) | As OpenSSH; no separate list found | preview: `USE_MLDSA` is defined in the v10.4.0.0 build configuration, for the experimental 10.4 name `ssh-mldsa44-ed25519@openssh.com`; whether `ssh-agent.exe` holds it is not checked; the 10.6 name is requested in issue 2504, open, created 2026-12-03 |[^9][^10] |
 | GNOME Keyring / `gcr-ssh-agent` | Whatever the installed OpenSSH `ssh-agent` supports, since `gcr-ssh-agent` starts `ssh-agent -D`; its `.pub` parser names `ssh-rsa`, `ssh-dss`, `ssh-ed25519` and `ecdsa-*` | not documented: no mention in source or NEWS; GNOME tracker not checked, the server refused the request |[^11] |
 | KeePassXC SSH agent integration | `ssh-dss`, `ssh-rsa`, `ecdsa-sha2-nistp256`, `-nistp384`, `-nistp521`, `ssh-ed25519`, `sk-ecdsa-sha2-nistp256@openssh.com`, `sk-ssh-ed25519@openssh.com`; adds keys to an external agent | in progress: pull request 13522 (open, created 2026-07-13, updated 2026-12-05) and request 13507 (open); release 2.8.0 (2026-10-21) fails with "Unknown key type" |[^12][^13][^14] |
-| Bitwarden SSH agent (desktop app) | Ed25519, ECDSA and RSA (SHA-256 and SHA-512) | classical: no other type in source; no issue found (checked 2026-12-05); help pages not checked |[^15] |
-| yubikey-agent (FiloSottile) | PIV keys: RSA or ECDSA P-256 | classical: no issue found (checked 2026-12-05); latest tag v0.1.6; see [YubiKey](/yubico/yubikey/) for the PIV algorithms |[^16][^17] |
+| Bitwarden SSH agent (desktop app) | Ed25519, ECDSA and RSA (SHA-256 and SHA-512) | classical: no other type in source; no issue found; help pages not checked |[^15] |
+| yubikey-agent (FiloSottile) | PIV keys: RSA or ECDSA P-256 | classical: no issue found; latest tag v0.1.6; see [YubiKey](/yubico/yubikey/) for the PIV algorithms |[^16][^17] |
 | Secretive, see [Secretive](/software/secretive/) | ECDSA P-256; ML-DSA-65 and ML-DSA-87 on macOS 26 or later; smart card keys | available: pure `ssh-mldsa-65` and `ssh-mldsa-87` since 3.0.0; hybrid `ssh-mldsa44-ed25519` requested, issue 816 open |[^18] |
-| 1Password SSH agent, see [1Password SSH agent](/1password/ssh-agent/) | Ed25519; RSA 2048, 3072, 4096 | classical: no post-quantum key type documented (checked 2026-12-05) |[^19] |
+| 1Password SSH agent, see [1Password SSH agent](/1password/ssh-agent/) | Ed25519; RSA 2048, 3072, 4096 | classical: no post-quantum key type documented |[^19] |
 
 ## References
 

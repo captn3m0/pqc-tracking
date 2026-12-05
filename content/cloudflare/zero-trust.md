@@ -17,10 +17,10 @@ The device client uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by d
 
 ## Cryptographic operations
 
-- **Device client:** TLS client over MASQUE, "TLS 1.3 with hybrid ML-KEM";[^7] X25519MLKEM768, signatures "Not yet".[^1] See [TLS 1.3](/protocols/tls-1.3/). Protocol setting: **MASQUE** (default) or **WireGuard**; no post-quantum key agreement documented for WireGuard (checked 2026-12-05).[^8] Cloudflare Mesh "inherits its post-quantum protection from the Cloudflare One Client connection".[^1]
+- **Device client:** TLS client over MASQUE, "TLS 1.3 with hybrid ML-KEM";[^7] X25519MLKEM768, signatures "Not yet".[^1] See [TLS 1.3](/protocols/tls-1.3/). Protocol setting: **MASQUE** (default) or **WireGuard**; no post-quantum key agreement documented for WireGuard.[^8] Cloudflare Mesh "inherits its post-quantum protection from the Cloudflare One Client connection".[^1]
 - **FIPS variant:** a 2025 post said the client used `P256Kyber768Draft00` inside its FIPS boundary;[^9] the newer documentation names only X25519MLKEM768.[^1]
-- **Gateway:** TLS client towards third-party sites using "a hybrid key exchange with X25519 and MLKEM768 over TLS 1.3".[^3][^7] FIPS mode "requires TLS version 1.2"; its key agreement is not stated (checked 2026-12-05).[^3]
-- **Access tokens:** Access signs JWTs ([JOSE](/protocols/jose/)) with `RS256` ([RSA](/algorithms/rsa/)); no other algorithm documented (checked 2026-12-05). Keys rotate every 6 weeks; previous keys valid 7 days.[^5]
+- **Gateway:** TLS client towards third-party sites using "a hybrid key exchange with X25519 and MLKEM768 over TLS 1.3".[^3][^7] FIPS mode "requires TLS version 1.2"; its key agreement is not stated.[^3]
+- **Access tokens:** Access signs JWTs ([JOSE](/protocols/jose/)) with `RS256` ([RSA](/algorithms/rsa/)); no other algorithm documented. Keys rotate every 6 weeks; previous keys valid 7 days.[^5]
 - **Access for Infrastructure SSH:** [SSH](/protocols/ssh/) proxy "defaults to post-quantum encryption" with `mlkem768x25519-sha256`; host keys and short-lived certificates "Not yet"; example CA key `ecdsa-sha2-nistp256` ([ECDSA P-256](/algorithms/ecdsa-p256/)).[^1][^4]
 - **Browser access:** via the edge ([Visitor connections](/cloudflare/visitor-connections/)), usually onward through [Tunnel](/cloudflare/tunnel/).[^7]
 
@@ -35,7 +35,7 @@ The device client uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by d
 ## Configuration
 
 - Enabling: nothing on MASQUE; "enabled by default on all devices using MASQUE".[^2] `enable_post_quantum` `false`: "Disables post-quantum key agreement."; `true`: "Enables post-quantum key agreement for all traffic through the WARP tunnel."[^2]
-- Disabling classical, device client: in 2025 Cloudflare described `enable_post_quantum` as activating PQC "without downgrades", plus a service-side flag (no PQC, "PQC downgrades allowed", "PQC only") with "PQC only" planned for all clients by mid-2026.[^9] The current documentation no longer mentions downgrades and does not say whether that happened (checked 2026-12-05).[^2]
+- Disabling classical, device client: in 2025 Cloudflare described `enable_post_quantum` as activating PQC "without downgrades", plus a service-side flag (no PQC, "PQC downgrades allowed", "PQC only") with "PQC only" planned for all clients by mid-2026.[^9] The current documentation no longer mentions downgrades and does not say whether that happened.[^2]
 - Gateway, Access tokens and SSH authentication: no way to disable classical; no post-quantum option yet.
 
 ## Vendor commitments

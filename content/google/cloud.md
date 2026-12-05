@@ -7,7 +7,7 @@ website: https://cloud.google.com/security/resources/post-quantum-cryptography
 
 [Google Cloud](https://cloud.google.com/security/resources/post-quantum-cryptography) is Google's cloud platform, including load balancers that terminate TLS and Cloud KMS for key management.
 
-Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on Application Load Balancers and external proxy Network Load Balancers since October 2026, between the client and the load balancer only. Customers can defer it until October 2027 with an SSL policy setting, and "After October 2027" it is "Enabled always".[^1][^2] Cloud KMS offers [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) signing keys, and ML-KEM-768, ML-KEM-1024 and X-Wing key encapsulation keys.[^3][^4] Google lists google.com and `*.googleapis.com` as offering hybrid ML-KEM.[^5] No post-quantum certificate option is documented for load balancers (checked 2026-12-05), and Google targets Merkle Tree Certificates for Google Trust Services in 2028 and ML-DSA in Certificate Authority Service in 2027.[^5]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on Application Load Balancers and external proxy Network Load Balancers since October 2026, between the client and the load balancer only. Customers can defer it until October 2027 with an SSL policy setting, and "After October 2027" it is "Enabled always".[^1][^2] Cloud KMS offers [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) signing keys, and ML-KEM-768, ML-KEM-1024 and X-Wing key encapsulation keys.[^3][^4] Google lists google.com and `*.googleapis.com` as offering hybrid ML-KEM.[^5] No post-quantum certificate option is documented for load balancers, and Google targets Merkle Tree Certificates for Google Trust Services in 2028 and ML-DSA in Certificate Authority Service in 2027.[^5]
 
 {: .target }
 > 2029: Google Cloud's roadmap targets "full PQC readiness by 2029".[^5]
@@ -17,7 +17,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on Applicati
 - Load balancer frontends: Google Cloud is the [TLS 1.3](/protocols/tls-1.3/) server, hybrid. "The load balancer uses it when a connecting client advertises support for TLS 1.3 and the X25519MLKEM768 key exchange mechanism. Connections from clients that don't support TLS 1.3 or X25519MLKEM768 are unaffected."[^1]
 - Types listed: global external, classic, regional external, cross-region internal and regional internal Application Load Balancers; global external proxy and classic proxy Network Load Balancers.[^1]
 - "Post-quantum key exchange is supported only for frontend TLS connections"; load balancer to backend is not covered.[^1]
-- Frontend certificate signatures are classical; no post-quantum certificate option documented (checked 2026-12-05).[^1]
+- Frontend certificate signatures are classical; no post-quantum certificate option documented.[^1]
 - API endpoints google.com and `*.googleapis.com` offer ML-KEM in hybrid mode;[^5] the proof on the [Google](/google/) page records what google.com negotiates.
 
 ### Cloud KMS
@@ -55,7 +55,7 @@ All protection level `software` in the tables read.[^3]
 ## Configuration
 
 - Enabling: nothing to do; "This is the default behavior if no SSL policy is attached."[^1] Customers must update clients to negotiate TLS 1.3 and X25519MLKEM768.[^5]
-- Disabling classical: no setting refuses classical key agreement on load balancers (checked 2026-12-05).[^1] The only control goes the other way: SSL policy field `post-quantum-key-exchange` set to `DEFERRED` "lets you delay enabling post-quantum key exchange until October 2027"; after that "deferral options will no longer be effective".[^1][^2]
+- Disabling classical: no setting refuses classical key agreement on load balancers.[^1] The only control goes the other way: SSL policy field `post-quantum-key-exchange` set to `DEFERRED` "lets you delay enabling post-quantum key exchange until October 2027"; after that "deferral options will no longer be effective".[^1][^2]
 - The 2026-12-04 post suggests an organization policy "to restrict TLS versions to TLS 1.3", which excludes clients without TLS 1.3 but does not require a hybrid group.[^6]
 
 ## Vendor commitments

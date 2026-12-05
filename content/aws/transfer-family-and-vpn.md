@@ -7,7 +7,7 @@ website: https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-secu
 
 [AWS Transfer Family](https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html) runs managed SFTP servers, and AWS Site-to-Site VPN connects a customer's network to AWS over IPsec tunnels.
 
-Transfer Family SFTP offers the hybrid [SSH](/protocols/ssh/) key exchanges `mlkem768x25519-sha256`, `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` through two named security policies.[^1] Site-to-Site VPN supports ML-KEM-512, ML-KEM-768 or ML-KEM-1024 as additional key exchange rounds in [IKEv2](/protocols/ikev2/) per RFC 9370, announced 2026-11-19. A round marked required makes the tunnel fail when the customer gateway device lacks support.[^2][^3] No post-quantum key type is documented for Transfer Family host keys or user keys, and AWS has published nothing on post-quantum algorithms for Client VPN (checked 2026-12-05).[^1][^4]
+Transfer Family SFTP offers the hybrid [SSH](/protocols/ssh/) key exchanges `mlkem768x25519-sha256`, `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` through two named security policies.[^1] Site-to-Site VPN supports ML-KEM-512, ML-KEM-768 or ML-KEM-1024 as additional key exchange rounds in [IKEv2](/protocols/ikev2/) per RFC 9370, announced 2026-11-19. A round marked required makes the tunnel fail when the customer gateway device lacks support.[^2][^3] No post-quantum key type is documented for Transfer Family host keys or user keys, and AWS has published nothing on post-quantum algorithms for Client VPN.[^1][^4]
 
 {: .guidance }
 > Set the Transfer Family server's SSH policy to `TransferSecurityPolicy-2025-03` or `TransferSecurityPolicy-FIPS-2025-03`.[^1]
@@ -19,7 +19,7 @@ Transfer Family SFTP offers the hybrid [SSH](/protocols/ssh/) key exchanges `mlk
 - New-server default policy: `TransferSecurityPolicy-2024-01` (console, API, CLI), `TransferSecurityPolicy-2018-11` (CloudFormation); the three ML-KEM methods appear under SshKexs for a subset of policies.[^5]
 - Site-to-Site VPN: up to seven additional key exchange rounds after the initial Diffie-Hellman exchange (RFC 9370); tunnel keys derive from both, so hybrid. IKE method numbers: 35 (ML-KEM-512), 36 (ML-KEM-768), 37 (ML-KEM-1024).[^3]
 - VPN tunnel authentication is not described; a Private CA ML-DSA certificate "can also be used with any standard-compliant mTLS client or IKEv2/IPsec peer".[^6]
-- Client VPN administrator guide has no post-quantum mention (checked 2026-12-05).[^4]
+- Client VPN administrator guide has no post-quantum mention.[^4]
 
 ## Versions
 
@@ -37,7 +37,7 @@ sftp -o KexAlgorithms=mlkem768x25519-sha256 user@s-xxxx.server.transfer.us-west-
 ```
 
 - VPN: use IKEv2, add an additional key exchange round for phase 1 and phase 2, permit method 35, 36 or 37 with `CreateVpnConnection` or `ModifyVpnTunnelOptions`; existing tunnels do not change unless configured.[^2][^3]
-- Disabling classical: VPN Diffie-Hellman stays first, the ML-KEM round can be marked required;[^3] a Transfer Family policy with only post-quantum methods is not documented (checked 2026-12-05).[^1][^5]
+- Disabling classical: VPN Diffie-Hellman stays first, the ML-KEM round can be marked required;[^3] a Transfer Family policy with only post-quantum methods is not documented.[^1][^5]
 
 ## References
 

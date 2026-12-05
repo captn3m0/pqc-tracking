@@ -7,7 +7,7 @@ website: https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html
 
 [AWS CodeCommit](https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html) hosts private Git repositories for AWS accounts, reachable over SSH or HTTPS.
 
-It accepts SSH public keys "encoded in ssh-rsa format or PEM format", 2048 to 16384 bits, which makes them [RSA](/algorithms/rsa/) keys, and no other key type is documented.[^1] AWS lists post-quantum key exchange for the CodeCommit control plane only. Nothing is published for the Git connection endpoints or for Git over HTTPS, and no commitment for CodeCommit SSH is published (checked 2026-12-05).[^3] The proof records what the server offers.
+It accepts SSH public keys "encoded in ssh-rsa format or PEM format", 2048 to 16384 bits, which makes them [RSA](/algorithms/rsa/) keys, and no other key type is documented.[^1] AWS lists post-quantum key exchange for the CodeCommit control plane only. Nothing is published for the Git connection endpoints or for Git over HTTPS, and no commitment for CodeCommit SSH is published.[^3] The proof records what the server offers.
 
 ## Mitigation
 

@@ -14,7 +14,7 @@ A hybrid group such as [X25519MLKEM768](/algorithms/x25519mlkem768/) is possible
 
 - **Key agreement**: the wiki says "TLS 1.3 typically uses ECDH with the X25519 curve for the key agreement" and names the hybrid examples X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024;[^1] hybrid groups come from the TLS library; the protocol defines no groups of its own. See [ML-KEM](/algorithms/ml-kem/) and [TLS 1.3](/protocols/tls-1.3/).
 - **Pre-shared control channel keys**: `tls-crypt` and `tls-crypt-v2` encrypt the control channel with a pre-shared symmetric key. The wiki quotes the man page: "poor-man's" post-quantum security, "against attackers who will never know the pre-shared key (i.e. no forward secrecy)".[^1] This is not a post-quantum key agreement.
-- **Authentication**: certificate algorithms come from the TLS library. The wiki says post-quantum certificates are "also possible"; its example is a pure [ML-DSA](/algorithms/ml-dsa/)-65 certificate, self-signed, used through `--peer-fingerprint` and created with OpenSSL 3.5.0 or later; it shows no hybrid or composite certificate (checked 2026-12-05).[^1]
+- **Authentication**: certificate algorithms come from the TLS library. The wiki says post-quantum certificates are "also possible"; its example is a pure [ML-DSA](/algorithms/ml-dsa/)-65 certificate, self-signed, used through `--peer-fingerprint` and created with OpenSSL 3.5.0 or later; it shows no hybrid or composite certificate.[^1]
 
 ## Downgrade and enforcement
 

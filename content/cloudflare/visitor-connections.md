@@ -7,7 +7,7 @@ website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 
 Visitor connections are the TLS and HTTP/3 connections that browsers and other clients make to a site served through [Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/).
 
-Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan for TLS 1.3 and HTTP/3 when the client offers it.[^1][^2] Certificates are ECDSA or RSA from public certificate authorities, so authentication is classical.[^3] Cloudflare plans [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with first issuance targeted for early 2027.[^4][^5] Classical key agreement cannot be disabled for visitors, and no such setting is documented (checked 2026-12-05).
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan for TLS 1.3 and HTTP/3 when the client offers it.[^1][^2] Certificates are ECDSA or RSA from public certificate authorities, so authentication is classical.[^3] Cloudflare plans [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with first issuance targeted for early 2027.[^4][^5] Classical key agreement cannot be disabled for visitors, and no such setting is documented.
 
 {: .target }
 > "We plan to issue our first MTCs in early 2027"; 2027 Q1 for being "ready to issue post-quantum MTC certificates" (2026-12-03).[^4]
@@ -30,7 +30,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every pla
 
 ### Certificates served to visitors
 
-- [Web PKI](/protocols/web-pki/) certificates from Let's Encrypt, Google Trust Services and SSL.com (Sectigo only for backups). Universal: ECDSA, plus RSA on paid plans; Advanced, Total TLS, SSL for SaaS: ECDSA and RSA.[^3] Curve and key size not stated (checked 2026-12-05). See [ECDSA P-256](/algorithms/ecdsa-p256/) and [RSA](/algorithms/rsa/).
+- [Web PKI](/protocols/web-pki/) certificates from Let's Encrypt, Google Trust Services and SSL.com (Sectigo only for backups). Universal: ECDSA, plus RSA on paid plans; Advanced, Total TLS, SSL for SaaS: ECDSA and RSA.[^3] Curve and key size not stated. See [ECDSA P-256](/algorithms/ecdsa-p256/) and [RSA](/algorithms/rsa/).
 - No post-quantum certificate is served in production; signatures are "Planned via Merkle Tree Certificates".[^2]
 - 2026 Chrome experiment: a "bootstrap CA" issued MTCs backed by a traditional chain for some free-plan domains, served to 50% of Chrome Beta 146; wound down from August 2026. The certificates carried classical signatures.[^5]
 
@@ -47,7 +47,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every pla
 
 - Enabling: nothing beyond TLS 1.3. If no X25519MLKEM768 traffic shows, check TLS 1.3 under **SSL/TLS > Edge Certificates**.[^6]
 - Visibility: `ClientTLSKeyExchangeGroup` in the HTTP requests Logpush dataset, or the TLS Key Exchange card under **Observability > Analytics > HTTP Traffic**.[^2][^6]
-- Disabling classical: no setting rejects visitors without a hybrid group (checked 2026-12-05); turning TLS 1.3 off removes post-quantum key agreement.[^1] Cloudflare: removal "is not feasible because not every client (browser) will support post-quantum certificates".[^7]
+- Disabling classical: no setting rejects visitors without a hybrid group; turning TLS 1.3 off removes post-quantum key agreement.[^1] Cloudflare: removal "is not feasible because not every client (browser) will support post-quantum certificates".[^7]
 
 ## Vendor commitments
 

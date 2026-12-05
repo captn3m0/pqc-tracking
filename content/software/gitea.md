@@ -10,7 +10,7 @@ website: https://forgejo.org/
 In Forgejo the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the default key exchange list since v12.0.0.[^3][^4] Gitea's built-in server has used the [Go](/software/go/) library defaults since 1.25.0, whose first entry is mlkem768x25519-sha256, though the configuration cheat sheet still lists a default without it.[^5][^6][^7] Listing only the wanted algorithms in `SSH_SERVER_KEY_EXCHANGES` drops classical key exchange.[^1][^2] No released version of either accepts `ssh-mldsa44-ed25519` user keys. The change is merged in Gitea for the unreleased 29.0.0 and still in progress in Forgejo.[^8][^9]
 
 {: .blocked }
-> No released Forgejo or Gitea version accepts `ssh-mldsa44-ed25519` user keys; Gitea's change is on main for 29.0.0 and Forgejo's pull request 15521 is open (checked 2026-12-05).[^8][^9]
+> No released Forgejo or Gitea version accepts `ssh-mldsa44-ed25519` user keys; Gitea's change is on main for 29.0.0 and Forgejo's pull request 15521 is open.[^8][^9]
 
 {: .guidance }
 > To choose key exchange algorithms for the built-in server, set `SSH_SERVER_KEY_EXCHANGES` in the `[server]` section of `app.ini`.[^2]
@@ -40,7 +40,7 @@ The forge is the [SSH](/protocols/ssh/) server when `START_SSH_SERVER` is true, 
 | Gitea 1.25.0 | `ssh/gitea.rsa`, `ssh/gogs.rsa`[^6] | not checked |
 | Gitea main | `ssh/gitea.rsa`, `ssh/gitea.ed25519`, `ssh/gitea.ecdsa`, `ssh/gogs.rsa`; docs: 4096-bit RSA, 256-bit ECDSA and [Ed25519](/algorithms/ed25519/)[^1][^13] | as listed |
 
-- All host keys are classical. No post-quantum host key type is documented in either project (checked 2026-12-05).
+- All host keys are classical. No post-quantum host key type is documented in either project.
 
 ### User keys
 
@@ -77,7 +77,7 @@ Sources.[^1][^2]
 ## Vendor commitments
 
 - Forgejo, 2026-12-03, on a request for `ssh-mldsa44-ed25519`: "Forgejo is a volunteer-run project. There are no product managers, no roadmaps, and no priorities."[^9]
-- Nothing published by Gitea beyond the pull requests above (checked 2026-12-05).
+- Nothing published by Gitea beyond the pull requests above.
 
 ## Open work
 

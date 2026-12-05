@@ -21,8 +21,8 @@ Cloudflare is the TLS client. Tunnel origins are on the [Tunnel](/cloudflare/tun
 
 - **Key agreement ([TLS 1.3](/protocols/tls-1.3/)):** automatic key exchange scans each zone's origins about monthly (X25519, P-256, P-384, P-521, X25519MLKEM768) and sends the best supported share first; other allowed groups stay advertised for HelloRetryRequest.[^1][^4] Applies in Full, Full (strict) or Strict (SSL-Only Origin Pull) mode, to TLS 1.3 origins, not through Tunnel.[^1]
 - **Verifying the origin certificate:** Custom Origin Trust Store (COTS) replaces the default store with the customer's CAs, including ML-DSA-44, -65, -87 (Cloudflare recommends ML-DSA-44); needs Advanced Certificate Manager.[^5]
-- **Authenticating to the origin:** zone-level and per-hostname AOP "support ML-DSA (FIPS 204) post-quantum client certificates", on all plans.[^5][^6] Global AOP "is not configurable" and its algorithm is not stated (checked 2026-12-05).[^2] AOP is incompatible with Tunnel.[^6]
-- **Origin CA certificates:** key type "can be RSA or ECC"; no ML-DSA Origin CA documented (checked 2026-12-05). Classical.[^3]
+- **Authenticating to the origin:** zone-level and per-hostname AOP "support ML-DSA (FIPS 204) post-quantum client certificates", on all plans.[^5][^6] Global AOP "is not configurable" and its algorithm is not stated.[^2] AOP is incompatible with Tunnel.[^6]
+- **Origin CA certificates:** key type "can be RSA or ECC"; no ML-DSA Origin CA documented. Classical.[^3]
 
 ## Versions
 

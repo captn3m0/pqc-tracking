@@ -8,13 +8,13 @@ purl: pkg:generic/openssh
 
 [OpenSSH](https://www.openssh.com/) is the SSH client and server from the OpenBSD project.
 
-Hybrid key exchange is the default. [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.[^1][^3] Since 10.6 the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled for host keys and user keys, and from 10.6p2 for CA signatures; keys of this type must be generated.[^6] The client warns since 10.1, and the server logs since 10.6, when a connection does not use post-quantum key agreement.[^4][^6] `KexAlgorithms` can drop classical key exchange, and `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms` can drop classical signatures.[^7][^8] All post-quantum algorithms in OpenSSH are hybrid, and no pure post-quantum algorithm is offered (checked 2026-12-05).
+Hybrid key exchange is the default. [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since 9.0.[^1][^3] Since 10.6 the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled for host keys and user keys, and from 10.6p2 for CA signatures; keys of this type must be generated.[^6] The client warns since 10.1, and the server logs since 10.6, when a connection does not use post-quantum key agreement.[^4][^6] `KexAlgorithms` can drop classical key exchange, and `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms` can drop classical signatures.[^7][^8] All post-quantum algorithms in OpenSSH are hybrid, and no pure post-quantum algorithm is offered.
 
 {: .guidance }
 > To allow only hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com` in `ssh_config` or `sshd_config`.[^7][^8]
 
 {: .blocked }
-> OpenBSD -current prefers the hybrid signature by default and adds `ssh-mldsa87-p384`, but neither is in any OpenSSH release (checked 2026-12-05).[^16][^17]
+> OpenBSD -current prefers the hybrid signature by default and adds `ssh-mldsa87-p384`, but neither is in any OpenSSH release.[^16][^17]
 
 SSH agents, which hold user keys and sign for authentication, are covered on [SSH agents](/software/ssh-agents/).
 
@@ -88,11 +88,11 @@ CASignatureAlgorithms ssh-mldsa44-ed25519
 
 - 2025-10-06, 10.1 notes: "We expect to implement a new post-quantum signature scheme in the near future."[^4] Met by experimental support in 10.4 and enabled in 10.6.[^5][^6]
 - 2025-10-06, 10.1 notes, on `WarnWeakCrypto`: "This option is likely to control additional weak crypto warnings in the future."[^4] Open.
-- The project's own post-quantum page still says "OpenSSH will add support for post-quantum signature algorithms in the future" and names none (checked 2026-12-05).[^31]
+- The project's own post-quantum page still says "OpenSSH will add support for post-quantum signature algorithms in the future" and names none.[^31]
 
 ## Open work
 
-In OpenBSD -current only, not in any release; newest release is 10.6p2 (checked 2026-12-05).
+In OpenBSD -current only, not in any release; newest release is 10.6p2.
 
 - 2026-12-03: `ssh-keygen` generates ECDSA NIST P-384 keys by default: "switch default key type generated to ECDSA NISTP384".[^15][^30]
 - 2026-12-03: default signature preference changes "to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384".[^16]
@@ -101,7 +101,7 @@ In OpenBSD -current only, not in any release; newest release is 10.6p2 (checked 
 
 ## Distributions
 
-Checked 2026-12-05; backports may not change the version number. The last two columns are derived from the upstream version, not distribution documentation.
+Backports may not change the version number. The last two columns are derived from the upstream version, not distribution documentation.
 
 | Distribution | OpenSSH | Hybrid key exchange default | `ssh-mldsa44-ed25519` | Source |
 |---|---|---|---|---|

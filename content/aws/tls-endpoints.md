@@ -7,7 +7,7 @@ website: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readin
 
 AWS service API endpoints are the HTTPS addresses that SDKs, the CLI and other clients call to use [AWS services](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) such as S3, KMS and IAM.
 
-Hybrid ML-KEM groups are the default on the server side. The S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), and only [TLS 1.3](/protocols/tls-1.3/) clients get them.[^1][^2] AWS says "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3] FIPS endpoints are covered for KMS, ACM, Secrets Manager, S3, IAM, STS and others.[^1][^3] No post-quantum certificates on service endpoints are described, and no documented setting makes an endpoint refuse classical key agreement; AWS documents detection through CloudTrail instead (checked 2026-12-05).[^1][^2]
+Hybrid ML-KEM groups are the default on the server side. The S3 documentation lists [X25519MLKEM768](/algorithms/x25519mlkem768/) and [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/), and only [TLS 1.3](/protocols/tls-1.3/) clients get them.[^1][^2] AWS says "Customers are responsible for updating clients that invoke AWS APIs to a version and configuration that supports ML-KEM".[^3] FIPS endpoints are covered for KMS, ACM, Secrets Manager, S3, IAM, STS and others.[^1][^3] No post-quantum certificates on service endpoints are described, and no documented setting makes an endpoint refuse classical key agreement; AWS documents detection through CloudTrail instead.[^1][^2]
 
 {: .guidance }
 > Nothing to set on the endpoint; update the client as listed under SDKs and CLI and use TLS 1.3.[^3][^4]
@@ -54,7 +54,7 @@ Scope: endpoints such as `s3.us-east-2.amazonaws.com`; server library [s2n-tls](
 
 ## Disabling classical algorithms
 
-- No endpoint-side or account-side setting refuses classical key agreement (checked 2026-12-05); alert with the CloudTrail filter above.[^1] IAM condition keys can enforce TLS on S3 buckets but do not select the key exchange.[^3]
+- No endpoint-side or account-side setting refuses classical key agreement; alert with the CloudTrail filter above.[^1] IAM condition keys can enforce TLS on S3 buckets but do not select the key exchange.[^3]
 
 ## Vendor commitments
 

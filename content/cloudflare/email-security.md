@@ -15,7 +15,7 @@ Since 2026-08-17 it uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) ke
 ## Cryptographic operations
 
 - **SMTP in MX deployments:** [TLS 1.3](/protocols/tls-1.3/); Google Workspace is Cloudflare's example of a supporting provider.[^1][^2]
-- **Email Routing:** separate product, not covered; no first-party statement of its key agreement or DKIM algorithm (checked 2026-12-05).
+- **Email Routing:** separate product, not covered; no first-party statement of its key agreement or DKIM algorithm.
 
 ## Versions
 
@@ -26,7 +26,7 @@ Since 2026-08-17 it uses hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) ke
 ## Configuration
 
 - Enabling: nothing to do; "enabled automatically for all customers".[^1]
-- Disabling classical: no setting refuses servers without the hybrid group (checked 2026-12-05).[^1]
+- Disabling classical: no setting refuses servers without the hybrid group.[^1]
 
 ## References
 

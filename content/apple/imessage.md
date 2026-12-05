@@ -7,7 +7,7 @@ website: https://security.apple.com/blog/imessage-pq3/
 
 [iMessage](https://security.apple.com/blog/imessage-pq3/) is Apple's messaging service, and PQ3 is the protocol that encrypts its conversations between Apple devices.
 
-PQ3 uses a hybrid of a P-256 key and an [ML-KEM](/algorithms/ml-kem/) key (Apple writes Kyber-1024 for registered keys and Kyber-768 for ratchets) to set up and periodically renew keys, since iOS 17.4, iPadOS 17.4, macOS 14.4 and watchOS 10.4.[^1][^2] Messages are still signed with classical [ECDSA P-256](/algorithms/ecdsa-p256/).[^1] Apple said PQ3 "will fully replace the existing protocol within all supported conversations" during 2024, but the sources checked do not say whether it did.[^1] No user-facing setting for PQ3 is documented (checked 2026-12-05).
+PQ3 uses a hybrid of a P-256 key and an [ML-KEM](/algorithms/ml-kem/) key (Apple writes Kyber-1024 for registered keys and Kyber-768 for ratchets) to set up and periodically renew keys, since iOS 17.4, iPadOS 17.4, macOS 14.4 and watchOS 10.4.[^1][^2] Messages are still signed with classical [ECDSA P-256](/algorithms/ecdsa-p256/).[^1] Apple said PQ3 "will fully replace the existing protocol within all supported conversations" during 2024, but the sources checked do not say whether it did.[^1] No user-facing setting for PQ3 is documented.
 
 ## Cryptographic operations
 

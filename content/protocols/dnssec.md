@@ -8,7 +8,7 @@ DNSSEC adds signatures to DNS records so a resolver can check that an answer was
 The widely used algorithm numbers are classical: 8 (RSA with SHA-256), 13 ([ECDSA P-256](/algorithms/ecdsa-p256/)) and 15 ([Ed25519](/algorithms/ed25519/)).[^1] Algorithm 18 is assigned to [ML-DSA-44](/algorithms/ml-dsa/) against an Internet-Draft, with status MAY for both signing and validating.[^1][^2] Cloudflare's 1.1.1.1 resolver has validated ML-DSA-44 signatures since 2026-09-10.[^3]
 
 {: .blocked }
-> No post-quantum DNSSEC algorithm is specified in an RFC (checked 2026-12-05).[^1][^2]
+> No post-quantum DNSSEC algorithm is specified in an RFC.[^1][^2]
 
 ## Post-quantum options
 
@@ -17,7 +17,7 @@ The widely used algorithm numbers are classical: 8 (RSA with SHA-256), 13 ([ECDS
 | 18 | `MLDSA44` | ML-DSA-44 | draft-westerbaan-dnssec-mldsa-03; MAY sign, MAY validate |
 | 19 | `MTLMLDSA44` | MTL-ML-DSA-44 | draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05; MAY sign, MAY validate |
 
-Source:[^1]. No hybrid or composite DNSSEC algorithm is in the registry (checked 2026-12-05).[^1]
+Source:[^1]. No hybrid or composite DNSSEC algorithm is in the registry.[^1]
 
 - draft-westerbaan-dnssec-mldsa-03 (2026-08-04, intended status Standards Track) "uses the ML-DSA-44 parameter set defined in FIPS 204"; a public key is 1312 octets and a signature 2420 octets.[^2]
 - The -03 text still shows the algorithm number as "TBD1" and says its test vectors "provisionally use 18"; the registry lists 18 as assigned.[^1][^2]

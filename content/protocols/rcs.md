@@ -5,7 +5,7 @@ description: Which layers of Rich Communication Services use public-key cryptogr
 
 Rich Communication Suite (RCS) is the GSMA's messaging standard, with end-to-end encryption specified in [RCC.16](https://media.gsma.com/assets/2026/rcs/RCC.16+v3.0.pdf). It uses TLS between client and servers and, since GSMA Universal Profile 3.0, an optional end-to-end layer based on [MLS](/protocols/mls/).
 
-The registered MLS ciphersuites are all classical, and RCC.16 certificate profiles specify ECDSA keys on secp256r1, secp384r1 and secp521r1.[^2][^3][^4] GSMA RCC.16 v3.0 (2026-02-19) says MLS "supports post-quantum encryption" but names no MLS ciphersuite, and nothing post-quantum is specified for RCS (checked 2026-12-05).[^2] Before that, Google Messages used the Signal protocol (X3DH on Curve25519 keys, Double Ratchet) between Google Messages users, and the paper describes no post-quantum algorithm.[^3] Apple and Google began rolling out end-to-end encrypted RCS in beta on 2026-05-11. Neither vendor page read mentions post-quantum protection, and no plan is published.[^6][^7][^8]
+The registered MLS ciphersuites are all classical, and RCC.16 certificate profiles specify ECDSA keys on secp256r1, secp384r1 and secp521r1.[^2][^3][^4] GSMA RCC.16 v3.0 (2026-02-19) says MLS "supports post-quantum encryption" but names no MLS ciphersuite, and nothing post-quantum is specified for RCS.[^2] Before that, Google Messages used the Signal protocol (X3DH on Curve25519 keys, Double Ratchet) between Google Messages users, and the paper describes no post-quantum algorithm.[^3] Apple and Google began rolling out end-to-end encrypted RCS in beta on 2026-05-11. Neither vendor page read mentions post-quantum protection, and no plan is published.[^6][^7][^8]
 
 ## Mitigation
 

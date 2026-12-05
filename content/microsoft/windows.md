@@ -45,7 +45,7 @@ Schannel offers hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1
 ## Configuration
 
 - Note "-Position 0 is important". Group Policy "ECC Curve Order" (Computer Configuration, Administrative Templates, Network, SSL Configuration Settings) or MDM can set the list instead; "Group Policy will override this setting".[^2][^3] No service restart is needed.[^8]
-- Disabling classical: the RDP post shows a server with two hybrid and three classical groups: "You could drop the bottom three, but you may get regressions until more services adopt PQC"; ordering "affects all services on the system".[^8] Clients without TLS 1.3 and ML-KEM then cannot connect. No per-application group setting is documented for Schannel (checked 2026-12-05).
+- Disabling classical: the RDP post shows a server with two hybrid and three classical groups: "You could drop the bottom three, but you may get regressions until more services adopt PQC"; ordering "affects all services on the system".[^8] Clients without TLS 1.3 and ML-KEM then cannot connect. No per-application group setting is documented for Schannel.
 
 ## Vendor commitments
 

@@ -57,7 +57,7 @@ tls:
 
 ## Distributions
 
-Checked 2026-12-05. The `Dockerfile` starts `FROM alpine:3.24` and copies in the prebuilt binary, so groups come from the Go toolchain used to build it, not the Alpine base; see [Alpine](/platforms/alpine/).[^8] Other packages not checked.
+The `Dockerfile` starts `FROM alpine:3.24` and copies in the prebuilt binary, so groups come from the Go toolchain used to build it, not the Alpine base; see [Alpine](/platforms/alpine/).[^8] Other packages not checked.
 
 ## Not verified
 

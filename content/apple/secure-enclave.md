@@ -7,10 +7,10 @@ website: https://developer.apple.com/documentation/cryptokit/secureenclave
 
 The [Secure Enclave](https://developer.apple.com/documentation/cryptokit/secureenclave) is the separate processor in Apple devices that generates and holds private keys so that apps can use them without reading them.
 
-Through the Security framework it documents only NIST P-256 keys, for signatures and ECDH key agreement.[^1][^2] CryptoKit's `SecureEnclave` has `P256` since iOS 13.0 and macOS 10.15, and `MLKEM768`, `MLKEM1024`, `MLDSA65` and `MLDSA87` since 26.0 on every platform. These are pure [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) types with no hybrid type, though Apple says the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level".[^3][^4][^5][^6][^7] No Apple document found ties these key types to passkeys, SSH or Apple Pay, and App Attest keys are in the Secure Enclave with no algorithm named (checked 2026-12-05).[^8][^9] No setting to disable P-256 Secure Enclave keys is documented, because the app chooses the type.
+Through the Security framework it documents only NIST P-256 keys, for signatures and ECDH key agreement.[^1][^2] CryptoKit's `SecureEnclave` has `P256` since iOS 13.0 and macOS 10.15, and `MLKEM768`, `MLKEM1024`, `MLDSA65` and `MLDSA87` since 26.0 on every platform. These are pure [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) types with no hybrid type, though Apple says the ML-DSA API "can be used to build post-quantum hybrid signatures at the application code level".[^3][^4][^5][^6][^7] No Apple document found ties these key types to passkeys, SSH or Apple Pay, and App Attest keys are in the Secure Enclave with no algorithm named.[^8][^9] No setting to disable P-256 Secure Enclave keys is documented, because the app chooses the type.
 
 {: .blocked }
-> The Security framework article says the Secure Enclave "works only with NIST P-256 elliptic curve keys"; no ML-KEM or ML-DSA `SecKey` type is documented (checked 2026-12-05).[^1][^10]
+> The Security framework article says the Secure Enclave "works only with NIST P-256 elliptic curve keys"; no ML-KEM or ML-DSA `SecKey` type is documented.[^1][^10]
 
 ## Key types
 
@@ -25,7 +25,7 @@ Through the Security framework it documents only NIST P-256 keys, for signatures
 
 - "26.0" applies to iOS, iPadOS, Mac Catalyst, macOS, tvOS, visionOS and watchOS as listed in the documentation.[^4][^6]
 - `MLKEM768.PrivateKey` has `generate()`, `publicKey`, `dataRepresentation` and `decapsulate(_:)`; `MLDSA65.PrivateKey` has `publicKey` and `signature(for:)`, also with a `context:` argument.[^4][^6]
-- The `SecureEnclave` namespace lists no ML-DSA-44, no X-Wing type, no P-384 and no Curve25519 type (checked 2026-12-05).[^3]
+- The `SecureEnclave` namespace lists no ML-DSA-44, no X-Wing type, no P-384 and no Curve25519 type.[^3]
 - `SecureEnclave.isAvailable` reports whether the device supports Secure Enclave access.[^3]
 
 ### Security framework restrictions
@@ -38,20 +38,20 @@ Through the Security framework it documents only NIST P-256 keys, for signatures
 
 | Use | What Apple documents | State |
 |---|---|---|
-| Passkeys | The `supporting-passkeys` page names no algorithm or Secure Enclave (checked 2026-12-05); see [WebAuthn](/protocols/webauthn/)[^8] | not documented |
-| SSH keys | No Apple developer page on Secure Enclave SSH keys found (checked 2026-12-05); see [SSH](/protocols/ssh/) | not documented |
+| Passkeys | The `supporting-passkeys` page names no algorithm or Secure Enclave; see [WebAuthn](/protocols/webauthn/)[^8] | not documented |
+| SSH keys | No Apple developer page on Secure Enclave SSH keys found; see [SSH](/protocols/ssh/) | not documented |
 | App Attest | "The device automatically stores the associated private key in the Secure Enclave"; algorithm not named[^9] | not documented |
-| Apple Pay | No first-party page was fetched (checked 2026-12-05) | not documented |
+| Apple Pay | No first-party page was fetched | not documented |
 
 ## Hybrid use
 
 - WWDC25 session 314: "The ML-DSA API can be used to build post-quantum hybrid signatures at the application code level."[^7]
-- The same session says X-Wing and ML-DSA "both ... have Secure Enclave support", but the `SecureEnclave` namespace documents no X-Wing type (checked 2026-12-05).[^3][^7]
+- The same session says X-Wing and ML-DSA "both ... have Secure Enclave support", but the `SecureEnclave` namespace documents no X-Wing type.[^3][^7]
 - See [Apple platforms](/apple/platforms/) for the non-Secure-Enclave CryptoKit types `XWingMLKEM768X25519`, `MLKEM768` and `MLDSA65`.
 
 ## Vendor commitments
 
-- None dated for the Secure Enclave or keychain (checked 2026-12-05); see [Apple](/apple/).
+- None dated for the Secure Enclave or keychain; see [Apple](/apple/).
 
 ## References
 

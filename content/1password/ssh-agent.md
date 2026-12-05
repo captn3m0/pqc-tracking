@@ -7,7 +7,7 @@ website: https://developer.1password.com/docs/ssh/
 
 The [1Password SSH Agent](https://www.1password.dev/ssh/agent) uses the SSH keys you have saved in 1Password to seamlessly integrate with your Git and SSH workflows. It authenticates your Git and SSH clients without those clients ever being able to read your private key. 
 
-It only supports [Ed25519](/algorithms/ed25519/) and [RSA](/algorithms/rsa/) (2048, 3072 or 4096 bits) keys. No post-quantum or hybrid key type is documented[^2][^3], 1Password has published no SSH agent roadmap for post-quantum keys (checked 2026-12-05); its post-quantum posts cover hybrid `X25519MLKEM768` for its web application and [ML-DSA](/algorithms/ml-dsa/) passkeys from version 8.12.44, and do not mention SSH.[^4][^5]
+It only supports [Ed25519](/algorithms/ed25519/) and [RSA](/algorithms/rsa/) (2048, 3072 or 4096 bits) keys. No post-quantum or hybrid key type is documented[^2][^3], 1Password has published no SSH agent roadmap for post-quantum keys; its post-quantum posts cover hybrid `X25519MLKEM768` for its web application and [ML-DSA](/algorithms/ml-dsa/) passkeys from version 8.12.44, and do not mention SSH.[^4][^5]
 
 ## Mitigation
 

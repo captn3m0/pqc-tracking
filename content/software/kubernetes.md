@@ -8,7 +8,7 @@ purl: pkg:github/kubernetes/kubernetes
 
 [Kubernetes](https://kubernetes.io/) is a container orchestrator. Its control plane and kubelet are written in [Go](/software/go/) and take their TLS from the Go standard library.
 
-The components set no group list unless an administrator does. Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) has therefore been the default in [TLS 1.3](/protocols/tls-1.3/) since Kubernetes 1.33, which is built with Go 1.24: "Kubernetes v1.33, by virtue of using Go 1.24, supports hybrid post-quantum" key exchange.[^1] Releases 1.35, 1.36 and 1.37 are built with Go 1.26.11 at their latest patches, and [Go](/software/go/) says which hybrids that enables.[^2][^3][^4] From 1.36, `--tls-curve-preferences` on servers using the shared serving options, and `tlsCurvePreferences` in the kubelet configuration file, can drop classical groups.[^5][^6][^7] Certificates and service account keys are classical. `kubeadm` generates `RSA-2048` by default, with `RSA-3072`, `RSA-4096`, `ECDSA-P256` and `ECDSA-P384` selectable, and no post-quantum signature option was found.[^8][^11] No enhancement proposal for post-quantum work was found, and a maintainer wrote in 2026 that core Kubernetes relies on the Go standard library (checked 2026-12-05).[^10][^16]
+The components set no group list unless an administrator does. Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) has therefore been the default in [TLS 1.3](/protocols/tls-1.3/) since Kubernetes 1.33, which is built with Go 1.24: "Kubernetes v1.33, by virtue of using Go 1.24, supports hybrid post-quantum" key exchange.[^1] Releases 1.35, 1.36 and 1.37 are built with Go 1.26.11 at their latest patches, and [Go](/software/go/) says which hybrids that enables.[^2][^3][^4] From 1.36, `--tls-curve-preferences` on servers using the shared serving options, and `tlsCurvePreferences` in the kubelet configuration file, can drop classical groups.[^5][^6][^7] Certificates and service account keys are classical. `kubeadm` generates `RSA-2048` by default, with `RSA-3072`, `RSA-4096`, `ECDSA-P256` and `ECDSA-P384` selectable, and no post-quantum signature option was found.[^8][^11] No enhancement proposal for post-quantum work was found, and a maintainer wrote in 2026 that core Kubernetes relies on the Go standard library.[^10][^16]
 
 {: .guidance }
 > From 1.36, `kube-apiserver --tls-curve-preferences=4588` (X25519MLKEM768, 0x11EC in the IANA registry) limits key exchange to that group; not tested here.[^6][^14]
@@ -31,7 +31,7 @@ The components set no group list unless an administrator does. Hybrid [X25519MLK
 | Latest patch built with Go 1.26.11 | 1.36.7 | `pkg:github/kubernetes/kubernetes@v1.36.7` |[^2] |
 | Latest patch built with Go 1.26.11 | 1.37.3 | `pkg:github/kubernetes/kubernetes@v1.37.3` |[^4] |
 
-1.36 notes: "Added the `--tls-curve-preferences` flag for configuring TLS key exchange mechanism." 1.35 and 1.36 are in the supported set with 1.37.[^5][^13] No earlier group setting was found (checked 2026-12-05).
+1.36 notes: "Added the `--tls-curve-preferences` flag for configuring TLS key exchange mechanism." 1.35 and 1.36 are in the supported set with 1.37.[^5][^13] No earlier group setting was found.
 
 ## Configuration
 
@@ -47,7 +47,7 @@ kube-apiserver --tls-curve-preferences=4588
 ## Open work
 
 - Issue 136417, "Post-Quantum Cryptography Readiness Observations & Recommendations (Research)", opened January 2026, `lifecycle/rotten` on 2026-11-16; a maintainer: "In Kubernetes core I'd expect basically all of this to be covered by the Go stdlib. I also wouldn't expect us to deviate much, if any from standard defaults."[^10]
-- No `kubernetes/enhancements` issue for "post-quantum" (checked 2026-12-05); no post-quantum option for kubeadm certificates or service account tokens; `registry.k8s.io` images, managed services and `etcd` not checked.[^16]
+- No `kubernetes/enhancements` issue for "post-quantum"; no post-quantum option for kubeadm certificates or service account tokens; `registry.k8s.io` images, managed services and `etcd` not checked.[^16]
 
 ## References
 

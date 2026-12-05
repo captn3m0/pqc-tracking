@@ -7,7 +7,7 @@ website: https://docs.github.com/en/authentication/connecting-to-github-with-ssh
 
 [GitHub SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) is the SSH access to GitHub for Git operations such as clone and push.
 
-It offers two hybrid key exchanges, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/), by default, so a client that prefers one gets it with no configuration. Neither is offered in the United States region of GHE.com.[^1][^2] Host keys and user keys are classical, and no post-quantum key type is documented or announced (checked 2026-12-05). Classical key exchange cannot be disabled on GitHub's side, though a user can restrict their own client. `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed on 2027-01-13.[^2]
+It offers two hybrid key exchanges, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/), by default, so a client that prefers one gets it with no configuration. Neither is offered in the United States region of GHE.com.[^1][^2] Host keys and user keys are classical, and no post-quantum key type is documented or announced. Classical key exchange cannot be disabled on GitHub's side, though a user can restrict their own client. `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed on 2027-01-13.[^2]
 
 {: .target }
 > 2027-01-13: `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed.[^2]
@@ -27,7 +27,7 @@ GitHub is the [SSH](/protocols/ssh/) server on github.com and GHE.com; for the s
 | [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) | hybrid | default | 2026-10-14[^2] |
 | `diffie-hellman-group-exchange-sha256` | classical | removed on 2027-01-13 |[^2] |
 
-- The full classical list is unpublished (checked 2026-12-05); see the proof.
+- The full classical list is unpublished; see the proof.
 - Older clients "should fall back to an older key exchange algorithm".[^1]
 - United States region: "Only FIPS-approved cryptography may be used within the US region, and this post-quantum algorithm isn't approved by FIPS" (about sntrup761x25519-sha512).[^1] The 2026 changelog excludes it for mlkem768x25519-sha256 without a reason.[^2]
 
@@ -48,11 +48,11 @@ Fingerprints are also in the `ssh_keys` field of the REST API meta endpoint.[^3]
 - DSA (`ssh-dss`) removed 2022-03-15; RSA keys with `valid_after` on or after 2021-11-02 must use SHA-2.[^5]
 - RSA keys uploaded after 2026-10-14 "must be at least 3072 bits in size, both for signing and authentication".[^2]
 - SHA-1 `ssh-rsa` signatures, including `ssh-rsa-cert-v01@openssh.com` certificates, removed 2027-01-13.[^2]
-- Post-quantum user authentication needs a key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), which [OpenSSH](/software/openssh/) supports; GitHub has not said whether it will accept one (checked 2026-12-05).
+- Post-quantum user authentication needs a key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), which [OpenSSH](/software/openssh/) supports; GitHub has not said whether it will accept one.
 
 ### SSH certificate authorities
 
-- Enterprise Cloud verifies OpenSSH user certificates against a trusted CA, including validity period;[^6] accepted CA key types are unlisted (checked 2026-12-05).
+- Enterprise Cloud verifies OpenSSH user certificates against a trusted CA, including validity period;[^6] accepted CA key types are unlisted.
 
 ## Versions
 
@@ -67,7 +67,7 @@ Fingerprints are also in the `ssh_keys` field of the REST API meta endpoint.[^3]
 ## Configuration
 
 - Enabling: nothing on GitHub's side; the client must support and prefer a hybrid algorithm. GitHub names OpenSSH 9.0 or newer for sntrup761x25519-sha512. Check support with `ssh -Q kex`.[^1]
-- Disabling classical: no GitHub setting (checked 2026-12-05). A user can set OpenSSH `KexAlgorithms`; see [OpenSSH](/software/openssh/). A hybrid-only client cannot connect to the United States region of GHE.com. No post-quantum host or user key exists, so classical authentication stays.
+- Disabling classical: no GitHub setting. A user can set OpenSSH `KexAlgorithms`; see [OpenSSH](/software/openssh/). A hybrid-only client cannot connect to the United States region of GHE.com. No post-quantum host or user key exists, so classical authentication stays.
 
 ## Vendor commitments
 

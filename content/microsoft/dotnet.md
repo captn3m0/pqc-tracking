@@ -17,10 +17,10 @@ purl: pkg:github/dotnet/runtime
 
 - `MLKem` (FIPS 203): `MLKem.GenerateKey(MLKemAlgorithm.MLKem768)`, then `Encapsulate` and `Decapsulate`. Pure ML-KEM; nothing read combines it with a classical exchange.[^1][^2]
 - `MLDsa` (FIPS 204) signs and verifies, including external mu and HashML-DSA ("PreHash"); `SlhDsa` implements FIPS 205; `CompositeMLDsa` follows an IETF draft (draft 8 at .NET 10 GA), first for RSA variants.[^2] They plug into `CertificateRequest`, `SignedCms` and COSE signing.[^1]
-- TLS: application code "makes no assertions about TLS protocol version, nor ciphersuites, nor groups"; `CipherSuitesPolicy` works only on Linux, elsewhere suites "are governed by the OS".[^3] No .NET API to choose TLS groups (checked 2026-12-05). `SslProtocols` can restrict protocol versions.[^3]
+- TLS: application code "makes no assertions about TLS protocol version, nor ciphersuites, nor groups"; `CipherSuitesPolicy` works only on Linux, elsewhere suites "are governed by the OS".[^3] No .NET API to choose TLS groups. `SslProtocols` can restrict protocol versions.[^3]
 - Windows: Schannel groups need enabling, see [Windows](/microsoft/windows/).[^3]
 - Linux: system OpenSSL 3.5 or newer for PQC;[^1][^2] see [OpenSSL](/software/openssl/).
-- macOS: .NET 10 adds opt-in client-side TLS 1.3 via Network.framework (`System.Net.Security.UseNetworkFramework`); nothing documented on post-quantum groups (checked 2026-12-05).[^2] See [Apple](/apple/).
+- macOS: .NET 10 adds opt-in client-side TLS 1.3 via Network.framework (`System.Net.Security.UseNetworkFramework`); nothing documented on post-quantum groups.[^2] See [Apple](/apple/).
 
 ## Versions
 
@@ -34,7 +34,7 @@ purl: pkg:github/dotnet/runtime
 
 ## Vendor commitments
 
-- None specific to .NET beyond Microsoft's [company target](/microsoft/) (checked 2026-12-05).
+- None specific to .NET beyond Microsoft's [company target](/microsoft/).
 
 ## References
 

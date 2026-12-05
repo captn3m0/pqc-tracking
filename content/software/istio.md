@@ -8,7 +8,7 @@ purl: pkg:github/istio/istio
 
 [Istio](https://istio.io/) is a service mesh. Sidecars and gateways use [Envoy](/software/envoy/), ambient mode uses ztunnel (Rust, built on [rustls](/software/rustls/)), and its certificate authority, istiod (Go), issues the workload certificates.
 
-Setting `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3. It has been available since 1.27.0, and the source calls it "experimental".[^1][^2] Without it, sidecar mTLS inherits Envoy's defaults. Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy offers X25519MLKEM768 by default from 1.40.0, but Istio's own documentation of this was not found (checked 2026-12-05).[^3][^4][^5] In ambient mode ztunnel offers only X25519MLKEM768 when the variable is set and it is built with the default `tls-aws-lc` feature; behaviour without the variable was not verified.[^6][^7] Workload certificates are classical: RSA 2048-bit by default, or ECDSA P-256 or P-384, and the source checked has no ML-DSA issuance.[^8][^9]
+Setting `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519MLKEM768](/algorithms/x25519mlkem768/) with TLS 1.3. It has been available since 1.27.0, and the source calls it "experimental".[^1][^2] Without it, sidecar mTLS inherits Envoy's defaults. Istio 1.32.0 ships a proxy built from Envoy 1.40.3-dev, and Envoy offers X25519MLKEM768 by default from 1.40.0, but Istio's own documentation of this was not found.[^3][^4][^5] In ambient mode ztunnel offers only X25519MLKEM768 when the variable is set and it is built with the default `tls-aws-lc` feature; behaviour without the variable was not verified.[^6][^7] Workload certificates are classical: RSA 2048-bit by default, or ECDSA P-256 or P-384, and the source checked has no ML-DSA issuance.[^8][^9]
 
 {: .guidance }
 > To enforce the hybrid group on every path, set `COMPLIANCE_POLICY=pqc` on istiod, the proxies and (ambient) ztunnel; for gateways and non-mesh TLS use `ecdhCurves`.[^1][^2][^11]
@@ -33,7 +33,7 @@ Setting `COMPLIANCE_POLICY=pqc` restricts Envoy, istiod and ztunnel to [X25519ML
 | `pqc` | TLS 1.3, `TLS_AES_128_GCM_SHA256` and `TLS_AES_256_GCM_SHA384` | {green}`X25519MLKEM768` only (hybrid) | 1.27.0 |
 
 - Source: "Setting compliance policy in the control plane is a necessary but not a sufficient requirement to achieve compliance."; `pqc` "is experimental."[^1] The 1.27.0 note: "To enable this compliance policy in ambient mode, it must be set in pilot and ztunnel containers."; it covers mTLS between Envoy proxies and ztunnels, downstream and upstream TLS of Envoy proxies, and the istiod xDS server.[^2] `fips-140-2` is not applied to ztunnel.[^26]
-- **Vendors**: Tetrate says its distributions "include a FIPS-validated build of Istio", with no post-quantum mention;[^27] no first-party statement from Solo.io or Red Hat OpenShift Service Mesh (checked 2026-12-05).
+- **Vendors**: Tetrate says its distributions "include a FIPS-validated build of Istio", with no post-quantum mention;[^27] no first-party statement from Solo.io or Red Hat OpenShift Service Mesh.
 
 ## Versions
 

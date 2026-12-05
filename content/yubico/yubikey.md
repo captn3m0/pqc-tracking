@@ -7,7 +7,7 @@ website: https://www.yubico.com/
 
 The [YubiKey](https://www.yubico.com/) is a hardware security key from Yubico that holds private keys for login, signing and encryption, and is used through applications such as PIV, OpenPGP, FIDO2 and FIDO U2F.
 
-As of firmware 5.8, every YubiKey 5 application with public-key keys is classical: PIV ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/) P-256 and P-384, [Ed25519](/algorithms/ed25519/) and [X25519](/algorithms/x25519/)), OpenPGP, FIDO2 and FIDO U2F. No post-quantum algorithm is documented for them (checked 2026-12-05).[^1][^2][^3][^4] Firmware "cannot be updated to another version", and Yubico says post-quantum algorithms "don't fit on today's keys".[^9][^10] Yubico's next-generation YubiKey with [ML-DSA](/algorithms/ml-dsa/) (FIPS 204) and [ML-KEM](/algorithms/ml-kem/) (FIPS 203) is in beta, announced 2026-11-03, with a new secure element, and no release date is published.[^7][^8]
+As of firmware 5.8, every YubiKey 5 application with public-key keys is classical: PIV ([RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/) P-256 and P-384, [Ed25519](/algorithms/ed25519/) and [X25519](/algorithms/x25519/)), OpenPGP, FIDO2 and FIDO U2F. No post-quantum algorithm is documented for them.[^1][^2][^3][^4] Firmware "cannot be updated to another version", and Yubico says post-quantum algorithms "don't fit on today's keys".[^9][^10] Yubico's next-generation YubiKey with [ML-DSA](/algorithms/ml-dsa/) (FIPS 204) and [ML-KEM](/algorithms/ml-kem/) (FIPS 203) is in beta, announced 2026-11-03, with a new secure element, and no release date is published.[^7][^8]
 
 ## Mitigation
 

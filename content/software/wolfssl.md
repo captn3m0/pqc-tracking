@@ -85,7 +85,7 @@ The call also accepts `MLKEM512`, `MLKEM768` and `MLKEM1024`; the example client
 
 ## Open work
 
-Checked 2026-12-05; not in any release.
+Not in any release.
 
 - Unreleased changelog: ML-KEM (FIPS 203) key OIDs, SubjectPublicKeyInfo and PKCS#8 encoding, X.509 certificate support.[^1]
 - PR 12394 (2026-12-04): "Add experimental HQC KEM (v5.1) to wolfCrypt".[^10]

@@ -8,7 +8,7 @@ purl: pkg:generic/gnutls
 
 [GnuTLS](https://www.gnutls.org/) is the TLS library from the GNU project, used by many Linux tools.
 
-Post-quantum support is compiled in only when a builder passes `--with-leancrypto`, which is off unless enabled.[^1][^2] In such builds the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) work from 3.8.8 and 3.8.9, but they need a priority string and are not in `NORMAL`.[^3][^5][^6] Pure [ML-KEM](/algorithms/ml-kem/) cannot be used alone, since the project's test expects a handshake with standalone `MLKEM768` or `MLKEM1024` to fail.[^6] From 3.8.10, [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 can sign TLS handshakes and are first in the default signature list in the source. [SLH-DSA](/algorithms/slh-dsa/) was not found (checked 2026-12-05).[^1][^4][^7][^11] The priority string `-GROUP-ALL` drops classical groups, as do the system-wide settings `disabled-curve` and `tls-disabled-group`.[^6][^8]
+Post-quantum support is compiled in only when a builder passes `--with-leancrypto`, which is off unless enabled.[^1][^2] In such builds the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) work from 3.8.8 and 3.8.9, but they need a priority string and are not in `NORMAL`.[^3][^5][^6] Pure [ML-KEM](/algorithms/ml-kem/) cannot be used alone, since the project's test expects a handshake with standalone `MLKEM768` or `MLKEM1024` to fail.[^6] From 3.8.10, [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 can sign TLS handshakes and are first in the default signature list in the source. [SLH-DSA](/algorithms/slh-dsa/) was not found.[^1][^4][^7][^11] The priority string `-GROUP-ALL` drops classical groups, as do the system-wide settings `disabled-curve` and `tls-disabled-group`.[^6][^8]
 
 {: .guidance }
 > To enable a hybrid group, use the priority string `NORMAL:-GROUP-ALL:+GROUP-X25519-MLKEM768` in a leancrypto build.[^6]
@@ -18,7 +18,7 @@ Post-quantum support is compiled in only when a builder passes `--with-leancrypt
 
 ## Cryptographic operations
 
-- **[TLS 1.3](/protocols/tls-1.3/) key agreement**: client or server; groups come from the priority string. `NORMAL` holds secp256r1, secp384r1, secp521r1, [X25519](/algorithms/x25519/), X448 and the FFDHE groups, no ML-KEM; hybrids are defined only with leancrypto, and `GROUP-ALL` expands to the same list as `NORMAL`.[^7] Code points: 0x11EB SecP256r1MLKEM768, 0x11EC X25519MLKEM768, 0x11ED SecP384r1MLKEM1024, all hybrid.[^7] The priority strings manual lists no hybrid group (checked 2026-12-05).[^10]
+- **[TLS 1.3](/protocols/tls-1.3/) key agreement**: client or server; groups come from the priority string. `NORMAL` holds secp256r1, secp384r1, secp521r1, [X25519](/algorithms/x25519/), X448 and the FFDHE groups, no ML-KEM; hybrids are defined only with leancrypto, and `GROUP-ALL` expands to the same list as `NORMAL`.[^7] Code points: 0x11EB SecP256r1MLKEM768, 0x11EC X25519MLKEM768, 0x11ED SecP384r1MLKEM1024, all hybrid.[^7] The priority strings manual lists no hybrid group.[^10]
 - **TLS authentication**: ML-DSA-44, -65, -87 are first in the default signature list and apply only when the certificate has an ML-DSA key; the 3.8.9 notes called ML-DSA experimental and built only with leancrypto or liboqs.[^3][^7]
 - **Certificates and keys**: `certtool` and the library handle ML-DSA keys; from 3.8.10 all three RFC 9881 draft private key formats ("seed", "expandedKey", "both") are read;[^4] from 3.8.14 `gnutls_pubkey_import_mldsa_raw()` and `gnutls_pubkey_export_mldsa_raw()` exist.[^1]
 
@@ -47,7 +47,7 @@ NORMAL:-GROUP-ALL:+GROUP-X25519-MLKEM768:+GROUP-X25519
 
 ## Open work
 
-Checked 2026-12-05 on the GnuTLS GitLab.
+From the GnuTLS GitLab.
 
 - Issue 1800 (2026-02-19): "Please enable PQ hybrid algorithms on NORMAL"; requested.[^9]
 - Issue 1763 (2025-11-20): client does not send both `X25519-MLKEM768` and `X25519` key shares; draft merge request 2067, "key_share: allow key share reuse with hybrids", in progress.[^12][^13]
@@ -59,7 +59,7 @@ Checked 2026-12-05 on the GnuTLS GitLab.
 
 ## Distributions
 
-Which distributions build with leancrypto was not checked, and no dated vendor commitment is published (checked 2026-12-05).[^1][^9]
+Which distributions build with leancrypto was not checked, and no dated vendor commitment is published.[^1][^9]
 
 ## References
 

@@ -8,7 +8,7 @@ SSH ([RFC 4253](https://www.rfc-editor.org/rfc/rfc4253.html)) is the protocol fo
 Two hybrid key exchange methods are published as Informational RFCs: [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) (RFC 9941) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) (RFC 10042).[^1][^2] The composite signature [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) has a registered name, but is still an Internet-Draft.[^3][^4] Either side can restrict what it accepts by configuration. The protocol has no built-in way to demand post-quantum algorithms from a peer.
 
 {: .blocked }
-> No post-quantum SSH signature algorithm is specified in an RFC (checked 2026-12-05).[^3][^4]
+> No post-quantum SSH signature algorithm is specified in an RFC.[^3][^4]
 
 ## Where public-key cryptography is used
 

@@ -28,7 +28,7 @@ The registry also lists the non-composite, different key types `ssh-mldsa-44`, `
 
 ## Guidance
 
-No guidance cited on this site names this algorithm (checked 2026-12-05). Implementations: [OpenSSH](/software/openssh/).
+No guidance cited on this site names this algorithm. Implementations: [OpenSSH](/software/openssh/).
 
 ## References
 

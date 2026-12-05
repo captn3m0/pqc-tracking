@@ -27,7 +27,6 @@ Use [Start a new page](/contributing/new-page/). It opens the editor with the st
 ## What makes a good edit
 
 - It adds or corrects a fact and cites a first-party source for it.
-- It gives the date you checked anything that can change.
 - It uses the fixed vocabulary from the [style guide](/contributing/style-guide/).
 - It does not rate the product or tell the reader what to do.
 

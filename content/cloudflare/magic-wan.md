@@ -45,7 +45,7 @@ For third-party routers it offers a hybrid of ML-KEM-768 or ML-KEM-1024 with cla
 ## Configuration
 
 - Router must support `IKE_INTERMEDIATE` and `IKE_FOLLOWUP_KE` (RFC 9370) and "enable IKEv2 fragmentation".[^1] The appliance needs only 2026.2.0 or later.[^5] `NULL` encryption "eliminates post-quantum protections".[^1]
-- Disabling classical on Cloudflare's side: no setting (checked 2026-12-05); a customer can propose only the hybrid method from their router.
+- Disabling classical on Cloudflare's side: no setting; a customer can propose only the hybrid method from their router.
 - Downgrade protection (beta, `draft-ietf-ipsecme-ikev2-downgrade-prevention`): ask the account team to enable `ipsec_downgrade_protection`; if the initiator lacks the extension "the handshake proceeds with standard IKEv2 authentication."[^1]
 
 ## Vendor commitments

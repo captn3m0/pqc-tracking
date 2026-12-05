@@ -16,7 +16,7 @@ It is post-quantum and is used as a pure algorithm, with no classical half. X.50
 
 - The twelve parameter sets are SHA-2 and SHAKE variants at three sizes (128, 192, 256), each in a small-signature (`s`) and a fast (`f`) form.[^2]
 - The TLS code points are registered against the individual Internet-Draft `draft-reddy-tls-slhdsa-01`, with Recommended set to `N`.[^3]
-- No SLH-DSA entries were found in the SSH public key, JOSE, COSE or DNSSEC registries (checked 2026-12-05).[^4][^5][^6][^7]
+- No SLH-DSA entries were found in the SSH public key, JOSE, COSE or DNSSEC registries.[^4][^5][^6][^7]
 
 ## Where it appears in guidance
 

@@ -7,7 +7,7 @@ website: https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html
 
 [AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/mldsa.html) creates and holds cryptographic keys for AWS customers, ACM issues and manages their TLS certificates, and Private CA runs private certificate authorities.
 
-KMS creates [ML-DSA](/algorithms/ml-dsa/) signing keys (`ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`) since 2025-06-13, and [ML-KEM](/algorithms/ml-kem/) keys (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`), announced 2026-10-26. The ML-KEM keys are pure, not hybrid, and the algorithm is chosen when the key is created.[^1][^2][^3][^4] Private CA creates ML-DSA certificate authorities and issues ML-DSA certificates, announced 2025-11-10.[^5][^6] No ML-DSA is documented for ACM-issued certificates.[^7] Classical key specs remain available, and no documented setting removes them (checked 2026-12-05).
+KMS creates [ML-DSA](/algorithms/ml-dsa/) signing keys (`ML_DSA_44`, `ML_DSA_65`, `ML_DSA_87`) since 2025-06-13, and [ML-KEM](/algorithms/ml-kem/) keys (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`), announced 2026-10-26. The ML-KEM keys are pure, not hybrid, and the algorithm is chosen when the key is created.[^1][^2][^3][^4] Private CA creates ML-DSA certificate authorities and issues ML-DSA certificates, announced 2025-11-10.[^5][^6] No ML-DSA is documented for ACM-issued certificates.[^7] Classical key specs remain available, and no documented setting removes them.
 
 {: .guidance }
 > Choose an ML-DSA or ML-KEM key spec in `CreateKey`, or an ML-DSA algorithm for a Private CA; nothing is on by default.[^1][^3][^5]
@@ -17,7 +17,7 @@ KMS creates [ML-DSA](/algorithms/ml-dsa/) signing keys (`ML_DSA_44`, `ML_DSA_65`
 - KMS ML-DSA: signing algorithm `ML_DSA_SHAKE_256` for all specs, raw signatures with external mu (`EXTERNAL_MU`).[^1][^2] Raw messages are limited to 4 KB, larger ones need the 64-byte mu computed outside KMS; FIPS 140-3 Security Level 3 hardware.[^9]
 - KMS ML-KEM: `Encapsulate` and `Decapsulate`; public key exportable for local encapsulation with AWS-LC, OpenSSL or Bouncy Castle; not in Middle East (UAE), Middle East (Bahrain) and China. Combining with a classical exchange is up to the caller.[^3]
 - Private CA lists `ML_DSA_44/65/87` beside `RSA_2048/3072/4096` and `EC_prime256v1/secp384r1/secp521r1`; ML-DSA CAs issue certificates, CRLs and OCSP in all commercial Regions, GovCloud (US) and China Regions.[^5][^6]
-- ACM with a Private CA supports "some but not all" of these algorithms, unlisted;[^5] the ACM concepts page does not mention ML-DSA and no plan is stated for public certificates (checked 2026-12-05).[^7]
+- ACM with a Private CA supports "some but not all" of these algorithms, unlisted;[^5] the ACM concepts page does not mention ML-DSA and no plan is stated for public certificates.[^7]
 - IAM Roles Anywhere accepts ML-DSA-signed CA certificates as trust anchors since 2026-03-09.[^10] CloudHSM supports ML-DSA key generation and signatures.[^11]
 - Secrets Manager endpoints support "TLS 1.3 with hybrid post-quantum key exchange"; clients: Workload Credentials Provider 2.0.0+, Lambda extension v19+, CSI Driver 2.0.0+. Secrets at rest use symmetric KMS keys.[^8]
 
@@ -32,7 +32,7 @@ KMS creates [ML-DSA](/algorithms/ml-dsa/) signing keys (`ML_DSA_44`, `ML_DSA_65`
 
 ## Disabling classical algorithms
 
-- No account-level setting removes RSA or elliptic-curve key specs from KMS or Private CA; a key's spec cannot be changed after creation (checked 2026-12-05).[^12]
+- No account-level setting removes RSA or elliptic-curve key specs from KMS or Private CA; a key's spec cannot be changed after creation.[^12]
 
 ## Vendor commitments
 

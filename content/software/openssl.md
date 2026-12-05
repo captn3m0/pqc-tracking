@@ -63,11 +63,11 @@ From 3.5.0 the default TLS group list is:[^1]
 
 ## Open work
 
-- `MLKEM512X25519` and `SecP256r1MLKEM512` hybrid TLS groups are **in progress**: they appear in the changelog section for the release after 4.1, not yet released (checked 2026-12-05).[^6]
+- `MLKEM512X25519` and `SecP256r1MLKEM512` hybrid TLS groups are **in progress**: they appear in the changelog section for the release after 4.1, not yet released.[^6]
 
 ## Distributions
 
-OpenSSL series shipped by distributions, checked 2026-12-05. The yes/no column is derived from the upstream series in the Versions section, not from a distribution claim; distributions can change defaults through their own configuration.
+OpenSSL series shipped by distributions. The yes/no column is derived from the upstream series in the Versions section, not from a distribution claim; distributions can change defaults through their own configuration.
 
 | Distribution and release | OpenSSL version | Series has hybrid key agreement by default | Notes | Source |
 |---|---|---|---|---|

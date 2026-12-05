@@ -7,7 +7,7 @@ website: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-poli
 
 [Azure](https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy) is Microsoft's cloud platform. This page covers Front Door, App Service, Key Vault, Application Gateway and Entra ID.
 
-Azure Front Door uses hybrid `X25519MLKEM768` and `SecP256r1MLKEM768` by default in the Standard key exchange policy, and a Custom policy can allow only post-quantum groups.[^1][^2] Azure App Service negotiates `X25519MLKEM768` automatically with compatible [TLS 1.3](/protocols/tls-1.3/) clients in public Azure, with no customer setting to enable or require it.[^3] Key Vault and Managed HSM document no [ML-KEM](/algorithms/ml-kem/) or [ML-DSA](/algorithms/ml-dsa/) key type, and AES key wrapping in Key Vault Premium is the post-quantum offering.[^4][^5] No post-quantum group or signature is documented for Application Gateway or Microsoft Entra ID (checked 2026-12-05).[^6] Authentication in all of these remains classical certificates, and each hybrid feature covers the client-facing connection only.[^3]
+Azure Front Door uses hybrid `X25519MLKEM768` and `SecP256r1MLKEM768` by default in the Standard key exchange policy, and a Custom policy can allow only post-quantum groups.[^1][^2] Azure App Service negotiates `X25519MLKEM768` automatically with compatible [TLS 1.3](/protocols/tls-1.3/) clients in public Azure, with no customer setting to enable or require it.[^3] Key Vault and Managed HSM document no [ML-KEM](/algorithms/ml-kem/) or [ML-DSA](/algorithms/ml-dsa/) key type, and AES key wrapping in Key Vault Premium is the post-quantum offering.[^4][^5] No post-quantum group or signature is documented for Application Gateway or Microsoft Entra ID.[^6] Authentication in all of these remains classical certificates, and each hybrid feature covers the client-facing connection only.[^3]
 
 {: .guidance }
 > To accept only post-quantum groups on Front Door, choose a Custom key exchange policy; a policy with only hybrid groups cannot serve TLS 1.2 clients.[^2]
@@ -24,9 +24,9 @@ Front Door is the TLS server; hybrid methods need TLS 1.3 and a compatible clien
 
 - Default Front Door domains always use Standard.[^2] 2026-11-06 announcement: "TLS 1.3 hybrid PQC is enabled by default; no customer action is required"; the portal's custom policy lets customers "support only PQC groups, only classic, or PQC and classic".[^1]
 - Front Door to origin "uses a separate TLS connection. The domain's key exchange policy doesn't configure this connection."; Microsoft calls extending PQC there "the next engineering phase".[^1][^2]
-- App Service accepts `X25519MLKEM768` for Web Apps and Azure Functions on App Service, including app and Kudu endpoints and mutual TLS; Azure Functions on Azure Container Apps are excluded and front-end-to-worker is separate.[^3] "Setting the minimum TLS version to 1.3 doesn't require post-quantum key exchange."[^3] No setting disables classical on App Service (checked 2026-12-05).[^3]
+- App Service accepts `X25519MLKEM768` for Web Apps and Azure Functions on App Service, including app and Kudu endpoints and mutual TLS; Azure Functions on Azure Container Apps are excluded and front-end-to-worker is separate.[^3] "Setting the minimum TLS version to 1.3 doesn't require post-quantum key exchange."[^3] No setting disables classical on App Service.[^3]
 - Key Vault: 256-bit symmetric keys with its AES algorithms "are quantum-resistant"; no ML-KEM or ML-DSA key types.[^4] AES-KW key wrapping in Premium was in public preview on 2026-08-05.[^5] The July 2026 SFI report calls ML-KEM and ML-DSA integration in Managed HSM "underway".[^7]
-- Application Gateway TLS policy overview names no post-quantum group (checked 2026-12-05).[^6] A reader comment dated 2026-12-03 asks when it will support hybrid; no reply shown.[^1] For `login.microsoftonline.com` see the proof below.
+- Application Gateway TLS policy overview names no post-quantum group.[^6] A reader comment dated 2026-12-03 asks when it will support hybrid; no reply shown.[^1] For `login.microsoftonline.com` see the proof below.
 
 ## Versions
 

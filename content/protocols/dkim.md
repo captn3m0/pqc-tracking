@@ -5,7 +5,7 @@ description: Where post-quantum signatures fit into DomainKeys Identified Mail, 
 
 DomainKeys Identified Mail ([DKIM](https://www.rfc-editor.org/rfc/rfc6376.html)) lets a domain sign the email it sends. Receivers check the signature against a public key published in the domain's DNS.
 
-Two signature algorithms are standardised, `rsa-sha256` ([RSA](/algorithms/rsa/), RFC 6376) and `ed25519-sha256` ([Ed25519](/algorithms/ed25519/), RFC 8463), and both are classical.[^1][^2] No post-quantum DKIM signature algorithm is standardised (checked 2026-12-05). The DKIM2 draft `draft-ietf-dkim-dkim2-spec-09` defines an `mldsa44` signing algorithm ([ML-DSA](/algorithms/ml-dsa/)) for the new DKIM2 format, but it is an Internet-Draft, not a standard.[^3] An individual draft of 2026-11-02 says "DKIM1 currently has no PQ signature algorithm".[^5]
+Two signature algorithms are standardised, `rsa-sha256` ([RSA](/algorithms/rsa/), RFC 6376) and `ed25519-sha256` ([Ed25519](/algorithms/ed25519/), RFC 8463), and both are classical.[^1][^2] No post-quantum DKIM signature algorithm is standardised. The DKIM2 draft `draft-ietf-dkim-dkim2-spec-09` defines an `mldsa44` signing algorithm ([ML-DSA](/algorithms/ml-dsa/)) for the new DKIM2 format, but it is an Internet-Draft, not a standard.[^3] An individual draft of 2026-11-02 says "DKIM1 currently has no PQ signature algorithm".[^5]
 
 ## Mitigation
 

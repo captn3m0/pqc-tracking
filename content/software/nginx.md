@@ -8,7 +8,7 @@ purl: pkg:generic/nginx
 
 [nginx](https://nginx.org/) is a web server and reverse proxy that takes its TLS from OpenSSL or a compatible library.
 
-Built against [OpenSSL](/software/openssl/) 3.5 or later, nginx offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default. With an earlier OpenSSL it is classical.[^1] No nginx release added post-quantum support of its own, and the changelog does not mention ML-KEM or a hybrid group (checked 2026-12-05). The administrator can drop classical groups with `ssl_ecdh_curve`.[^1] The documentation mentions RSA and ECDSA server certificates but not [ML-DSA](/algorithms/ml-dsa/) certificates.[^1]
+Built against [OpenSSL](/software/openssl/) 3.5 or later, nginx offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default. With an earlier OpenSSL it is classical.[^1] No nginx release added post-quantum support of its own, and the changelog does not mention ML-KEM or a hybrid group. The administrator can drop classical groups with `ssl_ecdh_curve`.[^1] The documentation mentions RSA and ECDSA server certificates but not [ML-DSA](/algorithms/ml-dsa/) certificates.[^1]
 
 {: .guidance }
 > To offer only the hybrid group, set `ssl_ecdh_curve X25519MLKEM768;`, which stops clients without the group from connecting.[^1]
@@ -64,7 +64,7 @@ Clients without the group cannot connect. Set per `http` or `server` block.[^1]
 | Alpine 3.25 | 1.30.8 | 3.5.10 | yes |[^13][^14] |
 | Docker official image `nginx:mainline` | 1.31.10 | from `debian:trixie-slim` | yes |[^15][^6] |
 
-Checked 2026-12-05. Last column is derived from the OpenSSL series and the `auto` default, assuming the distribution's configuration does not set `ssl_ecdh_curve`.
+Last column is derived from the OpenSSL series and the `auto` default, assuming the distribution's configuration does not set `ssl_ecdh_curve`.
 
 ## References
 

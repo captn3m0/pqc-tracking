@@ -21,7 +21,7 @@ The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in
 - **TLS 1.3 key agreement** (JSSE, client and server; hybrid, not pure): [JEP 527](https://openjdk.org/jeps/527) defines `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.[^3] Group names are in the Standard Algorithm Names spec.[^16]
 - Default list: `X25519MLKEM768`, `x25519`, `secp256r1`, `secp384r1`, `secp521r1`, `x448`, `ffdhe2048`, `ffdhe3072`, `ffdhe4096`; key shares for `X25519MLKEM768` and `x25519`. The JDK 27 guide's handshake listing also has `ffdhe6144` and `ffdhe8192`.[^3][^8]
 - The other two hybrid groups "are not enabled by default".[^3] JEP 527: "It is not a goal to implement non-hybrid key exchange schemes for TLS that use ML-KEM".[^3]
-- **TLS authentication**: ML-DSA in TLS 1.3 is in no release (checked 2026-12-05); the ML-DSA JEP lists TLS as out of scope.[^2] Signature schemes `mldsa44`, `mldsa65`, `mldsa87` are fixed in JDK 28; JAR signing with ML-DSA in JDK 26.[^17][^20][^21]
+- **TLS authentication**: ML-DSA in TLS 1.3 is in no release; the ML-DSA JEP lists TLS as out of scope.[^2] Signature schemes `mldsa44`, `mldsa65`, `mldsa87` are fixed in JDK 28; JAR signing with ML-DSA in JDK 26.[^17][^20][^21]
 - **Signing and KEM APIs** (JDK 24): `KeyPairGenerator`, `KEM`, `KeyFactory` for ML-KEM-512, -768, -1024[^1]; `KeyPairGenerator`, `Signature`, `KeyFactory` for ML-DSA-44, -65, -87[^2]. They do not change what TLS negotiates. Pre-Hash ML-DSA and context strings are excluded from the first release.[^2]
 
 ## Versions
@@ -72,7 +72,7 @@ None found. JEP 527 says "We may implement pure ML-KEM schemes in future work", 
 
 ## Open work
 
-All checked 2026-12-05 in JBS.
+All from JBS.
 
 - Pure ML-KEM TLS 1.3 groups `MLKEM512`, `MLKEM768`, `MLKEM1024`: fixed in JDK 28, not released; "The groups are not enabled by default."[^22] Backport CSR for 17, 21 and 25 approved.[^23]
 - ML-DSA in TLS 1.3 (`mldsa44`, `mldsa65`, `mldsa87`): fixed in JDK 28.[^20][^21]

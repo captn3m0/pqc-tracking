@@ -8,7 +8,7 @@ purl: pkg:generic/gnupg
 
 [GnuPG](https://gnupg.org/) implements OpenPGP and S/MIME encryption and signing. Its `gpg` tool handles OpenPGP keys, and `gpgsm` handles S/MIME.
 
-`gpg` 2.5.0 and later can create hybrid Kyber encryption subkeys, which combine [ML-KEM](/algorithms/ml-kem/) with an elliptic curve. They are not the default, and the key must be created with the algorithm `pqc`.[^3][^5] Since 2.5.23, RFC 9980 ML-KEM keys work only with `--allow-9980`, an option the manual says is "not suggested". The 2.4 series is now end-of-life and classical.[^3][^6][^7] `gpg` has no [ML-DSA](/algorithms/ml-dsa/) or [SLH-DSA](/algorithms/slh-dsa/) support in any release, and `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only.[^3] `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm. Nothing restricts signatures to post-quantum algorithms (checked 2026-12-05).[^5] GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, nor any response to the 2026-12-01 NSA advisory.[^1][^12]
+`gpg` 2.5.0 and later can create hybrid Kyber encryption subkeys, which combine [ML-KEM](/algorithms/ml-kem/) with an elliptic curve. They are not the default, and the key must be created with the algorithm `pqc`.[^3][^5] Since 2.5.23, RFC 9980 ML-KEM keys work only with `--allow-9980`, an option the manual says is "not suggested". The 2.4 series is now end-of-life and classical.[^3][^6][^7] `gpg` has no [ML-DSA](/algorithms/ml-dsa/) or [SLH-DSA](/algorithms/slh-dsa/) support in any release, and `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only.[^3] `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm. Nothing restricts signatures to post-quantum algorithms.[^5] GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, nor any response to the 2026-12-01 NSA advisory.[^1][^12]
 
 {: .guidance }
 > To create a key with a hybrid Kyber encryption subkey, run `gpg --quick-generate-key "Alice <alice@example.org>" pqc default 2y`.[^5][^8]
@@ -22,23 +22,23 @@ purl: pkg:generic/gnupg
 - Kyber subkeys are hybrid: the manual says "Kyber is always used in a composite scheme along with a classic ECC algorithm"; the variants are ML-KEM-768 and ML-KEM-1024.[^5] No pure ML-KEM subkey exists.
 - Two formats exist. LibrePGP Kyber has been in `gpg` since 2.5.0 and the LibrePGP draft gives it algorithm ID 8; RFC 9980 uses IDs 35 and 36 and needs `--allow-9980`.[^3][^16][^17]
 - The 2.5.23 note: "PGP folks requiring some PQC resistance should keep on using the standard LibrePGP Kyber algorithm introduced 2 years ago."[^3]
-- 2.5.23 "In 9980 mode support PQC encryption using ML-KEM (aka Kyber) with X448, X25519, Brainpool, or NIST curves as specified by RFC-9980 et al."[^3] RFC 9980 itself lists only `ML-KEM-768+X25519` (ID 35) and `ML-KEM-1024+X448` (ID 36); the text of RFC 9980 names no Brainpool or NIST curve, while the LibrePGP draft's ML-KEM table lists Brainpool and NIST curves (checked 2026-12-05).[^16][^17]
+- 2.5.23 "In 9980 mode support PQC encryption using ML-KEM (aka Kyber) with X448, X25519, Brainpool, or NIST curves as specified by RFC-9980 et al."[^3] RFC 9980 itself lists only `ML-KEM-768+X25519` (ID 35) and `ML-KEM-1024+X448` (ID 36); the text of RFC 9980 names no Brainpool or NIST curve, while the LibrePGP draft's ML-KEM table lists Brainpool and NIST curves.[^16][^17]
 
 ### OpenPGP signatures (`gpg`)
 
-- Classical only. No entry in the NEWS file for 2.5.0 to the unreleased 2.5.25 adds ML-DSA or SLH-DSA to `gpg` (checked 2026-12-05).[^3]
+- Classical only. No entry in the NEWS file for 2.5.0 to the unreleased 2.5.25 adds ML-DSA or SLH-DSA to `gpg`.[^3]
 - RFC 9980 defines `ML-DSA-65+Ed25519`, `ML-DSA-87+Ed448` and three SLH-DSA variants; the LibrePGP draft defines no post-quantum signature and marks algorithm ID 9 "Reserved for Dilithium (FIPS204)".[^16][^17]
 
 ### S/MIME and X.509 (`gpgsm`)
 
-- Released 2.5.24: no post-quantum entry (checked 2026-12-05).[^3]
+- Released 2.5.24: no post-quantum entry.[^3]
 - Unreleased 2.5.25 NEWS: "gpgsm: Support for ML-DSA signing and verification" and "gpgsm: Support for ML-KEM+ECC en- and decryption. Obviously this is not well tested and should not yet be used for production."[^3]
 - Task T8517 says ML-DSA uses "the specification from RFC9881" and "we may later also add composite algo support (ML-DSA+ECDSA)"; it is open.[^13]
 
 ### Cryptographic library
 
 - GnuPG calls Libgcrypt; 2.5.0 requires Libgcrypt 1.11.0 and 2.5.24 requires 1.12.0.[^9][^10]
-- Libgcrypt NEWS lists ML-KEM (as `GCRY_KEM_MLKEM512`, `MLKEM768`, `MLKEM1024`) in 1.11.0 and "Dilithium (ML-DSA)" in 1.12.0; it lists no SLH-DSA through 1.12.4 (checked 2026-12-05).[^4]
+- Libgcrypt NEWS lists ML-KEM (as `GCRY_KEM_MLKEM512`, `MLKEM768`, `MLKEM1024`) in 1.11.0 and "Dilithium (ML-DSA)" in 1.12.0; it lists no SLH-DSA through 1.12.4.[^4]
 
 ## Versions
 
@@ -78,19 +78,19 @@ gpg --allow-9980 --quick-generate-key "Alice <alice@example.org>" pqc9980 defaul
 ### Disabling classical algorithms
 
 - Encryption: `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey; peers with only classical keys cannot receive. The Kyber subkey itself always includes an ECC part.[^5]
-- `--disable-pubkey-algo name`: "Never allow the use of name as public key algorithm."[^5] The manual does not list the accepted names, and whether it applies to Kyber subkeys is not documented (checked 2026-12-05).
+- `--disable-pubkey-algo name`: "Never allow the use of name as public key algorithm."[^5] The manual does not list the accepted names, and whether it applies to Kyber subkeys is not documented.
 - Signatures: no option restricts `gpg` to post-quantum signatures, because it has none; no `gpgsm` setting is documented either.[^5][^3]
 
 ## Vendor commitments
 
-- 2024-09-12, 2.5.1 announcement: "The main features in the 2.6 series are improvements for 64 bit Windows and the introduction of a PQC encryption algorithm."[^19] Target: 2.6, no date. PQC encryption shipped in the 2.5 series; no 2.6 release exists (checked 2026-12-05).[^2]
+- 2024-09-12, 2.5.1 announcement: "The main features in the 2.6 series are improvements for 64 bit Windows and the introduction of a PQC encryption algorithm."[^19] Target: 2.6, no date. PQC encryption shipped in the 2.5 series; no 2.6 release exists.[^2]
 - 2025-12-30, 2.5.16: "the 2.5 series is now declared the stable version of GnuPG."[^1] This supersedes the 2.5 test-release wording above.
 - 2026-09-23, 2.5.24 announcement: "Other than PQC support the 2.6 series will not differ a lot from 2.4."[^7]
-- No date for ML-DSA or SLH-DSA in `gpg`; the home page and announcement list have nothing after 2026-11-20, so nothing refers to the NSA advisory of 2026-12-01 (checked 2026-12-05; see [NSA immediate actions](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)).[^1][^12]
+- No date for ML-DSA or SLH-DSA in `gpg`; the home page and announcement list have nothing after 2026-11-20, so nothing refers to the NSA advisory of 2026-12-01 (see [NSA immediate actions](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)).[^1][^12]
 
 ## Open work
 
-- T6638 "PQC for GnuPG": open, wishlist, parent of the tasks below (checked 2026-12-05).[^21]
+- T6638 "PQC for GnuPG": open, wishlist, parent of the tasks below.[^21]
 - T8517 ML-DSA in `gpgsm`: open. T8541 ML-KEM in `gpgsm`: testing.[^13][^22]
 - T7097 "Support a key on smartcard for PQC": open. T7932 "Support gpg --passwd for Kyber": open. T7014 "agent: Enhancement of PKDECRYPT for KEM interface": open.[^21]
 - T6815 "PQC encryption for GnuPG" is in the testing state.[^23]
@@ -100,11 +100,11 @@ gpg --allow-9980 --quick-generate-key "Alice <alice@example.org>" pqc9980 defaul
 - RFC 9980, "Post-Quantum Cryptography in OpenPGP", June 2026, Standards Track, extends RFC 9580; it was `draft-ietf-openpgp-pqc`, whose last revision was 17.[^16][^24] It defines IDs 30 to 36 and says a conformant implementation "MUST implement ML-DSA-65+Ed25519 and ML-KEM-768+X25519".[^16]
 - RFC 9580 (July 2024) obsoletes RFC 4880.[^25]
 - `draft-koch-librepgp-06`, 2026-09-07, expires 2027-03-11, Informational, individual submission; it defines algorithm ID 8, Kyber, as ML-KEM composites, and says LibrePGP "is fully compatible to the OpenPGP specification as specified by: RFC 4880 (OpenPGP), RFC 5581 (Camellia cipher), and RFC 6637".[^17]
-- The two documents give composite ML-KEM different algorithm IDs (8 against 35 and 36); neither says the other's keys are accepted (checked 2026-12-05).[^16][^17]
+- The two documents give composite ML-KEM different algorithm IDs (8 against 35 and 36); neither says the other's keys are accepted.[^16][^17]
 
 ## Distributions
 
-Checked 2026-12-05; backports may not change the version number. The last column is derived from the upstream version, not distribution documentation.
+Backports may not change the version number. The last column is derived from the upstream version, not distribution documentation.
 
 | Distribution | GnuPG | Kyber encryption (2.5.0 or later) | Source |
 |---|---|---|---|

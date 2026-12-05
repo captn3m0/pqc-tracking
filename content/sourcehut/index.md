@@ -7,7 +7,7 @@ website: https://sourcehut.org/
 
 [SourceHut](https://sourcehut.org/) is a software forge that hosts Git and Mercurial repositories, with git.sr.ht as its Git service.
 
-It has published no key exchange list and no post-quantum statement for git.sr.ht (checked 2026-12-05); the proof records what the server offers. The host keys published for git.sr.ht are RSA, ECDSA (P-256) and Ed25519, all classical.[^1] The service "does not support pushing to git repositories over HTTPS with a username+password — SSH keys are mandatory".[^2] The SSH server software of the hosted service and the accepted user key types are not documented, though the installation guide for self-hosted git.sr.ht configures OpenSSH `sshd`.[^3]
+It has published no key exchange list and no post-quantum statement for git.sr.ht; the proof records what the server offers. The host keys published for git.sr.ht are RSA, ECDSA (P-256) and Ed25519, all classical.[^1] The service "does not support pushing to git repositories over HTTPS with a username+password — SSH keys are mandatory".[^2] The SSH server software of the hosted service and the accepted user key types are not documented, though the installation guide for self-hosted git.sr.ht configures OpenSSH `sshd`.[^3]
 
 ## Cryptographic operations
 
@@ -21,9 +21,9 @@ It has published no key exchange list and no post-quantum statement for git.sr.h
 | `ecdsa-sha2-nistp256` ([ECDSA P-256](/algorithms/ecdsa-p256/)) | classical |
 | `ssh-ed25519` ([Ed25519](/algorithms/ed25519/)) | classical |
 
-- Key exchange: nothing published (checked 2026-12-05). For OpenSSH settings see [OpenSSH](/software/openssh/).
+- Key exchange: nothing published. For OpenSSH settings see [OpenSSH](/software/openssh/).
 - User keys: the tutorial has the user run `ssh-keygen` with its defaults, which it says writes `id_rsa`, and add the key on the meta.sr.ht keys page; no accepted types or sizes are listed.[^2]
-- No post-quantum key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is documented (checked 2026-12-05).
+- No post-quantum key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is documented.
 
 ### Self-hosted installs
 
@@ -31,7 +31,7 @@ It has published no key exchange list and no post-quantum statement for git.sr.h
 
 ## Vendor commitments
 
-- Nothing published (checked 2026-12-05).[^4]
+- Nothing published.[^4]
 
 ## Proofs
 

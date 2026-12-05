@@ -14,12 +14,12 @@ For session setup it uses PQXDH, a hybrid key agreement that combines X25519 wit
 
 ## Cryptographic operations
 
-- PQXDH upgrades X3DH: "combine these two shared secrets together so that any attacker must break both X25519 and CRYSTALS-Kyber to compute the shared secret."[^1] Hybrid with [X25519](/algorithms/x25519/). The specification's example parameter set is Crystals-Kyber-1024 (revision 2023-05-24, updated 2024-01-23); the parameter set in the apps is not named (checked 2026-12-05).[^3]
+- PQXDH upgrades X3DH: "combine these two shared secrets together so that any attacker must break both X25519 and CRYSTALS-Kyber to compute the shared secret."[^1] Hybrid with [X25519](/algorithms/x25519/). The specification's example parameter set is Crystals-Kyber-1024 (revision 2023-05-24, updated 2024-01-23); the parameter set in the apps is not named.[^3]
 - It "protects messages exchanged on Signal against the threat of a future quantum computer" (recorded sessions) but "is not designed to provide protection against active quantum attackers."[^1][^3] Prekeys are signed with XEdDSA on curve25519, classical.[^3]
-- 2023: Signal said it would "disable X3DH for new chats and require PQXDH for all new chats" after time for updates; whether it did is not stated (checked 2026-12-05).[^1]
+- 2023: Signal said it would "disable X3DH for new chats and require PQXDH for all new chats" after time for updates; whether it did is not stated.[^1]
 - SPQR is "an additional regularly advancing post-quantum ratchet" whose output is mixed with the Double Ratchet's, giving "hybrid security"; "An attacker has to break both our elliptic curve and ML-KEM".[^2] It uses the ML-KEM Braid, built on an incremental ML-KEM 768 (specification 2025-02-21, updated 2025-09-26).[^2][^4] It gives post-quantum forward secrecy and post-compromise security for ongoing conversation.
 - Rollout: new sessions are upgraded; SPQR downgrades if the peer lacks support, and the decision is locked after the first exchange. "Signal will eventually (once all clients support the new protocol) roll out a code change that enforces SPQR for all sessions, and that archives all sessions which don't yet have that protection."[^2]
-- Server TLS configuration is not documented in the sources cited (checked 2026-12-05).
+- Server TLS configuration is not documented in the sources cited.
 
 ## Versions
 

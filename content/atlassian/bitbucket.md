@@ -7,7 +7,7 @@ website: https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-tw
 
 [Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/) is Atlassian's Git hosting service, offered as Bitbucket Cloud and as the self-managed Bitbucket Data Center, with SSH and HTTPS access.
 
-Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange, announced on 2026-07-06, and Atlassian has published no full algorithm list (checked 2026-12-05).[^1] Cloud host keys are ECDSA, Ed25519 and RSA, and accepted user keys are Ed25519, ECDSA, RSA and DSA, all classical.[^2] Data Center has its own SSH server with an administrator setting to disable key exchange algorithms, but no post-quantum algorithm is documented for it.[^4][^5] Atlassian has published nothing on post-quantum algorithms for HTTPS.[^6] Cloud SSH also moves from `bitbucket.org` to `ssh.bitbucket.org`, with the old hostname removed on 2026-12-10.[^3]
+Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange, announced on 2026-07-06, and Atlassian has published no full algorithm list.[^1] Cloud host keys are ECDSA, Ed25519 and RSA, and accepted user keys are Ed25519, ECDSA, RSA and DSA, all classical.[^2] Data Center has its own SSH server with an administrator setting to disable key exchange algorithms, but no post-quantum algorithm is documented for it.[^4][^5] Atlassian has published nothing on post-quantum algorithms for HTTPS.[^6] Cloud SSH also moves from `bitbucket.org` to `ssh.bitbucket.org`, with the old hostname removed on 2026-12-10.[^3]
 
 {: .target }
 > 2026-12-10: SSH access through the `bitbucket.org` hostname is removed; use `ssh.bitbucket.org`.[^3]
@@ -16,9 +16,9 @@ Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem7
 
 ### Bitbucket Cloud SSH
 
-- Bitbucket is the [SSH](/protocols/ssh/) server at `ssh.bitbucket.org`. The SSH server software is not documented (checked 2026-12-05).
-- Key exchange: the Jira suggestion "OpenSSH 9.6+ Warning - Request for Post-Quantum Key Exchange Support in Bitbucket Cloud" (created 2025-11-03) is closed with resolution Fixed; Tony Lechner wrote on 2026-07-06: "Support for key exchange via mlkem768x25519-sha256 has been added to Bitbucket Cloud." Whether it is the first choice, and which classical methods remain, is unpublished (checked 2026-12-05).[^1]
-- [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/): not mentioned (checked 2026-12-05).[^1]
+- Bitbucket is the [SSH](/protocols/ssh/) server at `ssh.bitbucket.org`. The SSH server software is not documented.
+- Key exchange: the Jira suggestion "OpenSSH 9.6+ Warning - Request for Post-Quantum Key Exchange Support in Bitbucket Cloud" (created 2025-11-03) is closed with resolution Fixed; Tony Lechner wrote on 2026-07-06: "Support for key exchange via mlkem768x25519-sha256 has been added to Bitbucket Cloud." Whether it is the first choice, and which classical methods remain, is unpublished.[^1]
+- [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/): not mentioned.[^1]
 
 | Host key | State |
 |---|---|
@@ -36,7 +36,7 @@ Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem7
 | DSA/DSS | 1024 bits |
 
 - Keys must be in OpenSSH `authorized_keys` format.[^2]
-- No post-quantum user key such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is documented (checked 2026-12-05).[^2]
+- No post-quantum user key such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is documented.[^2]
 
 ### Bitbucket Data Center SSH
 
@@ -53,7 +53,7 @@ Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem7
 | `plugin.ssh.port` | `7999` | SSH listen port |
 
 - Overriding a property does not append the defaults; they "should be included explicitly".[^4]
-- Host key and user key types are not listed on the pages checked (checked 2026-12-05).[^4][^5]
+- Host key and user key types are not listed on the pages checked.[^4][^5]
 
 ## Versions
 
@@ -67,16 +67,16 @@ Bitbucket Cloud SSH offers the hybrid [mlkem768x25519-sha256](/algorithms/mlkem7
 ## Configuration
 
 - Cloud: no setting; the client must offer mlkem768x25519-sha256. Check with `ssh -Q kex`; see [OpenSSH](/software/openssh/).
-- Cloud classical algorithms cannot be disabled by a customer (checked 2026-12-05).
+- Cloud classical algorithms cannot be disabled by a customer.
 - Data Center: disable classical key exchange with `plugin.ssh.disabled.key.exchanges`.[^4]
 
 ## HTTPS
 
-- Atlassian documents TLS 1.2 or later for Bitbucket Cloud, `bitbucket.io` sites and API calls, with named TLS 1.3 and TLS 1.2 cipher suites; no key agreement group or post-quantum algorithm is listed (checked 2026-12-05).[^6]
+- Atlassian documents TLS 1.2 or later for Bitbucket Cloud, `bitbucket.io` sites and API calls, with named TLS 1.3 and TLS 1.2 cipher suites; no key agreement group or post-quantum algorithm is listed.[^6]
 
 ## Vendor commitments
 
-- Nothing published beyond the 2026-07-06 comment (checked 2026-12-05).
+- Nothing published beyond the 2026-07-06 comment.
 
 ## Proofs
 

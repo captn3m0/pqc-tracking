@@ -15,12 +15,12 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement is the defaul
 ## Cryptographic operations
 
 - **API and dashboard:** X25519MLKEM768, signatures planned; see [Visitor connections](/cloudflare/visitor-connections/).[^1]
-- **Stream signed URLs:** customer-signed JWTs ([JOSE](/protocols/jose/)), documented with `RS256` ([RSA](/algorithms/rsa/)); no post-quantum algorithm documented (checked 2026-12-05).[^4] Access tokens are also RS256; see [Cloudflare One](/cloudflare/zero-trust/).
+- **Stream signed URLs:** customer-signed JWTs ([JOSE](/protocols/jose/)), documented with `RS256` ([RSA](/algorithms/rsa/)); no post-quantum algorithm documented.[^4] Access tokens are also RS256; see [Cloudflare One](/cloudflare/zero-trust/).
 - **Privacy Pass:** "still relies on classical cryptography, like RSA and elliptic curves"; replacement is research, no date (2026-11-06).[^5]
 - **Geo Key Manager:** post-quantum version in closed beta since 2026-10-23, wrapping keys with HPKE using hybrid ML-KEM-768 and X25519.[^6] See [ML-KEM](/algorithms/ml-kem/) and [X25519](/algorithms/x25519/).
 - **Internal network:** "Most internal connections have been migrated to X25519MLKEM768"; signatures "Not yet".[^1]
-- **Roughtime:** no signature algorithm or post-quantum plan stated (checked 2026-12-05).[^7]
-- **Software releases:** `cloudflared` 2026.12.0 publishes SHA-256 checksums and no signature or attestation files (checked 2026-12-05);[^8] package signing algorithms are not published.
+- **Roughtime:** no signature algorithm or post-quantum plan stated.[^7]
+- **Software releases:** `cloudflared` 2026.12.0 publishes SHA-256 checksums and no signature or attestation files;[^8] package signing algorithms are not published.
 - **CIRCL (Go library):** ML-KEM (512, 768, 1024), X-Wing, ML-DSA (44, 65, 87) and SLH-DSA, "offered as-is, and without a guarantee".[^9]
 
 ## Versions

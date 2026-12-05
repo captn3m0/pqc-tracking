@@ -19,7 +19,7 @@ Statically linked Go programs, including the [GitHub CLI](/github/cli/), take TL
 - Go 1.26 adds the two NIST-curve hybrids to the default.[^3] Go 1.27 supports pure `MLKEM1024`, not default: "It can be enabled by adding it to Config.CurvePreferences."[^4] [X25519](/algorithms/x25519/), P-256, P-384 and P-521 stay supported.[^5]
 - **TLS authentication**: Go 1.27 "crypto/tls now supports ML-DSA signatures in TLS 1.3, with the new MLDSA44, MLDSA65, and MLDSA87 SignatureScheme values" and "crypto/x509 now supports ML-DSA private keys, public keys, and signatures"; a server needs an ML-DSA certificate. Earlier it is classical.[^4]
 - **Primitives**: `crypto/mlkem` ML-KEM-768 and ML-KEM-1024 (1.24);[^2] `crypto/hpke` HPKE (RFC 9180) "including support for post-quantum hybrid KEMs" (1.26);[^3] `crypto/mldsa` ML-DSA, FIPS 204 (1.27).[^4]
-- **SSH**: `golang.org/x/crypto/ssh` is a separate module; its default key exchange list starts with `mlkem768x25519-sha256` followed by classical algorithms, "supported from Go 1.24".[^7] Main added ML-DSA key algorithms and the composite [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), the latter committed 2026-12-04; which tagged release contains them was not confirmed (checked 2026-12-05).[^8]
+- **SSH**: `golang.org/x/crypto/ssh` is a separate module; its default key exchange list starts with `mlkem768x25519-sha256` followed by classical algorithms, "supported from Go 1.24".[^7] Main added ML-DSA key algorithms and the composite [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), the latter committed 2026-12-04; which tagged release contains them was not confirmed.[^8]
 
 ## Versions
 

@@ -7,7 +7,7 @@ website: https://codeberg.org/
 
 [Codeberg](https://codeberg.org/) is a non-profit Git hosting service that runs the Forgejo forge software, which is covered on [Gitea and Forgejo](/software/gitea/).[^1]
 
-Codeberg documentation publishes no key exchange list and no post-quantum statement for SSH or HTTPS (checked 2026-12-05); the proofs record what the servers offer. Host keys are RSA, ECDSA and Ed25519, all classical, and a host key of type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is requested.[^2][^3] Forgejo does not accept `ssh-mldsa44-ed25519` user keys, and the work is in progress upstream.[^4][^5] Codeberg documentation recommends Ed25519 keys and, for hardware keys, `ed25519-sk`.[^6]
+Codeberg documentation publishes no key exchange list and no post-quantum statement for SSH or HTTPS; the proofs record what the servers offer. Host keys are RSA, ECDSA and Ed25519, all classical, and a host key of type [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is requested.[^2][^3] Forgejo does not accept `ssh-mldsa44-ed25519` user keys, and the work is in progress upstream.[^4][^5] Codeberg documentation recommends Ed25519 keys and, for hardware keys, `ed25519-sk`.[^6]
 
 {: .blocked }
 > A Forgejo release that accepts `ssh-mldsa44-ed25519` user keys is waiting on pull request 15521, open on 2026-12-05.[^5]
@@ -16,8 +16,8 @@ Codeberg documentation publishes no key exchange list and no post-quantum statem
 
 ### SSH
 
-- Codeberg is the [SSH](/protocols/ssh/) server. The only mention of its server software is a reply on the Codeberg issue tracker referring to "a new version of openssh-server"; Codeberg documentation does not name it (checked 2026-12-05).[^3]
-- Key exchange: not published by Codeberg (checked 2026-12-05). Forgejo's built-in server and its defaults are on [Gitea and Forgejo](/software/gitea/).
+- Codeberg is the [SSH](/protocols/ssh/) server. The only mention of its server software is a reply on the Codeberg issue tracker referring to "a new version of openssh-server"; Codeberg documentation does not name it.[^3]
+- Key exchange: not published by Codeberg. Forgejo's built-in server and its defaults are on [Gitea and Forgejo](/software/gitea/).
 - Host keys published in the documentation, as SHA256 fingerprints "published in the Imprint":[^2]
 
 | Host key | State |
@@ -26,11 +26,11 @@ Codeberg documentation publishes no key exchange list and no post-quantum statem
 | ECDSA ([P-256](/algorithms/ecdsa-p256/)) | classical |
 | [Ed25519](/algorithms/ed25519/) | classical |
 
-- User keys: the documentation generates `ed25519` and offers `ed25519-sk`; no list of accepted types or key sizes is given (checked 2026-12-05).[^6]
+- User keys: the documentation generates `ed25519` and offers `ed25519-sk`; no list of accepted types or key sizes is given.[^6]
 
 ### HTTPS
 
-- Nothing published on post-quantum algorithms for HTTPS; the proof records what the server negotiates (checked 2026-12-05).[^6]
+- Nothing published on post-quantum algorithms for HTTPS; the proof records what the server negotiates.[^6]
 
 ## Open work
 

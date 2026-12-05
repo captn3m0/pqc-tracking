@@ -5,10 +5,10 @@ description: Which signature algorithms a relying party can request in WebAuthn,
 
 [WebAuthn](https://www.w3.org/TR/webauthn-3/) is the web standard for passkeys and security keys. It registers a credential key pair on an authenticator and later checks signatures made with it, so it has signatures only and no key agreement.
 
-A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed."[^1] [ML-DSA](/algorithms/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by RFC 9964 (May 2026, Standards Track).[^2][^3] The W3C WebAuthn Level 3 Recommendation (2026-08-25) and the FIDO CTAP 2.3 specification do not mention ML-DSA, Dilithium or "quantum" (checked 2026-12-05).[^1][^4] The W3C WebAuthn repository has open post-quantum issues and pull requests.[^5]
+A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed."[^1] [ML-DSA](/algorithms/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by RFC 9964 (May 2026, Standards Track).[^2][^3] The W3C WebAuthn Level 3 Recommendation (2026-08-25) and the FIDO CTAP 2.3 specification do not mention ML-DSA, Dilithium or "quantum".[^1][^4] The W3C WebAuthn repository has open post-quantum issues and pull requests.[^5]
 
 {: .blocked }
-> Authenticator and browser support for ML-DSA credentials: no first-party statement was found (checked 2026-12-05).
+> Authenticator and browser support for ML-DSA credentials: no first-party statement was found.
 
 ## Where public-key cryptography is used
 
@@ -29,13 +29,13 @@ Sources:[^1][^2][^3].
 
 - The IANA registry (last updated 2026-11-13) lists the three ML-DSA entries as "Recommended: Yes", controller IETF, reference RFC 9964.[^2]
 - RFC 9964 also registers the COSE key type `AKP` (value 7), "Algorithm Key Pair", and gives public key sizes of 1312, 1952 and 2592 octets and signature sizes of 2420, 3309 and 4627 octets for ML-DSA-44, -65 and -87.[^2][^3]
-- The registry has `HSS-LMS` (`-46`, RFC 8778), a stateful hash-based signature; no COSE entries for SLH-DSA, ML-KEM, FN-DSA or composite signatures were found (checked 2026-12-05).[^2]
+- The registry has `HSS-LMS` (`-46`, RFC 8778), a stateful hash-based signature; no COSE entries for SLH-DSA, ML-KEM, FN-DSA or composite signatures were found.[^2]
 
 ### State of the W3C and FIDO specifications
 
 - WebAuthn Level 3 (W3C Recommendation, 2026-08-25) has no occurrence of "quantum", "ML-DSA", "Dilithium", `-48` or `AKP`; its own examples request `-8`, `-7` and `-257`.[^1]
 - It marks the fully-specified identifiers from RFC 9864 (`-9`, `-51`, `-52`, `-19`) as "NOT RECOMMENDED in pubKeyCredParams".[^1]
-- CTAP 2.3 (FIDO Alliance, 2026-02-26) has no occurrence of "quantum", "ML-DSA", "Dilithium" or `AKP` (checked 2026-12-05); CTAP 2.2 (2025-07-14) has none either.[^4][^6]
+- CTAP 2.3 (FIDO Alliance, 2026-02-26) has no occurrence of "quantum", "ML-DSA", "Dilithium" or `AKP`; CTAP 2.2 (2025-07-14) has none either.[^4][^6]
 - Open work in `w3c/webauthn`, as of 2026-12-05:[^5]
   - issue 2417, "[PQ] Post Quantum Crypto and WebAuthn Transition for RP";
   - issue 2448, "[PQ] Default Algorithems for Authenticators perhaps need updating.";
@@ -47,7 +47,7 @@ Sources:[^1][^2][^3].
 
 - The relying party lists accepted algorithms in `pubKeyCredParams`, ordered "from most preferred to least preferred", and "If none of the listed types can be created, the create() operation fails."[^1]
 - A relying party listing only `-48` accepts only ML-DSA-44 credentials at registration; an authenticator that cannot make one fails the request.
-- A pull request titled "Support Algorithm Migration", 2437, is open (checked 2026-12-05).[^5]
+- A pull request titled "Support Algorithm Migration", 2437, is open.[^5]
 
 ## References
 

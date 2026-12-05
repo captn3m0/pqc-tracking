@@ -11,13 +11,13 @@ The payload signature is HMAC-SHA256 with a shared secret, which is symmetric an
 
 ## Cryptographic operations
 
-- **Delivery connection:** GitHub is the TLS client ([TLS 1.3](/protocols/tls-1.3/)); the customer's server presents its own certificate. TLS versions, groups and signature algorithms offered are not documented (checked 2026-12-05); the proof below records one delivery, which offered TLS 1.3 and TLS 1.2.
+- **Delivery connection:** GitHub is the TLS client ([TLS 1.3](/protocols/tls-1.3/)); the customer's server presents its own certificate. TLS versions, groups and signature algorithms offered are not documented; the proof below records one delivery, which offered TLS 1.3 and TLS 1.2.
 - **Payload signature:** GitHub signs, the customer verifies; a message authentication code, not a public-key signature. "GitHub uses an HMAC hex digest to compute the hash", sent in `X-Hub-Signature-256`, using "your webhook's secret token and the payload contents".[^1] "The X-Hub-Signature header uses the HMAC-SHA1 algorithm and is only included for legacy purposes." The header "will not be present if you have not configured a secret for your webhook".[^1] Not affected.
 
 ## Configuration
 
 - **Enabling PQC:** no setting on GitHub's side; the receiver controls its own TLS configuration.
-- **Disabling classical:** no GitHub setting. A receiver can accept only hybrid groups on its own server; the captured delivery offered them, but a completed handshake with such a receiver has not been observed (checked 2026-12-05).
+- **Disabling classical:** no GitHub setting. A receiver can accept only hybrid groups on its own server; the captured delivery offered them, but a completed handshake with such a receiver has not been observed.
 
 ## Proofs
 

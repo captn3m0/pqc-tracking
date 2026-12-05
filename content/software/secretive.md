@@ -8,7 +8,7 @@ purl: pkg:github/maxgoedjen/secretive
 
 [Secretive](https://github.com/maxgoedjen/secretive) is a macOS SSH agent that keeps its keys in the Secure Enclave. Key exchange is left to the SSH client and server; see [OpenSSH](/software/openssh/).[^12]
 
-Secretive 3.0.0 (2025-09-14) added pure [ML-DSA](/algorithms/ml-dsa/) keys, ML-DSA-65 and ML-DSA-87, created in the Secure Enclave, and they work on macOS 26 or later only.[^3][^5] ECDSA P-256 remains the main Secure Enclave key type, and the maintainer wrote on 2026-12-05 that it "will no longer be a good default going forward".[^8] The hybrid [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) has been requested (issue 816, open) and is not supported, since the maintainer says the Secure Enclave has no ML-DSA-44 and no Ed25519.[^7] The latest release is 4.0.1 (2026-12-04), which needs macOS 15.0.0 or later and changes no key type (checked 2026-12-05).[^2]
+Secretive 3.0.0 (2025-09-14) added pure [ML-DSA](/algorithms/ml-dsa/) keys, ML-DSA-65 and ML-DSA-87, created in the Secure Enclave, and they work on macOS 26 or later only.[^3][^5] ECDSA P-256 remains the main Secure Enclave key type, and the maintainer wrote on 2026-12-05 that it "will no longer be a good default going forward".[^8] The hybrid [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) has been requested (issue 816, open) and is not supported, since the maintainer says the Secure Enclave has no ML-DSA-44 and no Ed25519.[^7] The latest release is 4.0.1 (2026-12-04), which needs macOS 15.0.0 or later and changes no key type.[^2]
 
 {: .progress }
 > 2026-12-05: "Starting with Secretive 4.1 ... `ssh-mldsa87-p384` ... will be the new default secret type"; no release date is published.[^8]
@@ -21,7 +21,7 @@ Secretive 3.0.0 (2025-09-14) added pure [ML-DSA](/algorithms/ml-dsa/) keys, ML-D
 - Key types defined in source at 4.0.1: `ecdsa256`, `ecdsa384`, `mldsa65`, `mldsa87` and `rsa2048`.[^5]
 - The Secure Enclave store offers `ecdsa256` always, and `mldsa65` and `mldsa87` only when running macOS 26 or later.[^6]
 - The ML-DSA keys are pure. Their SSH names are `ssh-mldsa-65` and `ssh-mldsa-87`, written to the draft-sfluhrer-ssh-mldsa-05 layout.[^9]
-- [OpenSSH](/software/openssh/) offers only hybrid post-quantum signature algorithms and lists no `ssh-mldsa-65` or `ssh-mldsa-87` (checked 2026-12-05); the maintainer says OpenSSH "does not appear to have implemented the MLDSA65 variant".[^7]
+- [OpenSSH](/software/openssh/) offers only hybrid post-quantum signature algorithms and lists no `ssh-mldsa-65` or `ssh-mldsa-87`; the maintainer says OpenSSH "does not appear to have implemented the MLDSA65 variant".[^7]
 - Smart card keys are read from the card, whatever type it holds.[^1][^10]
 
 ### How this relates to the Secure Enclave
@@ -36,8 +36,8 @@ Secretive's ML-DSA keys use CryptoKit's `SecureEnclave.MLDSA65` and `SecureEncla
 | macOS 27 support; minimum macOS 15.0.0; no key type change listed | 4.0.0 | 2026-09-21 | `pkg:github/maxgoedjen/secretive@v4.0.0` |[^4] |
 | Latest release; minimum macOS 15.0.0; no key type change listed | 4.0.1 | 2026-12-04 | `pkg:github/maxgoedjen/secretive@v4.0.1` |[^2] |
 
-- The FAQ still says "The Mac's Secure Enclave only supports 256-bit EC keys"; it does not mention ML-DSA, and the release notes and source above disagree with it for macOS 26 (checked 2026-12-05).[^11]
-- Hardware: the README says a Mac with a Secure Enclave is needed, or a smart card otherwise. No hardware requirement specific to ML-DSA keys is stated by Secretive (checked 2026-12-05).[^1]
+- The FAQ still says "The Mac's Secure Enclave only supports 256-bit EC keys"; it does not mention ML-DSA, and the release notes and source above disagree with it for macOS 26.[^11]
+- Hardware: the README says a Mac with a Secure Enclave is needed, or a smart card otherwise. No hardware requirement specific to ML-DSA keys is stated by Secretive.[^1]
 
 ## Configuration
 
@@ -48,7 +48,7 @@ Secretive's ML-DSA keys use CryptoKit's `SecureEnclave.MLDSA65` and `SecureEncla
 
 ### Disabling classical algorithms
 
-No setting to stop creating or offering ECDSA P-256 keys is documented in the README or FAQ (checked 2026-12-05). The maintainer plans to keep P-256 creation with a warning.[^8]
+No setting to stop creating or offering ECDSA P-256 keys is documented in the README or FAQ. The maintainer plans to keep P-256 creation with a warning.[^8]
 
 ## Vendor commitments
 
@@ -61,7 +61,7 @@ No setting to stop creating or offering ECDSA P-256 keys is documented in the RE
 - Issue 889, "Post-quantum SSH authentication support": closed 2026-12-05 as completed; the maintainer moved the discussion to discussion 891 (open).[^8][^13]
 
 {: .blocked }
-> A pure `ssh-mldsa-65` or `ssh-mldsa-87` key cannot authenticate to a server until its OpenSSH accepts that key type; the OpenSSH 10.6 release lists only the hybrid `ssh-mldsa44-ed25519` (checked 2026-12-05).[^7][^14]
+> A pure `ssh-mldsa-65` or `ssh-mldsa-87` key cannot authenticate to a server until its OpenSSH accepts that key type; the OpenSSH 10.6 release lists only the hybrid `ssh-mldsa44-ed25519`.[^7][^14]
 
 ## References
 

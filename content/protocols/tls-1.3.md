@@ -31,7 +31,7 @@ Sources:[^2][^3][^6]. The general hybrid construction is RFC 9954 (July 2026, In
 | `mldsa44`, `mldsa65`, `mldsa87` | `0x0904`, `0x0905`, `0x0906` | draft-ietf-tls-mldsa-06 (2026-09-11), intended status Informational; Recommended `N` |
 | `slhdsa_*` (twelve schemes) | `0x0911` to `0x091C` | individual draft `draft-reddy-tls-slhdsa-01`; Recommended `N` |
 
-Sources:[^4][^5]. No hybrid or composite signature scheme is in the TLS SignatureScheme registry (checked 2026-12-05).[^4]
+Sources:[^4][^5]. No hybrid or composite signature scheme is in the TLS SignatureScheme registry.[^4]
 
 ### Certificate chain
 

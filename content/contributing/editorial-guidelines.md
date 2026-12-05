@@ -37,9 +37,9 @@ A third-party source may be cited alongside a first-party one when it explains s
 
 ## Negative results are wanted
 
-"Still classical" is information. So are an open feature request, a draft pull request, and a maintainer saying no. Record them with the date you checked:
+"Still classical" is information. So are an open feature request, a draft pull request, and a maintainer saying no. Record them plainly:
 
-> GitHub Apps must sign their tokens with RS256; no other algorithm is documented (checked 2026-12-05).`[^4]`
+> GitHub Apps must sign their tokens with RS256; no other algorithm is documented.`[^4]`
 
 A page that says "nothing published" with a link to the current documentation is better than no page.
 
@@ -97,4 +97,4 @@ A reviewer may shorten, reword or split an edit. Edits that are mostly links to 
 
 ## Keeping pages current
 
-Each page shows the date it was last edited, taken from the repository history. Statements that depend on a date carry their own "checked" date; when you confirm one is still accurate, update that date.
+Each page shows the date it was last edited, taken from the repository history. Do not add "checked" dates to sentences: the page's last-edited date and the access date in each reference already say when it was true.

@@ -8,7 +8,7 @@ purl: pkg:generic/apache-httpd
 
 The [Apache HTTP Server](https://httpd.apache.org/) is a web server whose `mod_ssl` module handles HTTPS using OpenSSL, so its post-quantum behaviour follows the OpenSSL it is built against.
 
-Built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default; this comes from OpenSSL's documentation, as httpd's own does not say so. With an earlier OpenSSL, key agreement is classical.[^1][^2] No httpd changelog entry through 2.4.71 mentions ML-KEM, Kyber or hybrid groups (checked 2026-12-05).[^1][^3] No `mod_ssl` directive lists groups, but `SSLOpenSSLConfCmd Groups` passes the setting to OpenSSL and so can switch off the classical groups for a server or virtual host.[^1][^2] For connections to backends through `mod_proxy`, no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the server context only.[^4] `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only, and no [ML-DSA](/algorithms/ml-dsa/) value appears.[^1]
+Built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default; this comes from OpenSSL's documentation, as httpd's own does not say so. With an earlier OpenSSL, key agreement is classical.[^1][^2] No httpd changelog entry through 2.4.71 mentions ML-KEM, Kyber or hybrid groups.[^1][^3] No `mod_ssl` directive lists groups, but `SSLOpenSSLConfCmd Groups` passes the setting to OpenSSL and so can switch off the classical groups for a server or virtual host.[^1][^2] For connections to backends through `mod_proxy`, no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the server context only.[^4] `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only, and no [ML-DSA](/algorithms/ml-dsa/) value appears.[^1]
 
 {: .guidance }
 > To require the hybrid group on the frontend, set `SSLOpenSSLConfCmd Groups X25519MLKEM768`; clients that do not offer it cannot handshake.[^1][^2]
@@ -43,11 +43,9 @@ SSLOpenSSLConfCmd Groups X25519MLKEM768
 ## Open work
 
 - A pull request adding a post-quantum key exchange snippet was closed by its author: "I'm closing the PR because X25519MLKEM768 will become available in OpenSSL 3.5 and the method I described is getting obsolete."[^6]
-- No other issue or pull request mentioning X25519MLKEM768 in `apache/httpd` was found, and no Apache plan for ML-KEM or ML-DSA was found (checked 2026-12-05).[^6]
+- No other issue or pull request mentioning X25519MLKEM768 in `apache/httpd` was found, and no Apache plan for ML-KEM or ML-DSA was found.[^6]
 
 ## Distributions
-
-Checked 2026-12-05.
 
 | Distribution | httpd | OpenSSL library | Source |
 |---|---|---|---|

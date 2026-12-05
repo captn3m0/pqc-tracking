@@ -32,7 +32,7 @@ In [TLS 1.3](/protocols/tls-1.3/) the group comes from the TLS library. With Ope
 | Log shows `key agreement: <group>` (OpenSSL backend); "OpenVPN version 2.7.0 and newer will display the key agreement in use" | 2.7.0 | 2026-02-11 | `pkg:generic/openvpn@2.7.0` |[^1][^8][^9] |
 | Latest release checked | 2.7.10 | 2026-12-02 | `pkg:generic/openvpn@2.7.10` |[^8] |
 
-`Changes.md` sections 2.7 and 2.8 have no entry on ML-KEM, hybrid groups or post-quantum algorithms; the only mention is the 2.5 `--tls-crypt` entry "poor-man's post-quantum security" (checked 2026-12-05).[^10]
+`Changes.md` sections 2.7 and 2.8 have no entry on ML-KEM, hybrid groups or post-quantum algorithms; the only mention is the 2.5 `--tls-crypt` entry "poor-man's post-quantum security".[^10]
 
 ## Configuration
 

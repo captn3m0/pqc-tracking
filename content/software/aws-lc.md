@@ -8,7 +8,7 @@ purl: pkg:github/aws/aws-lc
 
 [AWS-LC](https://github.com/aws/aws-lc) is Amazon's general-purpose cryptographic library, derived from BoringSSL and OpenSSL, and it has a FIPS 140-3 validated module.
 
-For [TLS 1.3](/protocols/tls-1.3/) through `libssl`, the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) lead the default group list, ahead of X25519, P-256 and P-384. They have been the default since v1.68.0 (2026-02-20).[^3][^6][^7] The pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` can be enabled but are not in the default list.[^2][^3][^5] Since v5.0.0 (2026-05-29) [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 are in the default signing and verification lists, though a server also needs an ML-DSA certificate.[^3][^8] [SLH-DSA](/algorithms/slh-dsa/) is still in progress, as the README lists only ML-KEM and ML-DSA (checked 2026-12-05).[^2][^10] The application can drop the classical groups; there is no environment variable or configuration file for it.[^4]
+For [TLS 1.3](/protocols/tls-1.3/) through `libssl`, the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) lead the default group list, ahead of X25519, P-256 and P-384. They have been the default since v1.68.0 (2026-02-20).[^3][^6][^7] The pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` can be enabled but are not in the default list.[^2][^3][^5] Since v5.0.0 (2026-05-29) [ML-DSA](/algorithms/ml-dsa/)-44, -65 and -87 are in the default signing and verification lists, though a server also needs an ML-DSA certificate.[^3][^8] [SLH-DSA](/algorithms/slh-dsa/) is still in progress, as the README lists only ML-KEM and ML-DSA.[^2][^10] The application can drop the classical groups; there is no environment variable or configuration file for it.[^4]
 
 {: .guidance }
 > To drop classical groups, call `SSL_CTX_set1_groups_list(ctx, "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024")` or `SSL_CTX_set1_group_ids()`, which replace the default list.[^4][^5]
@@ -64,11 +64,9 @@ SSL_CTX_set1_groups_list(ctx, "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM10
 
 ## Vendor commitments
 
-No dated, forward-looking post-quantum commitment found in the README, VERSIONING.md or release notes (checked 2026-12-05).[^1][^2][^9]
+No dated, forward-looking post-quantum commitment found in the README, VERSIONING.md or release notes.[^1][^2][^9]
 
 ## Open work
-
-Checked 2026-12-05.
 
 - SLH-DSA: issue 3305 (2026-06-18): "AWS-LC supports ML-KEM (FIPS 203) and ML-DSA (FIPS 204) but not SLH-DSA (FIPS 205)";[^10] pull request 3842 (2026-11-25) "Add SLH-DSA (FIPS 205) to the FIPS module"; drafts 3867, 3879, 3866, 3878.[^14]
 - Pull request 3483 (draft, 2026-09-03): "Add the PQ/T hybrid KEMs to HPKE (MLKEM768-P256, MLKEM1024-P384, MLKEM768-X25519)".[^15]

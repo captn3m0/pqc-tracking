@@ -8,7 +8,7 @@ purl: pkg:generic/haproxy
 
 [HAProxy](https://www.haproxy.org/) is a load balancer and reverse proxy. It builds against OpenSSL or a compatible library and only passes that library a group list.
 
-The wiki lists OpenSSL, QuicTLS, LibreSSL, AWS-LC and wolfSSL as options, and HAProxy's manual and changelog name no post-quantum group (checked 2026-12-05).[^1][^4][^9] Whether a default build negotiates the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) is not documented by HAProxy, though OpenSSL's default list from 3.5 puts it first.[^8] A maintainer wrote in 2024 and 2025 that "it's the SSL library that provides PQC".[^5][^6] Listing only the hybrid group in `ssl-default-bind-curves` or `curves` (frontend) and `ssl-default-server-curves` or `curves` (backend) drops classical groups, though the manual does not show the hybrid name string.[^1] `sigalgs` and `client-sigalgs` are documented with no [ML-DSA](/algorithms/ml-dsa/) value.[^1]
+The wiki lists OpenSSL, QuicTLS, LibreSSL, AWS-LC and wolfSSL as options, and HAProxy's manual and changelog name no post-quantum group.[^1][^4][^9] Whether a default build negotiates the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) is not documented by HAProxy, though OpenSSL's default list from 3.5 puts it first.[^8] A maintainer wrote in 2024 and 2025 that "it's the SSL library that provides PQC".[^5][^6] Listing only the hybrid group in `ssl-default-bind-curves` or `curves` (frontend) and `ssl-default-server-curves` or `curves` (backend) drops classical groups, though the manual does not show the hybrid name string.[^1] `sigalgs` and `client-sigalgs` are documented with no [ML-DSA](/algorithms/ml-dsa/) value.[^1]
 
 {: .guidance }
 > To restrict groups, set `ssl-default-bind-curves` and `ssl-default-server-curves` in `global`; that HAProxy accepts the string `X25519MLKEM768` there was not tested.[^1]
@@ -58,7 +58,7 @@ global
 
 ## Distributions
 
-Checked 2026-12-05. The Docker official image builds from source; OpenSSL comes from the base image.
+The Docker official image builds from source; OpenSSL comes from the base image.
 
 | Image or package | HAProxy | Built on | Source |
 |---|---|---|---|

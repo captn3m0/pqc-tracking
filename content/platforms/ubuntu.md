@@ -7,14 +7,14 @@ website: https://ubuntu.com/
 
 [Ubuntu](https://ubuntu.com/) is a Debian-based Linux distribution from Canonical, with a new release every six months and long-term support releases every two years.
 
-Ubuntu 26.04 (resolute) ships OpenSSL 3.5.5 and OpenSSH 10.2p1, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default for SSH key exchange, by the upstream thresholds. Release 26.10 ships OpenSSL 4.0.3.[^1][^2][^5] Ubuntu 22.04 and 24.04 ship OpenSSL 3.0.2 and 3.0.13, which are classical for TLS key agreement.[^3][^4] OpenSSH 9.6p1 on 24.04 defaults to [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), and 8.9p1 on 22.04 lists the hybrid but does not prefer it.[^4][^3] No system-wide policy appears in the sources checked, so settings are per library (checked 2026-12-05).[^10]
+Ubuntu 26.04 (resolute) ships OpenSSL 3.5.5 and OpenSSH 10.2p1, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default for SSH key exchange, by the upstream thresholds. Release 26.10 ships OpenSSL 4.0.3.[^1][^2][^5] Ubuntu 22.04 and 24.04 ship OpenSSL 3.0.2 and 3.0.13, which are classical for TLS key agreement.[^3][^4] OpenSSH 9.6p1 on 24.04 defaults to [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), and 8.9p1 on 22.04 lists the hybrid but does not prefer it.[^4][^3] No system-wide policy appears in the sources checked, so settings are per library.[^10]
 
 {: .blocked }
 > Canonical wrote on 2026-02-28 that there were "no plans to backport PQ algorithms to Noble", so 24.04 stays on its current algorithms.[^10]
 
 ## Releases
 
-Versions on packages.ubuntu.com, checked 2026-12-05; each page shows the newest version in the release, including security and updates pockets.
+Versions on packages.ubuntu.com; each page shows the newest version in the release, including security and updates pockets.
 
 | Release | OpenSSL | OpenSSH | GnuTLS | NSS |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ From a Canonical engineer's post, 2026-02-12:[^10]
 - "If you SSH to 24.04 (Noble), the default algorithm is sntrup761x25519-sha512."
 - A `curl` run on 24.04 against `pq.cloudflareresearch.com` negotiated `X25519`; on 25.10 with OpenSSL 3.5.3 it negotiated `X25519MLKEM768`.
 - "I'll see if I can backport the new algorithm to Noble after 26.04 is released", about `mlkem768x25519-sha256`; no backport appears in the noble OpenSSH changelog below.
-- No dated Canonical commitment with a target date was found (checked 2026-12-05).
+- No dated Canonical commitment with a target date was found.
 
 ## System-wide policy
 
@@ -46,11 +46,10 @@ Per-library settings: `Groups` for [OpenSSL](/software/openssl/#disabling-classi
 - Noble OpenSSL 3.0.13-0ubuntu3.16: changelog has no mention of ML-KEM, ML-DSA, Kyber or oqs.[^11]
 - Noble OpenSSH 1:9.6p1-3ubuntu13.20: changelog has no mention of `mlkem`.[^12]
 - Resolute OpenSSL 3.5.5-1ubuntu3.7: changelog has no mention of ML-KEM or ML-DSA changes.[^13]
-- All checked 2026-12-05.
 
 ## Container base images
 
-The official Docker image `ubuntu` lists these tags (checked 2026-12-05).[^9]
+The official Docker image `ubuntu` lists these tags.[^9]
 
 | Tag | Release |
 |---|---|

@@ -8,13 +8,13 @@ purl: pkg:generic/strongswan
 
 [strongSwan](https://www.strongswan.org/) is an IPsec implementation. Its IKEv2 daemon supports ML-KEM through multiple key exchanges.
 
-Since 6.0.0 (2024-12-03), hybrid [ML-KEM](/algorithms/ml-kem/) can be added as an extra key exchange after an initial classical one (RFC 9370), for example `x25519-ke1_mlkem768`. It needs configuration in the proposal.[^1][^2] For [IKEv2](/protocols/ikev2/) "an initial classic key exchange is necessary", and a pure ML-KEM exchange is not documented (checked 2026-12-05).[^2] The initial classical exchange cannot be removed, but leaving out `keX_none` makes the additional rounds mandatory.[^2] [ML-DSA](/algorithms/ml-dsa/) signatures are in progress. They appear in `NEWS` for 6.2.0, which is not released, and the newest release is 6.1.0 (2026-09-07), with no ML-DSA entry.[^1][^3]
+Since 6.0.0 (2024-12-03), hybrid [ML-KEM](/algorithms/ml-kem/) can be added as an extra key exchange after an initial classical one (RFC 9370), for example `x25519-ke1_mlkem768`. It needs configuration in the proposal.[^1][^2] For [IKEv2](/protocols/ikev2/) "an initial classic key exchange is necessary", and a pure ML-KEM exchange is not documented.[^2] The initial classical exchange cannot be removed, but leaving out `keX_none` makes the additional rounds mandatory.[^2] [ML-DSA](/algorithms/ml-dsa/) signatures are in progress. They appear in `NEWS` for 6.2.0, which is not released, and the newest release is 6.1.0 (2026-09-07), with no ML-DSA entry.[^1][^3]
 
 {: .guidance }
 > To require the ML-KEM round, list `ke1_mlkem768` or `ke1_mlkem1024` in every proposal and do not add `ke1_none`, for example `x25519-ke1_mlkem768`.[^2]
 
 {: .blocked }
-> ML-DSA and composite signatures wait on strongSwan 6.2.0, which has no release (checked 2026-12-05).[^3][^6]
+> ML-DSA and composite signatures wait on strongSwan 6.2.0, which has no release.[^3][^6]
 
 ## Cryptographic operations
 
@@ -62,7 +62,7 @@ esp_proposals = aes256gcm16-ecp384-ke1_mlkem1024
 
 ## Vendor commitments
 
-None found in the documentation, the blog or `NEWS` (checked 2026-12-05).[^1][^2][^6]
+None found in the documentation, the blog or `NEWS`.[^1][^2][^6]
 
 ## Distributions
 

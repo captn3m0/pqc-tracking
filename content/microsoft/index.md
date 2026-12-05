@@ -20,7 +20,7 @@ Windows Schannel has hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP
 - 2026-06-02: progress "this year, with additional advancements planned for 2027", across IPsec, Wi-Fi, Kerberos, Windows Hello, BitLocker and signing.[^7]
 - 2026-11-17: "exploring MTC support in Windows", see [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/).[^8]
 
-- Microsoft posts technical updates on its Post Quantum Crypto Tech Blog, nine posts from 2026-06-23 to 2026-12-04 (checked 2026-12-05).[^9] The latest covers browsers: Edge 131 and later has hybrid key agreement default from its own TLS stack, independent of Schannel.[^10]
+- Microsoft posts technical updates on its Post Quantum Crypto Tech Blog, nine posts from 2026-06-23 to 2026-12-04.[^9] The latest covers browsers: Edge 131 and later has hybrid key agreement default from its own TLS stack, independent of Schannel.[^10]
 
 ## Map
 

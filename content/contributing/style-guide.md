@@ -58,7 +58,7 @@ A page has no "Summary" heading. It opens with plain prose, written the way a pe
 1. One or two sentences on what the product is and what it does, with a link to it.
 2. One short paragraph on where it stands: what it supports today, what is missing, and what the vendor has said about plans.
 
-No bullets here, no bold status words, and no stock sentences repeated from other pages. Give the date you checked once, not after every clause. A reader should be able to stop after these two paragraphs.
+No bullets here, no bold status words, and no stock sentences repeated from other pages. Do not add "checked on" dates after statements; the page shows when it was last edited. A reader should be able to stop after these two paragraphs.
 
 ### Pages with no post-quantum support
 
@@ -100,7 +100,7 @@ What the vendor has said it will do and has not yet shipped. Quote the commitmen
 
 ### Open work
 
-Open issues, draft pull requests, design proposals and declined requests. Give the status as of the date you checked.
+Open issues, draft pull requests, design proposals and declined requests. Give the current status.
 
 ### Distributions
 
@@ -132,7 +132,7 @@ Pages are reference material, not articles. Keep them short.
 - Do not repeat in a section what the introduction already says. A section adds detail: the exact identifiers, the table, the setting.
 - Prefer a table or a list to a paragraph. One fact per row or bullet.
 - No introductions, no background on what an algorithm or protocol is (link to its page), no closing remarks.
-- If a section would only say "nothing published", say it in one line with the date checked.
+- If a section would only say "nothing published", say it in one line.
 
 ## Callouts
 
@@ -201,7 +201,7 @@ Other rules for wording:
 
 Write plainly, in the present tense, for a reader who administers systems and has ten minutes. State the fact and cite it. Avoid marketing language, including the vendor's own.
 
-If you do not know, say so: "GitHub has not published which TLS groups its web endpoints accept (checked 2026-12-05)." A dated statement that nothing is published is useful. A guess is not.
+If you do not know, say so: "GitHub has not published which TLS groups its web endpoints accept." A dated statement that nothing is published is useful. A guess is not.
 
 ## Markdown
 

@@ -7,7 +7,7 @@ website: https://docs.github.com/en/authentication
 
 [GitHub authentication](https://docs.github.com/en/authentication) covers how people and apps prove who they are to GitHub: GitHub App tokens, passkeys and security keys, and SAML single sign-on.
 
-GitHub App tokens are JSON Web Tokens that "must be signed using the RS256 algorithm" ([RSA](/algorithms/rsa/)), and no other algorithm is documented.[^1] GitHub has not published which algorithms it accepts for passkeys and security keys.[^2] For SAML, an administrator picks the signature and digest method to match the identity provider, and the list of choices is not in the documentation.[^3] No post-quantum option and no commitment has been published for any of these (checked 2026-12-05).
+GitHub App tokens are JSON Web Tokens that "must be signed using the RS256 algorithm" ([RSA](/algorithms/rsa/)), and no other algorithm is documented.[^1] GitHub has not published which algorithms it accepts for passkeys and security keys.[^2] For SAML, an administrator picks the signature and digest method to match the identity provider, and the list of choices is not in the documentation.[^3] No post-quantum option and no commitment has been published for any of these.
 
 ## Mitigation
 

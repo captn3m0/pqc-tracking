@@ -7,7 +7,7 @@ website: https://aws.amazon.com/security/post-quantum-cryptography/
 
 [Amazon Web Services](https://aws.amazon.com/security/post-quantum-cryptography/) is Amazon's cloud platform, with service API endpoints, key management, certificate authorities, load balancers and other managed services.
 
-Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on the server side of AWS service API endpoints for any client that offers it, so clients must be updated.[^1][^2] [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM Roles Anywhere are available with customer configuration.[^2][^3] Customer-managed resources such as load balancers, Transfer Family, API Gateway and databases are opt-in through a TLS or SSH policy.[^2] No documented setting turns off classical key agreement on service API endpoints (checked 2026-12-05); see [TLS endpoints](/aws/tls-endpoints/). On 2026-12-02 AWS said it has "migrated a significant majority of our API endpoints" and is "accelerating our plans to complete this migration", with no completion date.[^7][^1][^3]
+Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on the server side of AWS service API endpoints for any client that offers it, so clients must be updated.[^1][^2] [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM Roles Anywhere are available with customer configuration.[^2][^3] Customer-managed resources such as load balancers, Transfer Family, API Gateway and databases are opt-in through a TLS or SSH policy.[^2] No documented setting turns off classical key agreement on service API endpoints; see [TLS endpoints](/aws/tls-endpoints/). On 2026-12-02 AWS said it has "migrated a significant majority of our API endpoints" and is "accelerating our plans to complete this migration", with no completion date.[^7][^1][^3]
 
 ## Published plan
 
@@ -40,7 +40,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on the serve
 ## Vendor commitments
 
 - 2025-04-07: "AWS plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints"; no date.[^6]
-- 2025-04-07: CRYSTALS-Kyber "will be removed across all AWS service endpoints in 2026 in favor of ML-KEM"; removal status not stated (checked 2026-12-05).[^6]
+- 2025-04-07: CRYSTALS-Kyber "will be removed across all AWS service endpoints in 2026 in favor of ML-KEM"; removal status not stated.[^6]
 - Migrating "ahead of timelines specified by regulations like CNSA 2.0"; see [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF).[^3]
 
 ## References

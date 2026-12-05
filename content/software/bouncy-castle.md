@@ -8,7 +8,7 @@ purl: pkg:maven/org.bouncycastle/bcprov-jdk18on
 
 [Bouncy Castle](https://www.bouncycastle.org/) is a pair of cryptography libraries for Java and C#. It includes its own TLS stack for Java, called BCJSSE.
 
-The Java library has [ML-KEM](/algorithms/ml-kem/), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) from version 1.79, and the C# library from 2.5.0.[^1][^2][^10] BCJSSE offers [X25519MLKEM768](/algorithms/x25519mlkem768/) first, with a key share, by default from 1.87.[^1][^3] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) have been in the default candidate list since 1.86, while the pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` stay off unless configured.[^1][^3] TLS authentication with ML-DSA (Java 1.82) and SLH-DSA (Java 1.83) works but is off by default.[^1][^3] The C# library has hybrid ECDHE-MLKEM and ML-DSA/SLH-DSA in TLS 1.3 from 2.7.0, but its default group lists are classical only (checked 2026-12-05).[^10][^11][^12]
+The Java library has [ML-KEM](/algorithms/ml-kem/), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) from version 1.79, and the C# library from 2.5.0.[^1][^2][^10] BCJSSE offers [X25519MLKEM768](/algorithms/x25519mlkem768/) first, with a key share, by default from 1.87.[^1][^3] [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) have been in the default candidate list since 1.86, while the pure groups `MLKEM512`, `MLKEM768` and `MLKEM1024` stay off unless configured.[^1][^3] TLS authentication with ML-DSA (Java 1.82) and SLH-DSA (Java 1.83) works but is off by default.[^1][^3] The C# library has hybrid ECDHE-MLKEM and ML-DSA/SLH-DSA in TLS 1.3 from 2.7.0, but its default group lists are classical only.[^10][^11][^12]
 
 {: .guidance }
 > To drop classical groups in BCJSSE, set `-Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"` or call `BCSSLParameters.setNamedGroups()`.[^3]
@@ -65,11 +65,9 @@ C#, from `crypto/ReleaseNotes.md`.[^10]
 
 ## Vendor commitments
 
-No dated commitment or roadmap found (checked 2026-12-05). The Java 1.72 notes said PQC algorithms "are still under development" and not for "anything long term".[^1]
+No dated commitment or roadmap found. The Java 1.72 notes said PQC algorithms "are still under development" and not for "anything long term".[^1]
 
 ## Open work
-
-Checked 2026-12-05.
 
 - Java: pull request 1996 (draft-kwiatkowski-tls-ecdhe-mlkem-03) open since 2025-02-14, groups ship from 1.81;[^6] pull request and request for six SLH-DSA parameter sets from NIST SP 800-230 open.[^7][^8]
 - C#: "PQC hybrid key support" pull request, "(preliminary)", open since 2024-09-11;[^9] RFC 9980 post-quantum OpenPGP issue and pull request open.[^13][^14]

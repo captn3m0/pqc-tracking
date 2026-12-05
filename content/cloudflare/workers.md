@@ -7,7 +7,7 @@ website: https://developers.cloudflare.com/workers/
 
 [Cloudflare Workers](https://developers.cloudflare.com/workers/) runs customers' JavaScript and WebAssembly code on Cloudflare's network, answering requests and calling other servers with `fetch()`.
 
-Requests reach a Worker over Cloudflare's [visitor connections](/cloudflare/visitor-connections/), so inbound key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default when the client supports it.[^1] Outbound `fetch()` to third-party servers follows the zone's origin connection settings, so hybrid key agreement is preferred when the destination supports it. A zone setting can restrict it to hybrid only, and destinations that cannot comply fail with error 525.[^1][^2] Web Crypto offers [ML-KEM](/algorithms/ml-kem/) (768 and 1024) and [ML-DSA](/algorithms/ml-dsa/) (44, 65, 87) behind the `webcrypto_modern_algorithms` compatibility flag, since 2026-10-01.[^3][^4] Nothing is published about key agreement for outbound TCP sockets (`connect()` and `startTls()`), as checked on 2026-12-05.[^5]
+Requests reach a Worker over Cloudflare's [visitor connections](/cloudflare/visitor-connections/), so inbound key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) by default when the client supports it.[^1] Outbound `fetch()` to third-party servers follows the zone's origin connection settings, so hybrid key agreement is preferred when the destination supports it. A zone setting can restrict it to hybrid only, and destinations that cannot comply fail with error 525.[^1][^2] Web Crypto offers [ML-KEM](/algorithms/ml-kem/) (768 and 1024) and [ML-DSA](/algorithms/ml-dsa/) (44, 65, 87) behind the `webcrypto_modern_algorithms` compatibility flag, since 2026-10-01.[^3][^4] Nothing is published about key agreement for outbound TCP sockets (`connect()` and `startTls()`).[^5]
 
 {: .guidance }
 > Add `"compatibility_flags": ["webcrypto_modern_algorithms"]` to `wrangler.jsonc` to use ML-KEM and ML-DSA in `crypto.subtle`.[^3]
@@ -17,7 +17,7 @@ Requests reach a Worker over Cloudflare's [visitor connections](/cloudflare/visi
 - **Requests to a Worker:** the edge terminates [TLS 1.3](/protocols/tls-1.3/) for custom domains and `*.workers.dev`; signatures planned via Merkle Tree Certificates.[^1] See [Visitor connections](/cloudflare/visitor-connections/).
 - **Outbound fetch():** Cloudflare is the TLS client, governed by the "Cloudflare to origin" status (X25519MLKEM768); the setting "applies to all outbound connections for the zone, including `fetch()` requests from Workers".[^1][^2] See [Origin connections](/cloudflare/origin-connections/).
 - **D1, KV, Durable Objects, R2, Workers AI, Hyperdrive:** mostly migrated to X25519MLKEM768, "a long tail of services" remaining; signatures "Not yet".[^1]
-- **TCP sockets:** groups offered not documented (checked 2026-12-05).[^5]
+- **TCP sockets:** groups offered not documented.[^5]
 - **Web Crypto without the flag:** classical only (RSASSA-PKCS1-v1_5, ECDSA P-256/P-384/P-521, Ed25519, X25519).[^4]
 
 | With `webcrypto_modern_algorithms`[^4] | Operations |
