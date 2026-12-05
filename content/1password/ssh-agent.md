@@ -5,16 +5,13 @@ vendor: 1Password
 website: https://developer.1password.com/docs/ssh/
 ---
 
-## Summary
+The [1Password SSH Agent](https://www.1password.dev/ssh/agent) uses the SSH keys you have saved in 1Password to seamlessly integrate with your Git and SSH workflows. It authenticates your Git and SSH clients without those clients ever being able to read your private key. 
 
-- An SSH agent holds private keys and signs for user authentication; key exchange is done by the SSH client and server, so the question here is only which signature key types the agent can hold.[^1]
-- The agent holds [Ed25519](/algorithms/ed25519/) and [RSA](/algorithms/rsa/) (2048, 3072 or 4096 bits) keys; 1Password says "Other key lengths and other key types, such as DSA or ECDSA keys, aren't supported". It is **classical** and no post-quantum or hybrid key type is documented (checked 2026-12-05).[^2][^3]
-- 1Password has published no SSH agent roadmap for post-quantum keys (checked 2026-12-05); its post-quantum posts cover hybrid `X25519MLKEM768` for its web application and [ML-DSA](/algorithms/ml-dsa/) passkeys from version 8.12.44, and do not mention SSH.[^4][^5]
-- The company calls its TLS change "the first phase of a broader post-quantum roadmap" and has dated no later phase.[^4][^6]
+It only supports [Ed25519](/algorithms/ed25519/) and [RSA](/algorithms/rsa/) (2048, 3072 or 4096 bits) keys. No post-quantum or hybrid key type is documented[^2][^3], 1Password has published no SSH agent roadmap for post-quantum keys (checked 2026-12-05); its post-quantum posts cover hybrid `X25519MLKEM768` for its web application and [ML-DSA](/algorithms/ml-dsa/) passkeys from version 8.12.44, and do not mention SSH.[^4][^5]
 
 ## Mitigation
 
-No mitigation is published by 1Password (checked 2026-12-05). Key exchange is the SSH client's job; see [OpenSSH](/software/openssh/).
+You can consider upgrading to 3072/4096-bit RSA keys or use a different SSH agent.
 
 ## References
 
