@@ -63,3 +63,11 @@
 .pqc-expand { margin: $sp-4 0 $sp-2; padding: $sp-1 $sp-3; font-size: 0.75rem; }
 
 .main-content sup + sup::before { content: ", "; }
+
+.footnotes { font-size: 0.8rem; }
+.footnotes ol { padding-left: 1.6rem; }
+.footnotes li { margin-bottom: $sp-2; overflow-wrap: anywhere; }
+.footnotes li p { margin: 0; }
+.footnotes li:target { background: $yellow-000; }
+.footnotes .reversefootnote { margin-left: $sp-1; text-decoration: none; }
+.footnotes .reversefootnote ~ .reversefootnote { display: none; }

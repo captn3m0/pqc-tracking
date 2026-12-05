@@ -9,7 +9,7 @@
     const section = target && target.closest("details.pqc-section");
     if (section && !section.open) {
       section.open = true;
-      target.scrollIntoView();
+      target.scrollIntoView({ block: "center" });
     }
   }
 

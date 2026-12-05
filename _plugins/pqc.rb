@@ -83,14 +83,44 @@ module Pqc
     %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
 
+  def self.autolink(html)
+    skip = 0
+    html.split(/(<[^>]+>)/).map do |part|
+      if part.start_with?("<")
+        skip += 1 if part.match?(/\A<(a|code|pre)[\s>]/i)
+        skip -= 1 if part.match?(%r{\A</(a|code|pre)>}i) && skip.positive?
+        part
+      elsif skip.zero?
+        part.gsub(%r{https?://[^\s<>"]+}) do |url|
+          tail = url[/[.,;:!?)\]]+\z/].to_s
+          link = url[0, url.length - tail.length]
+          %(<a href="#{link}" rel="nofollow">#{link}</a>#{tail})
+        end
+      else
+        part
+      end
+    end.join
+  end
+
   def self.collapse(html)
+    notes = html[%r{<div class="footnotes".*</div>\s*\z}m].to_s
+    html = html[0, html.length - notes.length] unless notes.empty?
     parts = html.split(/(?=<h2[ >])/)
-    return html unless parts.any? { |part| part.match?(%r{\A<h2[^>]*>\s*Summary\s*</h2>}) }
-    parts.map do |part|
+    unless parts.any? { |part| part.match?(%r{\A<h2[^>]*>\s*Summary\s*</h2>}) }
+      return html + notes
+    end
+    placed = false
+    out = parts.map do |part|
       heading = part.match(%r{\A<h2[^>]*>(.*?)</h2>}m)
       next part if heading.nil? || heading[1].strip == "Summary"
-      %(<details class="pqc-section"><summary>#{heading[0]}</summary>#{part[heading[0].length..]}</details>\n)
+      extra = ""
+      if heading[1].strip == "References"
+        extra = notes
+        placed = true
+      end
+      %(<details class="pqc-section"><summary>#{heading[0]}</summary>#{part[heading[0].length..]}#{extra}</details>\n)
     end.join
+    placed || notes.empty? ? out : out + %(<details class="pqc-section"><summary><h2 id="references">References</h2></summary>#{notes}</details>\n)
   end
 
   class Generator < Jekyll::Generator
@@ -136,5 +166,5 @@ Jekyll::Hooks.register :pages, :pre_render do |page|
 end
 
 Jekyll::Hooks.register :pages, :post_convert do |page|
-  page.content = Pqc.collapse(page.content) if page.data["pqc_rel"]
+  page.content = Pqc.collapse(Pqc.autolink(page.content)) if page.data["pqc_rel"]
 end
