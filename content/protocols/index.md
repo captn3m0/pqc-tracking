@@ -20,6 +20,9 @@ Each page explains which parts of the protocol use public-key cryptography, whic
 | WebAuthn credential signatures | ML-DSA COSE identifiers registered (RFC 9964); not in the WebAuthn Level 3 text | [WebAuthn and FIDO](/protocols/webauthn/) |
 | WireGuard handshake | nothing standardised; optional pre-shared key | [WireGuard protocol](/protocols/wireguard/) |
 | DNSSEC signatures | draft (ML-DSA-44, algorithm 18) | [DNSSEC](/protocols/dnssec/) |
+| Wi-Fi WPA/WPA2-Personal and WEP | symmetric only; nothing to standardise for key establishment | [Wi-Fi link security](/protocols/wi-fi/) |
+| Wi-Fi WPA3-Personal key establishment (SAE) | classical; no post-quantum group defined; IEEE P802.11bt in letter ballot | [Wi-Fi link security](/protocols/wi-fi/) |
+| Wi-Fi Enterprise authentication (EAP-TLS) | draft (draft-ietf-emu-pqc-eap-tls) | [Wi-Fi link security](/protocols/wi-fi/) |
 | OpenVPN control channel | inherits TLS from the library | [OpenVPN protocol](/protocols/openvpn/) |
 | JOSE and JWT signatures | ML-DSA standardised (RFC 9964) | [JOSE and JWT](/protocols/jose/) |
 
