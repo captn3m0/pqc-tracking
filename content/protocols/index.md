@@ -5,3 +5,22 @@ reviewed: 2026-12-05
 ---
 
 Each page explains which parts of the protocol use public-key cryptography, which post-quantum options are standardised for each part, and what remains unspecified.
+
+| Protocol and function | State | Page |
+|---|---|---|
+| TLS key agreement | hybrid key agreement standardised (RFC 10024) | [TLS 1.3](/protocols/tls-1.3/) |
+| TLS authentication | ML-DSA signature schemes defined in an Internet-Draft | [TLS 1.3](/protocols/tls-1.3/) |
+| TLS certificates on the public web | draft (Merkle Tree Certificates) | [Web PKI](/protocols/web-pki/) |
+| X.509 certificates outside the Web PKI | standardised (ML-DSA RFC 9881, SLH-DSA RFC 9909, ML-KEM RFC 9935, composite ML-DSA RFC 10073); composite ML-KEM draft | [X.509 outside the Web PKI](/protocols/x509/) |
+| SSH key exchange | hybrid key agreement standardised (RFC 9941, RFC 10042) | [SSH](/protocols/ssh/) |
+| SSH host and user keys | draft (draft-ietf-sshm-composite-sigs-00) | [SSH](/protocols/ssh/) |
+| IKEv2 key agreement | ML-KEM draft; multiple key exchanges standardised (RFC 9370) | [IKEv2 and IPsec](/protocols/ikev2/) |
+| IKEv2 authentication | draft | [IKEv2 and IPsec](/protocols/ikev2/) |
+| DKIM signatures | nothing standardised; drafts | [DKIM](/protocols/dkim/) |
+| WebAuthn credential signatures | ML-DSA COSE identifiers registered (RFC 9964); not in the WebAuthn Level 3 text | [WebAuthn and FIDO](/protocols/webauthn/) |
+| WireGuard handshake | nothing standardised; optional pre-shared key | [WireGuard protocol](/protocols/wireguard/) |
+| DNSSEC signatures | draft (ML-DSA-44, algorithm 18) | [DNSSEC](/protocols/dnssec/) |
+| OpenVPN control channel | inherits TLS from the library | [OpenVPN protocol](/protocols/openvpn/) |
+| JOSE and JWT signatures | ML-DSA standardised (RFC 9964) | [JOSE and JWT](/protocols/jose/) |
+
+The [isitpostquantum](https://github.com/hannob/isitpostquantum) project keeps a related overview of post-quantum support across protocols.
