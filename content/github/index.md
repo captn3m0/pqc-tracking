@@ -36,7 +36,7 @@ reviewed: 2026-12-05
 | [Actions](/github/actions/) | OIDC tokens, secrets, attestations, runners | Classical |
 | [Authentication](/github/authentication/) | GitHub Apps, passkeys, SAML | Classical |
 | [Commit signing](/github/commit-signing/) | GPG, SSH and S/MIME verification | Classical |
-| [Webhooks](/github/webhooks/) | Delivery and payload signatures | Payload signature is symmetric |
+| [Webhooks](/github/webhooks/) | Delivery and payload signatures | {green}Delivery client offers hybrid key agreement (observed); payload signature is symmetric |
 | [GitHub CLI](/github/cli/) | The `gh` client | Inherits from Go |
 
 ## References

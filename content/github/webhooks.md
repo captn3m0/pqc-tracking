@@ -9,19 +9,26 @@ reviewed: 2026-12-05
 ## Summary
 
 - The payload signature is HMAC-SHA256 with a shared secret. It is symmetric and is not affected by the move to post-quantum public-key algorithms.[^1]
-- The TLS connection is where public-key cryptography applies. GitHub has not published what its webhook sender offers as a TLS client (checked 2026-12-05).
-- The receiving server's own configuration decides what can be negotiated. Whether GitHub would use a hybrid key agreement that the receiver supports is not documented.
+- Key agreement: a webhook delivery captured on 2026-12-05 offered hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/), and sent an X25519MLKEM768 key share; see Proofs. GitHub has not documented this (checked 2026-12-05).
+- Authentication: the same delivery listed [ML-DSA](/algorithms/ml-dsa/) signature schemes among those it accepts from the receiving server.
+- The receiving server's own configuration decides what is negotiated; classical groups are still offered.
 - No commitment has been published.
 
 ## Cryptographic operations
 
-- **Delivery connection:** GitHub is the TLS client ([TLS 1.3](/protocols/tls-1.3/)); the customer's server presents its own certificate. TLS versions, groups and signature algorithms offered are not documented (checked 2026-12-05). No client proof exists yet.
+- **Delivery connection:** GitHub is the TLS client ([TLS 1.3](/protocols/tls-1.3/)); the customer's server presents its own certificate. TLS versions, groups and signature algorithms offered are not documented (checked 2026-12-05); the proof below records one delivery, which offered TLS 1.3 and TLS 1.2.
 - **Payload signature:** GitHub signs, the customer verifies; a message authentication code, not a public-key signature. "GitHub uses an HMAC hex digest to compute the hash", sent in `X-Hub-Signature-256`, using "your webhook's secret token and the payload contents".[^1] "The X-Hub-Signature header uses the HMAC-SHA1 algorithm and is only included for legacy purposes." The header "will not be present if you have not configured a secret for your webhook".[^1] Not affected.
 
 ## Configuration
 
 - **Enabling PQC:** no setting on GitHub's side; the receiver controls its own TLS configuration.
-- **Disabling classical:** no GitHub setting. Whether GitHub's sender would connect to a receiver that refuses classical key agreement is not documented (checked 2026-12-05).
+- **Disabling classical:** no GitHub setting. A receiver can accept only hybrid groups on its own server; the captured delivery offered them, but a completed handshake with such a receiver has not been observed (checked 2026-12-05).
+
+## Proofs
+
+```proof
+github-webhooks
+```
 
 ## References
 
