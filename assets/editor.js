@@ -94,8 +94,44 @@
         return '<aside class="proof pending"><p>Proof <code>' + md.utils.escapeHtml(token.content.trim()) + "</code> is filled in when the page is built.</p></aside>";
       };
     }
-    const source = body(text.value.replace(/\r\n/g, "\n")).replace(/\| *\{(green|orange|red|grey|plain)\} */g, "| ").replace(/^\{: \.(guidance|target|progress|blocked) \}\n> ?/gm, (m, kind) => "> **" + { guidance: "Guidance", target: "Target date", progress: "In progress", blocked: "Blocked" }[kind] + ":** ");
-    preview.innerHTML = data.path.endsWith(".yml") ? "<pre>" + escapeHtml(text.value) + "</pre>" : md.render(source);
+    const source = body(text.value.replace(/\r\n/g, "\n")).replace(/^\{: \.(guidance|target|progress|blocked) \}\n> ?/gm, (m, kind) => "> @@" + kind + "@@ ");
+    if (data.path.endsWith(".yml")) {
+      preview.innerHTML = "<pre>" + escapeHtml(text.value) + "</pre>";
+      return;
+    }
+    preview.innerHTML = md.render(source).replace(/<blockquote>\s*<p>@@(guidance|target|progress|blocked)@@ ?/g, '<blockquote class="$1"><p>');
+    for (const cell of preview.querySelectorAll("td")) colour(cell);
+  }
+
+  const MARKS = { green: "done", orange: "progress", red: "unplanned", grey: "unknown" };
+  const STATES = [
+    ["unknown", /^(unknown|not (stated|documented|listed|checked|confirmed|verified|published|mapped)|nothing published|none documented|no value listed|could not check|no .*documented$)/],
+    ["progress", /^(in progress|planned|draft|(public )?preview|experimental|beta|(individual )?(internet-)?draft)\b/],
+    ["unplanned", /^(classical|declined|requested|unplanned|not supported|(no|none)(?! ?\w))/],
+    ["done", /^(yes|available|default|deployed|hybrid|pure|supported|can be disabled|removed)\b/],
+  ];
+
+  function colour(cell) {
+    const copy = cell.cloneNode(true);
+    copy.querySelectorAll("sup").forEach((n) => n.remove());
+    const plain = copy.textContent.trim().toLowerCase();
+    const mark = /^\{(green|orange|red|grey|plain)\}\s*/.exec(plain);
+    let state = mark ? MARKS[mark[1]] : plain.includes("symmetric") ? null : (STATES.find(([, re]) => re.test(plain)) || [])[0];
+    if (mark) {
+      const first = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode();
+      if (first) first.nodeValue = first.nodeValue.replace(/^\s*\{[a-z]+\}\s*/, "");
+    }
+    if (state) cell.classList.add("st-" + state);
+  }
+
+  let syncing = false;
+  function sync(from, to) {
+    if (syncing) return;
+    const range = from.scrollHeight - from.clientHeight;
+    if (range <= 0) return;
+    syncing = true;
+    to.scrollTop = (from.scrollTop / range) * (to.scrollHeight - to.clientHeight);
+    requestAnimationFrame(() => { syncing = false; });
   }
 
   function show(which) {
@@ -192,6 +228,8 @@
   $("editor-close").addEventListener("click", () => dialog.close());
   $("tab-write").addEventListener("click", () => show("write"));
   $("tab-preview").addEventListener("click", () => show("preview"));
+  text.addEventListener("scroll", () => sync(text, preview), { passive: true });
+  preview.addEventListener("scroll", () => sync(preview, text), { passive: true });
   $("editor-form").addEventListener("submit", send);
   text.addEventListener("scroll", () => {
     hl.scrollTop = text.scrollTop;
@@ -202,6 +240,7 @@
     timer = setTimeout(() => {
       localStorage.setItem(draftKey, text.value);
       render();
+      sync(text, preview);
     }, 200);
   });
   if (isNew) $("edit-open").textContent = "Start a new page";
