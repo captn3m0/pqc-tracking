@@ -13,9 +13,27 @@ curl does not implement TLS itself and sets no group list unless asked, so key a
 {: .guidance }
 > To require the hybrid group on an OpenSSL 3.5 or later build, run `curl --curves X25519MLKEM768 https://example.com/`.
 
+## TLS backends
+
+What curl offers in a handshake depends on which TLS library it was built with. [curl's install guide](https://github.com/curl/curl/blob/master/docs/INSTALL.md#select-tls-backend) lists these; `curl --version` shows which one a given build uses.
+
+| Backend | Build option | Page here |
+|---|---|---|
+| OpenSSL | `--with-openssl` | [OpenSSL](/software/openssl/) |
+| AWS-LC | `--with-openssl` | [AWS-LC](/software/aws-lc/) |
+| BoringSSL | `--with-openssl` | [BoringSSL](/software/boringssl/) |
+| LibreSSL | `--with-openssl` | [LibreSSL](/software/libressl/) |
+| quictls | `--with-openssl` | no page yet |
+| GnuTLS | `--with-gnutls` | [GnuTLS](/software/gnutls/) |
+| mbedTLS | `--with-mbedtls` | [Mbed TLS](/software/mbedtls/) |
+| Rustls | `--with-rustls` | [rustls](/software/rustls/) |
+| Schannel | `--with-schannel` | [Windows](/microsoft/windows/) |
+| wolfSSL | `--with-wolfssl` | [wolfSSL](/software/wolfssl/) |
+| AmiSSL | `--with-amissl` | no page yet |
+
 ## Cryptographic operations
 
-- **TLS connections**: curl is the TLS client, built against OpenSSL or others such as wolfSSL, GnuTLS, [BoringSSL](/software/boringssl/) or [rustls](/software/rustls/); [PHP](/software/php/) and other programs reach HTTPS through libcurl. [libcurl documents](https://github.com/curl/curl/blob/7799f720cb9bd3ce1c1e41d18967816e07238e87/docs/libcurl/opts/CURLOPT_SSL_EC_CURVES.md) the default group list as "embedded in SSL backend"; [of `--curves`](https://github.com/curl/curl/blob/7799f720cb9bd3ce1c1e41d18967816e07238e87/docs/cmdline-opts/curves.md): "If this option is set, the default curves list built into OpenSSL are ignored." From OpenSSL 3.5.0 the default list starts with X25519MLKEM768 with a key share; see [OpenSSL](/software/openssl/).
+- **TLS connections**: curl is the TLS client, built against one of the backends listed above; [PHP](/software/php/) and other programs reach HTTPS through libcurl. [libcurl documents](https://github.com/curl/curl/blob/7799f720cb9bd3ce1c1e41d18967816e07238e87/docs/libcurl/opts/CURLOPT_SSL_EC_CURVES.md) the default group list as "embedded in SSL backend"; [of `--curves`](https://github.com/curl/curl/blob/7799f720cb9bd3ce1c1e41d18967816e07238e87/docs/cmdline-opts/curves.md): "If this option is set, the default curves list built into OpenSSL are ignored." From OpenSSL 3.5.0 the default list starts with X25519MLKEM768 with a key share; see [OpenSSL](/software/openssl/).
 - **SFTP and SCP**: use a separate SSH library (libssh2 or libssh); their key exchange support was not checked (2026-12-05).
 
 ## Versions
