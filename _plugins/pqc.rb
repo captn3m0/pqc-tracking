@@ -82,7 +82,7 @@ module Pqc
         dir = File.dirname(rel)
         page.data["permalink"] = index ? (dir == "." ? "/" : "/#{dir}/") : "/#{rel}/"
         page.data["pqc_path"] = page.path
-        page.data["pqc_source"] = File.read(site.in_source_dir(page.path))
+        page.data["pqc_source"] = File.read(site.in_source_dir(page.path), encoding: "UTF-8")
         parent = index ? File.dirname(dir) : dir
         if index && dir == "."
           page.data["nav_order"] = 0

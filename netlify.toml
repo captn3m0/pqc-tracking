@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  LANG = "C.UTF-8"
+  LC_ALL = "C.UTF-8"
 
 [functions]
   directory = "netlify/functions"
