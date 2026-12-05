@@ -8,62 +8,11 @@ purl: pkg:generic/openssl
 
 [OpenSSL](https://www.openssl-library.org/) is a TLS and general-purpose cryptography library. It sits behind [curl](/software/curl/), [nginx](/software/nginx/), [PHP](/software/php/), [Node.js](/software/nodejs/) and [Python](/software/python/), and their post-quantum support follows the OpenSSL version they build against.
 
-From 3.5.0, the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in [TLS 1.3](/protocols/tls-1.3/), and a client sends key shares for it and [X25519](/algorithms/x25519/) without any configuration. The default signature list also includes [ML-DSA](/algorithms/ml-dsa/) algorithms, though a server needs an ML-DSA certificate and key to use them. [ML-KEM](/algorithms/ml-kem/), ML-DSA and [SLH-DSA](/algorithms/slh-dsa/) are available from 3.5.0 in the default and FIPS providers. Versions before 3.5 are classical unless a third-party provider is loaded. The application or the administrator can drop classical groups with the `Groups` setting.
+[ML-KEM](/algorithms/ml-kem/), [ML-DSA](/algorithms/ml-dsa/) and [SLH-DSA](/algorithms/slh-dsa/) were added in [3.5.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35) on 2025-04-08, together with the hybrid TLS groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/). Versions before 3.5 are classical unless a third-party provider is loaded.
 
-{: .guidance }
-> Set `Groups = X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024` to offer hybrid groups only; a peer supporting none of them [fails the handshake](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/).
+X25519MLKEM768 has been first in the default TLS 1.3 group list since 3.5.0, so a client sends key shares for it and X25519 without configuration; [4.0.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-40) (2026-04-14) added `SecP256r1MLKEM768` and `curveSM2MLKEM768` to that list. ML-DSA is also first in the default signature list, but a server needs an ML-DSA certificate and key to use it.
 
-## Cryptographic operations
-
-### TLS key agreement
-
-From 3.5.0 the default TLS [group list](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35) is:
-
-```
-?*X25519MLKEM768 / ?*X25519:?secp256r1 / ?X448:?secp384r1:?secp521r1 / ?ffdhe2048:?ffdhe3072
-```
-
-- [The changelog](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35): "This means two key shares (X25519MLKEM768 and X25519) will be sent by default by the TLS client." Slashes separate preference tuples.
-- 3.5.0 also added the hybrid groups [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/).
-- From [4.0.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-40), `SecP256r1MLKEM768` and `curveSM2MLKEM768` are appended to the first tuple, after `X25519MLKEM768`.
-- All are hybrid; use on a connection depends on the peer supporting the group.
-
-### Client and server
-
-- Client: sends key shares for X25519MLKEM768 and X25519 by default; `*` before a group marks it for a key share (at most 4), and with no `*` only the leftmost [group gets one](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35).
-- Server: takes the first tuple holding a group from the client's key shares, otherwise a client-supported group in that tuple via Hello Retry Request; client preference is the default, `SSL_OP_CIPHER_SERVER_PREFERENCE` switches to [server preference](https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/).
-- Both roles read the same `Groups` setting: a client sends it in the supported groups extension, a server uses it to [pick the group](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/).
-
-### TLS authentication
-
-- [From 3.5.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35): "The TLS Signature algorithms defaults now include all three ML-DSA variants as first algorithms."
-- [RSA](/algorithms/rsa/), [ECDSA](/algorithms/ecdsa-p256/) and [Ed25519](/algorithms/ed25519/) remain in the default list.
-
-### Keys, signatures and certificates
-
-- From 3.5.0: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA ([FIPS 205](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35)).
-- From 3.6.0: LMS signature verification (SP 800-208) and [ML-KEM in CMS](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-36).
-
-## Versions
-
-| Change | Version | Date | Package URL | Source |
-|---|---|---|---|---|
-| ML-KEM, ML-DSA and SLH-DSA added; hybrid groups X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 added; X25519MLKEM768 first in the default group list; ML-DSA first in the default signature algorithms; `DEFAULT` keyword and `-` prefix in group lists | 3.5.0 | 2025-04-08 | `pkg:generic/openssl@3.5.0` | [release notes](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35) |
-| LMS signature verification; ML-KEM in CMS | 3.6.0 | 2025-10-01 | `pkg:generic/openssl@3.6.0` | [release notes](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-36) |
-| SecP256r1MLKEM768 and curveSM2MLKEM768 added to the default TLS group list | 4.0.0 | 2026-04-14 | `pkg:generic/openssl@4.0.0` | [release notes](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-40) |
-
-## Configuration
-
-- Enabling: nothing is needed from 3.5.0 for TLS 1.3 key agreement; TLS 1.2 does not use the hybrid groups ([TLS 1.3](/protocols/tls-1.3/)).
-- Request one group: [`openssl s_client -connect example.com:443 -groups X25519MLKEM768`](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/).
-- List supported groups: `openssl list -tls1_3 -tls-groups`.
-- Disabling classical: applications call `SSL_CTX_set1_groups_list()`; administrators and command-line users use the `Groups` command or `-groups`. From 3.5.0 a list can remove groups from the default, for example [`DEFAULT:-X25519`](https://github.com/openssl/openssl/blob/master/CHANGES.md#openssl-35).
-- This restricts key agreement only; the classical half of each hybrid group is still an elliptic curve. Certificate signatures are restricted separately with `SignatureAlgorithms`.
-- Whether an application honours the system OpenSSL configuration or sets its own group list is up to the application; see each application page.
-
-## Open work
-
-- `MLKEM512X25519` and `SecP256r1MLKEM512` hybrid TLS groups are **in progress**: they appear in the changelog section for the release after 4.1, not yet released.
+To offer hybrid groups only, set `Groups = X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024`; a peer supporting none of them [fails the handshake](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/).
 
 ## Distributions
 

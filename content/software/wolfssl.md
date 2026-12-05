@@ -8,86 +8,8 @@ purl: pkg:github/wolfssl/wolfssl
 
 [wolfSSL](https://www.wolfssl.com/) is a TLS and cryptography library from wolfSSL Inc, aimed at embedded systems.
 
-Since 5.9.1, ML-KEM is built by default, and so are the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/). An unconfigured client sends a `SecP256r1MLKEM768` key share, or `X25519MLKEM768` when Curve25519 is built in, which a default `./configure` [does not do](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html). Pure [ML-KEM](/algorithms/ml-kem/) groups (`ML_KEM_512`, `ML_KEM_768`, `ML_KEM_1024`) need `--enable-tls-mlkem-standalone` and are off by default. [ML-DSA](/algorithms/ml-dsa/) (-44, -65, -87) and [SLH-DSA](/algorithms/slh-dsa/) work in TLS 1.3 and DTLS 1.3 handshakes but are off in a default build. Classical algorithms can be dropped at run time with `wolfSSL_CTX_set1_groups_list()` or at build time, and since 5.9.4 a TLS 1.3 build with no RSA, ECC or DH is supported. The latest release is 5.9.4 (2026-09-25). The SLH-DSA and ML-DSA code is native wolfCrypt, with the liboqs integrations removed in [5.9.2](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md).
+ML-DSA arrived in [5.7.2](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) (2024-07-08), after an experimental Kyber in 5.7.0 (2024-03-20), and both were updated to the final specifications in 5.7.4 (2024-10-24). Hybrid groups combining ML-KEM with X25519 and X448 followed in 5.8.0 (2025-04-24), and [SLH-DSA](/algorithms/slh-dsa/) in 5.9.0 (2026-03-18).
 
-{: .guidance }
-> To build without classical algorithms, configure TLS 1.3 with `--disable-rsa --disable-dh --disable-ecc --disable-curve25519` and [`--enable-mlkem=1024,make,enc,dec --enable-tls-mlkem-standalone --disable-pqc-hybrids --enable-mldsa=87,sign,verify`](https://www.wolfssl.com/nsa-and-ncsc-both-push-for-immediate-pqc-migration/).
+[ML-KEM](/algorithms/ml-kem/) has been built by default since 5.9.1 (2026-04-08), and the current configure script also enables the hybrid groups [X25519MLKEM768](/algorithms/x25519mlkem768/), [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/). Pure ML-KEM groups need `--enable-tls-mlkem-standalone`, and [ML-DSA](/algorithms/ml-dsa/) and SLH-DSA in TLS 1.3 (SLH-DSA from 5.9.4, 2026-09-25) are off in a default build.
 
-## Cryptographic operations
-
-- **TLS 1.3 key agreement** (client or server): groups known at commit `e00e6f9` (2026-12-05) include the three hybrids, the pure ML-KEM groups and extra Open [Quantum Safe hybrids](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/src/tls.c).
-- Standard hybrids come with `--enable-pqc-hybrids` (on by default); `X25519MLKEM768` also needs `--enable-curve25519`. Pure ML-KEM needs [`--enable-tls-mlkem-standalone`](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html).
-- Extra hybrids (`SecP256r1MLKEM512`, `SecP384r1MLKEM768`, `SecP521r1MLKEM1024`, `X25519MLKEM512`, `X448MLKEM768`) need `--enable-experimental --enable-extra-pqc-hybrids` and are not in FIPS v7 builds.
-- Server preference order starts `X25519MLKEM768`, `SecP384r1MLKEM1024`, `SecP256r1MLKEM768`; the client's speculative key share is a standard hybrid using X25519 or P-256, then P-256, X25519, P-384. Manual: "If the application does not configure any groups, a wolfSSL client sends an X25519MLKEM768 key share when Curve25519 is built in, and a SecP256r1MLKEM768 key share otherwise."
-- **Authentication**: code points include ML-DSA-44, -65, -87 (0x0904 to 0x0906) and twelve SLH-DSA sets (0x0911 to 0x091C, [draft-reddy-tls-slhdsa](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/wolfssl/internal.h)). "SLH-DSA can sign TLS 1.3 and DTLS 1.3 handshakes per draft-reddy-tls-slhdsa"; the example uses an ML-DSA-65 leaf under an ML-DSA-87 CA with `SecP384r1MLKEM1024`.
-- Dual-algorithm certificates are experimental ([`--enable-experimental --enable-dual-alg-certs`](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md)).
-- **Other**: ML-DSA in PKCS#7/CMS SignedData (RFC 9882) added in [5.9.4](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md); Falcon (levels 1 and 5) and FrodoKEM are experimental (`--enable-experimental`).
-
-## Versions
-
-Dates are changelog heading dates.
-
-| Change | Version | Date | Package URL | Source |
-|---|---|---|---|---|
-| Experimental Kyber, `--enable-experimental --enable-kyber` | 5.7.0 | 2024-03-20 | `pkg:generic/wolfssl@5.7.0` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| ML-DSA (Dilithium) implementation, ML-DSA-44/65/87 | 5.7.2 | 2024-07-08 | `pkg:generic/wolfssl@5.7.2` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| Kyber and Dilithium updated "to final specification" | 5.7.4 | 2024-10-24 | `pkg:generic/wolfssl@5.7.4` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| Hybrid groups combining ML-KEM with X25519 and X448, for Chromium and Firefox compatibility; Kyber APIs renamed to ML-KEM | 5.8.0 | 2025-04-24 | `pkg:generic/wolfssl@5.8.0` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| SLH-DSA (FIPS 205) in wolfCrypt | 5.9.0 | 2026-03-18 | `pkg:generic/wolfssl@5.9.0` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| "Enabled PQC algorithm ML-KEM (FIPS203) on by default" | 5.9.1 | 2026-04-08 | `pkg:generic/wolfssl@5.9.1` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| liboqs integrations removed for native code; client key share default decoupled from preference list (`WOLFSSL_KEY_SHARE_DEFAULT_GROUP`) | 5.9.2 | 2026-06-23 | `pkg:generic/wolfssl@5.9.2` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-| SLH-DSA authentication for TLS 1.3 and DTLS 1.3; TLS 1.3 builds with only post-quantum algorithms; ML-DSA in PKCS#7/CMS; native Falcon | 5.9.4 | 2026-09-25 | `pkg:generic/wolfssl@5.9.4` | [release notes](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md) |
-
-Not determined: the release that first offered ML-DSA authentication in a TLS handshake, and the one that first built the hybrid groups by default (the configure script at the checked commit [has them on](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/configure.ac)).
-
-## Configuration
-
-### Enabling PQC
-
-Build with ML-KEM, [ML-DSA and SLH-DSA](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html):
-
-```
-./configure --enable-mlkem --enable-mldsa --enable-slhdsa=yes,sha2
-```
-
-[Select groups by name](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/src/ssl_api_ext.c) in the application:
-
-```
-wolfSSL_CTX_set1_groups_list(ctx, "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024");
-```
-
-The call also accepts `MLKEM512`, `MLKEM768` and `MLKEM1024`; the example client's `--pqc <group>` sends one post-quantum key share only; pure ML-KEM needs `--enable-tls-mlkem-standalone`.
-
-### Disabling classical algorithms
-
-- [Run time](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/src/ssl_api_ext.c): `wolfSSL_CTX_set1_groups_list()`, `wolfSSL_set1_groups_list()`, `wolfSSL_CTX_set_groups()` or `wolfSSL_set_groups()`; an end user can do this only if the application exposes it. Peer behaviour with no listed group was not tested.
-- Build time: an algorithm not compiled in cannot be negotiated. [As of 5.9.4](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html) you can build TLS 1.3 "with nothing but post-quantum algorithms: ML-KEM for the key exchange, ML-DSA or SLH-DSA for authentication, and no RSA, ECC or DH." The wolfSSL blog (2026-12-03) gives a CNSA 2.0 style build, pure ML-KEM-1024 with ML-DSA-87, not hybrid:
-
-```
-./configure \
-  --enable-tls13 --disable-oldtls \
-  --disable-rsa --disable-dh --disable-dsa --disable-psk \
-  --disable-ecc --disable-curve25519 --disable-ed25519 \
-  --disable-chacha --disable-poly1305 --disable-aescbc \
-  --enable-sha384 --disable-sha512 \
-  --enable-mlkem=1024,make,enc,dec \
-  --enable-tls-mlkem-standalone --disable-pqc-hybrids \
-  --enable-mldsa=87,sign,verify \
-  CFLAGS="-DHAVE_SUPPORTED_CURVES"
-```
-
-- "You can't downgrade to an algorithm if it isn't built into the binary." The configure script refuses a build that disables both hybrids and standalone ML-KEM while [ML-KEM is enabled](https://github.com/wolfSSL/wolfssl/blob/e00e6f9aa51ef7fd3af66e352596edf37ace6c63/configure.ac).
-
-## Vendor commitments
-
-- 2026-12-03, wolfSSL blog: "In both wolfCrypt and wolfCrypt-FIPS we have all the algorithms you'll need for CNSA 2.0 compliance", listing ML-KEM-1024 and ML-DSA-87; no target date.
-- Manual: "wolfSSL's upcoming post-quantum FIPS submission covers ML-KEM, ML-DSA, LMS, XMSS and SLH-DSA." No date. See the [manual](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html).
-
-## Open work
-
-Not in any release.
-
-- Unreleased changelog: ML-KEM (FIPS 203) key OIDs, SubjectPublicKeyInfo and PKCS#8 encoding, [X.509 certificate support](https://github.com/wolfSSL/wolfssl/blob/master/ChangeLog.md).
-- [PR 12394](https://github.com/wolfSSL/wolfssl/pull/12394) (2026-12-04): "Add experimental HQC KEM (v5.1) to wolfCrypt".
-- [PR 12381](https://github.com/wolfSSL/wolfssl/pull/12381) (2026-12-03): "Bind ML-DSA and Falcon TLS 1.3 signature schemes to the key level".
-- [PR 12146](https://github.com/wolfSSL/wolfssl/pull/12146) (2026-11-16): "Drive non-blocking ML-DSA and ML-KEM from the TLS 1.3 handshake and fix encapsulate-only ML-KEM servers".
+At run time, call `wolfSSL_CTX_set1_groups_list(ctx, "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024")`; a build with no RSA, ECC or DH is supported from 5.9.4.
