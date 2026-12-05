@@ -34,6 +34,7 @@ reviewed: 2026-12-05
 | Azure Front Door, App Service | hybrid, default | classical certificates | [Azure](/microsoft/azure/) |
 | Key Vault | no ML-KEM key type documented | no ML-DSA key type documented | [Azure](/microsoft/azure/) |
 | .NET 10 | `MLKem` class | `MLDsa`, `SlhDsa` classes | [.NET](/microsoft/dotnet/) |
+| Azure DevOps SSH | none documented | see page | [Azure DevOps SSH](/microsoft/azure-devops/) |
 
 ## Vendor commitments
 

@@ -49,6 +49,12 @@ Sources:[^3][^4].
 - The same applies to host key algorithms and to the key types accepted for user authentication. How to set the lists is implementation-specific; see [OpenSSH](/software/openssh/).
 - The protocol does not tell a user that a classical method was chosen; any warning is an implementation feature.
 
+## Implementations
+
+- Software: [OpenSSH](/software/openssh/), [libssh](/software/libssh/), [libssh2](/software/libssh2/), [Go x/crypto/ssh](/software/go/), [Gitea and Forgejo](/software/gitea/).
+- Code forges: [GitHub](/github/ssh/), [GitLab](/gitlab/ssh/), [Bitbucket](/atlassian/bitbucket/), [Codeberg](/codeberg/), [SourceHut](/sourcehut/), [Azure DevOps](/microsoft/azure-devops/), [AWS CodeCommit](/aws/codecommit/), [Launchpad](/canonical/).
+- What each server offers today is recorded on the [proofs page](/proofs/#ssh-servers).
+
 ## References
 
 [^1]: [RFC 9941](https://www.rfc-editor.org/rfc/rfc9941.html), SSH Key Exchange Method Using Hybrid Streamlined NTRU Prime sntrup761 and X25519 with SHA-512, April 2026. Accessed 2026-12-05.
