@@ -38,7 +38,7 @@ reviewed: 2026-12-05
 | Composite ML-KEM, composite ML-DSA | 103.11.0, 103.12.0 | `pkg:github/microsoft/symcrypt@103.12.0` |[^11] |
 | Rust ML-KEM in SymCrypt | 103.13.0 | `pkg:github/microsoft/symcrypt@103.13.0` |[^11] |
 | Hybrid TLS on Linux through SymCrypt-OpenSSL | 1.9.0, 2025-05-19 | `pkg:github/microsoft/symcrypt-openssl@1.9.0` |[^14] |
-| ML-KEM and ML-DSA in CNG, Windows Insider | 2025-05-19, Canary build 27852 and higher | none |[^14] |
+| ML-KEM and ML-DSA in CNG, Windows Insider | 2025-05-19, Canary build 27852 and higher | n/a |[^14] |
 | ML-KEM and ML-DSA in CNG, general availability | 2025-11 | Windows Server 2025, Windows 11 24H2 and 25H2 |[^6] |
 | ML-DSA in AD CS | 2026-05 | KB5087539 |[^7][^12] |
 | Hybrid TLS groups in Schannel | 2026-07-14 | Windows 11 24H2 and 25H2 KB5089573, 26H1 KB5095091, Server 2025 KB5099536 (build 26100.33158) |[^3] |

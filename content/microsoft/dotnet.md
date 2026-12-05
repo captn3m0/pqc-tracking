@@ -32,7 +32,7 @@ reviewed: 2026-12-05
 | Change | Version or date | Package URL | Source |
 |---|---|---|---|
 | `MLKem`, `MLDsa`, `SlhDsa`, `CompositeMLDsa` | .NET 10, 2025-11 | `pkg:github/dotnet/runtime` |[^2][^4] |
-| Windows CNG backing for these classes | Windows Server 2025 and Windows 11 24H2, 25H2, 2025-11 | none |[^4] |
+| Windows CNG backing for these classes | Windows Server 2025 and Windows 11 24H2, 25H2, 2025-11 | n/a |[^4] |
 | .NET Standard 2.0 access | reference a 10.0 version of `Microsoft.Bcl.Cryptography` | `pkg:nuget/Microsoft.Bcl.Cryptography` |[^1] |
 
 - Sources disagree on `[Experimental]`: the what's-new page says `MLDsa`, `SlhDsa` and `CompositeMLDsa` are Experimental; the .NET blog (undated in the text read) says it was removed from `MLKem` and `MLDsa` classes and remains on some methods.[^1][^2]
