@@ -21,6 +21,8 @@ reviewed: 2026-12-05
 {: .blocked }
 > OpenBSD -current prefers the hybrid signature by default and adds `ssh-mldsa87-p384`, but neither is in any OpenSSH release (checked 2026-12-05).[^16][^17]
 
+SSH agents, which hold user keys and sign for authentication, are covered on [SSH agents](/software/ssh-agents/).
+
 ## Cryptographic operations
 
 - **Key exchange**: the client's preference order decides.[^7][^8] Default list in `ssh` and `sshd`; the first two entries are hybrid (ML-KEM-768 or Streamlined NTRU Prime 761, each with [X25519](/algorithms/x25519/)), the rest classical:[^7][^8]
