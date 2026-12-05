@@ -48,4 +48,4 @@ Edits pass a captcha and a spam filter before a pull request is opened. To run t
 
 Text on this site is licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). By submitting an edit you agree to release it under that licence. The name and email address you give, if any, are recorded publicly in the pull request and the commit.
 
-The site icon is the check mark from [OpenMoji](https://openmoji.org/), licensed under CC BY-SA 4.0. The logo is set in [Pacifico](https://github.com/googlefonts/Pacifico), licensed under the SIL Open Font License.
+The site icon is the check mark from [OpenMoji](https://openmoji.org/), licensed under CC BY-SA 4.0. The logo is set in [Jost](https://github.com/indestructible-type/Jost), licensed under the SIL Open Font License.
