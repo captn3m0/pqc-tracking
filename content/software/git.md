@@ -10,7 +10,7 @@ reviewed: 2026-12-05
 ## Summary
 
 - Git has no TLS or SSH implementation: HTTPS goes through libcurl and its TLS library (see [curl](/software/curl/), [OpenSSL](/software/openssl/)), SSH through the system `ssh` (see [OpenSSH](/software/openssh/)), and Git has no setting for key exchange groups (checked 2026-12-05).[^2][^3][^4]
-- Signing runs `gpg`, `gpgsm` or `ssh-keygen`, chosen with `gpg.format` (`openpgp`, `x509`, `ssh`); Git accepts whatever key types the program supports and documents no post-quantum signature type (checked 2026-12-05).[^5][^6]
+- Signing runs [`gpg`](/software/gnupg/), `gpgsm` or `ssh-keygen`, chosen with `gpg.format` (`openpgp`, `x509`, `ssh`); Git accepts whatever key types the program supports and documents no post-quantum signature type (checked 2026-12-05).[^5][^6]
 - Restricting algorithms: pass options to `ssh` with `core.sshCommand`; for HTTPS Git offers only `http.sslVersion` and `http.sslCipherList`.[^3][^4]
 - Nothing planned, in progress or requested in Git was found (checked 2026-12-05); the latest release is 2.56.1 (2026-10-26).[^1]
 - Elsewhere: `gpgsm` has ML-DSA signing in its development branch only, and OpenSSH `ssh-keygen` lists the hybrid key type `mldsa44-ed25519`; see [Commit and tag signing](#commit-and-tag-signing).[^10][^12]
