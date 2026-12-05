@@ -1,5 +1,5 @@
 // Downloads the generated proofs from the pqc-data repo for the build to embed.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const url = process.env.PROOFS_URL || "https://raw.githubusercontent.com/captn3m0/pqc-data/main/proofs/index.json";
 let proofs = {};
@@ -12,4 +12,5 @@ try {
 } catch (err) {
   console.warn(`proofs: not loaded (${err.message}); pages will show them as pending`);
 }
+mkdirSync("_data", { recursive: true });
 writeFileSync("_data/proofs.json", JSON.stringify(proofs));
