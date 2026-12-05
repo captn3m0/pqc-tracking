@@ -96,3 +96,4 @@ The binary is statically built Go; Alpine's OpenSSL is not involved in its TLS. 
 [^15]: Caddy v2.7.5 release notes, 2023-10-11. https://github.com/caddyserver/caddy/releases/tag/v2.7.5 (accessed 2026-12-05)
 [^16]: Caddy v2.11.6 release notes, 2026-10-01. https://github.com/caddyserver/caddy/releases/tag/v2.11.6 (accessed 2026-12-05)
 [^17]: Caddy v2.11.8 release notes, 2026-11-04. https://github.com/caddyserver/caddy/releases/tag/v2.11.8 (accessed 2026-12-05)
+
