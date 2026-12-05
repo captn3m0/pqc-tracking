@@ -19,6 +19,8 @@ This guide covers how a page is laid out and worded. What may be claimed, and on
 
 Paths are lowercase words separated by hyphens. Use the name the vendor uses for the product. A product gets its own page when it has its own answer to the four questions; otherwise it is a section on a broader page.
 
+A vendor with a single product page has no overview page; `/vendor/` redirects to the product.
+
 Open source software lives under `software/` even when one company leads it. A hosted service that a company runs lives under that vendor.
 
 ## Front matter

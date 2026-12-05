@@ -19,7 +19,7 @@ reviewed: 2026-12-05
 
 ## Cryptographic operations
 
-Firefox is a [TLS 1.3](/protocols/tls-1.3/) and HTTP/3 client using [NSS](/software/nss/). Company overview: [Mozilla](/mozilla/).
+Firefox is a [TLS 1.3](/protocols/tls-1.3/) and HTTP/3 client using [NSS](/software/nss/).
 
 - TLS: "Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy."[^7] Firefox 132 notes (2024-10-29): "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519)".[^2] Bug 1919097: "set security.tls.enable_kyber to true by default on desktop", fixed in 132.[^1]
 - Fallback: bug 2008015 (closed duplicate) reports that after repeated failed connections Firefox sends a ClientHello without the X25519MLKEM768 key share; a developer called it "the expected behavior while we work out any compatibility issues" and opened bug 2008597, "Remove mechanism for retrying failed connections without ML-KEM".[^9][^10] Bug 2008597 is resolved with firefox151 flagged "fixed" but its history includes a revert, so the final state in a release is unconfirmed (checked 2026-12-05).[^10]

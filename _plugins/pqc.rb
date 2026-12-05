@@ -151,7 +151,10 @@ module Pqc
         page.data["pqc_rel"] = rel
         titles[File.dirname(rel)] = page.data["title"] if File.basename(rel) == "index"
       end
-      vendors = titles.keys.reject { |dir| dir == "." || dir.include?("/") || SECTIONS.include?(dir) }.sort_by { |dir| titles[dir].to_s.downcase }
+      vendors = titles.keys.reject { |dir| dir == "." || dir.include?("/") || SECTIONS.include?(dir) }
+      vendors += pages.map { |pg| pg.data["pqc_rel"] }.reject { |rel| File.basename(rel) == "index" || titles[File.dirname(rel)] }
+      names = pages.to_h { |pg| [pg.data["pqc_rel"], pg.data["title"]] }
+      vendors = vendors.sort_by { |key| (titles[key] || names[key]).to_s.downcase }
 
       pages.each do |page|
         rel = page.data["pqc_rel"]
@@ -169,6 +172,8 @@ module Pqc
           page.data["parent"] = titles[parent]
           grand = File.dirname(parent)
           page.data["grand_parent"] = titles[grand] if grand != "." && titles[grand]
+        else
+          page.data["nav_order"] = 100 + (vendors.index(rel) || 99)
         end
         page.data["has_children"] = true if index && dir != "." && pages.any? { |other| other != page && other.data["pqc_rel"].start_with?("#{dir}/") }
       end
