@@ -1,0 +1,32 @@
+{% if page.pqc_path %}
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form" method="dialog">
+    <header>
+      <h2 id="editor-title">Edit: {{ page.title | escape }}</h2>
+      <div class="editor-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-write" aria-selected="true" aria-controls="pane-write">Write</button>
+        <button type="button" role="tab" id="tab-preview" aria-selected="false" aria-controls="pane-preview">Preview</button>
+      </div>
+      <button type="button" class="btn" id="editor-close" aria-label="Close editor">Close</button>
+    </header>
+    <div class="editor-panes" data-show="write">
+      <div class="editor-pane" id="pane-write" role="tabpanel" aria-labelledby="tab-write">
+        <label class="editor-path" id="path-field" hidden>Page path <input id="editor-path" type="text" spellcheck="false" placeholder="vendor/product"></label>
+        <textarea id="editor-text" spellcheck="true" aria-label="Page source in Markdown"></textarea>
+      </div>
+      <div class="editor-pane main-content" id="pane-preview" role="tabpanel" aria-labelledby="tab-preview"></div>
+    </div>
+    <footer>
+      <label>Summary of the change <input id="editor-summary" type="text" maxlength="200" required placeholder="What changed, and which source supports it"></label>
+      <label>Your name (optional, public) <input id="editor-name" type="text" maxlength="80"></label>
+      <button type="submit" class="btn btn-primary" id="editor-submit">Propose change</button>
+      <div id="editor-captcha"></div>
+      <p class="editor-terms">Edits are reviewed before they appear. By submitting you release your contribution under <a href="/contributing/#licence">CC BY-SA 4.0</a>. Read the <a href="/contributing/editorial-guidelines/">editorial guidelines</a> first.</p>
+      <p id="editor-status" role="status"></p>
+    </footer>
+  </form>
+</dialog>
+<script type="application/json" id="page-data">{"path":{{ page.pqc_path | jsonify | replace: "<", "<" }},"source":{{ page.pqc_source | jsonify | replace: "<", "<" }},"turnstileKey":{{ site.turnstile_key | jsonify }}}</script>
+<script src="/assets/markdown-it.min.js" defer></script>
+<script src="/assets/editor.js" defer></script>
+{% endif %}

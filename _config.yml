@@ -1,0 +1,42 @@
+title: PQC Directory
+description: Where post-quantum cryptography is supported, by product and by version.
+url: https://pqc-tracking.netlify.app
+theme: just-the-docs
+repo: captn3m0/pqc-tracking
+
+search_enabled: true
+heading_anchors: true
+color_scheme: light
+aux_links:
+  GitHub: https://github.com/captn3m0/pqc-tracking
+nav_external_links:
+  - title: Proof recipes
+    url: https://github.com/captn3m0/pqc-data
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+defaults:
+  - scope:
+      path: content
+    values:
+      layout: default
+      render_with_liquid: false
+
+exclude:
+  - node_modules
+  - netlify
+  - netlify.toml
+  - lib
+  - scripts
+  - test
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

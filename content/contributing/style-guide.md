@@ -1,0 +1,132 @@
+---
+title: Style guide
+description: How pages are named, structured and worded.
+reviewed: 2026-12-05
+---
+
+This guide covers how a page is laid out and worded. What may be claimed, and on what evidence, is in the [editorial guidelines](/contributing/editorial-guidelines/).
+
+## Page types and paths
+
+| Type | Path | Example |
+|---|---|---|
+| Vendor overview | `vendor/index` | `/cloudflare/` |
+| Product or service | `vendor/product` | `/cloudflare/workers/` |
+| Open source software | `software/name` | `/software/openssh/` |
+| Protocol | `protocols/name` | `/protocols/tls-1.3/` |
+| Algorithm | `algorithms/name` | `/algorithms/x25519mlkem768/` |
+| Guidance or policy | `guidance/name` | `/guidance/chrome-root-program/` |
+
+Paths are lowercase words separated by hyphens. Use the name the vendor uses for the product. A product gets its own page when it has its own answer to the four questions; otherwise it is a section on a broader page.
+
+Open source software lives under `software/` even when one company leads it. A hosted service that a company runs lives under that vendor.
+
+## Front matter
+
+Every page starts with a short block of plain `key: value` lines.
+
+```
+---
+title: OpenSSH
+description: SSH client and server from the OpenBSD project.
+vendor: OpenBSD
+website: https://www.openssh.com/
+purl: pkg:generic/openssh
+reviewed: 2026-12-05
+---
+```
+
+Only `title` is required. `reviewed` is the date someone last checked the whole page against its sources. `purl` is the package URL of the upstream project, without a version.
+
+## Sections of a product or software page
+
+Use these headings, in this order. Leave out a section that has nothing in it, except Summary and References.
+
+### Summary
+
+Three to six bullets that answer the four questions directly. A reader should be able to stop here.
+
+### Cryptographic operations
+
+One subsection per operation the product performs, named for what the user sees: "Visitor connections", "SSH host keys", "Signed tokens". In each, say:
+
+- what the product's role is (server, client, signer, verifier, issuer);
+- which protocol is used, linked to its page;
+- which algorithms are used today, each linked to its page;
+- whether the operation establishes keys, authenticates a party, or signs something that is stored.
+
+Include operations that are still classical, and operations that are not affected because they use symmetric cryptography. Saying "webhook signatures use HMAC-SHA256 and are not affected" saves the reader a search.
+
+### Versions
+
+A table of which version or date brought each change, with a package URL where the software has one.
+
+| Change | Version or date | Package URL | Source |
+|---|---|---|---|
+| Hybrid key exchange on by default | 10.0 | `pkg:generic/openssh@10.0` | [1] |
+
+For hosted services, give the date and say which deployments it applies to.
+
+### Configuration
+
+Two subsections where they apply:
+
+- **Enabling PQC**: the exact setting, flag or command, in a code block.
+- **Disabling classical algorithms**: whether it is possible, who can do it (the vendor, an administrator, the end user), the exact setting, and what happens to peers that cannot comply.
+
+### Vendor commitments
+
+What the vendor has said it will do and has not yet shipped. Quote the commitment, give the date it was made and the date it targets. Keep superseded commitments and mark them as superseded.
+
+### Open work
+
+Open issues, draft pull requests, design proposals and declined requests. Give the status as of the date you checked.
+
+### Distributions
+
+For software that reaches users through packages or container images: which distributions carry which version, and what cryptographic library each is built against, where that changes the answer.
+
+### Proofs
+
+Generated blocks only. See [Proofs](/contributing/proofs/). Do not paste command output by hand into this section.
+
+### References
+
+A numbered list of sources. Cite them in the text as `[1]`.
+
+## Vocabulary
+
+Use these words with these meanings, and no others, for the state of a capability.
+
+| Word | Meaning |
+|---|---|
+| classical | Only pre-quantum algorithms are used, as of the date given. |
+| requested | Someone has asked for PQC support; nothing is committed. |
+| in progress | Work exists but has not shipped in a release. |
+| declined | The maintainer or vendor has said no. |
+| planned | The vendor has publicly committed to it. |
+| available | Supported, but needs configuration. |
+| default | Used without any configuration, when the other side supports it. |
+| can be disabled | The algorithm can be switched off by configuration. |
+| removed | The algorithm is no longer accepted. |
+
+Other rules for wording:
+
+- Name the exact algorithm: `X25519MLKEM768`, not "Kyber" or "a PQC cipher". Link it on first mention.
+- Say **hybrid** when a post-quantum algorithm is combined with a classical one, and **pure** when it is not.
+- Say which job the algorithm does: key agreement, authentication or signature. "Supports PQC" on its own is not enough.
+- Do not write "quantum-safe", "quantum-proof" or "quantum-resistant" except inside a quotation.
+- Do not write "secure", "insecure", "broken" or "weak" in your own voice. Report who said it.
+- Write dates as `2026-12-05`. For a quarter, write `2027 Q1`.
+- Write versions as the project writes them: `10.6p1`, `3.5`, `1.24`.
+- Put settings, commands, algorithm identifiers and file paths in code formatting.
+
+## Tone
+
+Write plainly, in the present tense, for a reader who administers systems and has ten minutes. State the fact and cite it. Avoid marketing language, including the vendor's own.
+
+If you do not know, say so: "GitHub has not published which TLS groups its web endpoints accept (checked 2026-12-05)." A dated statement that nothing is published is useful. A guess is not.
+
+## Markdown
+
+Pages are Markdown. Raw HTML is not rendered. Use tables only for facts that have the same attributes on every row; use prose or lists for everything else.

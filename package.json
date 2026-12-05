@@ -1,0 +1,12 @@
+{
+  "name": "pqc-tracking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-content.mjs",
+    "proofs": "node scripts/fetch-proofs.mjs",
+    "build": "npm run check && npm run proofs && bundle exec jekyll build",
+    "serve": "npm run proofs && bundle exec jekyll serve",
+    "test": "node --test test/"
+  }
+}
