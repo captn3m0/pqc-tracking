@@ -29,7 +29,7 @@ AWS is the [TLS 1.3](/protocols/tls-1.3/) server; hybrid groups are TLS 1.3 only
 | FIPS | the same set with `FIPS-PQ-2025-09`, plus `ELBSecurityPolicy-TLS13-1-2-Ext0-FIPS-PQ-2025-09` |
 | CNSA 2.0 | `ELBSecurityPolicy-TLS13-1-3-CNSA2-INTEROP1-FIPS-PQ-2026-07`, `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07` |
 
-- CNSA 2.0 policies "use pure ML-KEM-1024", groups `MLKEM1024`, `secp384r1`; TLS 1.2 clients and clients without ML-KEM-1024 use `secp384r1`.[^2] See [CNSA 2.0](/guidance/cnsa-2.0/).
+- CNSA 2.0 policies "use pure ML-KEM-1024", groups `MLKEM1024`, `secp384r1`; TLS 1.2 clients and clients without ML-KEM-1024 use `secp384r1`.[^2] See [CNSA 2.0](/guidance/#cnsa-2-0).
 - ALB to targets: a PQ listener gives `ELBSecurityPolicy-TLS13-1-0-PQ-2025-09`; FIPS PQ gives `ELBSecurityPolicy-TLS13-1-0-FIPS-PQ-2025-09`; a CNSA 2.0 interop listener gives backend-only `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP3-FIPS-PQ-2026-07`, adding `MLKEM1024`. The load balancer "cannot guarantee or enforce CNSA 2.0 compliance on egress connections".[^2]
 - NLB TLS listeners use the same `PQ` and `FIPS-PQ` names; the NLB page has no per-policy group table and no `CNSA2` policy (checked 2026-12-05).[^3]
 - CloudFront viewers: classical `prime256v1`, `X25519`, `secp384r1` and hybrid `X25519MLKEM768`, `SecP256r1MLKEM768`, TLS 1.3 only; `SecP384r1MLKEM1024` not listed.[^5] New `TLSv1.3_2025` policy is TLS 1.3 only.[^4]

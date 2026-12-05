@@ -24,7 +24,7 @@ reviewed: 2026-12-05
 - Source defaults, in order: `X25519MLKEM768`, `X25519`, `P-256`; FIPS builds `X25519MLKEM768`, `P-256`.[^3] The 1.40.0 changelog: "Added `X25519MLKEM768` (hybrid post-quantum key exchange) to the default ECDH curves for both upstream and downstream TLS connections (including FIPS builds)."[^2]
 - The API proto comment on `ecdh_curves` still lists `X25519` and `P-256` (non-FIPS) and `P-256` (FIPS); this page relies on the newer source and changelog.[^8][^2][^3]
 - Architecture docs: "Peers that do not support ML-KEM will gracefully fall back to X25519 or P-256 via standard TLS group negotiation"; the group "adds approximately 1 KB to the TLS `ClientHello` and `ServerHello`."[^1]
-- **Compliance policies**: at most one, applied last, and it "may override the other TLS parameters".[^8] See [CNSA 2.0](/guidance/cnsa-2.0/).[^8][^7]
+- **Compliance policies**: at most one, applied last, and it "may override the other TLS parameters".[^8] See [CNSA 2.0](/guidance/#cnsa-2-0).[^8][^7]
 
 | Policy | Key agreement | Added |
 |---|---|---|

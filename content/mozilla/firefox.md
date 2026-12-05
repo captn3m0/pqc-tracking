@@ -26,7 +26,7 @@ Firefox is a [TLS 1.3](/protocols/tls-1.3/) and HTTP/3 client using [NSS](/softw
 - HTTP/3: 135.0 notes (2025-02-04): "Added support for a post-quantum key exchange mechanism (mlkem768x25519) for HTTP/3".[^3] Bug 1941041 targets milestone 136 (firefox136 fixed) with relnote flag 135; bug 1943471 says "ML-KEM is enabled by default in h3 in Firefox 135+ (Bug 1941041). You can enable it in 134 by setting network.http.http3.enable_kyber to true." Sources disagree between 135 and 136.[^4][^11]
 - Android 145.0 notes (2025-11-11): "Added support for ML-KEM (mlkem768x25519) in TLS 1.3 and HTTP/3"; default status not stated. The Firefox 132 bug concerned desktop only.[^5][^1]
 - WebRTC: 146.0 notes (2025-12-09): "Firefox now supports ML-KEM for WebRTC, by sending a post-quantum (PQ) key share during the DTLS 1.3 handshake."[^6] Preference: `media.webrtc.enable_pq_hybrid_kex`.[^7]
-- Certificates: no post-quantum signature or certificate support documented in the release notes and policy pages checked (checked 2026-12-05). A search of Mozilla's standards-positions repository for "merkle" returned no issue on 2026-12-05.[^12] It does have a position request for X25519Kyber768 key encapsulation for TLS (issue 874).[^13] See [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) and [Chrome Root Program](/guidance/chrome-root-program/).
+- Certificates: no post-quantum signature or certificate support documented in the release notes and policy pages checked (checked 2026-12-05). A search of Mozilla's standards-positions repository for "merkle" returned no issue on 2026-12-05.[^12] It does have a position request for X25519Kyber768 key encapsulation for TLS (issue 874).[^13] See [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) and [Chrome Root Program](/guidance/#chrome-root-program).
 
 ## Versions
 
@@ -42,7 +42,7 @@ Firefox is a [TLS 1.3](/protocols/tls-1.3/) and HTTP/3 client using [NSS](/softw
 ## Configuration
 
 - Enabling: nothing needed on desktop. Preferences: `security.tls.enable_kyber` (TLS), `network.http.http3.enable_kyber` (HTTP/3, from Firefox 128), `media.webrtc.enable_pq_hybrid_kex` (WebRTC).[^7]
-- ML-KEM-1024, "the algorithm required by version 2.0 of the Commercial National Security Algorithm Suite (CNSA)": "not offered by default", the group identifier is not named, and the policy locks `security.tls.enable_mlkem1024`.[^8] See [CNSA 2.0](/guidance/cnsa-2.0/).
+- ML-KEM-1024, "the algorithm required by version 2.0 of the Commercial National Security Algorithm Suite (CNSA)": "not offered by default", the group identifier is not named, and the policy locks `security.tls.enable_mlkem1024`.[^8] See [CNSA 2.0](/guidance/#cnsa-2-0).
 
 ```
 {

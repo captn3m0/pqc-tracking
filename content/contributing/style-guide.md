@@ -24,7 +24,7 @@ Every product page answers these:
 | Open source software | `software/name` | `/software/openssh/` |
 | Protocol | `protocols/name` | `/protocols/tls-1.3/` |
 | Algorithm | `algorithms/name` | `/algorithms/x25519mlkem768/` |
-| Guidance or policy | `guidance/name` | `/guidance/chrome-root-program/` |
+| Guidance or policy | an entry on `guidance/index` | `/guidance/#chrome-root-program` |
 
 Paths are lowercase words separated by hyphens. Use the name the vendor uses for the product. A product gets its own page when it has its own answer to the four questions; otherwise it is a section on a broader page.
 

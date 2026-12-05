@@ -10,7 +10,7 @@ reviewed: 2026-12-05
 - They are defined by draft-ietf-plants-merkle-tree-certs-09 (2026-12-02, IETF PLANTS working group, intended status Standards Track), not yet an RFC.[^1]
 - Chrome's test programme accepts only [ML-DSA-44](/algorithms/ml-dsa/) cosigner keys.[^2]
 - Chrome has said it will not add traditional X.509 certificates containing post-quantum algorithms to its public root store, and will rely on MTCs instead.[^2][^3]
-- See [Chrome Root Program](/guidance/chrome-root-program/) for dates and [Web PKI](/protocols/web-pki/) for context.
+- See [Chrome Root Program](/guidance/#chrome-root-program) for dates and [Web PKI](/protocols/web-pki/) for context.
 
 ## What it does
 
@@ -32,7 +32,7 @@ draft-ietf-plants-merkle-tree-certs-09 expires 2027-06-05.[^1] The draft changes
 
 ## Where it appears in guidance
 
-- [Chrome Root Program](/guidance/chrome-root-program/): the phases for public MTCs in Chrome, and the Chrome Quantum-resistant Root Store, which supports only MTCs.
+- [Chrome Root Program](/guidance/#chrome-root-program): the phases for public MTCs in Chrome, and the Chrome Quantum-resistant Root Store, which supports only MTCs.
 - The Chrome post of 2026-12-03 says: "Full migration to PQC for the web will require support for post-quantum authentication via Merkle Tree Certificates (MTCs)."[^4]
 
 ## References

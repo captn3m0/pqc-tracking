@@ -30,7 +30,7 @@ reviewed: 2026-12-05
 - WEP, WPA-PSK and WPA2-PSK: the sources read are hostapd and wpa_supplicant code and configuration comments; the IEEE 802.11 text itself is not freely available and was not read.
 - SAE groups: RFC 7664 says ECC groups "MUST have a cofactor of one (1)"; it does not name groups.[^4] The groups used in WPA3 come from IEEE 802.11 and the WPA3 specification, which was not retrieved (see below).
 - WPA3-Enterprise 192-bit: the Wi-Fi Alliance press release says it "offers the equivalent of 192-bit cryptographic strength".[^22] The curve and RSA sizes in the table are from hostapd and wpa_supplicant, not from the Wi-Fi Alliance specification, whose download page returned an HTML form instead of a document (checked 2026-12-05).[^17][^23]
-- This is the area the NSA advisory lists: it names Wi-Fi among the systems to inventory, see [NSA advisory](/guidance/nsa-immediate-actions/) and [CNSA 2.0](/guidance/cnsa-2.0/).
+- This is the area the NSA advisory lists: it names Wi-Fi among the systems to inventory, see [NSA advisory](/guidance/#nsa-immediate-actions) and [CNSA 2.0](/guidance/#cnsa-2-0).
 
 ## Post-quantum options
 
@@ -44,7 +44,7 @@ reviewed: 2026-12-05
 - TGbt scope: "authentication and key management (AKM) suites for PQC, digital signature and key establishment algorithms that use PQC, a password authenticated key exchange that uses PQC, and modifications to key handshake protocols for PQC".[^8]
 - The study group page lists a July 2025 presentation titled "Post-Quantum Opportunistic Wireless Encryption Specification"; no OWE group appears in a published document.[^24]
 - Draft text visible only through hostapd source: "IEEE P802.11bt/D1.0, Table 12-aa1 (PQC profiles)" lists `ML_KEM_1024`, `ECP_19_ML_KEM_512`, `ECP_20_ML_KEM_768`, `ECP_21_ML_KEM_1024`.[^26] D1.0 was released for commercial sale; its text was not read.[^8]
-- `draft-ietf-emu-pqc-eap-tls-04`: deployments that need long-term confidentiality "MUST use TLS 1.3" and "MUST negotiate a post-quantum or PQ/T hybrid key agreement group"; it "does not mandate a specific group", and notes `X25519MLKEM768` as the only hybrid group marked Recommended; peers MUST support a post-quantum or hybrid signature scheme, with ML-DSA named.[^9] See [X25519MLKEM768](/algorithms/x25519mlkem768/), [ML-DSA](/algorithms/ml-dsa/), [TLS 1.3](/protocols/tls-1.3/) and [RFC 10024](/guidance/rfc-10024/).
+- `draft-ietf-emu-pqc-eap-tls-04`: deployments that need long-term confidentiality "MUST use TLS 1.3" and "MUST negotiate a post-quantum or PQ/T hybrid key agreement group"; it "does not mandate a specific group", and notes `X25519MLKEM768` as the only hybrid group marked Recommended; peers MUST support a post-quantum or hybrid signature scheme, with ML-DSA named.[^9] See [X25519MLKEM768](/algorithms/x25519mlkem768/), [ML-DSA](/algorithms/ml-dsa/), [TLS 1.3](/protocols/tls-1.3/) and [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html).
 - RFC 9190 (EAP-TLS with TLS 1.3) defines no post-quantum group; the key exchange is the TLS 1.3 "key_share" exchange.[^6]
 - Certificates are the other half: a server certificate signed with a classical algorithm such as [ECDSA P-256](/algorithms/ecdsa-p256/) or [RSA](/algorithms/rsa/) is not covered by a key-agreement group.
 

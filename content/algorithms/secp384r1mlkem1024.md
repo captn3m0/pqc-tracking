@@ -30,8 +30,8 @@ The elliptic curve part is placed first, as in [SecP256r1MLKEM768](/algorithms/s
 
 ## Where it appears in guidance
 
-- The [NSA advisory of December 2026](/guidance/nsa-immediate-actions/) points to RFC 10024 for hybrid key exchange without naming a group.
-- The [CNSA 2.0](/guidance/cnsa-2.0/) TLS profile draft requires pure ML-KEM-1024 and says "Any algorithm other than ML-KEM-1024 offered by the client MUST NOT be accepted by a CNSA TLS server establishing a CNSA-compliant connection."[^5]
+- The [NSA advisory of December 2026](/guidance/#nsa-immediate-actions) points to RFC 10024 for hybrid key exchange without naming a group.
+- The [CNSA 2.0](/guidance/#cnsa-2-0) TLS profile draft requires pure ML-KEM-1024 and says "Any algorithm other than ML-KEM-1024 offered by the client MUST NOT be accepted by a CNSA TLS server establishing a CNSA-compliant connection."[^5]
 
 ## References
 

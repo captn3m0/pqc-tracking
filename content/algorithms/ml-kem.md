@@ -45,9 +45,9 @@ FIPS 203, 2024-08-13;[^1] draft-ietf-tls-mlkem-10 (2026-09-02, Informational) fo
 
 ## Where it appears in guidance
 
-- [CNSA 2.0](/guidance/cnsa-2.0/) lists ML-KEM-1024 for key establishment "for all classification levels".
-- The [NSA advisory of December 2026](/guidance/nsa-immediate-actions/) points to [RFC 10024](/guidance/rfc-10024/) for hybrid key exchange in TLS.
-- The [Chrome Root Program](/guidance/chrome-root-program/) post of 2026-12-03 encourages site operators to adopt hybrid ML-KEM key agreement.
+- [CNSA 2.0](/guidance/#cnsa-2-0) lists ML-KEM-1024 for key establishment "for all classification levels".
+- The [NSA advisory of December 2026](/guidance/#nsa-immediate-actions) points to [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) for hybrid key exchange in TLS.
+- The [Chrome Root Program](/guidance/#chrome-root-program) post of 2026-12-03 encourages site operators to adopt hybrid ML-KEM key agreement.
 
 ## References
 

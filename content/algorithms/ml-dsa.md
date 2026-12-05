@@ -36,8 +36,8 @@ reviewed: 2026-12-05
 
 ## Where it appears in guidance
 
-- [CNSA 2.0](/guidance/cnsa-2.0/) lists ML-DSA-87 for digital signatures "for all classification levels".
-- The [Chrome Root Program](/guidance/chrome-root-program/) testing page accepts only ML-DSA-44 keys for Merkle Tree Certificate cosigners, and says Chrome 150 supports ML-DSA in private PKI hierarchies.
+- [CNSA 2.0](/guidance/#cnsa-2-0) lists ML-DSA-87 for digital signatures "for all classification levels".
+- The [Chrome Root Program](/guidance/#chrome-root-program) testing page accepts only ML-DSA-44 keys for Merkle Tree Certificate cosigners, and says Chrome 150 supports ML-DSA in private PKI hierarchies.
 - Chrome does not plan to add X.509 certificates containing post-quantum algorithms to its public root store; see [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/).
 
 ## References

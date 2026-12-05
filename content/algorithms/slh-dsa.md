@@ -8,7 +8,7 @@ reviewed: 2026-12-05
 
 - SLH-DSA is a post-quantum, hash-based digital signature algorithm, specified by NIST in FIPS 205, published 2024-08-13, and "based on SPHINCS+".[^1]
 - X.509 identifiers are defined for twelve parameter sets in RFC 9909.[^2]
-- It is not part of [CNSA 2.0](/guidance/cnsa-2.0/), which lists [ML-DSA](/algorithms/ml-dsa/) for general signatures.
+- It is not part of [CNSA 2.0](/guidance/#cnsa-2-0), which lists [ML-DSA](/algorithms/ml-dsa/) for general signatures.
 
 ## Identifiers
 
@@ -23,7 +23,7 @@ reviewed: 2026-12-05
 
 ## Where it appears in guidance
 
-The CNSA 2.0 table in the [NSA advisory of December 2026](/guidance/nsa-immediate-actions/) does not list SLH-DSA. For hash-based signatures it lists the stateful schemes LMS and XMSS, for signing firmware and software.
+The CNSA 2.0 table in the [NSA advisory of December 2026](/guidance/#nsa-immediate-actions) does not list SLH-DSA. For hash-based signatures it lists the stateful schemes LMS and XMSS, for signing firmware and software.
 
 ## References
 

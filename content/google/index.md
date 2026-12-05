@@ -11,7 +11,7 @@ reviewed: 2026-12-05
 - Google set a 2029 timeline for its own post-quantum migration on 2026-03-25 and said it prioritises migration for authentication services.[^1]
 - Key agreement is hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) in Chrome, on Google Cloud load balancers and, per Google, on google.com and `*.googleapis.com`; product detail on [Chrome](/google/chrome/), [Google Cloud](/google/cloud/) and [Android](/google/android/).[^2][^3]
 - Post-quantum authentication is not deployed on the public web; Chrome's route is [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), and Google Cloud lists "Google Trust Service: Merkle Tree Certificates" for 2028.[^2]
-- Chrome intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/) on 2027-03-15; the root program is on [Chrome Root Program and post-quantum HTTPS](/guidance/chrome-root-program/).[^4]
+- Chrome intends to stop trusting CA keys using [ECDSA P-256](/algorithms/ecdsa-p256/) on 2027-03-15; the root program is on [Chrome Root Program and post-quantum HTTPS](/guidance/#chrome-root-program).[^4]
 - No setting that removes classical key agreement is documented for Chrome or Google Cloud load balancers (checked 2026-12-05).
 
 {: .target }
@@ -32,8 +32,8 @@ All quotations are from Google; dates in brackets are targets.
 - 2026-08-12, Google Cloud, target 2029: "We plan to achieve full PQC readiness by 2029, when our efforts converge. We anticipate continuing those efforts into the 2030s"; some hardware "may extend beyond 2029"; "we will continue to refine and update our deployment schedules."[^2]
 - Google Cloud domain targets: store-now-decrypt-later mitigation end of 2027; integrity and non-repudiation end of 2028; foundations and key management end of 2028. Examples: Private CA 2027; Cloud IAM 2028; Google Trust Service Merkle Tree Certificates 2028; Quantum-Safe Cloud HSM (FIPS 140-3 L3) 2028.[^2]
 - 2026-12-03, Chrome: "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)."[^4] See [Chrome](/google/chrome/).
-- 2026-12-03, joint statement signed with Amazon, Anthropic, Apple, Cloudflare, Microsoft, OpenAI and Oracle: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^6] See [US joint statement](/guidance/us-joint-statement-2026-12/) and [NSA immediate actions](/guidance/nsa-immediate-actions/).
-- 2026-12-04, Google Cloud: "We continue to evaluate where further acceleration is warranted across both customer-facing and internal services"; default capabilities "follow broad NIST PQC standards"; account teams give "strict CNSA 2.0 architecture guidance".[^5] See [CNSA 2.0](/guidance/cnsa-2.0/).
+- 2026-12-03, joint statement signed with Amazon, Anthropic, Apple, Cloudflare, Microsoft, OpenAI and Oracle: "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^6] See [US joint statement](/guidance/#us-joint-statement) and [NSA immediate actions](/guidance/#nsa-immediate-actions).
+- 2026-12-04, Google Cloud: "We continue to evaluate where further acceleration is warranted across both customer-facing and internal services"; default capabilities "follow broad NIST PQC standards"; account teams give "strict CNSA 2.0 architecture guidance".[^5] See [CNSA 2.0](/guidance/#cnsa-2-0).
 
 ## Proofs
 

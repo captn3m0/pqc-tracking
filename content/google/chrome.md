@@ -19,7 +19,7 @@ reviewed: 2026-12-05
 
 ## Cryptographic operations
 
-Trust phases and the full 2027-03-15 text are on [Chrome Root Program and post-quantum HTTPS](/guidance/chrome-root-program/).
+Trust phases and the full 2027-03-15 text are on [Chrome Root Program and post-quantum HTTPS](/guidance/#chrome-root-program).
 
 - Key agreement: Chrome is the [TLS 1.3](/protocols/tls-1.3/) client and sends a hybrid group in its ClientHello. "Offering a post-quantum key agreement is backwards-compatible. Existing TLS servers and networking middleware are expected to ignore the new option and continue selecting previous options."; non-compliant devices "may disconnect in response to unrecognized options or the resulting larger messages".[^1]
 
@@ -34,7 +34,7 @@ Trust phases and the full 2027-03-15 text are on [Chrome Root Program and post-q
 - ML-DSA in private PKI: "Beginning in Chrome 150, Chrome supports ML-DSA in private PKI hierarchies, making it possible to test non-MTC post-quantum X.509 certificates locally or within enterprise environments."; accepted parameter sets not named (checked 2026-12-05).[^2]
 - MTC, test only: "The testing root store is only supported in the Canary channel in versions of Chrome 152 and higher." Enable `verify-mtcs` and `test-root-store` in `chrome://flags`, then update "PKI Metadata Fastpush" in `chrome://components`; test keys "will not be accepted for production use in Chrome".[^2]
 - DevTools shows the negotiated signature algorithm and key exchange; an MTC connection is expected to show "ML-DSA-44 (or different)" and "X25519MLKEM768 (ML-KEM)".[^2]
-- The 2027-03-15 change is a trust change for CA keys using ECDSA P-256 (secp256r1), not a post-quantum feature; see [Chrome Root Program](/guidance/chrome-root-program/).[^3]
+- The 2027-03-15 change is a trust change for CA keys using ECDSA P-256 (secp256r1), not a post-quantum feature; see [Chrome Root Program](/guidance/#chrome-root-program).[^3]
 
 ## Versions
 
@@ -61,7 +61,7 @@ Versions as the sources state them; not confirmed release dates.
 | `DevicePostQuantumKeyAgreementEnabled` | TLS on ChromeOS devices | 128 to 146 | Deprecated. Takes precedence over `PostQuantumKeyAgreementEnabled` when both are set.[^6] |
 | `WebRtcPostQuantumKeyAgreement` | WebRTC DTLS | 140 onward | "If this policy is not set, the value would be set by the default rollout process". Also "a temporary measure".[^7] |
 
-- The Chromium roadmap for post-quantum authentication (see [Chrome Root Program](/guidance/chrome-root-program/)) proposes an HSTS-like opt-in header for sites; a proposal with no dates.
+- The Chromium roadmap for post-quantum authentication (see [Chrome Root Program](/guidance/#chrome-root-program)) proposes an HSTS-like opt-in header for sites; a proposal with no dates.
 
 ## Vendor commitments
 

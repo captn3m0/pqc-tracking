@@ -22,7 +22,7 @@ reviewed: 2026-12-05
 
 ## Vendor commitments
 
-- 2026-12-03, joint statement: Google's post lists Apple among signatories (see [US joint statement](/guidance/us-joint-statement-2026-12/)): "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^5]
+- 2026-12-03, joint statement: Google's post lists Apple among signatories (see [US joint statement](/guidance/#us-joint-statement)): "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible."[^5]
 - 2024-02-21, iMessage: PQ3 "will fully replace the existing protocol within all supported conversations this year."[^3]
 - 2024-02-21, authentication: "we will continue to assess the need for post-quantum authentication"; no date.[^3]
 

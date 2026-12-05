@@ -57,14 +57,14 @@ What the pages on this site record, as of 2026-12-05. Each row links to the page
 
 ## Why now
 
-In the first week of December 2026 several primary sources asked for the migration to be brought forward. Each has a page here that quotes it.
+In the first week of December 2026 several primary sources asked for the migration to be brought forward. Each is listed under [Guidance](/guidance/).
 
-- 2026-12-01: the NSA published [Immediate Actions to Push Toward Post-Quantum](/guidance/nsa-immediate-actions/).[^1]
-- 2026-12-02: ONCD, NSA and CISA issued a [joint statement](/guidance/us-joint-statement-2026-12/) that American companies "have disclosed discoveries that impact the security of some cryptography currently in use".[^2]
+- 2026-12-01: the NSA published [Immediate Actions to Push Toward Post-Quantum](/guidance/#nsa-immediate-actions).[^1]
+- 2026-12-02: ONCD, NSA and CISA issued a [joint statement](/guidance/#us-joint-statement) that American companies "have disclosed discoveries that impact the security of some cryptography currently in use".[^2]
 - 2026-12-02: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle said they "strongly support" that guidance.[^3]
-- 2026-12-03: NIST said it will release "a revised and more aggressive deprecation timeline"; see the [NIST statement](/guidance/nist-statement-2026-12/).[^4]
-- 2026-12-03: Chrome set 2027-03-15 as the date it intends to stop trusting ECDSA P-256 certificate authority keys; see the [Chrome root program](/guidance/chrome-root-program/).[^5]
-- 2026-12-05: [Anthropic and OpenAI](/guidance/anthropic-openai-statement-2026-12/) said their researchers found "weaknesses in some of the cryptography that protects the internet", that these "do not affect NIST's post-quantum standards", and that both companies are moving their own migration to the first half of 2027.[^6]
+- 2026-12-03: NIST said it will release "a revised and more aggressive deprecation timeline"; see the [NIST statement](/guidance/#nist-statement).[^4]
+- 2026-12-03: Chrome set 2027-03-15 as the date it intends to stop trusting ECDSA P-256 certificate authority keys; see the [Chrome root program](/guidance/#chrome-root-program).[^5]
+- 2026-12-05: [Anthropic and OpenAI](/guidance/#anthropic-openai-statement) said their researchers found "weaknesses in some of the cryptography that protects the internet", that these "do not affect NIST's post-quantum standards", and that both companies are moving their own migration to the first half of 2027.[^6]
 
 ## Where to start
 

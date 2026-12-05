@@ -34,7 +34,7 @@ The pre-standard group `SecP256r1Kyber768Draft00` (25498) is marked obsolete in 
 
 ## Where it appears in guidance
 
-The [NSA advisory of December 2026](/guidance/nsa-immediate-actions/) points to RFC 10024 for hybrid key exchange without naming a group. Its inventory step lists "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" among algorithms not approved in CNSA 2.0 or CNSA 1.0; it does not say how that applies to the P-256 component here.
+The [NSA advisory of December 2026](/guidance/#nsa-immediate-actions) points to RFC 10024 for hybrid key exchange without naming a group. Its inventory step lists "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" among algorithms not approved in CNSA 2.0 or CNSA 1.0; it does not say how that applies to the P-256 component here.
 
 ## References
 

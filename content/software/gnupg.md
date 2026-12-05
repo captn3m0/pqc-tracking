@@ -91,7 +91,7 @@ gpg --allow-9980 --quick-generate-key "Alice <alice@example.org>" pqc9980 defaul
 - 2024-09-12, 2.5.1 announcement: "The main features in the 2.6 series are improvements for 64 bit Windows and the introduction of a PQC encryption algorithm."[^19] Target: 2.6, no date. PQC encryption shipped in the 2.5 series; no 2.6 release exists (checked 2026-12-05).[^2]
 - 2025-12-30, 2.5.16: "the 2.5 series is now declared the stable version of GnuPG."[^1] This supersedes the 2.5 test-release wording above.
 - 2026-09-23, 2.5.24 announcement: "Other than PQC support the 2.6 series will not differ a lot from 2.4."[^7]
-- No date for ML-DSA or SLH-DSA in `gpg`; the home page and announcement list have nothing after 2026-11-20, so nothing refers to the NSA advisory of 2026-12-01 (checked 2026-12-05; see [NSA immediate actions](/guidance/nsa-immediate-actions/)).[^1][^12]
+- No date for ML-DSA or SLH-DSA in `gpg`; the home page and announcement list have nothing after 2026-11-20, so nothing refers to the NSA advisory of 2026-12-01 (checked 2026-12-05; see [NSA immediate actions](/guidance/#nsa-immediate-actions)).[^1][^12]
 
 ## Open work
 
