@@ -298,3 +298,13 @@ end
 Jekyll::Hooks.register :pages, :post_convert do |page|
   page.content = Pqc.collapse(Pqc.colour(Pqc.dates(Pqc.autolink(page.content)))) if page.data["pqc_rel"]
 end
+
+Jekyll::Hooks.register :pages, :post_render do |page|
+  next unless page.data["pqc_rel"] == "index"
+  site = page.site.config
+  page.output = page.output
+    .sub(%r{<title>.*?</title>}m, "<title>#{site["title"]} | #{site["tagline"]}</title>")
+    .gsub(/(property="og:title"|name="twitter:title"|property="twitter:title") content="Home"/, %(\\1 content="#{site["title"]}"))
+    .gsub('"headline":"Home"', %("headline":"#{site["title"]}"))
+    .gsub('"name":"Home","url"', %("name":"#{site["title"]}","url"))
+end

@@ -1,5 +1,5 @@
 ---
-title: pqc.directory
+title: Home
 description: Where post-quantum cryptography is supported, by product and by version.
 ---
 
