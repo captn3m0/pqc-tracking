@@ -25,6 +25,8 @@ reviewed: 2026-12-05
 - 2026-06-02: progress "this year, with additional advancements planned for 2027", across IPsec, Wi-Fi, Kerberos, Windows Hello, BitLocker and signing.[^7]
 - 2026-11-17: "exploring MTC support in Windows", see [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/).[^8]
 
+- Microsoft posts technical updates on its Post Quantum Crypto Tech Blog, nine posts from 2026-06-23 to 2026-12-04 (checked 2026-12-05).[^9] The latest covers browsers: Edge 131 and later has hybrid key agreement default from its own TLS stack, independent of Schannel.[^10]
+
 ## Map
 
 | Area | Key agreement | Signature | Page |
@@ -51,3 +53,5 @@ reviewed: 2026-12-05
 [^6]: Microsoft, "Secure Future Initiative July 2026 progress report" (PDF). https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/July-2026-SFI-Progress-Report.pdf (accessed 2026-12-05)
 [^7]: Microsoft Community Hub, "New Windows Features to Secure Today's Data in a Post-Quantum World", 2026-06-02, updated 2026-07-14. https://techcommunity.microsoft.com/blog/microsoft-security-blog/new-windows-features-to-secure-today%E2%80%99s-data-in-a-post-quantum-world/4523370 (accessed 2026-12-05)
 [^8]: Microsoft Community Hub, "Preparing for a Post-Quantum Future with TLS in Windows", 2026-11-17. https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619 (accessed 2026-12-05)
+[^9]: Microsoft Community Hub, "Post Quantum Crypto Tech Blog" (index of posts). https://techcommunity.microsoft.com/category/microsoft-security/blog/post-quantum-crypto-tech-blog (accessed 2026-12-05)
+[^10]: Microsoft Community Hub, "Browsers and Post-Quantum Cryptography", 2026-12-04. https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454 (accessed 2026-12-05)
