@@ -18,7 +18,7 @@ You can give a name and an email address. Both are optional and both are public.
 
 Your draft is kept in your browser until you send it, so closing the editor does not lose your work.
 
-If you prefer, edit the files directly: pages are Markdown files under `content/` in the [pqc-tracking repository](https://github.com/captn3m0/pqc-tracking).
+If you prefer, edit the files directly: pages are Markdown files under `content/` in the [pqc.directory repository](https://github.com/captn3m0/pqc.directory).
 
 ## Adding a page
 

@@ -13,13 +13,13 @@ author:
 plugins:
   - jekyll-seo-tag
 theme: just-the-docs
-repo: captn3m0/pqc-tracking
+repo: captn3m0/pqc.directory
 
 search_enabled: true
 heading_anchors: true
 color_scheme: light
 aux_links:
-  GitHub: https://github.com/captn3m0/pqc-tracking
+  GitHub: https://github.com/captn3m0/pqc.directory
 nav_external_links:
   - title: Proof recipes
     url: https://github.com/captn3m0/pqc-data

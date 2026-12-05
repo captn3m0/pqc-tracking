@@ -68,7 +68,7 @@ async function spamVerdict(key, site, ip, agent, author, text) {
 export default async function handler(req, context) {
   if (req.method !== "POST") return reply(405, { error: "Use POST." });
   const env = (name) => process.env[name];
-  const repo = env("GITHUB_REPO") || "captn3m0/pqc-tracking";
+  const repo = env("GITHUB_REPO") || "captn3m0/pqc.directory";
   if (!env("TURNSTILE_SECRET") || !env("GITHUB_APP_PRIVATE_KEY") || !env("GITHUB_APP_CLIENT_ID")) {
     return reply(503, { error: "Editing is not configured on this site yet." });
   }
