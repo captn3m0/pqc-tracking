@@ -48,7 +48,7 @@ Sources:[^4][^5]. No hybrid or composite signature scheme is in the TLS Signatur
 - TLS 1.3 protects the negotiation: "For all handshake modes, the Finished MAC (and, where present, the signature) prevents downgrade attacks."[^1] Two peers that both support a hybrid group cannot be made to fall back to a classical one without breaking the handshake.
 - That covers what both sides offered. The protocol has no message that says "post-quantum required"; an endpoint enforces it by offering or accepting only the groups it wants and failing otherwise.
 - For authentication, without removing classical options "an attacker can always target the client's weakest supported authentication option"; a site with a post-quantum certificate stays exposed while clients trust any classical CA.[^9]
-- The [CNSA 2.0](/guidance/#cnsa-2-0) TLS profile draft permits only `MLKEM1024` and `mldsa87`.
+- The [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) TLS profile draft permits only `MLKEM1024` and `mldsa87`.
 
 ## References
 

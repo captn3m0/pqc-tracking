@@ -56,7 +56,7 @@ reviewed: 2026-12-05
 ## Vendor commitments
 
 - 2026-12-03: first MTCs in early 2027, free.[^4]
-- 2026-09-29: public certificate authority; "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs"; "We are not issuing certificates yet"; first certificates (MTCs) in 2027 Q1.[^8] See [Chrome Root Program](/guidance/#chrome-root-program).
+- 2026-09-29: public certificate authority; "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs"; "We are not issuing certificates yet"; first certificates (MTCs) in 2027 Q1.[^8] See [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/).
 - Superseded, 2026-04-07: visitor MTC authentication by mid-2027.[^7]
 
 ## Proofs

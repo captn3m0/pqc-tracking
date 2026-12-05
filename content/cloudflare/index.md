@@ -49,7 +49,7 @@ Current, 2026-12-03:[^3]
 | 2027 Q2 | {orange}"Internal and customer-facing interfaces all support post-quantum JWT tokens and post-quantum encrypted and authenticated TLS and SSH." |
 | 2027 | {orange}"All Cloudflare products and their internal infrastructure are fully post-quantum"; critical vendors mandated to use post-quantum cryptography |
 
-- Reasons cited: Cloudflare's risk analysis and the [joint statement from US agencies](/guidance/#us-joint-statement).[^3]
+- Reasons cited: Cloudflare's risk analysis and the [joint statement from US agencies](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities).[^3]
 - Superseded (2026-04-07, 2029 target): ML-DSA to origins mid-2026 (met 2026-07-29[^12]); [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/) for visitors mid-2027; Cloudflare One authentication early 2028.[^2] The documentation still states 2029 as of 2026-12-05;[^1] this page uses the newer post.
 - On disabling classical: the April 2026 roadmap says doing so "is not feasible because not every client (browser) will support post-quantum certificates", names "PQ HSTS" and certificate transparency as possible downgrade protections, and commits to no post-quantum-only mode.[^2]
 

@@ -46,7 +46,7 @@ reviewed: 2026-12-05
 
 - 2025-04-07: "AWS plans to deploy support for ML-KEM to all AWS services with HTTPS endpoints"; no date.[^6]
 - 2025-04-07: CRYSTALS-Kyber "will be removed across all AWS service endpoints in 2026 in favor of ML-KEM"; removal status not stated (checked 2026-12-05).[^6]
-- Migrating "ahead of timelines specified by regulations like CNSA 2.0"; see [CNSA 2.0](/guidance/#cnsa-2-0).[^3]
+- Migrating "ahead of timelines specified by regulations like CNSA 2.0"; see [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF).[^3]
 
 ## References
 

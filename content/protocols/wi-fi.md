@@ -30,7 +30,7 @@ reviewed: 2026-12-05
 - WEP, WPA-PSK and WPA2-PSK: the sources read are hostapd and wpa_supplicant code and configuration comments; the IEEE 802.11 text itself is not freely available and was not read.
 - SAE groups: RFC 7664 says ECC groups "MUST have a cofactor of one (1)"; it does not name groups.[^4] The groups used in WPA3 come from IEEE 802.11 and the WPA3 specification, which was not retrieved (see below).
 - WPA3-Enterprise 192-bit: the Wi-Fi Alliance press release says it "offers the equivalent of 192-bit cryptographic strength".[^22] The curve and RSA sizes in the table are from hostapd and wpa_supplicant, not from the Wi-Fi Alliance specification, whose download page returned an HTML form instead of a document (checked 2026-12-05).[^17][^23]
-- This is the area the NSA advisory lists: it names Wi-Fi among the systems to inventory, see [NSA advisory](/guidance/#nsa-immediate-actions) and [CNSA 2.0](/guidance/#cnsa-2-0).
+- This is the area the NSA advisory lists: it names Wi-Fi among the systems to inventory, see [NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) and [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF).
 
 ## Post-quantum options
 

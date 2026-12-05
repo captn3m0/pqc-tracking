@@ -9,7 +9,7 @@ reviewed: 2026-12-05
 - RSA is a classical public-key algorithm; it is not post-quantum.
 - It is used mainly for signatures (certificates, TLS handshakes, SSH keys, DNSSEC records, JSON Web Tokens) and can also encrypt a key to a recipient; TLS 1.3 "does not use RSA key transport".[^1]
 - Guidance about RSA is always about a modulus size (2048, 3072 or 4096 bits); CNSA 1.0 sets a "Minimum 3072-bit modulus".[^2]
-- It is not in the [CNSA 2.0](/guidance/#cnsa-2-0) table.[^2]
+- It is not in the [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) table.[^2]
 
 ## Identifiers
 
@@ -26,7 +26,7 @@ reviewed: 2026-12-05
 
 ## Where it appears in guidance
 
-- CNSA 1.0, as tabulated in the [NSA advisory of December 2026](/guidance/#nsa-immediate-actions): "Minimum 3072-bit modulus for all classification levels", for both key establishment and digital signatures.[^2]
+- CNSA 1.0, as tabulated in the [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF): "Minimum 3072-bit modulus for all classification levels", for both key establishment and digital signatures.[^2]
 - The same advisory, on roots of trust: "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure", with the footnote "2K may be required for legacy support in certain instances."[^2]
 - The IANA JOSE registry lists `RS256` as "Recommended" (as of 2026-12-05).[^7]
 - The IANA DNSSEC registry lists algorithm 8 as RECOMMENDED for signing and MUST implement (as of 2026-12-05).[^6]

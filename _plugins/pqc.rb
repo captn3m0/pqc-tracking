@@ -4,7 +4,7 @@ require "jekyll-timeago"
 require "cgi"
 
 module Pqc
-  SECTIONS = %w[algorithms protocols software platforms guidance news proofs contributing].freeze
+  SECTIONS = %w[algorithms protocols software platforms news proofs contributing].freeze
   KEY_ROW = { "tls-server" => "Post-quantum key agreement (KEMs) offered", "ssh-server" => "Post-quantum key exchange offered", "tls-client" => "Post-quantum key share sent" }.freeze
 
   def self.h(text)

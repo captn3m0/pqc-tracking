@@ -61,8 +61,8 @@ When a target passes or is replaced, keep the old entry and mark it as met, miss
 The site does not say whether a product is safe, whether an algorithm is broken, or what the reader should do. It reports what is supported, what is configured by default, and what named bodies require.
 
 - Do not rank or score products.
-- Do not describe an algorithm's strength in your own voice. Link to its page and to the [guidance](/guidance/) pages.
-- Unpublished or rumoured cryptanalysis does not belong on product pages. A guidance page may report that a named body made a statement, quoting it.
+- Do not describe an algorithm's strength in your own voice. Link to its page and to the issuing body's own document.
+- Unpublished or rumoured cryptanalysis does not belong on product pages. The [News](/news/) list may link a named body's statement.
 
 ## Proofs and prose
 

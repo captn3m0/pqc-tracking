@@ -32,8 +32,8 @@ Standards: FIPS 186-5 (2023-02-03, superseding FIPS 186-4);[^11] RFC 5656 (SSH),
 
 ## Guidance
 
-- [Chrome Root Program](/guidance/#chrome-root-program): the same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".[^1]
-- [NSA advisory of December 2026](/guidance/#nsa-immediate-actions): the inventory step gives "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" as not approved in CNSA 2.0 or CNSA 1.0, without naming P-256; CNSA 1.0 says "Use Curve P-384 for all classification levels".[^2]
+- [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/): the same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".[^1]
+- [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF): the inventory step gives "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" as not approved in CNSA 2.0 or CNSA 1.0, without naming P-256; CNSA 1.0 says "Use Curve P-384 for all classification levels".[^2]
 - Registry status as of 2026-12-05: DNSSEC algorithm 13 is RECOMMENDED for signing and MUST implement;[^8] JOSE `ES256` is "Recommended+".[^9]
 
 ## References

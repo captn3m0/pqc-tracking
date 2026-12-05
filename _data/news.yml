@@ -4,7 +4,6 @@
   title: Joint statement from Anthropic and OpenAI on recent advances in cryptography
   url: https://www.anthropic.com/news/joint-statement-cryptography
   source: Anthropic
-  page: /guidance/#anthropic-openai-statement
 - date: 2026-12-05
   title: Cryptography changes in OpenSSH (in OpenBSD -current)
   url: https://www.undeadly.org/cgi?action=article;sid=20261205121940
@@ -29,12 +28,10 @@
   title: Keeping HTTPS Connections Safe in Chrome
   url: https://blog.google/security/keeping-https-connections-safe-in-chrome/
   source: Google Chrome Security Team
-  page: /guidance/#chrome-root-program
 - date: 2026-12-03
   title: NIST Statement on Implications of Recent Research on Cryptographic Security
   url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
   source: NIST
-  page: /guidance/#nist-statement
 - date: 2026-12-03
   title: "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"
   url: https://blog.cloudflare.com/project-quantum-leap/
@@ -64,7 +61,6 @@
   title: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities
   url: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
   source: ONCD, NSA and CISA
-  page: /guidance/#us-joint-statement
 - date: 2026-12-02
   title: Joint statement on transition to post-quantum cryptography
   url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
@@ -78,7 +74,6 @@
   title: Immediate Actions to Push Toward Post-Quantum (PP-26-4956)
   url: https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
   source: NSA
-  page: /guidance/#nsa-immediate-actions
 - date: 2026-11-19
   title: AWS Site-to-Site VPN now supports post-quantum key exchanges
   url: https://aws.amazon.com/about-aws/whats-new/2026/11/site-to-site-vpn-post-quantum/
