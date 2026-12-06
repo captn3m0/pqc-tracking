@@ -7,7 +7,7 @@ website: https://ubuntu.com/
 
 [Ubuntu](https://ubuntu.com/) is a Debian-based Linux distribution from Canonical, with a new release every six months and long-term support releases every two years.
 
-Ubuntu 26.04 (resolute) ships [OpenSSL 3.5.5](https://packages.ubuntu.com/resolute/openssl) and [OpenSSH 10.2p1](https://packages.ubuntu.com/resolute/openssh-client), so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default for SSH key exchange, by the upstream thresholds. [Release 26.10](https://packages.ubuntu.com/stonking/openssl) ships OpenSSL 4.0.3. Ubuntu 22.04 and 24.04 ship [OpenSSL 3.0.2](https://packages.ubuntu.com/jammy/openssl) and [3.0.13](https://packages.ubuntu.com/noble/openssl), which are classical for TLS key agreement. OpenSSH 9.6p1 on 24.04 defaults to [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), and 8.9p1 on 22.04 lists the hybrid but does not prefer it. No system-wide policy appears in the sources checked, so settings are per library.
+Ubuntu 26.04 (resolute) ships [OpenSSL 3.5.5](https://packages.ubuntu.com/resolute/openssl) and [OpenSSH 10.2p1](https://packages.ubuntu.com/resolute/openssh-client), so [X25519MLKEM768](/x25519mlkem768/) is the default for TLS 1.3 and [mlkem768x25519-sha256](/mlkem768x25519-sha256/) is the default for SSH key exchange, by the upstream thresholds. [Release 26.10](https://packages.ubuntu.com/stonking/openssl) ships OpenSSL 4.0.3. Ubuntu 22.04 and 24.04 ship [OpenSSL 3.0.2](https://packages.ubuntu.com/jammy/openssl) and [3.0.13](https://packages.ubuntu.com/noble/openssl), which are classical for TLS key agreement. OpenSSH 9.6p1 on 24.04 defaults to [sntrup761x25519-sha512](/sntrup761x25519-sha512/), and 8.9p1 on 22.04 lists the hybrid but does not prefer it. No system-wide policy appears in the sources checked, so settings are per library.
 
 To get hybrid key exchange by default for both TLS and SSH you need Ubuntu 25.10 or later, and 26.04 LTS is the first long-term support release with it; Ubuntu 24.04 LTS has it for SSH only, and 22.04 LTS and earlier have neither by default.
 
@@ -45,7 +45,7 @@ From [a Canonical engineer's post](https://discourse.ubuntu.com/t/post-quantum-s
 
 ## System-wide policy
 
-Per-library settings: `Groups` for [OpenSSL](/software/openssl/), `KexAlgorithms` for [OpenSSH](/software/openssh/#disabling-classical-algorithms). The Ubuntu `openssl.cnf` was not checked.
+Per-library settings: `Groups` for [OpenSSL](/openssl/), `KexAlgorithms` for [OpenSSH](/openssh/#disabling-classical-algorithms). The Ubuntu `openssl.cnf` was not checked.
 
 ## Backports and differences from upstream
 

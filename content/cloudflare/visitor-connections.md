@@ -7,7 +7,7 @@ website: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 
 Visitor connections are the TLS and HTTP/3 connections that browsers and other clients make to a site served through [Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/).
 
-Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every plan for TLS 1.3 and [HTTP/3 when the client offers it](https://developers.cloudflare.com/ssl/post-quantum-cryptography/). Certificates are ECDSA or RSA from public certificate authorities, [so authentication is classical](https://developers.cloudflare.com/ssl/reference/certificate-authorities/). Cloudflare plans [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), with [first issuance targeted for early 2027](https://blog.cloudflare.com/project-quantum-leap/). Classical key agreement cannot be disabled for visitors, and no such setting is documented.
+Hybrid [X25519MLKEM768](/x25519mlkem768/) is the default on every plan for TLS 1.3 and [HTTP/3 when the client offers it](https://developers.cloudflare.com/ssl/post-quantum-cryptography/). Certificates are ECDSA or RSA from public certificate authorities, [so authentication is classical](https://developers.cloudflare.com/ssl/reference/certificate-authorities/). Cloudflare plans [Merkle Tree Certificates](/merkle-tree-certificates/), with [first issuance targeted for early 2027](https://blog.cloudflare.com/project-quantum-leap/). Classical key agreement cannot be disabled for visitors, and no such setting is documented.
 
 {: .target }
 > "We plan to issue our first MTCs in early 2027"; 2027 Q1 for being "ready to issue post-quantum MTC certificates" (2026-12-03).
@@ -19,7 +19,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every pla
 
 ### Key agreement with visitors
 
-- Cloudflare is the [TLS 1.3](/protocols/tls-1.3/) server, including QUIC. The connection is post-quantum only if the client supports it; groups are offered only over TLS 1.3 ([including HTTP/3](https://developers.cloudflare.com/ssl/post-quantum-cryptography/)). Others use classical groups such as [X25519](/algorithms/x25519/).
+- Cloudflare is the [TLS 1.3](/tls-1.3/) server, including QUIC. The connection is post-quantum only if the client supports it; groups are offered only over TLS 1.3 ([including HTTP/3](https://developers.cloudflare.com/ssl/post-quantum-cryptography/)). Others use classical groups such as [X25519](/x25519/).
 
 | Group | TLS identifier | Cloudflare's label |
 |---|---|---|
@@ -30,7 +30,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on every pla
 
 ### Certificates served to visitors
 
-- [Web PKI](/protocols/web-pki/) certificates from Let's Encrypt, Google Trust Services and SSL.com (Sectigo only for backups). Universal: ECDSA, plus RSA on paid plans; Advanced, Total TLS, SSL for SaaS: [ECDSA and RSA](https://developers.cloudflare.com/ssl/reference/certificate-authorities/). Curve and key size not stated. See [ECDSA P-256](/algorithms/ecdsa-p256/) and [RSA](/algorithms/rsa/).
+- [Web PKI](/web-pki/) certificates from Let's Encrypt, Google Trust Services and SSL.com (Sectigo only for backups). Universal: ECDSA, plus RSA on paid plans; Advanced, Total TLS, SSL for SaaS: [ECDSA and RSA](https://developers.cloudflare.com/ssl/reference/certificate-authorities/). Curve and key size not stated. See [ECDSA P-256](/ecdsa-p256/) and [RSA](/rsa/).
 - No post-quantum certificate is served in production; signatures are "Planned via Merkle Tree Certificates".
 - 2026 Chrome experiment: a ["bootstrap CA"](https://blog.cloudflare.com/pq-ca-with-mtcs/) issued MTCs backed by a traditional chain for some free-plan domains, served to 50% of Chrome Beta 146; wound down from August 2026. The certificates carried classical signatures.
 

@@ -3,11 +3,12 @@ title: Wolfi and Chainguard images
 description: Package versions in the rolling Wolfi distribution, Chainguard's published OpenSSL algorithm tables, and FIPS image variants.
 vendor: Chainguard
 website: https://wolfi.dev/
+alternate_urls: /chainguard
 ---
 
 [Wolfi](https://wolfi.dev/) is the rolling Linux distribution that Chainguard builds its container images from. This page covers its package versions, Chainguard's published OpenSSL algorithm tables and the FIPS image variants.
 
-Wolfi's `openssl` package is [3.6.5](https://packages.wolfi.dev/os/x86_64/APKINDEX.tar.gz) and a separate `openssl-4.0` package is 4.0.4, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 on both. [Chainguard marks it "First"](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) (most preferred) with `x25519` as "Preshare", the group whose key share is sent in the first ClientHello. OpenSSH is 10.6_p2, above the 10.0 threshold for `mlkem768x25519-sha256` and the 10.6 threshold for `ssh-mldsa44-ed25519`. Chainguard OS ships a crypto policy. The pages say most listed algorithms need "manual overrides, configuration, and reduction of default security level of 2", and do not state the policy file location or syntax. The [FIPS provider 3.4 for OpenSSL 3.6](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) lists no post-quantum groups or signatures, while the [FIPS provider 3.6](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-4.0.md), listed beside OpenSSL 4.0, has hybrid and pure ML-KEM groups and ML-DSA. [No Chainguard roadmap](https://edu.chainguard.dev/llms.txt), commitment or backport statement about post-quantum cryptography was found.
+Wolfi's `openssl` package is [3.6.5](https://packages.wolfi.dev/os/x86_64/APKINDEX.tar.gz) and a separate `openssl-4.0` package is 4.0.4, so [X25519MLKEM768](/x25519mlkem768/) is the default for TLS 1.3 on both. [Chainguard marks it "First"](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) (most preferred) with `x25519` as "Preshare", the group whose key share is sent in the first ClientHello. OpenSSH is 10.6_p2, above the 10.0 threshold for `mlkem768x25519-sha256` and the 10.6 threshold for `ssh-mldsa44-ed25519`. Chainguard OS ships a crypto policy. The pages say most listed algorithms need "manual overrides, configuration, and reduction of default security level of 2", and do not state the policy file location or syntax. The [FIPS provider 3.4 for OpenSSL 3.6](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) lists no post-quantum groups or signatures, while the [FIPS provider 3.6](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-4.0.md), listed beside OpenSSL 4.0, has hybrid and pure ML-KEM groups and ML-DSA. [No Chainguard roadmap](https://edu.chainguard.dev/llms.txt), commitment or backport statement about post-quantum cryptography was found.
 
 ## Releases
 
@@ -43,7 +44,7 @@ Wolfi's `openssl-3.6` meta package selects the 3.6 stream.
 | `MLKEM1024` | not listed | {green}First |
 | `mldsa44`, `mldsa65`, `mldsa87` | not listed | Default |
 
-- Classical groups: the [non-FIPS tables](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) mark `secp256r1`, `secp384r1`, `secp521r1` and `x448` Default; no setting that removes them is described. See [OpenSSL](/software/openssl/).
+- Classical groups: the [non-FIPS tables](https://www.chainguard.dev/docs/chainguard/chainguard-os/openssl-3.6.md) mark `secp256r1`, `secp384r1`, `secp521r1` and `x448` Default; no setting that removes them is described. See [OpenSSL](/openssl/).
 
 ## Backports and differences from upstream
 

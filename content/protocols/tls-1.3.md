@@ -1,11 +1,12 @@
 ---
 title: TLS 1.3
 description: Where post-quantum algorithms fit into TLS 1.3 key agreement and authentication.
+alternate_urls: /tls, /tls13, /tls1.3, /https
 ---
 
 Transport Layer Security (TLS) 1.3 is the protocol that encrypts most web traffic. It is specified in [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html) (July 2026), which obsoletes RFC 8446.
 
-Key agreement and authentication are negotiated separately, so a connection can use a post-quantum hybrid for one and a classical algorithm for the other. Three hybrid key agreement groups are standardised in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), and [X25519MLKEM768](/algorithms/x25519mlkem768/) is the one marked Recommended. [ML-DSA](/algorithms/ml-dsa/) signature schemes have [code points](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-signaturescheme), defined by an [Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/06/). The groups are defined for TLS 1.3 only, because RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript". For public web certificates, see [Web PKI](/protocols/web-pki/).
+Key agreement and authentication are negotiated separately, so a connection can use a post-quantum hybrid for one and a classical algorithm for the other. Three hybrid key agreement groups are standardised in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), and [X25519MLKEM768](/x25519mlkem768/) is the one marked Recommended. [ML-DSA](/ml-dsa/) signature schemes have [code points](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-signaturescheme), defined by an [Internet-Draft](https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/06/). The groups are defined for TLS 1.3 only, because RFC 10024 says its security analysis "relies crucially on the TLS 1.3 message transcript". For public web certificates, see [Web PKI](/web-pki/).
 
 ## Where public-key cryptography is used
 
@@ -17,9 +18,9 @@ The client lists groups in [`supported_groups`](https://www.rfc-editor.org/rfc/r
 
 | Group | Code point | Kind | Status |
 |---|---|---|---|
-| [X25519MLKEM768](/algorithms/x25519mlkem768/) | 4588 | hybrid | {green}[RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), Standards Track; registry Recommended `Y` |
-| [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) | 4587 | hybrid | {green}RFC 10024; Recommended `N` |
-| [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) | 4589 | hybrid | {green}RFC 10024; Recommended `N` |
+| [X25519MLKEM768](/x25519mlkem768/) | 4588 | hybrid | {green}[RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), Standards Track; registry Recommended `Y` |
+| [SecP256r1MLKEM768](/secp256r1mlkem768/) | 4587 | hybrid | {green}RFC 10024; Recommended `N` |
+| [SecP384r1MLKEM1024](/secp384r1mlkem1024/) | 4589 | hybrid | {green}RFC 10024; Recommended `N` |
 | `MLKEM512`, `MLKEM768`, `MLKEM1024` | 512, 513, 514 | pure | [draft-ietf-tls-mlkem-10](https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/10/), intended status Informational; Recommended `N` |
 
 Source: [IANA TLS Supported Groups registry](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8). The general hybrid construction is [RFC 9954](https://www.rfc-editor.org/rfc/rfc9954.html) (July 2026, Informational). The registry also lists other hybrids registered against individual drafts, and two pre-standard Kyber groups marked obsolete.
@@ -36,7 +37,7 @@ Source: [IANA TLS SignatureScheme registry](https://www.iana.org/assignments/tls
 ### Certificate chain
 
 - [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881.html) defines ML-DSA in X.509 certificates.
-- For the public web, browser vendors plan to use [Merkle Tree Certificates](/algorithms/merkle-tree-certificates/), still an Internet-Draft.
+- For the public web, browser vendors plan to use [Merkle Tree Certificates](/merkle-tree-certificates/), still an Internet-Draft.
 
 ## Downgrade and enforcement
 

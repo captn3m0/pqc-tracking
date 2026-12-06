@@ -13,17 +13,17 @@ It has published no key exchange list and no post-quantum statement for git.sr.h
 
 ### SSH
 
-- git.sr.ht is the [SSH](/protocols/ssh/) server; the [documentation lists three `known_hosts` entries](https://man.sr.ht/git.sr.ht/):
+- git.sr.ht is the [SSH](/ssh/) server; the [documentation lists three `known_hosts` entries](https://man.sr.ht/git.sr.ht/):
 
 | Host key | State |
 |---|---|
-| `ssh-rsa` ([RSA](/algorithms/rsa/)) | classical |
-| `ecdsa-sha2-nistp256` ([ECDSA P-256](/algorithms/ecdsa-p256/)) | classical |
-| `ssh-ed25519` ([Ed25519](/algorithms/ed25519/)) | classical |
+| `ssh-rsa` ([RSA](/rsa/)) | classical |
+| `ecdsa-sha2-nistp256` ([ECDSA P-256](/ecdsa-p256/)) | classical |
+| `ssh-ed25519` ([Ed25519](/ed25519/)) | classical |
 
-- Key exchange: nothing published. For OpenSSH settings see [OpenSSH](/software/openssh/).
+- Key exchange: nothing published. For OpenSSH settings see [OpenSSH](/openssh/).
 - User keys: the tutorial has the user run `ssh-keygen` with its defaults, which it says writes `id_rsa`, and add the key on the meta.sr.ht keys page; no [accepted types or sizes are listed](https://man.sr.ht/tutorials/set-up-account-and-git.md).
-- No post-quantum key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is documented.
+- No post-quantum key type such as [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/) is documented.
 
 ### Self-hosted installs
 

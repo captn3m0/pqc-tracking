@@ -7,7 +7,7 @@ website: https://aws.amazon.com/security/post-quantum-cryptography/
 
 [Amazon Web Services](https://aws.amazon.com/security/post-quantum-cryptography/) is Amazon's cloud platform, with service API endpoints, key management, certificate authorities, load balancers and other managed services.
 
-Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on the server side of AWS service API endpoints for any client that offers it, [so clients must be updated](https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/). [ML-DSA](/algorithms/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM [Roles Anywhere are available with customer configuration](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/). Customer-managed resources such as load balancers, Transfer Family, API Gateway and databases are opt-in through a TLS or SSH policy. No documented setting turns off classical key agreement on service API endpoints; see [TLS endpoints](/aws/tls-endpoints/). On 2026-12-02 AWS said it has "migrated a significant majority of our API endpoints" and is "accelerating our plans to complete this migration", with no [completion date](https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/).
+Hybrid [X25519MLKEM768](/x25519mlkem768/) is the default on the server side of AWS service API endpoints for any client that offers it, [so clients must be updated](https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/). [ML-DSA](/ml-dsa/) keys in KMS and CloudHSM, ML-DSA certificate authorities in Private CA and ML-DSA trust anchors in IAM [Roles Anywhere are available with customer configuration](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/). Customer-managed resources such as load balancers, Transfer Family, API Gateway and databases are opt-in through a TLS or SSH policy. No documented setting turns off classical key agreement on service API endpoints; see [TLS endpoints](/aws/tls-endpoints/). On 2026-12-02 AWS said it has "migrated a significant majority of our API endpoints" and is "accelerating our plans to complete this migration", with no [completion date](https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/).
 
 ## Published plan
 
@@ -18,7 +18,7 @@ Hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default on the serve
 - 2026-12-02: Amazon joined other technology companies in supporting the NSA guidance; AWS tells customers already migrating to "continue to do so" and says ["We will update our customer guidance as more current information becomes available."](https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/)
 - AWS's migration guide states the customer side of each case: update clients for service endpoints, choose a post-quantum TLS policy on customer-owned resources, and "use IAM resource control policies to enforce your desired TLS policies".
 - The same guide summarises regulators' deadlines: "as early as 2027" for confidentiality and ["as early as 2029" for authentication](https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/).
-- Endpoint TLS library: [s2n-tls](/software/s2n-tls/).
+- Endpoint TLS library: [s2n-tls](/s2n-tls/).
 
 ## Service map
 

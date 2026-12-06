@@ -3,11 +3,12 @@ title: openSUSE
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions openSUSE Tumbleweed and Leap ship, and what that means for hybrid key agreement.
 vendor: openSUSE Project
 website: https://www.opensuse.org/
+alternate_urls: /suse, /leap, /tumbleweed
 ---
 
 [openSUSE](https://www.opensuse.org/) is a community Linux distribution with a rolling release, Tumbleweed, and the Leap releases, which are versioned. This page covers Tumbleweed and Leap 15.3 to 16.1.
 
-[Tumbleweed](https://download.opensuse.org/tumbleweed/repo/oss/x86_64/), [Leap 16.0](https://download.opensuse.org/distribution/leap/16.0/repo/oss/x86_64/) and [Leap 16.1](https://download.opensuse.org/distribution/leap/16.1/repo/oss/x86_64/) ship OpenSSL 3.5, so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. [Leap 15.6](https://download.opensuse.org/distribution/leap/15.6/repo/oss/x86_64/) ships OpenSSL 3.1.4, which is classical for TLS key agreement. OpenSSH is 10.6p2 on Tumbleweed (which also enables `ssh-mldsa44-ed25519`), 10.3p1 on Leap 16.1 and 10.0p2 on Leap 16.0, all with `mlkem768x25519-sha256` as the default. Leap 15.6 has 9.6p1 with `sntrup761x25519-sha512`. The Leap 16.0 and 16.1 release notes mention neither post-quantum cryptography nor crypto policies. No backports or vendor statements are published, and whether SUSE patches change OpenSSL defaults was not checked.
+[Tumbleweed](https://download.opensuse.org/tumbleweed/repo/oss/x86_64/), [Leap 16.0](https://download.opensuse.org/distribution/leap/16.0/repo/oss/x86_64/) and [Leap 16.1](https://download.opensuse.org/distribution/leap/16.1/repo/oss/x86_64/) ship OpenSSL 3.5, so [X25519MLKEM768](/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. [Leap 15.6](https://download.opensuse.org/distribution/leap/15.6/repo/oss/x86_64/) ships OpenSSL 3.1.4, which is classical for TLS key agreement. OpenSSH is 10.6p2 on Tumbleweed (which also enables `ssh-mldsa44-ed25519`), 10.3p1 on Leap 16.1 and 10.0p2 on Leap 16.0, all with `mlkem768x25519-sha256` as the default. Leap 15.6 has 9.6p1 with `sntrup761x25519-sha512`. The Leap 16.0 and 16.1 release notes mention neither post-quantum cryptography nor crypto policies. No backports or vendor statements are published, and whether SUSE patches change OpenSSL defaults was not checked.
 
 To get hybrid key exchange by default for both TLS and SSH you need Leap 16.0 or later, or Tumbleweed; Leap 15.6 has it for SSH only, and Leap 15.3 to 15.5 have neither.
 
@@ -30,7 +31,7 @@ Newest `x86_64` rpm in each repository listing on download.opensuse.org; package
 
 ## System-wide policy
 
-[Configuration is per library](https://doc.opensuse.org/release-notes/x86_64/openSUSE/Leap/16.0/release-notes-leap-160.txt): `Groups` for [OpenSSL](/software/openssl/), `KexAlgorithms` for [OpenSSH](/software/openssh/#disabling-classical-algorithms).
+[Configuration is per library](https://doc.opensuse.org/release-notes/x86_64/openSUSE/Leap/16.0/release-notes-leap-160.txt): `Groups` for [OpenSSL](/openssl/), `KexAlgorithms` for [OpenSSH](/openssh/#disabling-classical-algorithms).
 
 ## Container base images
 

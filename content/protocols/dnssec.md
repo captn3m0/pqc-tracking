@@ -1,11 +1,12 @@
 ---
 title: DNSSEC
 description: Where post-quantum signatures fit into DNSSEC.
+alternate_urls: /dns
 ---
 
 DNSSEC adds signatures to DNS records so a resolver can check that an answer was not altered. It uses `DNSKEY`, `DS` and `RRSIG` records, each carrying an algorithm number, and has no key agreement.
 
-The widely used [algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) are classical: 8 (RSA with SHA-256), 13 ([ECDSA P-256](/algorithms/ecdsa-p256/)) and 15 ([Ed25519](/algorithms/ed25519/)). Algorithm 18 is assigned to [ML-DSA-44](/algorithms/ml-dsa/) against an [Internet-Draft](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/03/), with status MAY for both signing and validating. [Cloudflare's 1.1.1.1 resolver](https://blog.cloudflare.com/post-quantum-dnssec-1111/) has validated ML-DSA-44 signatures since 2026-09-10.
+The widely used [algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) are classical: 8 (RSA with SHA-256), 13 ([ECDSA P-256](/ecdsa-p256/)) and 15 ([Ed25519](/ed25519/)). Algorithm 18 is assigned to [ML-DSA-44](/ml-dsa/) against an [Internet-Draft](https://datatracker.ietf.org/doc/draft-westerbaan-dnssec-mldsa/03/), with status MAY for both signing and validating. [Cloudflare's 1.1.1.1 resolver](https://blog.cloudflare.com/post-quantum-dnssec-1111/) has validated ML-DSA-44 signatures since 2026-09-10.
 
 {: .blocked }
 > No post-quantum DNSSEC algorithm is specified in an RFC.

@@ -4,11 +4,12 @@ description: SSH client and server from the OpenBSD project.
 vendor: OpenBSD
 website: https://www.openssh.com/
 purl: pkg:generic/openssh
+alternate_urls: /sshd, /ssh-keygen
 ---
 
 [OpenSSH](https://www.openssh.com/) is the SSH client and server from the OpenBSD project.
 
-Hybrid key exchange is the default. [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the list since 10.0, and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) has been the default since [9.0](https://www.openssh.org/releasenotes.html#9.0). Since 10.6 the hybrid signature algorithm [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is enabled for host keys and user keys, and from 10.6p2 for CA signatures; keys of this type [must be generated](https://www.openssh.org/releasenotes.html#10.6). The client warns since 10.1, and the server logs since 10.6, when a connection does not use [post-quantum key agreement](https://www.openssh.org/releasenotes.html#10.1). `KexAlgorithms` can drop classical key exchange, and `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms` can [drop classical signatures](https://man.openbsd.org/ssh_config.5). All post-quantum algorithms in OpenSSH are hybrid, and no pure post-quantum algorithm is offered.
+Hybrid key exchange is the default. [mlkem768x25519-sha256](/mlkem768x25519-sha256/) has been first in the list since 10.0, and [sntrup761x25519-sha512](/sntrup761x25519-sha512/) has been the default since [9.0](https://www.openssh.org/releasenotes.html#9.0). Since 10.6 the hybrid signature algorithm [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/) is enabled for host keys and user keys, and from 10.6p2 for CA signatures; keys of this type [must be generated](https://www.openssh.org/releasenotes.html#10.6). The client warns since 10.1, and the server logs since 10.6, when a connection does not use [post-quantum key agreement](https://www.openssh.org/releasenotes.html#10.1). `KexAlgorithms` can drop classical key exchange, and `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` and `CASignatureAlgorithms` can [drop classical signatures](https://man.openbsd.org/ssh_config.5). All post-quantum algorithms in OpenSSH are hybrid, and no pure post-quantum algorithm is offered.
 
 {: .guidance }
 > To allow only hybrid key exchange, set `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com` in `ssh_config` or `sshd_config`.
@@ -16,11 +17,11 @@ Hybrid key exchange is the default. [mlkem768x25519-sha256](/algorithms/mlkem768
 {: .blocked }
 > OpenBSD -current prefers the hybrid signature by default and adds `ssh-mldsa87-p384`, but neither is in [any OpenSSH release](https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2).
 
-SSH agents, which hold user keys and sign for authentication, are covered on [SSH agents](/software/ssh-agents/).
+SSH agents, which hold user keys and sign for authentication, are covered on [SSH agents](/ssh-agents/).
 
 ## Cryptographic operations
 
-- **Key exchange**: the client's [preference order decides](https://man.openbsd.org/ssh_config.5). Default list in `ssh` and `sshd`; the first two entries are hybrid (ML-KEM-768 or Streamlined NTRU Prime 761, each with [X25519](/algorithms/x25519/)), the rest classical:
+- **Key exchange**: the client's [preference order decides](https://man.openbsd.org/ssh_config.5). Default list in `ssh` and `sshd`; the first two entries are hybrid (ML-KEM-768 or Streamlined NTRU Prime 761, each with [X25519](/x25519/)), the rest classical:
 
 ```
 mlkem768x25519-sha256,
@@ -34,7 +35,7 @@ diffie-hellman-group14-sha256
 ```
 
 - `sshd` also supports `mlkem768nistp256-sha256`, not in the [default list](https://man.openbsd.org/sshd_config.5).
-- **Host keys**: default `HostKeyAlgorithms` has [Ed25519](/algorithms/ed25519/), [ECDSA](/algorithms/ecdsa-p256/) (P-256, P-384, P-521), [RSA](/algorithms/rsa/) with SHA-2, security-key variants, and `ssh-mldsa44-ed25519` last; a server uses it only with a host key of that type.
+- **Host keys**: default `HostKeyAlgorithms` has [Ed25519](/ed25519/), [ECDSA](/ecdsa-p256/) (P-256, P-384, P-521), [RSA](/rsa/) with SHA-2, security-key variants, and `ssh-mldsa44-ed25519` last; a server uses it only with a host key of that type.
 - **User keys**: governed by `PubkeyAcceptedAlgorithms`; DSA keys are **removed** as of [10.0](https://www.openssh.org/releasenotes.html#10.0).
 - **Certificates**: default `CASignatureAlgorithms` is `ssh-ed25519`, the three ECDSA curves, the two security-key types, `rsa-sha2-512`, `rsa-sha2-256` and `ssh-mldsa44-ed25519`.
 

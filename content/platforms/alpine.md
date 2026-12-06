@@ -7,7 +7,7 @@ website: https://alpinelinux.org/
 
 [Alpine Linux](https://alpinelinux.org/) is a Linux distribution built around a small base system, and is widely used as the base of container images.
 
-All supported releases, 3.22 to 3.25, ship [OpenSSL 3.5.10](https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.25&arch=x86_64), so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3, by the upstream threshold. [OpenSSH is 10.0p1](https://pkgs.alpinelinux.org/packages?name=openssh&branch=v3.25&arch=x86_64) on 3.22, 10.2p1 on 3.23, 10.3p1 on 3.24 and 10.6p2 on 3.25, so [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default on all four, and 3.25 also enables [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/). Alpine 3.21 shipped OpenSSL 3.3.7, which is classical for TLS key agreement, and reached [end of support](https://alpinelinux.org/releases/) on 2026-11-01. [No Alpine mechanism](https://wiki.alpinelinux.org/w/index.php?search=post-quantum&ns0=1&fulltext=1) that sets post-quantum algorithms for all libraries was found, so configuration is per library. No backports or vendor statements are published.
+All supported releases, 3.22 to 3.25, ship [OpenSSL 3.5.10](https://pkgs.alpinelinux.org/packages?name=openssl&branch=v3.25&arch=x86_64), so [X25519MLKEM768](/x25519mlkem768/) is the default for TLS 1.3, by the upstream threshold. [OpenSSH is 10.0p1](https://pkgs.alpinelinux.org/packages?name=openssh&branch=v3.25&arch=x86_64) on 3.22, 10.2p1 on 3.23, 10.3p1 on 3.24 and 10.6p2 on 3.25, so [mlkem768x25519-sha256](/mlkem768x25519-sha256/) is the default on all four, and 3.25 also enables [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/). Alpine 3.21 shipped OpenSSL 3.3.7, which is classical for TLS key agreement, and reached [end of support](https://alpinelinux.org/releases/) on 2026-11-01. [No Alpine mechanism](https://wiki.alpinelinux.org/w/index.php?search=post-quantum&ns0=1&fulltext=1) that sets post-quantum algorithms for all libraries was found, so configuration is per library. No backports or vendor statements are published.
 
 To get hybrid key exchange by default for both TLS and SSH you need Alpine 3.22 or later; Alpine 3.16 to 3.21 have it for SSH only, and Alpine 3.15 has neither by default.
 
@@ -33,7 +33,7 @@ Versions from the Alpine package database, x86_64, and for 3.15 and 3.16 from th
 ## System-wide policy
 
 - [A search of the Alpine wiki](https://wiki.alpinelinux.org/w/index.php?search=post-quantum&ns0=1&fulltext=1) for "post-quantum" returned one page, a WireGuard how-to mentioning the `rosenpass` package.
-- Per-library settings: `Groups` for [OpenSSL](/software/openssl/), `KexAlgorithms` for [OpenSSH](/software/openssh/#disabling-classical-algorithms).
+- Per-library settings: `Groups` for [OpenSSL](/openssl/), `KexAlgorithms` for [OpenSSH](/openssh/#disabling-classical-algorithms).
 - Alpine's package patches and default configuration files were not compared with upstream (not checked).
 
 ## Container base images

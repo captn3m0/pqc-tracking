@@ -4,18 +4,19 @@ description: Web server whose mod_ssl module takes its TLS from OpenSSL.
 vendor: Apache Software Foundation
 website: https://httpd.apache.org/
 purl: pkg:generic/apache-httpd
+alternate_urls: /apache, /httpd, /apache2
 ---
 
 The [Apache HTTP Server](https://httpd.apache.org/) is a web server whose `mod_ssl` module handles HTTPS using OpenSSL, so its post-quantum behaviour follows the OpenSSL it is built against.
 
-Built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default; this comes from OpenSSL's documentation, as httpd's own does not say so. With an earlier OpenSSL, key [agreement is classical](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html). No httpd changelog entry through 2.4.71 mentions ML-KEM, Kyber or [hybrid groups](https://downloads.apache.org/httpd/CHANGES_2.4). No `mod_ssl` directive lists groups, but `SSLOpenSSLConfCmd Groups` passes the setting to OpenSSL and so can switch off the classical groups for a server or virtual host. For connections to backends through `mod_proxy`, no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the [server context only](https://github.com/apache/httpd/blob/2.4.71/modules/ssl/ssl_engine_init.c). `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only, and no [ML-DSA](/algorithms/ml-dsa/) value appears.
+Built against OpenSSL 3.5 or later, httpd offers the hybrid group [X25519MLKEM768](/x25519mlkem768/) in [TLS 1.3](/tls-1.3/) by default; this comes from OpenSSL's documentation, as httpd's own does not say so. With an earlier OpenSSL, key [agreement is classical](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html). No httpd changelog entry through 2.4.71 mentions ML-KEM, Kyber or [hybrid groups](https://downloads.apache.org/httpd/CHANGES_2.4). No `mod_ssl` directive lists groups, but `SSLOpenSSLConfCmd Groups` passes the setting to OpenSSL and so can switch off the classical groups for a server or virtual host. For connections to backends through `mod_proxy`, no group setting is documented, and the source applies `SSLOpenSSLConfCmd` to the [server context only](https://github.com/apache/httpd/blob/2.4.71/modules/ssl/ssl_engine_init.c). `SSLOpenSSLConfCmd SignatureAlgorithms` is documented with classical values only, and no [ML-DSA](/ml-dsa/) value appears.
 
 {: .guidance }
 > To require the hybrid group on the frontend, set `SSLOpenSSLConfCmd Groups X25519MLKEM768`; clients that do not offer it cannot handshake.
 
 ## Cryptographic operations
 
-- **Client connections**: [`SSLOpenSSLConfCmd`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html) is available "in httpd 2.4.8 and later, if using OpenSSL 1.0.2 or later"; "the set of available SSLOpenSSLConfCmd commands depends on the OpenSSL version being used". [OpenSSL documents](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/) `Groups` (`Curves` is a synonym); from 3.5 "the hybrid algorithm X25519MLKEM768 is first in this default list". httpd states no default. Key agreement is hybrid if X25519MLKEM768 is selected, else classical ([X25519](/algorithms/x25519/) or an NIST curve).
+- **Client connections**: [`SSLOpenSSLConfCmd`](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html) is available "in httpd 2.4.8 and later, if using OpenSSL 1.0.2 or later"; "the set of available SSLOpenSSLConfCmd commands depends on the OpenSSL version being used". [OpenSSL documents](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/) `Groups` (`Curves` is a synonym); from 3.5 "the hybrid algorithm X25519MLKEM768 is first in this default list". httpd states no default. Key agreement is hybrid if X25519MLKEM768 is selected, else classical ([X25519](/x25519/) or an NIST curve).
 - **Backends**: `mod_proxy` uses `SSLProxy*` directives; in 2.4.71 `ssl_init_proxy_ctx` does not call `SSL_CONF_cmd` and no `SSLProxyOpenSSLConfCmd` is documented, so OpenSSL's default applies (derived from source; not tested).
 - **Certificates**: `SignatureAlgorithms` examples are `RSA+SHA384:ECDSA+SHA256`; authentication is classical unless OpenSSL and the certificate provide otherwise.
 

@@ -1,6 +1,7 @@
 ---
 title: RSA
 description: Classical public-key algorithm used for signatures and, in older protocols, key transport.
+alternate_urls: /rsa-2048, /rsa2048
 ---
 
 RSA is a public-key algorithm specified in [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html) (PKCS #1). It is used mainly for signatures on certificates, TLS handshakes, SSH keys, DNSSEC records and JSON Web Tokens, and it can also encrypt a key to a recipient, although [TLS 1.3](https://www.rfc-editor.org/rfc/rfc9846.html) "does not use RSA key transport".

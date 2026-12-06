@@ -3,18 +3,19 @@ title: Let's Encrypt
 description: Let's Encrypt root and intermediate key algorithms and its plan to issue Merkle Tree Certificates.
 vendor: Internet Security Research Group
 website: https://letsencrypt.org/
+alternate_urls: /letsencrypt, /le, /acme
 ---
 
 [Let's Encrypt](https://letsencrypt.org/) is a free certificate authority that issues TLS certificates to websites through the ACME protocol.
 
-All its keys are classical. ISRG Root X1 and Root YR use [RSA](/algorithms/rsa/) 4096, ISRG Root X2 and Root YE use ECDSA P-384, and intermediates use ECDSA P-384 (YE1, YE2, YE3) or RSA 2048 (YR1, YR2, YR3), per its [Chains of Trust](https://letsencrypt.org/certificates/) page. Merkle Tree Certificates using [ML-DSA](/algorithms/ml-dsa/) are planned, and no ML-DSA X.509 certificate is announced as available, though Let's Encrypt is "tracking" ML-DSA in [X.509 and TLS](https://letsencrypt.org/2026/12/03/crypto-algorithms.html). The documentation does not state the ACME server's TLS groups, and the proof below records them. Of ten standalone ACME clients checked, one has an ML-DSA key type in a release (lego), ten support profiles and none support Merkle Tree Certificates; see ACME clients.
+All its keys are classical. ISRG Root X1 and Root YR use [RSA](/rsa/) 4096, ISRG Root X2 and Root YE use ECDSA P-384, and intermediates use ECDSA P-384 (YE1, YE2, YE3) or RSA 2048 (YR1, YR2, YR3), per its [Chains of Trust](https://letsencrypt.org/certificates/) page. Merkle Tree Certificates using [ML-DSA](/ml-dsa/) are planned, and no ML-DSA X.509 certificate is announced as available, though Let's Encrypt is "tracking" ML-DSA in [X.509 and TLS](https://letsencrypt.org/2026/12/03/crypto-algorithms.html). The documentation does not state the ACME server's TLS groups, and the proof below records them. Of ten standalone ACME clients checked, one has an ML-DSA key type in a release (lego), ten support profiles and none support Merkle Tree Certificates; see ACME clients.
 
 {: .target }
 > [2026-12-03](https://letsencrypt.org/2026/12/03/crypto-algorithms.html): Let's Encrypt is "aiming to make MTCs generally available in early February 2027", with no committed timeline.
 
 ## Mitigation
 
-From the [2026-06-03 post](https://letsencrypt.org/2026/06/03/pq-certs.html): "If you operate servers, please ensure they support hybrid post-quantum key exchange (X25519MLKEM768)." See [X25519MLKEM768](/algorithms/x25519mlkem768/).
+From the [2026-06-03 post](https://letsencrypt.org/2026/06/03/pq-certs.html): "If you operate servers, please ensure they support hybrid post-quantum key exchange (X25519MLKEM768)." See [X25519MLKEM768](/x25519mlkem768/).
 
 For ACME client authors, from the [2026-12-03 post](https://letsencrypt.org/2026/12/03/crypto-algorithms.html): "add support for profiles, ensure ML-DSA is a supported algorithm, and add support for acquiring landmark relative certificates."
 

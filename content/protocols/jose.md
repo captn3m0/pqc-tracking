@@ -1,15 +1,16 @@
 ---
 title: JOSE and JWT
 description: Where post-quantum signatures fit into JSON Web Tokens and related formats.
+alternate_urls: /jwt, /jws, /jwe
 ---
 
 JOSE is the family of formats behind JSON Web Tokens (JWTs), and COSE is its binary counterpart. A token names its signature algorithm in the `alg` header; the algorithm names are kept in [IANA registries](https://www.iana.org/assignments/jose/jose.xhtml).
 
-[The common values](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) are classical: `RS256` ([RSA](/algorithms/rsa/)) and `ES256` ([ECDSA P-256](/algorithms/ecdsa-p256/)). [ML-DSA](/algorithms/ml-dsa/) is standardised for JOSE and COSE in [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) (May 2026, Standards Track). No ML-KEM entry was found in the JOSE algorithm registry for encrypted tokens. Tokens carrying an HMAC (`HS256`) use symmetric cryptography and are outside this site's scope.
+[The common values](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) are classical: `RS256` ([RSA](/rsa/)) and `ES256` ([ECDSA P-256](/ecdsa-p256/)). [ML-DSA](/ml-dsa/) is standardised for JOSE and COSE in [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) (May 2026, Standards Track). No ML-KEM entry was found in the JOSE algorithm registry for encrypted tokens. Tokens carrying an HMAC (`HS256`) use symmetric cryptography and are outside this site's scope.
 
 ## Where public-key cryptography is used
 
-Signed tokens are verified against the issuer's public key, usually fetched as a key set (JWKS) over HTTPS, so trust rests on [TLS](/protocols/tls-1.3/) and the [Web PKI](/protocols/web-pki/). [Encrypted tokens (JWE)](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) can use public-key algorithms such as `RSA-OAEP` to protect a content key.
+Signed tokens are verified against the issuer's public key, usually fetched as a key set (JWKS) over HTTPS, so trust rests on [TLS](/tls-1.3/) and the [Web PKI](/web-pki/). [Encrypted tokens (JWE)](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) can use public-key algorithms such as `RSA-OAEP` to protect a content key.
 
 ## Post-quantum options
 

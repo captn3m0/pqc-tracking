@@ -8,7 +8,7 @@ purl: pkg:github/cloudflare/cloudflared
 
 [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) connects a server to Cloudflare through an outbound connection made by the `cloudflared` program, so the server needs no public address.
 
-On connections using the `quic` protocol, hybrid [X25519MLKEM768](/algorithms/x25519mlkem768/) key agreement is the default, with [fallback to classical if the connection fails](https://github.com/cloudflare/cloudflared/blob/60656a9c731ec9e4e74de1f93ff32c826cde05d4/crypto/curves.go). Whoever runs `cloudflared` can disable classical key agreement with the `--post-quantum` flag, which allows only [post-quantum key agreement with no fallback](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/#post-quantum). It is not supported when the tunnel uses the `http2` protocol. Authentication is classical, and Cloudflare lists signatures for Tunnel as ["Not yet"](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/).
+On connections using the `quic` protocol, hybrid [X25519MLKEM768](/x25519mlkem768/) key agreement is the default, with [fallback to classical if the connection fails](https://github.com/cloudflare/cloudflared/blob/60656a9c731ec9e4e74de1f93ff32c826cde05d4/crypto/curves.go). Whoever runs `cloudflared` can disable classical key agreement with the `--post-quantum` flag, which allows only [post-quantum key agreement with no fallback](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/#post-quantum). It is not supported when the tunnel uses the `http2` protocol. Authentication is classical, and Cloudflare lists signatures for Tunnel as ["Not yet"](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/).
 
 {: .guidance }
 > Run `cloudflared tunnel run --post-quantum <UUID or NAME>` (or set `TUNNEL_POST_QUANTUM`) so `quic` connections use only post-quantum key agreement.
@@ -18,7 +18,7 @@ On connections using the `quic` protocol, hybrid [X25519MLKEM768](/algorithms/x2
 
 ## Cryptographic operations
 
-- **Tunnel connection:** `cloudflared` is the [TLS 1.3](/protocols/tls-1.3/) client, over QUIC by default. Default groups in order: X25519MLKEM768, `P256Kyber768Draft00` (pre-standard hybrid), [classical P-256](https://github.com/cloudflare/cloudflared/blob/60656a9c731ec9e4e74de1f93ff32c826cde05d4/crypto/curves.go) as fallback. `--post-quantum` drops P-256.
+- **Tunnel connection:** `cloudflared` is the [TLS 1.3](/tls-1.3/) client, over QUIC by default. Default groups in order: X25519MLKEM768, `P256Kyber768Draft00` (pre-standard hybrid), [classical P-256](https://github.com/cloudflare/cloudflared/blob/60656a9c731ec9e4e74de1f93ff32c826cde05d4/crypto/curves.go) as fallback. `--post-quantum` drops P-256.
 - **Authentication:** ["Not yet"](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/).
 - **Origin features:** automatic key exchange excludes zones using Tunnel and [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/) is incompatible with it, so [Origin connections](/cloudflare/origin-connections/) [does not apply](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/). Cloudflare recommends Tunnel for origins without post-quantum support.
 

@@ -57,6 +57,8 @@ test("page URLs follow the content path", () => {
   assert.equal(pageUrl("content/index.md"), "/");
   assert.equal(pageUrl("content/github/index.md"), "/github/");
   assert.equal(pageUrl("content/github/ssh.md"), "/github/ssh/");
+  assert.equal(pageUrl("content/software/nginx.md"), "/nginx/");
+  assert.equal(pageUrl("content/software/index.md"), "/software/");
 });
 
 test("the app JWT is RS256 and verifies", () => {

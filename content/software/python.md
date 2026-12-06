@@ -8,7 +8,7 @@ purl: pkg:generic/python
 
 [Python](https://www.python.org/) is a programming language. Its reference implementation, CPython, wraps OpenSSL in the `ssl` module.
 
-Python linked against [OpenSSL](/software/openssl/) 3.5 or later uses OpenSSL's default group list, which starts with the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/). With an earlier OpenSSL it is classical. From Python 3.15, `SSLContext.set_groups()` lets the program choose groups, so its author can drop classical groups, while before 3.15 the `ssl` module has no such [method for clients](https://docs.python.org/3/library/ssl.html). The standard library has no public-key signing API of its own. The Python project has published no commitment about post-quantum support.
+Python linked against [OpenSSL](/openssl/) 3.5 or later uses OpenSSL's default group list, which starts with the hybrid group [X25519MLKEM768](/x25519mlkem768/). With an earlier OpenSSL it is classical. From Python 3.15, `SSLContext.set_groups()` lets the program choose groups, so its author can drop classical groups, while before 3.15 the `ssl` module has no such [method for clients](https://docs.python.org/3/library/ssl.html). The standard library has no public-key signing API of its own. The Python project has published no commitment about post-quantum support.
 
 {: .guidance }
 > On Python 3.15 or later, call `ctx.set_groups("X25519MLKEM768")` to allow only the hybrid group.

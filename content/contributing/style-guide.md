@@ -20,11 +20,11 @@ Every product page answers these:
 |---|---|---|
 | Vendor overview | `vendor/index` | `/cloudflare/` |
 | Product or service | `vendor/product` | `/cloudflare/workers/` |
-| Open source software | `software/name` | `/software/openssh/` |
-| Protocol | `protocols/name` | `/protocols/tls-1.3/` |
-| Algorithm | `algorithms/name` | `/algorithms/x25519mlkem768/` |
+| Open source software | `software/name` | `/openssh/` |
+| Protocol | `protocols/name` | `/tls-1.3/` |
+| Algorithm | `algorithms/name` | `/x25519mlkem768/` |
 
-Paths are lowercase words separated by hyphens. Use the name the vendor uses for the product. A product gets its own page when it has its own answer to the four questions; otherwise it is a section on a broader page.
+Software, platform, protocol and algorithm pages are served without their folder, at `/openssh/`, `/debian/`, `/tls-1.3/` and `/ml-kem/`, so their file names must be unique across the four folders and must not match a vendor folder. Paths are lowercase words separated by hyphens. Use the name the vendor uses for the product. A product gets its own page when it has its own answer to the four questions; otherwise it is a section on a broader page.
 
 A vendor with a single product page has no overview page; `/vendor/` redirects to the product.
 
@@ -45,7 +45,7 @@ reviewed: 2026-12-05
 ---
 ```
 
-Only `title` is required. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
+Only `title` is required. `alternate_urls` is an optional comma-separated list of other addresses that should lead to the page, such as `alternate_urls: /k8s, /kube`; write them in lowercase. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
 
 ## Sections of a product or software page
 

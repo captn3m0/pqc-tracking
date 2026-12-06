@@ -1,11 +1,12 @@
 ---
 title: WebAuthn and FIDO
 description: Which signature algorithms a relying party can request in WebAuthn, and where post-quantum COSE algorithms stand in the W3C and FIDO specifications.
+alternate_urls: /fido, /fido2, /passkeys, /passkey
 ---
 
 [WebAuthn](https://www.w3.org/TR/webauthn-3/) is the web standard for passkeys and security keys. It registers a credential key pair on an authenticator and later checks signatures made with it, so it has signatures only and no key agreement.
 
-A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed." [ML-DSA](/algorithms/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) (May 2026, Standards Track). [The W3C WebAuthn Level 3 Recommendation](https://www.w3.org/TR/webauthn-3/) (2026-08-25) and the [FIDO CTAP 2.3 specification](https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html) do not mention ML-DSA, Dilithium or "quantum". [The W3C WebAuthn repository](https://github.com/w3c/webauthn/issues) has open post-quantum issues and pull requests.
+A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed." [ML-DSA](/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) (May 2026, Standards Track). [The W3C WebAuthn Level 3 Recommendation](https://www.w3.org/TR/webauthn-3/) (2026-08-25) and the [FIDO CTAP 2.3 specification](https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html) do not mention ML-DSA, Dilithium or "quantum". [The W3C WebAuthn repository](https://github.com/w3c/webauthn/issues) has open post-quantum issues and pull requests.
 
 {: .blocked }
 > Authenticator and browser support for ML-DSA credentials: no first-party statement was found.

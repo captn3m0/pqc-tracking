@@ -14,29 +14,29 @@ What the pages on this site record, as of 2026-12-05. Each row links to the page
 
 | Protocol | Key agreement | Authentication and signatures |
 |---|---|---|
-| [TLS 1.3](/protocols/tls-1.3/) | {green}hybrid groups standardised (RFC 10024) | {orange}ML-DSA schemes in an Internet-Draft |
-| [SSH](/protocols/ssh/) | {green}two hybrid methods published as RFCs | {orange}composite ML-DSA key type in an Internet-Draft |
-| [IKEv2 and IPsec](/protocols/ikev2/) | {orange}ML-KEM in an Internet-Draft | {orange}Internet-Draft |
-| [Web PKI](/protocols/web-pki/) | {plain}Not relevant | {orange}Merkle Tree Certificates planned for 2027; no public post-quantum certificates |
-| [DNSSEC](/protocols/dnssec/) | {plain}Not relevant | {orange}ML-DSA-44 assigned algorithm 18 against an Internet-Draft |
-| [WebAuthn and FIDO](/protocols/webauthn/) | {plain}Not relevant | {orange}ML-DSA identifiers registered; not in WebAuthn Level 3 or CTAP 2.3 |
-| [MLS](/protocols/mls/) and [RCS](/protocols/rcs/) | {orange}hybrid ciphersuites in an Internet-Draft | {orange}same draft |
-| [Wi-Fi](/protocols/wi-fi/) | {orange}nothing published; IEEE P802.11bt in ballot | {orange}Internet-Draft for TLS-based EAP |
-| [WireGuard](/protocols/wireguard/) | {red}classical; optional pre-shared key | {red}classical |
+| [TLS 1.3](/tls-1.3/) | {green}hybrid groups standardised (RFC 10024) | {orange}ML-DSA schemes in an Internet-Draft |
+| [SSH](/ssh/) | {green}two hybrid methods published as RFCs | {orange}composite ML-DSA key type in an Internet-Draft |
+| [IKEv2 and IPsec](/ikev2/) | {orange}ML-KEM in an Internet-Draft | {orange}Internet-Draft |
+| [Web PKI](/web-pki/) | {plain}Not relevant | {orange}Merkle Tree Certificates planned for 2027; no public post-quantum certificates |
+| [DNSSEC](/dnssec/) | {plain}Not relevant | {orange}ML-DSA-44 assigned algorithm 18 against an Internet-Draft |
+| [WebAuthn and FIDO](/webauthn/) | {plain}Not relevant | {orange}ML-DSA identifiers registered; not in WebAuthn Level 3 or CTAP 2.3 |
+| [MLS](/mls/) and [RCS](/rcs/) | {orange}hybrid ciphersuites in an Internet-Draft | {orange}same draft |
+| [Wi-Fi](/wi-fi/) | {orange}nothing published; IEEE P802.11bt in ballot | {orange}Internet-Draft for TLS-based EAP |
+| [WireGuard](/wireguard-protocol/) | {red}classical; optional pre-shared key | {red}classical |
 
 ### Software and platforms
 
 | Product | Key agreement | Authentication and signatures | Classical can be turned off |
 |---|---|---|---|
-| [OpenSSL](/software/openssl/) | {green}hybrid, default from 3.5.0 | {green}ML-DSA available from 3.5.0 | {green}yes, `Groups` setting |
-| [OpenSSH](/software/openssh/) | {green}hybrid, default since 9.0 | {green}hybrid ML-DSA key type available from 10.6 | {green}yes, by configuration |
-| [Go](/software/go/) | {green}hybrid, default from 1.24 | {green}ML-DSA in TLS available from 1.27 | {green}yes, by the program's author |
-| [OpenJDK](/software/openjdk/) | {green}hybrid, default from JDK 27 and 25.0.5 | {orange}ML-DSA in TLS fixed in JDK 28, not released | {green}yes, `jdk.tls.namedGroups` |
-| [nginx](/software/nginx/) and [curl](/software/curl/) | {green}hybrid, default when built against OpenSSL 3.5 or later | {grey}Depends on TLS backend, see [OpenSSL](/software/openssl/) | {green}yes, `ssl_ecdh_curve` and `--curves` |
-| [GnuPG](/software/gnupg/) | {green}hybrid Kyber encryption keys available from 2.5.0 | {red}none in a `gpg` release | {orange}for encryption only, `--require-pqc-encryption` |
-| [WireGuard](/software/wireguard/) | {red}classical; optional pre-shared key | {red}classical | {red}no |
+| [OpenSSL](/openssl/) | {green}hybrid, default from 3.5.0 | {green}ML-DSA available from 3.5.0 | {green}yes, `Groups` setting |
+| [OpenSSH](/openssh/) | {green}hybrid, default since 9.0 | {green}hybrid ML-DSA key type available from 10.6 | {green}yes, by configuration |
+| [Go](/go/) | {green}hybrid, default from 1.24 | {green}ML-DSA in TLS available from 1.27 | {green}yes, by the program's author |
+| [OpenJDK](/openjdk/) | {green}hybrid, default from JDK 27 and 25.0.5 | {orange}ML-DSA in TLS fixed in JDK 28, not released | {green}yes, `jdk.tls.namedGroups` |
+| [nginx](/nginx/) and [curl](/curl/) | {green}hybrid, default when built against OpenSSL 3.5 or later | {grey}Depends on TLS backend, see [OpenSSL](/openssl/) | {green}yes, `ssl_ecdh_curve` and `--curves` |
+| [GnuPG](/gnupg/) | {green}hybrid Kyber encryption keys available from 2.5.0 | {red}none in a `gpg` release | {orange}for encryption only, `--require-pqc-encryption` |
+| [WireGuard](/wireguard/) | {red}classical; optional pre-shared key | {red}classical | {red}no |
 | [Chrome](/google/chrome/) | {green}hybrid, default since Chrome 131 | {orange}ML-DSA for private PKI from Chrome 150; Merkle Tree Certificates in Canary | {red}no setting |
-| [Firefox](/mozilla/firefox/) | {green}hybrid, default from Firefox 132 | {grey}Depends on TLS backend, see [NSS](/software/nss/) | {grey}no setting found |
+| [Firefox](/mozilla/firefox/) | {green}hybrid, default from Firefox 132 | {grey}Depends on TLS backend, see [NSS](/nss/) | {grey}no setting found |
 | [Apple platforms](/apple/platforms/) | {green}hybrid, default from iOS 26 and macOS 26 | {green}ML-DSA available in CryptoKit from 26.0 | {grey}no setting found |
 | [Windows](/microsoft/windows/) | {green}hybrid available in Schannel, not default | {green}ML-DSA in TLS available from the 2026-10 update | {green}yes, by an administrator |
 | [Android](/google/android/) | {grey}? | {orange}ML-DSA in Keystore and Verified Boot announced for Android 17 | {grey}? |

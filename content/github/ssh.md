@@ -7,7 +7,7 @@ website: https://docs.github.com/en/authentication/connecting-to-github-with-ssh
 
 [GitHub SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) is the SSH access to GitHub for Git operations such as clone and push.
 
-It offers two hybrid key exchanges, [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/), by default, so a client that prefers one gets it with no configuration. Neither is offered in the [United States region of GHE.com](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). Host keys and user keys are classical, and no post-quantum key type is documented or announced. Classical key exchange cannot be disabled on GitHub's side, though a user can restrict their own client. `diffie-hellman-group-exchange-sha256` and the SHA-1 [`ssh-rsa` signature type are removed on 2027-01-13](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/).
+It offers two hybrid key exchanges, [sntrup761x25519-sha512](/sntrup761x25519-sha512/) and [mlkem768x25519-sha256](/mlkem768x25519-sha256/), by default, so a client that prefers one gets it with no configuration. Neither is offered in the [United States region of GHE.com](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). Host keys and user keys are classical, and no post-quantum key type is documented or announced. Classical key exchange cannot be disabled on GitHub's side, though a user can restrict their own client. `diffie-hellman-group-exchange-sha256` and the SHA-1 [`ssh-rsa` signature type are removed on 2027-01-13](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/).
 
 {: .target }
 > 2027-01-13: `diffie-hellman-group-exchange-sha256` and the SHA-1 `ssh-rsa` signature type are removed.
@@ -17,14 +17,14 @@ It offers two hybrid key exchanges, [sntrup761x25519-sha512](/algorithms/sntrup7
 
 ## Cryptographic operations
 
-GitHub is the [SSH](/protocols/ssh/) server on github.com and GHE.com; for the self-hosted product see [Enterprise Server](/github/enterprise-server/).
+GitHub is the [SSH](/ssh/) server on github.com and GHE.com; for the self-hosted product see [Enterprise Server](/github/enterprise-server/).
 
 ### Key exchange
 
 | Algorithm | Kind | State | Since |
 |---|---|---|---|
-| [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/), also `sntrup761x25519-sha512@openssh.com` | hybrid | default | [2025-09-17](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/) |
-| [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) | hybrid | default | [2026-10-14](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/) |
+| [sntrup761x25519-sha512](/sntrup761x25519-sha512/), also `sntrup761x25519-sha512@openssh.com` | hybrid | default | [2025-09-17](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/) |
+| [mlkem768x25519-sha256](/mlkem768x25519-sha256/) | hybrid | default | [2026-10-14](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/) |
 | `diffie-hellman-group-exchange-sha256` | classical | removed on 2027-01-13 | [release notes](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/) |
 
 - The full classical list is unpublished; see the proof.
@@ -35,9 +35,9 @@ GitHub is the [SSH](/protocols/ssh/) server on github.com and GHE.com; for the s
 
 | Key type | State |
 |---|---|
-| `ssh-ed25519` ([Ed25519](/algorithms/ed25519/)) | classical |
-| `ecdsa-sha2-nistp256` ([ECDSA P-256](/algorithms/ecdsa-p256/)) | classical |
-| `ssh-rsa` ([RSA](/algorithms/rsa/)) | classical |
+| `ssh-ed25519` ([Ed25519](/ed25519/)) | classical |
+| `ecdsa-sha2-nistp256` ([ECDSA P-256](/ecdsa-p256/)) | classical |
+| `ssh-rsa` ([RSA](/rsa/)) | classical |
 | DSA | "closing down"; no `known_hosts` entry published |
 
 [Fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) are also in the `ssh_keys` field of the [REST API meta endpoint](https://docs.github.com/en/rest/meta/meta).
@@ -48,7 +48,7 @@ GitHub is the [SSH](/protocols/ssh/) server on github.com and GHE.com; for the s
 - DSA (`ssh-dss`) removed 2022-03-15; RSA keys with `valid_after` on or after 2021-11-02 must use SHA-2.
 - RSA keys uploaded after 2026-10-14 "must be at least 3072 bits in size, both for signing and authentication".
 - SHA-1 `ssh-rsa` signatures, including `ssh-rsa-cert-v01@openssh.com` certificates, removed 2027-01-13.
-- Post-quantum user authentication needs a key type such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/), which [OpenSSH](/software/openssh/) supports; GitHub has not said whether it will accept one.
+- Post-quantum user authentication needs a key type such as [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/), which [OpenSSH](/openssh/) supports; GitHub has not said whether it will accept one.
 
 ### SSH certificate authorities
 
@@ -67,7 +67,7 @@ GitHub is the [SSH](/protocols/ssh/) server on github.com and GHE.com; for the s
 ## Configuration
 
 - Enabling: nothing on GitHub's side; the client must support and prefer a hybrid algorithm. GitHub names OpenSSH 9.0 or newer for [sntrup761x25519-sha512](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). Check support with `ssh -Q kex`.
-- Disabling classical: no GitHub setting. A user can set OpenSSH `KexAlgorithms`; see [OpenSSH](/software/openssh/). A hybrid-only client cannot connect to the United States region of GHE.com. No post-quantum host or user key exists, so classical authentication stays.
+- Disabling classical: no GitHub setting. A user can set OpenSSH `KexAlgorithms`; see [OpenSSH](/openssh/). A hybrid-only client cannot connect to the United States region of GHE.com. No post-quantum host or user key exists, so classical authentication stays.
 
 ## Vendor commitments
 

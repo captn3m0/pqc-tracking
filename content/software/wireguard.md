@@ -6,7 +6,7 @@ website: https://www.wireguard.com/
 purl: pkg:generic/wireguard
 ---
 
-[WireGuard](https://www.wireguard.com/) is a VPN with a [fixed handshake](https://www.wireguard.com/protocol/). Every handshake uses [X25519](/algorithms/x25519/) for key agreement and peer authentication, with no negotiation and no setting to change it.
+[WireGuard](https://www.wireguard.com/) is a VPN with a [fixed handshake](https://www.wireguard.com/protocol/). Every handshake uses [X25519](/x25519/) for key agreement and peer authentication, with no negotiation and no setting to change it.
 
 That makes WireGuard classical. A post-quantum WireGuard v2 protocol is planned: on 2026-12-02 the maintainer wrote "I've already begun investigating updating the protocol for a WireGuard v2", with no release date. Until then, upstream's suggested mitigation is the optional 256-bit pre-shared key described below.
 
@@ -30,4 +30,4 @@ wg set wg0 peer <base64-public-key> preshared-key peer.psk
 
 In a configuration file the per-peer setting is [`PresharedKey`](https://git.zx2c4.com/wireguard-tools/plain/src/man/wg.8), which "adds an additional layer of symmetric-key cryptography to be mixed into the already existing public-key cryptography, for post-quantum resistance".
 
-The pre-shared key does not remove X25519 from the handshake. See the [WireGuard protocol](/protocols/wireguard/) page for the construction, and [Tailscale](/software/tailscale/) for a product that extends it.
+The pre-shared key does not remove X25519 from the handshake. See the [WireGuard protocol](/wireguard-protocol/) page for the construction, and [Tailscale](/tailscale/) for a product that extends it.

@@ -1,15 +1,16 @@
 ---
 title: SecP384r1MLKEM1024
 description: Hybrid key agreement for TLS 1.3 combining P-384 ECDH and ML-KEM-1024.
+alternate_urls: /p384mlkem1024, /secp384r1-mlkem1024
 ---
 
-SecP384r1MLKEM1024 is a key agreement group for [TLS 1.3](/protocols/tls-1.3/) that combines ECDH on P-384 with [ML-KEM-1024](/algorithms/ml-kem/). It is defined in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) (August 2026, Standards Track).
+SecP384r1MLKEM1024 is a key agreement group for [TLS 1.3](/tls-1.3/) that combines ECDH on P-384 with [ML-KEM-1024](/ml-kem/). It is defined in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) (August 2026, Standards Track).
 
 It is hybrid. [Its TLS code point](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8) is 4589 (`0x11ED`), listed with Recommended set to `N`. Both components use the sizes that CNSA 1.0 (P-384) and CNSA 2.0 (ML-KEM-1024) name, but [the CNSA 2.0 TLS profile draft](https://datatracker.ietf.org/doc/draft-becker-cnsa2-tls-profile/06/) does not permit any hybrid.
 
 ## Construction
 
-The elliptic curve part is placed first, as in [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/); [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) says the ECDHE implementation is the one that must be FIPS-certified.
+The elliptic curve part is placed first, as in [SecP256r1MLKEM768](/secp256r1mlkem768/); [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) says the ECDHE implementation is the one that must be FIPS-certified.
 
 | Item | Size | Composition |
 |---|---|---|

@@ -4,11 +4,12 @@ description: OpenPGP and S/MIME implementation; hybrid Kyber (ML-KEM) encryption
 vendor: GnuPG project
 website: https://gnupg.org/
 purl: pkg:generic/gnupg
+alternate_urls: /gpg, /gnupg2, /gpg2
 ---
 
 [GnuPG](https://gnupg.org/) implements OpenPGP and S/MIME encryption and signing. Its `gpg` tool handles OpenPGP keys, and `gpgsm` handles S/MIME.
 
-`gpg` 2.5.0 and later can create hybrid Kyber encryption subkeys, which combine [ML-KEM](/algorithms/ml-kem/) with an elliptic curve. They are not the default, and the key must be created with the algorithm [`pqc`](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/NEWS). Since 2.5.23, RFC 9980 ML-KEM keys work only with `--allow-9980`, an option the manual says is "not suggested". The 2.4 series is now end-of-life and classical. `gpg` has no [ML-DSA](/algorithms/ml-dsa/) or [SLH-DSA](/algorithms/slh-dsa/) support in any release, and `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only. `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm. Nothing restricts signatures to [post-quantum algorithms](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/doc/gpg.texi). GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, nor any response to the [2026-12-01 NSA advisory](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/).
+`gpg` 2.5.0 and later can create hybrid Kyber encryption subkeys, which combine [ML-KEM](/ml-kem/) with an elliptic curve. They are not the default, and the key must be created with the algorithm [`pqc`](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/NEWS). Since 2.5.23, RFC 9980 ML-KEM keys work only with `--allow-9980`, an option the manual says is "not suggested". The 2.4 series is now end-of-life and classical. `gpg` has no [ML-DSA](/ml-dsa/) or [SLH-DSA](/slh-dsa/) support in any release, and `gpgsm` has ML-DSA signing and ML-KEM+ECC encryption in unreleased 2.5.25 only. `--require-pqc-encryption` makes encryption fail unless every recipient key has a Kyber subkey, and `--disable-pubkey-algo` blocks a named algorithm. Nothing restricts signatures to [post-quantum algorithms](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/doc/gpg.texi). GnuPG has published no date for ML-DSA or SLH-DSA in `gpg`, nor any response to the [2026-12-01 NSA advisory](https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/).
 
 {: .guidance }
 > To create a key with a hybrid Kyber encryption subkey, run `gpg --quick-generate-key "Alice <alice@example.org>" pqc default 2y`.
@@ -18,7 +19,7 @@ purl: pkg:generic/gnupg
 ### OpenPGP encryption (`gpg`)
 
 - Role: encrypts to a recipient's public key and decrypts with the secret key; the session key is encapsulated with the recipient's encryption subkey (key establishment).
-- Classical subkeys are used unless a recipient has a Kyber subkey; `rsa`, `ed25519` and `cv25519` [are listed as supported algorithms](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/doc/gpg.texi) (see [RSA](/algorithms/rsa/), [Ed25519](/algorithms/ed25519/), [X25519](/algorithms/x25519/)).
+- Classical subkeys are used unless a recipient has a Kyber subkey; `rsa`, `ed25519` and `cv25519` [are listed as supported algorithms](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/doc/gpg.texi) (see [RSA](/rsa/), [Ed25519](/ed25519/), [X25519](/x25519/)).
 - Kyber subkeys are hybrid: the manual says "Kyber is always used in a composite scheme along with a classic ECC algorithm"; the variants are ML-KEM-768 and ML-KEM-1024. No pure ML-KEM subkey exists.
 - Two formats exist. LibrePGP Kyber has been in `gpg` since 2.5.0 and the LibrePGP draft gives it algorithm ID 8; RFC 9980 uses IDs 35 and 36 and needs [`--allow-9980`](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/NEWS).
 - The 2.5.23 note: "PGP folks requiring some PQC resistance should keep on using the standard LibrePGP Kyber algorithm introduced 2 years ago."

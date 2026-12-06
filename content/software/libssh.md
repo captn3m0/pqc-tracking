@@ -15,7 +15,7 @@ Hybrid key exchange has been the default since 0.12.0. The CHANGELOG lists `sntr
 
 ## Cryptographic operations
 
-- **Key exchange**: [libssh](https://www.libssh.org/) is a client and server [SSH](/protocols/ssh/) library, distinct from [libssh2](/software/libssh2/) and [OpenSSH](/software/openssh/). Default list in `src/kex.c` at the [commit checked](https://gitlab.com/libssh/libssh-mirror/-/blob/c008a85fc970bd2f1eaab1cb742e48a48532eaeb/src/kex.c):
+- **Key exchange**: [libssh](https://www.libssh.org/) is a client and server [SSH](/ssh/) library, distinct from [libssh2](/libssh2/) and [OpenSSH](/openssh/). Default list in `src/kex.c` at the [commit checked](https://gitlab.com/libssh/libssh-mirror/-/blob/c008a85fc970bd2f1eaab1cb742e48a48532eaeb/src/kex.c):
 
 ```
 mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384,
@@ -26,8 +26,8 @@ diffie-hellman-group18-sha512, diffie-hellman-group16-sha512,
 diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256
 ```
 
-- The first five are hybrid (ML-KEM-768 or -1024 with [X25519](/algorithms/x25519/) or an NIST curve; Streamlined NTRU Prime 761 with X25519); see [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/). The rest are classical. Entries are omitted when the backend lacks support (`HAVE_MLKEM1024`, `HAVE_SNTRUP761`, `HAVE_CURVE25519`, `HAVE_ECC`, `WITH_GEX`).
-- **Host and user authentication**: defaults are [Ed25519](/algorithms/ed25519/), ECDSA P-521, P-384, P-256 ([ECDSA](/algorithms/ecdsa-p256/)), security-key variants, `rsa-sha2-512`, `rsa-sha2-256`, with matching certificate types; no post-quantum name.
+- The first five are hybrid (ML-KEM-768 or -1024 with [X25519](/x25519/) or an NIST curve; Streamlined NTRU Prime 761 with X25519); see [mlkem768x25519-sha256](/mlkem768x25519-sha256/) and [sntrup761x25519-sha512](/sntrup761x25519-sha512/). The rest are classical. Entries are omitted when the backend lacks support (`HAVE_MLKEM1024`, `HAVE_SNTRUP761`, `HAVE_CURVE25519`, `HAVE_ECC`, `WITH_GEX`).
+- **Host and user authentication**: defaults are [Ed25519](/ed25519/), ECDSA P-521, P-384, P-256 ([ECDSA](/ecdsa-p256/)), security-key variants, `rsa-sha2-512`, `rsa-sha2-256`, with matching certificate types; no post-quantum name.
 - **Signing data**: 0.12.0 adds `sshsig_sign()` and `sshsig_verify()`, "New functions for signing arbitrary data (commits) with SSH keys"; accepted key [types not stated](https://gitlab.com/libssh/libssh-mirror/-/blob/c008a85fc970bd2f1eaab1cb742e48a48532eaeb/CHANGELOG).
 
 ## Versions

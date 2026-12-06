@@ -8,7 +8,7 @@ purl: pkg:generic/php
 
 [PHP](https://www.php.net/) is a server-side scripting language. Its runtime takes TLS and public-key cryptography from OpenSSL, libcurl and libsodium.
 
-PHP sets no group list, so a build against [OpenSSL](/software/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) in [TLS 1.3](/protocols/tls-1.3/) by default. With an earlier OpenSSL it is classical. Streams have no option for choosing TLS groups, so classical groups cannot be dropped per stream. A pull request to add one is open, and the `curl` extension already has [such an option](https://github.com/php/php-src/pull/26064). The `openssl` extension defines key types for classical algorithms only, and a request for [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) [support is open](https://github.com/php/php-src/issues/22862). The `sodium` extension has ML-KEM-768 and the X-Wing hybrid KEM from PHP 8.6 with libsodium [1.0.22 or later](https://github.com/php/php-src/blob/474d5e0805abd78d145cddea8cec6393856177d6/UPGRADING#L868-L879). The PHP project has published no commitment or roadmap for post-quantum support.
+PHP sets no group list, so a build against [OpenSSL](/openssl/) 3.5 or later offers the hybrid group [X25519MLKEM768](/x25519mlkem768/) in [TLS 1.3](/tls-1.3/) by default. With an earlier OpenSSL it is classical. Streams have no option for choosing TLS groups, so classical groups cannot be dropped per stream. A pull request to add one is open, and the `curl` extension already has [such an option](https://github.com/php/php-src/pull/26064). The `openssl` extension defines key types for classical algorithms only, and a request for [ML-KEM](/ml-kem/) and [ML-DSA](/ml-dsa/) [support is open](https://github.com/php/php-src/issues/22862). The `sodium` extension has ML-KEM-768 and the X-Wing hybrid KEM from PHP 8.6 with libsodium [1.0.22 or later](https://github.com/php/php-src/blob/474d5e0805abd78d145cddea8cec6393856177d6/UPGRADING#L868-L879). The PHP project has published no commitment or roadmap for post-quantum support.
 
 {: .guidance }
 > For `curl` extension requests, call `curl_setopt($ch, CURLOPT_SSL_EC_CURVES, 'X25519MLKEM768:X25519');` to [set groups explicitly](https://github.com/php/php-src/blob/94519df8b69ad4c886789b983254695675de22c0/ext/curl/curl.stub.php#L3397-L3405).
@@ -20,8 +20,8 @@ PHP sets no group list, so a build against [OpenSSL](/software/openssl/) 3.5 or 
 
 - **Outbound HTTPS and TLS streams** (PHP is the client): the stream `ssl` context options include `ciphers`, `security_level`, `min_proto_version` and `max_proto_version`, but none for [key exchange groups](https://www.php.net/manual/en/context.ssl.php). In the PHP 8.4 source the only group code is a server-side `ecdh_curve` option compiled for OpenSSL [older than 1.1.0](https://github.com/php/php-src/blob/497318f0e65d527e617961cdb7a3a91293dcb303/ext/openssl/xp_ssl.c#L1356-L1391). The connection uses OpenSSL's default list.
 - [PR #26064](https://github.com/php/php-src/pull/26064): "OpenSSL lets applications choose the TLS key exchange groups, but PHP code currently has no way to do it per stream."
-- **curl extension**: exposes [`CURLOPT_SSL_EC_CURVES`](https://github.com/php/php-src/blob/94519df8b69ad4c886789b983254695675de22c0/ext/curl/curl.stub.php#L3397-L3405) and `CURLOPT_SSL_SIGNATURE_ALGORITHMS`; without them libcurl uses its TLS library's default. See [curl](/software/curl/).
-- **TLS servers** (`stream_socket_server()`): group list is OpenSSL's default; TLS is usually terminated by a web server such as [nginx](/software/nginx/).
+- **curl extension**: exposes [`CURLOPT_SSL_EC_CURVES`](https://github.com/php/php-src/blob/94519df8b69ad4c886789b983254695675de22c0/ext/curl/curl.stub.php#L3397-L3405) and `CURLOPT_SSL_SIGNATURE_ALGORITHMS`; without them libcurl uses its TLS library's default. See [curl](/curl/).
+- **TLS servers** (`stream_socket_server()`): group list is OpenSSL's default; TLS is usually terminated by a web server such as [nginx](/nginx/).
 - **Keys and signatures**: key types are `OPENSSL_KEYTYPE_RSA`, `_DSA`, `_DH`, `_EC`, `_X25519`, `_ED25519`, `_X448`, `_ED448`; none for ML-KEM, [ML-DSA or SLH-DSA](https://github.com/php/php-src/blob/94519df8b69ad4c886789b983254695675de22c0/ext/openssl/openssl.stub.php#L407-L450). [PR #26063](https://github.com/php/php-src/pull/26063): "With OpenSSL 3.5+, part of the post-quantum support already works in ext/openssl without any code changes, but nothing covers it."
 - **Sodium** (8.6): `sodium_crypto_kem_*` for X-Wing ("hybrid ML-KEM768+X25519, libsodium's recommended KEM") and `sodium_crypto_kem_mlkem768_*`, "available when PHP is built against libsodium >= 1.0.22". They do not change TLS.
 
@@ -47,7 +47,7 @@ php -r 'echo OPENSSL_VERSION_TEXT, PHP_EOL;'
 
 - Streams: not possible from PHP code; the proposed `groups` option would allow it.
 - `curl` extension: set `CURLOPT_SSL_EC_CURVES` to `'X25519MLKEM768'` (needs libcurl built with OpenSSL or wolfSSL); a server without the group fails the handshake.
-- System-wide: OpenSSL's configuration file; see [OpenSSL](/software/openssl/).
+- System-wide: OpenSSL's configuration file; see [OpenSSL](/openssl/).
 
 ## Open work
 

@@ -3,11 +3,12 @@ title: Gitea and Forgejo
 description: Self-hosted Git forges whose built-in SSH server uses golang.org/x/crypto/ssh, and the settings for its key exchange.
 vendor: Gitea and Forgejo projects
 website: https://forgejo.org/
+alternate_urls: /forgejo
 ---
 
 [Gitea](https://github.com/go-gitea/gitea) and [Forgejo](https://forgejo.org/) are self-hosted Git forges. Both can serve Git over SSH with a built-in Go server (`START_SSH_SERVER`, default `false`) or through the system SSH daemon, and the algorithm settings apply to the [built-in server only](https://docs.gitea.com/administration/config-cheat-sheet).
 
-In Forgejo the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) has been first in the default key exchange [list since v12.0.0](https://codeberg.org/forgejo/forgejo/src/commit/308810cdd17e3edf928d38c5d410acf2c7aa7618/modules/setting/ssh.go). Gitea's built-in server has used the [Go](/software/go/) library defaults since 1.25.0, whose first entry is mlkem768x25519-sha256, though the configuration cheat sheet still lists a [default without](https://github.com/go-gitea/gitea/blob/cf644d565d09d1592526919f7eabbb683f5d83ae/go.mod) it. Listing only the wanted algorithms in `SSH_SERVER_KEY_EXCHANGES` drops classical key exchange. No released version of either accepts `ssh-mldsa44-ed25519` user keys. The change is merged in Gitea for the unreleased 29.0.0 and still in [progress in Forgejo](https://github.com/go-gitea/gitea/pull/40660).
+In Forgejo the hybrid [mlkem768x25519-sha256](/mlkem768x25519-sha256/) has been first in the default key exchange [list since v12.0.0](https://codeberg.org/forgejo/forgejo/src/commit/308810cdd17e3edf928d38c5d410acf2c7aa7618/modules/setting/ssh.go). Gitea's built-in server has used the [Go](/go/) library defaults since 1.25.0, whose first entry is mlkem768x25519-sha256, though the configuration cheat sheet still lists a [default without](https://github.com/go-gitea/gitea/blob/cf644d565d09d1592526919f7eabbb683f5d83ae/go.mod) it. Listing only the wanted algorithms in `SSH_SERVER_KEY_EXCHANGES` drops classical key exchange. No released version of either accepts `ssh-mldsa44-ed25519` user keys. The change is merged in Gitea for the unreleased 29.0.0 and still in [progress in Forgejo](https://github.com/go-gitea/gitea/pull/40660).
 
 {: .blocked }
 > No released Forgejo or Gitea version accepts `ssh-mldsa44-ed25519` user keys; Gitea's change is on main for 29.0.0 and Forgejo's pull request 15521 is open.
@@ -17,7 +18,7 @@ In Forgejo the hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/
 
 ## Cryptographic operations
 
-The forge is the [SSH](/protocols/ssh/) server when `START_SSH_SERVER` is true, using `golang.org/x/crypto/ssh`; otherwise the system daemon serves SSH and `authorized_keys` forwards to the forge; see [OpenSSH](/software/openssh/). For the system daemon, [the cheat sheets say](https://docs.gitea.com/administration/config-cheat-sheet) each of these settings "has no effect".
+The forge is the [SSH](/ssh/) server when `START_SSH_SERVER` is true, using `golang.org/x/crypto/ssh`; otherwise the system daemon serves SSH and `authorized_keys` forwards to the forge; see [OpenSSH](/openssh/). For the system daemon, [the cheat sheets say](https://docs.gitea.com/administration/config-cheat-sheet) each of these settings "has no effect".
 
 ### Key exchange, ciphers and MACs (built-in server)
 
@@ -36,9 +37,9 @@ The forge is the [SSH](/protocols/ssh/) server when `START_SSH_SERVER` is true, 
 
 | Forge | Default `SSH_SERVER_HOST_KEYS` | Generated if none exist |
 |---|---|---|
-| Forgejo (docs and code) | `ssh/gitea.rsa`, `ssh/gogs.rsa` | [4096-bit](https://codeberg.org/forgejo/forgejo/src/commit/98d35f4bb2a48d09788030fb21d2e2140fec5144/modules/setting/ssh.go#L59-L65) [RSA](/algorithms/rsa/) |
+| Forgejo (docs and code) | `ssh/gitea.rsa`, `ssh/gogs.rsa` | [4096-bit](https://codeberg.org/forgejo/forgejo/src/commit/98d35f4bb2a48d09788030fb21d2e2140fec5144/modules/setting/ssh.go#L59-L65) [RSA](/rsa/) |
 | Gitea 1.25.0 | `ssh/gitea.rsa`, [`ssh/gogs.rsa`](https://github.com/go-gitea/gitea/blob/cf644d565d09d1592526919f7eabbb683f5d83ae/modules/setting/ssh.go#L113-L119) | not checked |
-| [Gitea main](https://docs.gitea.com/administration/config-cheat-sheet) | `ssh/gitea.rsa`, `ssh/gitea.ed25519`, `ssh/gitea.ecdsa`, `ssh/gogs.rsa`; docs: 4096-bit RSA, 256-bit ECDSA and [Ed25519](/algorithms/ed25519/) | as listed |
+| [Gitea main](https://docs.gitea.com/administration/config-cheat-sheet) | `ssh/gitea.rsa`, `ssh/gitea.ed25519`, `ssh/gitea.ecdsa`, `ssh/gogs.rsa`; docs: 4096-bit RSA, 256-bit ECDSA and [Ed25519](/ed25519/) | as listed |
 
 - All host keys are classical. No post-quantum host key type is documented in either project.
 
@@ -55,7 +56,7 @@ The forge is the [SSH](/protocols/ssh/) server when `START_SSH_SERVER` is true, 
 
 - Gitea main adds a `mldsa44-ed25519` entry to the minimum sizes map; the pull request says installs that restrict key types need `MLDSA44-ED25519 = -1` to [keep it disabled](https://github.com/go-gitea/gitea/pull/40660).
 - Forgejo parses keys with `golang.org/x/crypto/ssh` before using `SSH_KEYGEN_PATH`, so a key type the library lacks is rejected, which commenters on the issue give as the reason `ssh-mldsa44-ed25519` [keys fail today](https://codeberg.org/forgejo/forgejo/issues/14049).
-- [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is in x/crypto v0.60.0 (tag commit 988db5b, 2026-12-04) and [not in v0.59.0](https://github.com/golang/crypto/blob/988db5b9fb6ef97414c924ef49936378bcf0ca9c/ssh/common.go#L58-L60).
+- [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/) is in x/crypto v0.60.0 (tag commit 988db5b, 2026-12-04) and [not in v0.59.0](https://github.com/golang/crypto/blob/988db5b9fb6ef97414c924ef49936378bcf0ca9c/ssh/common.go#L58-L60).
 
 ## Versions
 
@@ -70,7 +71,7 @@ The forge is the [SSH](/protocols/ssh/) server when `START_SSH_SERVER` is true, 
 
 ## Configuration
 
-- Enabling: Forgejo and Gitea 1.25.0 or later need no setting for mlkem768x25519-sha256 on the built-in server; the client must offer it. On the system daemon the algorithms are those of the installed [OpenSSH](/software/openssh/).
+- Enabling: Forgejo and Gitea 1.25.0 or later need no setting for mlkem768x25519-sha256 on the built-in server; the client must offer it. On the system daemon the algorithms are those of the installed [OpenSSH](/openssh/).
 - Disabling classical: list only the wanted algorithms in `SSH_SERVER_KEY_EXCHANGES`; clients that offer none of them cannot connect. A setting that leaves out every post-quantum option is the subject of open Gitea [pull request 40633](https://github.com/go-gitea/gitea/pull/40633), which would log a startup warning.
 - Disabling user key types: set the type to `-1` under [`[ssh.minimum_key_sizes]`](https://docs.gitea.com/administration/config-cheat-sheet).
 

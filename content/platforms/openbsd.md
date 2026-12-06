@@ -5,9 +5,9 @@ vendor: OpenBSD
 website: https://www.openbsd.org/
 ---
 
-[OpenBSD](https://www.openbsd.org/) is a BSD operating system. It develops OpenSSH and ships [LibreSSL](/software/libressl/) as its TLS library, so the OpenSSL version thresholds do not apply to it.
+[OpenBSD](https://www.openbsd.org/) is a BSD operating system. It develops OpenSSH and ships [LibreSSL](/libressl/) as its TLS library, so the OpenSSL version thresholds do not apply to it.
 
-OpenBSD 8.0 ships [LibreSSL 4.4.0](https://cdn.openbsd.org/pub/OpenBSD/8.0/ANNOUNCEMENT), whose release notes say "Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls". Release 7.9 ships [LibreSSL 4.3.0](https://cdn.openbsd.org/pub/OpenBSD/7.9/ANNOUNCEMENT), which added "Support for MLKEM768_X25519 keyshare in TLS". OpenSSH is 10.6 on 8.0 and 10.3 on 7.9, so [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) is the default in both, and the 8.0 announcement lists "experimental ssh(1) support for composite post-quantum mldsa44-ed25519 signature scheme" in 10.6. There is no system-wide policy, so configuration is per program. There are no backports, since the OpenSSH version is the upstream version, and changes in -current after 8.0 are in no release (see [OpenSSH](/software/openssh/#open-work)). [The 7.8 announcement](https://cdn.openbsd.org/pub/OpenBSD/7.8/ANNOUNCEMENT) repeats "We expect to implement a new post-quantum signature scheme in the near future", recorded on [OpenSSH](/software/openssh/#vendor-commitments).
+OpenBSD 8.0 ships [LibreSSL 4.4.0](https://cdn.openbsd.org/pub/OpenBSD/8.0/ANNOUNCEMENT), whose release notes say "Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls". Release 7.9 ships [LibreSSL 4.3.0](https://cdn.openbsd.org/pub/OpenBSD/7.9/ANNOUNCEMENT), which added "Support for MLKEM768_X25519 keyshare in TLS". OpenSSH is 10.6 on 8.0 and 10.3 on 7.9, so [mlkem768x25519-sha256](/mlkem768x25519-sha256/) is the default in both, and the 8.0 announcement lists "experimental ssh(1) support for composite post-quantum mldsa44-ed25519 signature scheme" in 10.6. There is no system-wide policy, so configuration is per program. There are no backports, since the OpenSSH version is the upstream version, and changes in -current after 8.0 are in no release (see [OpenSSH](/openssh/#open-work)). [The 7.8 announcement](https://cdn.openbsd.org/pub/OpenBSD/7.8/ANNOUNCEMENT) repeats "We expect to implement a new post-quantum signature scheme in the near future", recorded on [OpenSSH](/openssh/#vendor-commitments).
 
 To get hybrid key exchange by default for both TLS and SSH you need OpenBSD 8.0; releases 7.1 to 7.9 have it for SSH only, and what the TLS default is on 7.9 is not documented.
 
@@ -32,8 +32,8 @@ To get hybrid key exchange by default for both TLS and SSH you need OpenBSD 8.0;
 ## TLS history
 
 - 7.8 ([LibreSSL 4.2.0](https://cdn.openbsd.org/pub/OpenBSD/7.8/ANNOUNCEMENT)): "Added a public API for ML-KEM. This is not yet documented in a manpage and may not be in its final form. This will be used to support X25519MLKEM768 in libssl."
-- The announcements do not say what `libssl` clients send by default on 7.9; see [LibreSSL](/software/libressl/).
-- SSH settings: `KexAlgorithms` in `ssh_config` and `sshd_config` ([OpenSSH](/software/openssh/#disabling-classical-algorithms)). [The 8.0 list](https://cdn.openbsd.org/pub/OpenBSD/8.0/ANNOUNCEMENT) includes the fix "Fixed ssh(1) ML-KEM/ECDH interop problem."
+- The announcements do not say what `libssl` clients send by default on 7.9; see [LibreSSL](/libressl/).
+- SSH settings: `KexAlgorithms` in `ssh_config` and `sshd_config` ([OpenSSH](/openssh/#disabling-classical-algorithms)). [The 8.0 list](https://cdn.openbsd.org/pub/OpenBSD/8.0/ANNOUNCEMENT) includes the fix "Fixed ssh(1) ML-KEM/ECDH interop problem."
 
 ## Container base images
 

@@ -67,22 +67,35 @@ module Pqc
     {}
   end
 
+  FLAT = %w[software platforms protocols algorithms].freeze
+
   def self.shorts(pages)
     rank = %w[software protocols algorithms platforms]
     taken = pages.map { |pg| pg.data["pqc_rel"].split("/").first }.uniq
+    taken += pages.select { |pg| FLAT.include?(File.dirname(pg.data["pqc_rel"])) }.map { |pg| File.basename(pg.data["pqc_rel"]) }
     short = {}
     pages.sort_by { |pg| [rank.index(pg.data["pqc_rel"].split("/").first) || 99, pg.data["pqc_rel"]] }.each do |pg|
       rel = pg.data["pqc_rel"]
       name = File.basename(rel)
-      next if name == "index" || !rel.include?("/") || taken.include?(name) || rel.start_with?("contributing/")
+      next if name == "index" || !rel.include?("/") || taken.include?(name) || rel.start_with?("contributing/") || FLAT.include?(File.dirname(rel))
       short[name] ||= "/#{rel}/"
     end
     short
   end
 
-  def self.redirects(site, short)
+  def self.redirects(site, short, pages)
     fixed = File.read(site.in_source_dir("_redirects.in"), encoding: "UTF-8")
-    fixed + short.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
+    real = pages.map { |pg| pg.data["permalink"] }
+    alias_rules = pages.flat_map do |pg|
+      pg.data["alternate_urls"].to_s.split(",").map(&:strip).reject(&:empty?).map do |from|
+        raise "#{pg.path}: alternate_urls entry #{from} must look like /name" unless from.match?(%r{\A/[a-z0-9._-]+\z})
+        raise "#{pg.path}: alternate_urls entry #{from} is a real page" if real.include?("#{from}/")
+        [from, pg.data["permalink"]]
+      end
+    end
+    dupes = alias_rules.map(&:first).tally.select { |_, count| count > 1 }.keys
+    raise "alternate_urls used by more than one page: #{dupes.join(", ")}" unless dupes.empty?
+    fixed + alias_rules.sort.map { |from, to| "#{from} #{to} 301\n" }.join + short.reject { |name, _| alias_rules.any? { |from, _| from == "/#{name}" } }.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
   end
 
   def self.news_items(site)
@@ -266,7 +279,6 @@ module Pqc
 
       rules = Jekyll::PageWithoutAFile.new(site, site.source, "", "_redirects")
       short = Pqc.shorts(pages)
-      rules.content = Pqc.redirects(site, short)
       links = short.invert
       rules.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)
       site.pages << rules
@@ -275,7 +287,7 @@ module Pqc
         rel = page.data["pqc_rel"]
         index = File.basename(rel) == "index"
         dir = File.dirname(rel)
-        page.data["permalink"] = index ? (dir == "." ? "/" : "/#{dir}/") : "/#{rel}/"
+        page.data["permalink"] = index ? (dir == "." ? "/" : "/#{dir}/") : (FLAT.include?(dir) ? "/#{File.basename(rel)}/" : "/#{rel}/")
         page.data["pqc_path"] = page.path
         page.data["pqc_short"] = "/#{links[page.data["permalink"]]}" if links[page.data["permalink"]]
         page.data["pqc_path"] = "_data/news.yml" if rel == "news/index"
@@ -300,6 +312,7 @@ module Pqc
         page.data["last_modified_at"] = page.data["edited"] if page.data["edited"]
         page.data["pqc_ld"] = Pqc.json_ld(site, page, titles) unless page.data["permalink"] == "/"
       end
+      rules.content = Pqc.redirects(site, short, pages)
       sitemap = Jekyll::PageWithoutAFile.new(site, site.source, "", "sitemap.xml")
       sitemap.content = Pqc.sitemap(site, pages)
       sitemap.data.merge!("layout" => nil, "render_with_liquid" => false, "sitemap" => false)

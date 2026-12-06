@@ -3,3 +3,9 @@
 /atlassian/ /atlassian/bitbucket/ 301
 /1password/ /1password/ssh-agent/ 301
 /guidance/* /news/ 301
+/protocols/wireguard /wireguard-protocol/ 301
+/protocols/openvpn /openvpn-protocol/ 301
+/software/:name /:name/ 301
+/platforms/:name /:name/ 301
+/protocols/:name /:name/ 301
+/algorithms/:name /:name/ 301

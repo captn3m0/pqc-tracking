@@ -38,7 +38,9 @@ jobs:
             elif [[ "$file" =~ $page ]]; then
               dir="${BASH_REMATCH[1]}"
               name="${BASH_REMATCH[4]}"
-              if [ "$name" = "index" ]; then path="$dir"; else path="$dir$name/"; fi
+              if [ "$name" = "index" ]; then path="$dir"
+              elif [[ "$dir" =~ ^(software|platforms|protocols|algorithms)/$ ]]; then path="$name/"
+              else path="$dir$name/"; fi
             fi
           fi
           base="https://deploy-preview-$PR--pqc-tracking.netlify.app/"

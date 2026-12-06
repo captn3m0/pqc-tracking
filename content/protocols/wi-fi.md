@@ -1,6 +1,7 @@
 ---
 title: Wi-Fi link security
 description: Which parts of WEP, WPA, WPA2 and WPA3 use public-key cryptography, and what post-quantum work exists for each.
+alternate_urls: /wifi, /wpa, /wpa2, /wpa3, /wep
 ---
 
 Wi-Fi security is the set of schemes that protect wireless networks: WEP, WPA, WPA2 and WPA3, standardised by IEEE 802.11 and certified by the [Wi-Fi Alliance](https://www.wi-fi.org/discover-wi-fi/security). WEP and WPA/WPA2-Personal use a shared secret with no public-key step, as the [4-way handshake](https://w1.fi/cgit/hostap/plain/src/common/wpa_common.c?id=1a3ad180d47e98fcefd0bf153acc74c57a03da85) derives keys from a [pre-shared key](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_passphrase.c?id=1a3ad180d47e98fcefd0bf153acc74c57a03da85) and nonces. Public-key cryptography appears in WPA3-Personal (SAE, [a Diffie-Hellman-style exchange](https://www.rfc-editor.org/rfc/rfc7664)), Enhanced Open ([OWE](https://www.rfc-editor.org/rfc/rfc8110), Diffie-Hellman) and Enterprise ([TLS inside EAP](https://www.rfc-editor.org/rfc/rfc5216), with certificates).
@@ -39,9 +40,9 @@ No published IEEE 802.11 standard, Wi-Fi Alliance program or RFC specifies a pos
 - [TGbt scope](https://www.ieee802.org/11/Reports/tgbt_update.htm): "authentication and key management (AKM) suites for PQC, digital signature and key establishment algorithms that use PQC, a password authenticated key exchange that uses PQC, and modifications to key handshake protocols for PQC".
 - [The study group page](https://www.ieee802.org/11/Reports/pqc_update.htm) lists a July 2025 presentation titled "Post-Quantum Opportunistic Wireless Encryption Specification"; no OWE group appears in a published document.
 - Draft text visible only through hostapd source: "[IEEE P802.11bt/D1.0, Table 12-aa1 (PQC profiles)](https://w1.fi/cgit/hostap/plain/src/common/wpa_common.h?id=1a3ad180d47e98fcefd0bf153acc74c57a03da85)" lists `ML_KEM_1024`, `ECP_19_ML_KEM_512`, `ECP_20_ML_KEM_768`, `ECP_21_ML_KEM_1024`. D1.0 was released for commercial sale; its text was not read.
-- [`draft-ietf-emu-pqc-eap-tls-04`](https://www.ietf.org/archive/id/draft-ietf-emu-pqc-eap-tls-04.txt): deployments that need long-term confidentiality "MUST use TLS 1.3" and "MUST negotiate a post-quantum or PQ/T hybrid key agreement group"; it "does not mandate a specific group", and notes `X25519MLKEM768` as the only hybrid group marked Recommended; peers MUST support a post-quantum or hybrid signature scheme, with ML-DSA named. See [X25519MLKEM768](/algorithms/x25519mlkem768/), [ML-DSA](/algorithms/ml-dsa/), [TLS 1.3](/protocols/tls-1.3/) and [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html).
+- [`draft-ietf-emu-pqc-eap-tls-04`](https://www.ietf.org/archive/id/draft-ietf-emu-pqc-eap-tls-04.txt): deployments that need long-term confidentiality "MUST use TLS 1.3" and "MUST negotiate a post-quantum or PQ/T hybrid key agreement group"; it "does not mandate a specific group", and notes `X25519MLKEM768` as the only hybrid group marked Recommended; peers MUST support a post-quantum or hybrid signature scheme, with ML-DSA named. See [X25519MLKEM768](/x25519mlkem768/), [ML-DSA](/ml-dsa/), [TLS 1.3](/tls-1.3/) and [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html).
 - [RFC 9190](https://www.rfc-editor.org/rfc/rfc9190) (EAP-TLS with TLS 1.3) defines no post-quantum group; the key exchange is the TLS 1.3 "key_share" exchange.
-- Certificates are the other half: a server certificate signed with a classical algorithm such as [ECDSA P-256](/algorithms/ecdsa-p256/) or [RSA](/algorithms/rsa/) is not covered by a key-agreement group.
+- Certificates are the other half: a server certificate signed with a classical algorithm such as [ECDSA P-256](/ecdsa-p256/) or [RSA](/rsa/) is not covered by a key-agreement group.
 
 ## Downgrade and enforcement
 

@@ -8,7 +8,7 @@ purl: pkg:generic/github-enterprise-server
 
 [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest) is the version of GitHub that a customer installs and runs on its own infrastructure, with its own SSH and HTTPS interfaces.
 
-Hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange for SSH is planned for version 3.24, which is not [yet released](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/). [sntrup761x25519-sha512](/algorithms/sntrup761x25519-sha512/) was announced for version 3.19, but the [3.19 release notes do not mention it](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). From version 3.19 an administrator can set the SSH key exchange, signature type, cipher and MAC lists, and the TLS cipher suites, which is how [classical SSH key exchange can be disabled](https://docs.github.com/en/enterprise-server@3.22/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers). SSH host and user authentication are classical, and nothing is published about post-quantum key agreement for the HTTPS interface.
+Hybrid [mlkem768x25519-sha256](/mlkem768x25519-sha256/) key exchange for SSH is planned for version 3.24, which is not [yet released](https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/). [sntrup761x25519-sha512](/sntrup761x25519-sha512/) was announced for version 3.19, but the [3.19 release notes do not mention it](https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/). From version 3.19 an administrator can set the SSH key exchange, signature type, cipher and MAC lists, and the TLS cipher suites, which is how [classical SSH key exchange can be disabled](https://docs.github.com/en/enterprise-server@3.22/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers). SSH host and user authentication are classical, and nothing is published about post-quantum key agreement for the HTTPS interface.
 
 {: .progress }
 > Version 3.24 adds mlkem768x25519-sha256; the other SSH changes take effect in 3.25 (2026-09-22, no release dates).
@@ -17,7 +17,7 @@ Hybrid [mlkem768x25519-sha256](/algorithms/mlkem768x25519-sha256/) key exchange 
 
 Newest version with published documentation: 3.22.
 
-- **SSH key exchange:** server on port 22 (Git) and 122 ([admin shell](https://docs.github.com/en/enterprise-server@3.22/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers)). See [SSH](/protocols/ssh/). The default list is unpublished; print it with `ghe-crypto list ssh-kex-algorithms`.
+- **SSH key exchange:** server on port 22 (Git) and 122 ([admin shell](https://docs.github.com/en/enterprise-server@3.22/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers)). See [SSH](/ssh/). The default list is unpublished; print it with `ghe-crypto list ssh-kex-algorithms`.
 - **SSH authentication:** classical (`ssh-ed25519`, `ecdsa-sha2-nistp521`, `ecdsa-sha2-nistp384` as examples). From 3.19 host keys on ports 22 and [122 no longer advertise SHA-1 `ssh-rsa`](https://docs.github.com/en/enterprise-server@3.19/admin/release-notes).
 - **HTTPS:** ports 443 and 8443; TLS 1.2 and 1.3 cipher suites configurable; no setting for key agreement groups and no mention of post-quantum groups.
 

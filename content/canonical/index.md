@@ -13,10 +13,10 @@ Canonical documents SSH access to it but publishes no key exchange list and no p
 
 ### SSH
 
-- Launchpad is the [SSH](/protocols/ssh/) server for [`git+ssh://<username>@git.launchpad.net/`](https://documentation.ubuntu.com/launchpad/user/how-to/work-with-code-hosted-on-launchpad/perform-git-operations/).
-- Host key: the fingerprints page lists one key type, [RSA](/algorithms/rsa/), for `git.launchpad.net`, and says it is "a stopgap measure until we have signed DNS records". The page carries a notice that it has "not yet been revised" and ["might be outdated"](https://documentation.ubuntu.com/launchpad/user/reference/ssh-fingerprints/).
+- Launchpad is the [SSH](/ssh/) server for [`git+ssh://<username>@git.launchpad.net/`](https://documentation.ubuntu.com/launchpad/user/how-to/work-with-code-hosted-on-launchpad/perform-git-operations/).
+- Host key: the fingerprints page lists one key type, [RSA](/rsa/), for `git.launchpad.net`, and says it is "a stopgap measure until we have signed DNS records". The page carries a notice that it has "not yet been revised" and ["might be outdated"](https://documentation.ubuntu.com/launchpad/user/reference/ssh-fingerprints/).
 - Key exchange: nothing published.
-- User keys: [RSA](/algorithms/rsa/), ECDSA and [Ed25519](/algorithms/ed25519/); hardware keys `ed25519-sk` and `ecdsa-sk` are described on the same page. No post-quantum user key such as [ssh-mldsa44-ed25519](/algorithms/ssh-mldsa44-ed25519/) is [documented](https://documentation.ubuntu.com/launchpad/user/how-to/import-ssh-keys/).
+- User keys: [RSA](/rsa/), ECDSA and [Ed25519](/ed25519/); hardware keys `ed25519-sk` and `ecdsa-sk` are described on the same page. No post-quantum user key such as [ssh-mldsa44-ed25519](/ssh-mldsa44-ed25519/) is [documented](https://documentation.ubuntu.com/launchpad/user/how-to/import-ssh-keys/).
 
 ### Hosting service
 

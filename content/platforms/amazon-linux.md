@@ -3,11 +3,12 @@ title: Amazon Linux
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions Amazon Linux 2023 and the 2027 preview ship.
 vendor: Amazon Web Services
 website: https://aws.amazon.com/linux/
+alternate_urls: /al2023, /al2, /amazonlinux
 ---
 
 [Amazon Linux](https://aws.amazon.com/linux/) is the Linux distribution from Amazon Web Services for use on its cloud. This page covers Amazon Linux 2023, the 2027 preview and the end-of-life Amazon Linux 2 and Amazon Linux AMI (Amazon Linux 1).
 
-Amazon Linux 2023 and the 2027 preview ship [OpenSSL 3.5.8](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.md), so [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. They ship [OpenSSH 9.9p1](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261102.md), below 10.0, so the default SSH hybrid is `sntrup761x25519-sha512` and `mlkem768x25519-sha256` is available but needs configuration. The 2023 user guide says "AL2023 includes OpenSSH 8.7" while the release notes list 9.9p1, and neither is dated. `crypto-policies` is installed ([20260224 on 2023](https://docs.aws.amazon.com/linux/al2023/release-notes/all-packages-AL2023.12.md), [20260811 on 2027](https://docs.aws.amazon.com/linux/al2027/release-notes/relnotes-2027.0.20261204.md)), but whether it ships `NO-PQ` or `TEST-PQ` is not documented. No backports are documented, and [AWS's post-quantum page](https://aws.amazon.com/security/post-quantum-cryptography/) covers AWS services, not Amazon Linux. Amazon Linux 2 reached [end of support](https://aws.amazon.com/amazon-linux-2/faqs/) on 2026-06-30.
+Amazon Linux 2023 and the 2027 preview ship [OpenSSL 3.5.8](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.md), so [X25519MLKEM768](/x25519mlkem768/) is the default for TLS 1.3 by the upstream threshold. They ship [OpenSSH 9.9p1](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261102.md), below 10.0, so the default SSH hybrid is `sntrup761x25519-sha512` and `mlkem768x25519-sha256` is available but needs configuration. The 2023 user guide says "AL2023 includes OpenSSH 8.7" while the release notes list 9.9p1, and neither is dated. `crypto-policies` is installed ([20260224 on 2023](https://docs.aws.amazon.com/linux/al2023/release-notes/all-packages-AL2023.12.md), [20260811 on 2027](https://docs.aws.amazon.com/linux/al2027/release-notes/relnotes-2027.0.20261204.md)), but whether it ships `NO-PQ` or `TEST-PQ` is not documented. No backports are documented, and [AWS's post-quantum page](https://aws.amazon.com/security/post-quantum-cryptography/) covers AWS services, not Amazon Linux. Amazon Linux 2 reached [end of support](https://aws.amazon.com/amazon-linux-2/faqs/) on 2026-06-30.
 
 To get hybrid key exchange by default for both TLS and SSH you need Amazon Linux 2023 or the 2027 preview; Amazon Linux 2 and the 2018.03 AMI have neither.
 
@@ -27,7 +28,7 @@ Newest release in the AWS release notes that lists each package; 2023.12 release
 
 ## System-wide policy
 
-- Subpolicies such as `NO-PQ` or `TEST-PQ` (see [Fedora](/platforms/fedora/)) and the AL2023 default policy are not documented in the pages checked.
+- Subpolicies such as `NO-PQ` or `TEST-PQ` (see [Fedora](/fedora/)) and the AL2023 default policy are not documented in the pages checked.
 - FIPS: the notes list [`openssl-fips-provider-latest`](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.md) for 2023 and 2027; what its validated module supports was not checked.
 
 ## Container base images

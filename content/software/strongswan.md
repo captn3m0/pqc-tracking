@@ -8,7 +8,7 @@ purl: pkg:generic/strongswan
 
 [strongSwan](https://www.strongswan.org/) is an IPsec implementation. Its IKEv2 daemon supports ML-KEM through multiple key exchanges.
 
-Since 6.0.0 (2024-12-03), hybrid [ML-KEM](/algorithms/ml-kem/) can be added as an extra key exchange after an initial classical one (RFC 9370), for example `x25519-ke1_mlkem768`. It needs configuration in the proposal. For [IKEv2](/protocols/ikev2/) "an initial classic key exchange is necessary", and a pure ML-KEM exchange is not documented. The initial classical exchange cannot be removed, but leaving out `keX_none` makes the additional rounds mandatory. [ML-DSA](/algorithms/ml-dsa/) signatures are in progress. They appear in `NEWS` for 6.2.0, which is not released, and the newest release is 6.1.0 (2026-09-07), with no ML-DSA entry.
+Since 6.0.0 (2024-12-03), hybrid [ML-KEM](/ml-kem/) can be added as an extra key exchange after an initial classical one (RFC 9370), for example `x25519-ke1_mlkem768`. It needs configuration in the proposal. For [IKEv2](/ikev2/) "an initial classic key exchange is necessary", and a pure ML-KEM exchange is not documented. The initial classical exchange cannot be removed, but leaving out `keX_none` makes the additional rounds mandatory. [ML-DSA](/ml-dsa/) signatures are in progress. They appear in `NEWS` for 6.2.0, which is not released, and the newest release is 6.1.0 (2026-09-07), with no ML-DSA entry.
 
 {: .guidance }
 > To require the ML-KEM round, list `ke1_mlkem768` or `ke1_mlkem1024` in every proposal and do not add `ke1_none`, for example `x25519-ke1_mlkem768`.
@@ -18,7 +18,7 @@ Since 6.0.0 (2024-12-03), hybrid [ML-KEM](/algorithms/ml-kem/) can be added as a
 
 ## Cryptographic operations
 
-- **IKE_SA and CHILD_SA key exchange** (key agreement, `proposals` and `esp_proposals`): "up to seven additional key exchanges may be negotiated", [keyword prefix](https://docs.strongswan.org/docs/latest/config/proposals.html) `keX_`, X from 1 to 7. `x25519-ke1_mlkem768` "adds ML-KEM-768 as additional key exchange method after the initial key exchange with X25519" (hybrid with [X25519](/algorithms/x25519/)).
+- **IKE_SA and CHILD_SA key exchange** (key agreement, `proposals` and `esp_proposals`): "up to seven additional key exchanges may be negotiated", [keyword prefix](https://docs.strongswan.org/docs/latest/config/proposals.html) `keX_`, X from 1 to 7. `x25519-ke1_mlkem768` "adds ML-KEM-768 as additional key exchange method after the initial key exchange with X25519" (hybrid with [X25519](/x25519/)).
 - Keywords `mlkem512`, `mlkem768`, `mlkem1024` come from the `ml` plugin. [6.0.0 notes](https://github.com/strongswan/strongswan/blob/e7573555010415c0e743dbaed72cf77a98d406b4/NEWS): ML-KEM via "the botan, wolfssl, openssl (only via AWS-LC) and the new ml plugins"; 6.0.2 adds "ML-KEM is supported via OpenSSL 3.5+".
 - "Peers have to agree on a KE method for each round unless no algorithms are defined by both or keX_none is configured to make a particular round explicitly optional".
 - **Defaults**: for ESP, "since 6.0.2, all supported key exchange methods, the same that are proposed for IKEv2, are included in the proposals, as well as none to make PFS optional"; IKEv2 defaults "include all algorithms supported by the loaded plugins that are not marked with s". Whether a stock build's default proposal has an ML-KEM round is not verified.

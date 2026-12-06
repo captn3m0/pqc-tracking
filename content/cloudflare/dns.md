@@ -7,14 +7,14 @@ website: https://developers.cloudflare.com/dns/
 
 [Cloudflare DNS](https://developers.cloudflare.com/dns/) hosts DNS zones and signs them with DNSSEC, and its 1.1.1.1 resolver validates DNSSEC signatures for clients.
 
-Hosted zones are signed with DNSSEC algorithm 13, [ECDSA P-256](/algorithms/ecdsa-p256/) with SHA-256, which is [classical](https://developers.cloudflare.com/dns/dnssec/). Since 2026-09-10 the 1.1.1.1 resolver validates signatures made with [ML-DSA](/algorithms/ml-dsa/)-44 by default, and when a parent zone signals a post-quantum algorithm it requires a valid ML-DSA-44 path and does not [fall back to a classical one](https://blog.cloudflare.com/post-quantum-dnssec-1111/). ML-DSA-44 signing for hosted zones and matching DS record support in Cloudflare Registrar are planned with no date. No other signing algorithm is documented for hosted zones, so the classical algorithm cannot be disabled.
+Hosted zones are signed with DNSSEC algorithm 13, [ECDSA P-256](/ecdsa-p256/) with SHA-256, which is [classical](https://developers.cloudflare.com/dns/dnssec/). Since 2026-09-10 the 1.1.1.1 resolver validates signatures made with [ML-DSA](/ml-dsa/)-44 by default, and when a parent zone signals a post-quantum algorithm it requires a valid ML-DSA-44 path and does not [fall back to a classical one](https://blog.cloudflare.com/post-quantum-dnssec-1111/). ML-DSA-44 signing for hosted zones and matching DS record support in Cloudflare Registrar are planned with no date. No other signing algorithm is documented for hosted zones, so the classical algorithm cannot be disabled.
 
 {: .target }
 > All Cloudflare products are to [be "fully post-quantum" in 2027](https://blog.cloudflare.com/project-quantum-leap/).
 
 ## Cryptographic operations
 
-- **Signing (Cloudflare signs):** [algorithm 13 only](https://developers.cloudflare.com/dns/dnssec/); see [DNSSEC](/protocols/dnssec/). DNSSEC ["is not subject to 'harvest now, decrypt later' attacks"](https://blog.cloudflare.com/post-quantum-dnssec-1111/).
+- **Signing (Cloudflare signs):** [algorithm 13 only](https://developers.cloudflare.com/dns/dnssec/); see [DNSSEC](/dnssec/). DNSSEC ["is not subject to 'harvest now, decrypt later' attacks"](https://blog.cloudflare.com/post-quantum-dnssec-1111/).
 - **Validation on 1.1.1.1 (Cloudflare verifies):** ML-DSA-44 is DNSSEC algorithm 18, with a 1,312-byte public key and 2,420-byte signature. If the parent publishes a post-quantum DS record, "a conventional path is no longer sufficient"; classical-signed zones "continue to validate as before".
 - **DoH/DoT to 1.1.1.1:** key agreement groups not stated first-party; see the proof.
 

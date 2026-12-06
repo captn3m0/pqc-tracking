@@ -1,11 +1,12 @@
 ---
 title: IKEv2 and IPsec
 description: Where post-quantum algorithms fit into IKEv2, the key exchange protocol for IPsec.
+alternate_urls: /ipsec, /ike
 ---
 
 IKEv2 is the protocol that sets up the keys for IPsec tunnels. It negotiates a key exchange method and authenticates the two peers.
 
-[RFC 9370](https://www.rfc-editor.org/rfc/rfc9370.html) (May 2023, Standards Track) lets peers run more than one key exchange and combine them. [ML-KEM](/algorithms/ml-kem/) has method numbers 35 to 37, defined by [draft-ietf-ipsecme-ikev2-mlkem-09](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/09/), which is still a draft. Post-quantum signatures for authentication are also a draft, [draft-ietf-ipsecme-ikev2-pqc-auth-12](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth/), and so is [downgrade prevention](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention/). [RFC 8784](https://www.rfc-editor.org/rfc/rfc8784.html) (June 2020, Standards Track) takes another route: it mixes a pre-shared key into the exchange so it resists a quantum computer, without any post-quantum algorithm.
+[RFC 9370](https://www.rfc-editor.org/rfc/rfc9370.html) (May 2023, Standards Track) lets peers run more than one key exchange and combine them. [ML-KEM](/ml-kem/) has method numbers 35 to 37, defined by [draft-ietf-ipsecme-ikev2-mlkem-09](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/09/), which is still a draft. Post-quantum signatures for authentication are also a draft, [draft-ietf-ipsecme-ikev2-pqc-auth-12](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-pqc-auth/), and so is [downgrade prevention](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-downgrade-prevention/). [RFC 8784](https://www.rfc-editor.org/rfc/rfc8784.html) (June 2020, Standards Track) takes another route: it mixes a pre-shared key into the exchange so it resists a quantum computer, without any post-quantum algorithm.
 
 ## Where public-key cryptography is used
 

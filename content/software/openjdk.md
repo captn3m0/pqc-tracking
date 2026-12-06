@@ -4,11 +4,12 @@ description: Java platform implementation; JSSE TLS, ML-KEM, ML-DSA and the hybr
 vendor: OpenJDK
 website: https://openjdk.org/
 purl: pkg:generic/openjdk
+alternate_urls: /java, /jdk, /jsse
 ---
 
 [OpenJDK](https://openjdk.org/) is the open source implementation of the Java platform. It includes the JSSE TLS stack and the ML-KEM and ML-DSA APIs.
 
-The hybrid group [X25519MLKEM768](/algorithms/x25519mlkem768/) is the default in TLS 1.3, most preferred and with a client key share, from JDK 27 and from the [25.0.5 update](https://openjdk.org/jeps/527). The same change is committed for 21.0.14, which was not released as of 2026-12-05, and 21.0.13 and earlier do not have it. [SecP256r1MLKEM768](/algorithms/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/algorithms/secp384r1mlkem1024/) can be enabled but are not default. The [ML-KEM](/algorithms/ml-kem/) and [ML-DSA](/algorithms/ml-dsa/) APIs arrived in JDK 24 and were backported to 21.0.13. ML-DSA in TLS 1.3 and pure ML-KEM TLS groups are fixed in JDK 28, which is not released. [SLH-DSA](/algorithms/slh-dsa/) has been requested, with an open [issue targeting 29](https://bugs.openjdk.org/browse/JDK-8298389). The `jdk.tls.namedGroups` system property or `SSLParameters.setNamedGroups` [drops classical groups](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html).
+The hybrid group [X25519MLKEM768](/x25519mlkem768/) is the default in TLS 1.3, most preferred and with a client key share, from JDK 27 and from the [25.0.5 update](https://openjdk.org/jeps/527). The same change is committed for 21.0.14, which was not released as of 2026-12-05, and 21.0.13 and earlier do not have it. [SecP256r1MLKEM768](/secp256r1mlkem768/) and [SecP384r1MLKEM1024](/secp384r1mlkem1024/) can be enabled but are not default. The [ML-KEM](/ml-kem/) and [ML-DSA](/ml-dsa/) APIs arrived in JDK 24 and were backported to 21.0.13. ML-DSA in TLS 1.3 and pure ML-KEM TLS groups are fixed in JDK 28, which is not released. [SLH-DSA](/slh-dsa/) has been requested, with an open [issue targeting 29](https://bugs.openjdk.org/browse/JDK-8298389). The `jdk.tls.namedGroups` system property or `SSLParameters.setNamedGroups` [drops classical groups](https://docs.oracle.com/en/java/javase/27/security/java-secure-socket-extension-jsse-reference-guide.html).
 
 {: .guidance }
 > To restrict key exchange groups, set `-Djdk.tls.namedGroups="X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024"`.
