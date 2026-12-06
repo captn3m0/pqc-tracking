@@ -27,5 +27,16 @@ Each page explains which parts of the protocol use public-key cryptography, whic
 | MLS ciphersuites | {orange}seven registered, all classical; hybrid ML-KEM ciphersuite draft with the IESG | [MLS](/mls/) |
 | OpenVPN control channel | inherits TLS from the library | [OpenVPN protocol](/openvpn-protocol/) |
 | JOSE and JWT signatures | {green}ML-DSA standardised (RFC 9964) | [JOSE and JWT](/jose/) |
+| HPKE key encapsulation | {orange}ML-KEM and hybrid KEMs registered; specification is an Internet-Draft | [HPKE](/hpke/) |
+| Noise handshakes | {red}classical; no KEM in the framework | [Noise](/noise/) |
+| Kerberos certificate login (PKINIT) | {orange}ML-KEM draft | [Kerberos](/kerberos/) |
+| S/MIME and CMS encryption and signatures | {green}standardised (ML-KEM RFC 9936, ML-DSA RFC 9882, SLH-DSA RFC 9814) | [S/MIME and CMS](/smime/) |
+| XML Signature and XML Encryption | {orange}identifiers in an individual Internet-Draft | [XML Signature](/xml-dsig/) |
+| SAML assertions | {red}nothing standardised; depends on XML Signature | [SAML](/saml/) |
+| OCSP responses | {grey}nothing published; OCSP is being phased out | [OCSP](/ocsp/) |
+| Certificate revocation lists | {green}standardised (ML-DSA RFC 9881, SLH-DSA RFC 9909) | [CRLs](/crl/) |
+| Certificate Transparency log signatures | {red}nothing published; Chrome's policy keeps post-quantum chains out of logs | [Certificate Transparency](/certificate-transparency/) |
+| UEFI signature databases | {orange}ML-DSA proposed for UEFI 2.12, not published | [UEFI](/uefi/) |
+| Secure Boot chain | {red}classical; Linux kernel modules can use ML-DSA | [Secure Boot](/secure-boot/) |
 
 The [isitpostquantum](https://github.com/hannob/isitpostquantum) project keeps a related overview of post-quantum support across protocols.
