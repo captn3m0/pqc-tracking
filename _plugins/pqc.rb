@@ -101,7 +101,7 @@ module Pqc
   def self.icon(source, slug, cls)
     return "" unless slug.to_s.match?(/\A[a-z0-9_]+\z/)
     @icons ||= {}
-    path = File.join(source, "node_modules/simple-icons/icons/#{slug}.svg")
+    path = [File.join(source, "_icons/#{slug}.svg"), File.join(source, "node_modules/simple-icons/icons/#{slug}.svg")].find { |f| File.exist?(f) }.to_s
     @icons[slug] = File.exist?(path) ? File.read(path)[/<path[^>]*>/] : nil unless @icons.key?(slug)
     raise "icon: #{slug} is not a simple-icons slug" unless @icons[slug]
     %(<svg class="#{cls}" viewBox="0 0 24 24" aria-hidden="true">#{@icons[slug]}</svg>)

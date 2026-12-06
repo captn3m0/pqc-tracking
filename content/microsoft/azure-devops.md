@@ -1,5 +1,6 @@
 ---
 title: Azure DevOps SSH
+icon: azuredevops
 description: SSH access to Azure Repos Git repositories on Azure DevOps Services.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate

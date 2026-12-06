@@ -32,6 +32,7 @@ Each page explains which parts of the protocol use public-key cryptography, whic
 | Kerberos certificate login (PKINIT) | {orange}ML-KEM draft | [Kerberos](/kerberos/) |
 | S/MIME and CMS encryption and signatures | {green}standardised (ML-KEM RFC 9936, ML-DSA RFC 9882, SLH-DSA RFC 9814) | [S/MIME and CMS](/smime/) |
 | XML Signature and XML Encryption | {orange}identifiers in an individual Internet-Draft | [XML Signature](/xml-dsig/) |
+| PDF signatures (PAdES) | {orange}CMS algorithms standardised; PDF specification update in progress | [PDF signatures](/pdf-signatures/) |
 | SAML assertions | {red}nothing standardised; depends on XML Signature | [SAML](/saml/) |
 | OCSP responses | {grey}nothing published; OCSP is being phased out | [OCSP](/ocsp/) |
 | Certificate revocation lists | {green}standardised (ML-DSA RFC 9881, SLH-DSA RFC 9909) | [CRLs](/crl/) |

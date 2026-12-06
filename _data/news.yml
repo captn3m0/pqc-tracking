@@ -1,5 +1,10 @@
 # One entry per event, newest first. Link to the first-party source.
 # Keys: date, title, url, source, and optionally page (a page on this site) and icon (a simple-icons slug).
+- date: 2026-12-04
+  title: Minisign 2 is here
+  url: https://00f.net/2026/12/04/minisign2/
+  source: Frank Denis
+  page: /minisign/
 - date: 2026-12-05
   title: Joint statement from Anthropic and OpenAI on recent advances in cryptography
   url: https://www.anthropic.com/news/joint-statement-cryptography
@@ -15,6 +20,7 @@
   title: Browsers and Post-Quantum Cryptography
   url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454
   source: Microsoft
+  icon: microsoft
   page: /microsoft/windows/
 - date: 2026-12-04
   title: "Moving to post-quantum cryptography: How enterprises can prepare now"
@@ -78,6 +84,7 @@
   title: Accelerating the adoption of post-quantum cryptography
   url: https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/
   source: AWS
+  icon: amazonwebservices
   page: /aws/
 - date: 2026-12-01
   title: Immediate Actions to Push Toward Post-Quantum (PP-26-4956)
@@ -87,16 +94,19 @@
   title: AWS Site-to-Site VPN now supports post-quantum key exchanges
   url: https://aws.amazon.com/about-aws/whats-new/2026/11/site-to-site-vpn-post-quantum/
   source: AWS
+  icon: amazonwebservices
   page: /aws/transfer-family-and-vpn/
 - date: 2026-11-17
   title: Preparing for a Post-Quantum Future with TLS in Windows
   url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
   source: Microsoft
+  icon: microsoft
   page: /microsoft/windows/
 - date: 2026-11-06
   title: Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3
   url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081
   source: Microsoft
+  icon: microsoft
   page: /microsoft/azure/
 - date: 2026-11-05
   title: EUR 1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let's Encrypt
@@ -142,4 +152,5 @@
   title: AWS KMS and ACM now support the latest hybrid post-quantum TLS ciphers
   url: https://aws.amazon.com/about-aws/whats-new/2022/03/aws-kms-acm-support-latest-hybrid-post-quantum-tls-ciphers/
   source: AWS
+  icon: amazonwebservices
   page: /aws/tls-endpoints/

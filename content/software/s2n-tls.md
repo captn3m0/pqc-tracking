@@ -1,5 +1,6 @@
 ---
 title: s2n-tls
+icon: amazonwebservices
 description: TLS implementation from Amazon Web Services, built on AWS-LC for post-quantum support.
 vendor: Amazon Web Services
 website: https://github.com/aws/s2n-tls

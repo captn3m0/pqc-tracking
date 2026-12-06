@@ -1,5 +1,6 @@
 ---
 title: Azure services
+icon: microsoftazure
 description: Hybrid ML-KEM TLS in Azure Front Door and App Service, and what Key Vault, Application Gateway and Entra ID document.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy

@@ -1,5 +1,6 @@
 ---
 title: Windows and SymCrypt
+icon: windows
 description: SymCrypt, CNG, Schannel TLS hybrid key agreement and Active Directory Certificate Services in Windows 11 and Windows Server 2025.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later

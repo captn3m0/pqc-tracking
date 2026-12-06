@@ -1,5 +1,6 @@
 ---
 title: Microsoft
+icon: microsoft
 description: Windows, Azure and .NET post-quantum support, and Microsoft's Quantum Safe Program target of 2029.
 vendor: Microsoft
 website: https://learn.microsoft.com/en-us/security/saf/foundations/post-quantum-cryptography-readiness
