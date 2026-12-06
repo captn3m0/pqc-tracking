@@ -45,7 +45,7 @@ purl: pkg:generic/openssh
 ---
 ```
 
-Only `title` is required. `icon` is a [Simple Icons](https://simpleicons.org/) slug such as `icon: firefox`, or the name of an SVG file in the repository's `_icons` folder, shown at the top of the page; product pages take their vendor's icon when they have none. `alternate_urls` is an optional comma-separated list of other addresses that should lead to the page, such as `alternate_urls: /k8s, /kube`; write them in lowercase. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
+Only `title` is required. `icon` is a [Simple Icons](https://simpleicons.org/) slug such as `icon: firefox`, shown at the top of the page; product pages take their vendor's icon when they have none. `alternate_urls` is an optional comma-separated list of other addresses that should lead to the page, such as `alternate_urls: /k8s, /kube`; write them in lowercase. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
 
 ## Sections of a product or software page
 

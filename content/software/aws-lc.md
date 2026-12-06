@@ -1,6 +1,6 @@
 ---
 title: AWS-LC
-icon: amazonwebservices
+icon: amazonaws
 description: Amazon's general-purpose cryptographic library, derived from BoringSSL and OpenSSL, with a FIPS 140-3 module.
 vendor: Amazon Web Services
 website: https://github.com/aws/aws-lc

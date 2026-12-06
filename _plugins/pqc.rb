@@ -98,13 +98,9 @@ module Pqc
     fixed + alias_rules.sort.map { |from, to| "#{from} #{to} 301\n" }.join + short.reject { |name, _| alias_rules.any? { |from, _| from == "/#{name}" } }.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
   end
 
-  def self.icon(source, slug, cls)
+  def self.icon(slug, cls)
     return "" unless slug.to_s.match?(/\A[a-z0-9_]+\z/)
-    @icons ||= {}
-    path = [File.join(source, "_icons/#{slug}.svg"), File.join(source, "node_modules/simple-icons/icons/#{slug}.svg")].find { |f| File.exist?(f) }.to_s
-    @icons[slug] = File.exist?(path) ? File.read(path)[/<path[^>]*>/] : nil unless @icons.key?(slug)
-    raise "icon: #{slug} is not a simple-icons slug" unless @icons[slug]
-    %(<svg class="#{cls}" viewBox="0 0 24 24" aria-hidden="true">#{@icons[slug]}</svg>)
+    %(<img class="#{cls}" src="https://cdn.jsdelivr.net/npm/simple-icons/icons/#{slug}.svg" alt="" loading="lazy">)
   end
 
   def self.news_items(site)
@@ -115,7 +111,7 @@ module Pqc
     icons = site.pages.to_h { |pg| [pg.data["permalink"], pg.data["icon"]] }
     rows = (limit ? items.first(limit) : items).map do |n|
       slug = n["icon"] || icons[n["page"]]
-      mark = slug ? icon(site.source, slug, "pqc-news-icon") : %(<span class="pqc-news-icon"></span>)
+      mark = slug ? icon(slug, "pqc-news-icon") : %(<span class="pqc-news-icon"></span>)
       page = n["page"].to_s.start_with?("/") ? %( · <a href="#{h(n["page"])}">on this site</a>) : ""
       %(<li>#{mark}#{h(n["date"])}: <a href="#{h(n["url"])}" rel="noopener">#{h(n["title"])}</a> <span class="pqc-news-source">#{h(n["source"])}</span>#{page}</li>)
     end
@@ -177,7 +173,7 @@ module Pqc
     parts << "<code>#{h(data["purl"])}</code>" if data["purl"]
     parts << "Last edited #{h(data["edited"])}" if data["edited"]
     parts << %(<a href="https://github.com/#{page.site.config["repo"]}/commits/main/#{data["pqc_path"]}">History</a>)
-    %(#{icon(page.site.source, data["icon"], "pqc-icon")}<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
+    %(#{icon(data["icon"], "pqc-icon")}<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
 
   def self.autolink(html)

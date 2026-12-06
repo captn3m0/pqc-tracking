@@ -1,6 +1,6 @@
 ---
 title: Amazon Linux
-icon: amazonwebservices
+icon: amazonaws
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions Amazon Linux 2023 and the 2027 preview ship.
 vendor: Amazon Web Services
 website: https://aws.amazon.com/linux/
