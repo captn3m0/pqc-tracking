@@ -1,6 +1,6 @@
 ---
 title: Vendors
-description: Companies and hosted services, with one page per product that has its own answer.
+description: Companies and hosted services listed on pqc.directory.
 ---
 
-Companies and hosted services tracked on this site. Open source software that a company leads is under [Software](/software/).
+Companies and hosted services tracked.
