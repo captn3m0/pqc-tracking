@@ -173,7 +173,7 @@ module Pqc
     parts << "<code>#{h(data["purl"])}</code>" if data["purl"]
     parts << "Last edited #{h(data["edited"])}" if data["edited"]
     parts << %(<a href="https://github.com/#{page.site.config["repo"]}/commits/main/#{data["pqc_path"]}">History</a>)
-    %(#{icon(data["icon"], "pqc-icon")}<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
+    %(<p class="pqc-facts">#{icon(data["icon"], "pqc-icon")}#{parts.join(" · ")}</p>\n\n)
   end
 
   def self.autolink(html)
