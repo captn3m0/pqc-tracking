@@ -224,11 +224,18 @@ module Pqc
         next part
       end
       next part if skip.positive?
-      part.gsub(/(?<![\w\/-])\d{4}-\d{2}-\d{2}(?![\w-])/) do |iso|
-        next iso unless Date.valid_date?(*iso.split("-").map(&:to_i))
+      part.gsub(/(\b(on|since|from|until|by|before|after|of|to|through) )?(?<![\w\/-])(\d{4}-\d{2}-\d{2})(?![\w-])/i) do
+        lead, word, iso = $1, $2.to_s.downcase, $3
+        next "#{lead}#{iso}" unless Date.valid_date?(*iso.split("-").map(&:to_i))
         date = Date.iso8601(iso)
         ago = Jekyll::Timeago::Core.timeago(date, today, depth: 2, threshold: 0.1)
-        %(<time datetime="#{iso}" title="#{ordinal(date)}">#{ago}</time>)
+        if word == "on"
+          %(<time datetime="#{iso}" title="#{ordinal(date)}">#{ago}</time>)
+        elsif word.empty?
+          %(<time datetime="#{iso}" title="#{ordinal(date)}">#{ago}</time>)
+        else
+          %(#{lead}<time datetime="#{iso}" title="#{ago}">#{ordinal(date)}</time>)
+        end
       end
     end.join
   end
