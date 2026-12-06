@@ -31,7 +31,7 @@ alternate_urls: /node, /node.js
 | SLH-DSA keys, signing and verification | 24.8.0 | 2025-09-10 | `pkg:generic/nodejs@24.8.0` | [docs](https://nodejs.org/api/crypto.html) |
 | Bundled OpenSSL 3.0 to 3.5 (22 line) | 22.20.0 | 2025-09-24 | `pkg:generic/nodejs@22.20.0` | [release notes](https://nodejs.org/dist/index.json) |
 
-Check a running installation with `node -p process.versions.openssl`.
+Check a running installation with `node --print process.versions.openssl`.
 
 ## Configuration
 

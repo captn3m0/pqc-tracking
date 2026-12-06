@@ -43,7 +43,7 @@ What curl offers in a handshake depends on which TLS library it was built with. 
 |---|---|---|---|
 | `--curves` and `CURLOPT_SSL_EC_CURVES` added | 7.73.0 | `pkg:generic/curl@7.73.0` | [docs](https://github.com/curl/curl/blob/7799f720cb9bd3ce1c1e41d18967816e07238e87/docs/cmdline-opts/curves.md) |
 
-`curl -V` lists the TLS library on its first line, for example `OpenSSL/3.5.10`.
+`curl --version` lists the TLS library on its first line, for example `OpenSSL/3.5.10`.
 
 ## Configuration
 
@@ -72,7 +72,7 @@ curl --curves X25519MLKEM768 https://example.com/
 
 ## Distributions
 
-Confirm the TLS library of a build with `curl -V`; distributions can ship curl built against other TLS libraries.
+Confirm the TLS library of a build with `curl --version`; distributions can ship curl built against other TLS libraries.
 
 | Distribution | curl | OpenSSL in the distribution | Source |
 |---|---|---|---|

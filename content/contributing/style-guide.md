@@ -198,6 +198,7 @@ Other rules for wording:
 - Write dates as `2026-12-05`. For a quarter, write `2027 Q1`. The site shows a full date as relative time ("3 days ago") with the date itself on hover, so always write the full date.
 - Write versions as the project writes them: `10.6p1`, `3.5`, `1.24`.
 - Put settings, commands, algorithm identifiers and file paths in code formatting.
+- Write command-line options in their long form, `curl --version` and not `curl -V`. Use the short form only when the tool has no long one, as with `ssh -Q kex`.
 
 ## Tone
 
