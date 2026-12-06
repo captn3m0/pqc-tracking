@@ -9,8 +9,10 @@ alternate_urls: /fido, /fido2, /passkeys, /passkey
 
 A relying party picks algorithms with COSE identifiers in `pubKeyCredParams`. The specification says relying parties "SHOULD include at least" `-8` (EdDSA), `-7` (ES256) and `-257` (RS256), and that "Additional signature algorithms can be included as needed." [ML-DSA](/ml-dsa/) has COSE identifiers `-48` (ML-DSA-44), `-49` (ML-DSA-65) and `-50` (ML-DSA-87), registered by [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) (May 2026, Standards Track). [The W3C WebAuthn Level 3 Recommendation](https://www.w3.org/TR/webauthn-3/) (2026-08-25) and the [FIDO CTAP 2.3 specification](https://fidoalliance.org/specs/fido-v2.3-ps-20260226/fido-client-to-authenticator-protocol-v2.3-ps-20260226.html) do not mention ML-DSA, Dilithium or "quantum". [The W3C WebAuthn repository](https://github.com/w3c/webauthn/issues) has open post-quantum issues and pull requests.
 
+Passkeys in use today are mostly [ECDSA P-256](/ecdsa-p256/). Filippo Valsorda [argues](https://abyssdomain.expert/@filippo/117733696575823534) that they "are fine" for now: the public key is held only by the site, so "attackers can't get the public key without breaking TLS", and "You still get phishing resistance and protection against credential stuffing". The cost is on the site's side, which would "need to invalidate and rotate all passkey records if you learn your database got popped".
+
 {: .blocked }
-> Authenticator and browser support for ML-DSA credentials: no first-party statement was found.
+> A passkey can only use ML-DSA when both the site and the authenticator support it; no browser or platform vendor has stated support, and 1Password is the one authenticator that has.
 
 ## Where public-key cryptography is used
 
@@ -43,7 +45,7 @@ Sources: [Web Authentication: An API for accessing Public Key Credentials Level 
   - issue [2448](https://github.com/w3c/webauthn/issues/2448), "[PQ] Default Algorithems for Authenticators perhaps need updating.";
   - issue [2393](https://github.com/w3c/webauthn/issues/2393), "[PQ] Add ML-DSA test vectors";
   - issue [2456](https://github.com/w3c/webauthn/issues/2456) and pull request [2497](https://github.com/w3c/webauthn/pull/2497), on a Merkle tree certificate attestation format.
-- Authenticators: Yubico has a next-generation YubiKey in beta that it says supports passkeys based on ML-DSA; see [YubiKey](/yubico/yubikey/). Apple documents ML-DSA key types for the Secure Enclave but names no algorithm for passkeys; see [Secure Enclave](/apple/secure-enclave/).
+- Authenticators: 1Password [supports ML-DSA passkeys](https://1password.com/blog/post-quantum-passkeys) from version 8.12.44 (announced 2026-10-20), created only "for websites that support ML-DSA for passkeys". Yubico has a next-generation YubiKey in beta that it says supports passkeys based on ML-DSA; see [YubiKey](/yubico/yubikey/). Apple documents ML-DSA key types for the Secure Enclave but names no algorithm for passkeys; see [Secure Enclave](/apple/secure-enclave/).
 
 ## Downgrade and enforcement
 

@@ -1,6 +1,6 @@
 ---
 title: GitHub authentication
-description: GitHub App tokens, passkeys and security keys, and SAML single sign-on.
+description: GitHub App tokens, [passkeys](/webauthn/) and security keys, and SAML single sign-on.
 vendor: GitHub
 website: https://docs.github.com/en/authentication
 ---

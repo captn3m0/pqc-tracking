@@ -30,7 +30,7 @@ The only post-quantum capability GitHub has documented is default hybrid key exc
 | [HTTPS](/github/https/) | Web, API, Git over HTTPS, registries | Nothing published |
 | [Enterprise Server](/github/enterprise-server/) | Versions and administrator configuration | {orange}mlkem768x25519-sha256 planned for 3.24 |
 | [Actions](/github/actions/) | OIDC tokens, secrets, attestations, runners | Classical |
-| [Authentication](/github/authentication/) | GitHub Apps, passkeys, SAML | Classical |
+| [Authentication](/github/authentication/) | GitHub Apps, [passkeys](/webauthn/), SAML | Classical |
 | [Commit signing](/github/commit-signing/) | GPG, SSH and S/MIME verification | Classical |
 | [Webhooks](/github/webhooks/) | Delivery and payload signatures | {green}Delivery client offers hybrid key agreement (observed); payload signature is symmetric |
 | [GitHub CLI](/github/cli/) | The `gh` client | Inherits from Go |
