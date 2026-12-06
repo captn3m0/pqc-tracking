@@ -1,13 +1,15 @@
 # One entry per event, newest first. Link to the first-party source.
-# Keys: date, title, url, source, and optionally page (a page on this site).
+# Keys: date, title, url, source, and optionally page (a page on this site) and icon (a simple-icons slug).
 - date: 2026-12-05
   title: Joint statement from Anthropic and OpenAI on recent advances in cryptography
   url: https://www.anthropic.com/news/joint-statement-cryptography
   source: Anthropic
+  icon: anthropic
 - date: 2026-12-05
   title: Cryptography changes in OpenSSH (in OpenBSD -current)
   url: https://www.undeadly.org/cgi?action=article;sid=20261205121940
   source: OpenBSD Journal
+  icon: openbsd
   page: /openssh/
 - date: 2026-12-04
   title: Browsers and Post-Quantum Cryptography
@@ -18,16 +20,19 @@
   title: "Moving to post-quantum cryptography: How enterprises can prepare now"
   url: https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now
   source: Google Cloud
+  icon: googlecloud
   page: /google/cloud/
 - date: 2026-12-04
   title: "Migrating to Post-Quantum Cryptography: OpenVPN's Plan"
   url: https://blog.openvpn.net/ai-threat-to-encryption-post-quantum
   source: OpenVPN Inc
+  icon: openvpn
   page: /openvpn/
 - date: 2026-12-03
   title: Keeping HTTPS Connections Safe in Chrome
   url: https://blog.google/security/keeping-https-connections-safe-in-chrome/
   source: Google Chrome Security Team
+  icon: googlechrome
 - date: 2026-12-03
   title: NIST Statement on Implications of Recent Research on Cryptographic Security
   url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
@@ -36,21 +41,25 @@
   title: "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"
   url: https://blog.cloudflare.com/project-quantum-leap/
   source: Cloudflare
+  icon: cloudflare
   page: /cloudflare/
 - date: 2026-12-03
   title: Cryptographic Algorithm Plans and Recommendations
   url: https://letsencrypt.org/2026/12/03/crypto-algorithms.html
   source: Let's Encrypt
+  icon: letsencrypt
   page: /lets-encrypt/
 - date: 2026-12-03
   title: Supporting the U.S. government's guidance on post-quantum cryptography
   url: https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/
   source: Google
+  icon: google
   page: /google/
 - date: 2026-12-03
   title: Post-quantum key exchange in Tailscale v1.106
   url: https://tailscale.com/blog/pqc-key-exchange
   source: Tailscale
+  icon: tailscale
   page: /tailscale/
 - date: 2026-12-03
   title: NSA and NCSC Both Push for Immediate PQC Migration
@@ -93,34 +102,41 @@
   title: EUR 1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let's Encrypt
   url: https://letsencrypt.org/2026/11/05/sta-pq-funding.html
   source: Let's Encrypt
+  icon: letsencrypt
   page: /lets-encrypt/
 - date: 2025-10-28
   title: State of the post-quantum Internet in 2025
   url: https://blog.cloudflare.com/pq-2025/
   source: Cloudflare
+  icon: cloudflare
   page: /cloudflare/visitor-connections/
 - date: 2025-10-02
   title: Signal Protocol and Post-Quantum Ratchets
   url: https://signal.org/blog/spqr/
   source: Signal
+  icon: signal
   page: /signal/
 - date: 2025-09-15
   title: Post-quantum security for SSH access on GitHub
   url: https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/
   source: GitHub
+  icon: github
   page: /github/ssh/
 - date: 2024-05-22
   title: Post-quantum readiness for TLS at Meta
   url: https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/
   source: Meta
+  icon: meta
 - date: 2024-05-21
   title: Zoom bolsters security offering with the inclusion of post-quantum end-to-end encryption in Zoom Workplace
   url: https://news.zoom.com/post-quantum-e2ee/
   source: Zoom
+  icon: zoom
 - date: 2023-09-19
   title: Quantum Resistance and the Signal Protocol
   url: https://signal.org/blog/pqxdh/
   source: Signal
+  icon: signal
   page: /signal/
 - date: 2022-03-16
   title: AWS KMS and ACM now support the latest hybrid post-quantum TLS ciphers

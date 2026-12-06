@@ -1,5 +1,6 @@
 ---
 title: rustls
+icon: rust
 description: TLS library written in Rust, with pluggable cryptography providers.
 vendor: rustls project
 website: https://rustls.dev/

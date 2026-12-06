@@ -1,5 +1,6 @@
 ---
 title: SourceHut
+icon: sourcehut
 description: SSH access to Git repositories on git.sr.ht.
 vendor: SourceHut
 website: https://sourcehut.org/

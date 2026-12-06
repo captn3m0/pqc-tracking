@@ -1,5 +1,6 @@
 ---
 title: GitLab
+icon: gitlab
 description: Code hosting on GitLab.com and self-managed GitLab, and what GitLab has said about post-quantum SSH.
 vendor: GitLab
 website: https://about.gitlab.com/

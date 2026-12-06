@@ -1,5 +1,6 @@
 ---
 title: Git
+icon: git
 description: Distributed version control system; delegates transport cryptography to libcurl and ssh, and signing to gpg, gpgsm and ssh-keygen.
 vendor: Git project
 website: https://git-scm.com/

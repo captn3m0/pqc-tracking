@@ -1,5 +1,6 @@
 ---
 title: strongSwan
+icon: strongswan
 description: IPsec implementation with an IKEv2 daemon that supports ML-KEM through multiple key exchanges.
 vendor: strongSwan
 website: https://www.strongswan.org/

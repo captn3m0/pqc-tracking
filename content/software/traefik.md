@@ -1,5 +1,6 @@
 ---
 title: Traefik
+icon: traefikproxy
 description: Reverse proxy and ingress controller written in Go that takes its TLS from the Go standard library.
 vendor: Traefik Labs
 website: https://traefik.io/

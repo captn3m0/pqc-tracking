@@ -1,5 +1,6 @@
 ---
 title: Python
+icon: python
 description: The CPython ssl module, which wraps OpenSSL.
 vendor: Python Software Foundation
 website: https://www.python.org/

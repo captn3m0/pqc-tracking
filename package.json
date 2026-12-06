@@ -8,5 +8,8 @@
     "build": "npm run check && npm run proofs && bundle exec jekyll build",
     "serve": "npm run proofs && bundle exec jekyll serve",
     "test": "node --test test/"
+  },
+  "dependencies": {
+    "simple-icons": "16.39.0"
   }
 }

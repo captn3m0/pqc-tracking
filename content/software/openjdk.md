@@ -1,5 +1,6 @@
 ---
 title: OpenJDK
+icon: openjdk
 description: Java platform implementation; JSSE TLS, ML-KEM, ML-DSA and the hybrid TLS 1.3 key exchange.
 vendor: OpenJDK
 website: https://openjdk.org/

@@ -1,5 +1,6 @@
 ---
 title: OpenSSH
+icon: openbsd
 description: SSH client and server from the OpenBSD project.
 vendor: OpenBSD
 website: https://www.openssh.com/

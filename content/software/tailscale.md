@@ -1,5 +1,6 @@
 ---
 title: Tailscale
+icon: tailscale
 description: Mesh VPN built on WireGuard with a hybrid ML-KEM-768 handshake between up-to-date clients since v1.106.
 vendor: Tailscale
 website: https://tailscale.com/

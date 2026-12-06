@@ -1,5 +1,6 @@
 ---
 title: JOSE and JWT
+icon: jsonwebtokens
 description: Where post-quantum signatures fit into JSON Web Tokens and related formats.
 alternate_urls: /jwt, /jws, /jwe
 ---

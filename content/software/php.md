@@ -1,5 +1,6 @@
 ---
 title: PHP
+icon: php
 description: The PHP runtime, which takes its TLS and public-key cryptography from OpenSSL, libcurl and libsodium.
 vendor: The PHP Group
 website: https://www.php.net/

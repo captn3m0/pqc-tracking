@@ -1,5 +1,6 @@
 ---
 title: GnuPG
+icon: gnuprivacyguard
 description: OpenPGP and S/MIME implementation; hybrid Kyber (ML-KEM) encryption subkeys in the 2.5 series, no post-quantum signatures in a release.
 vendor: GnuPG project
 website: https://gnupg.org/

@@ -1,5 +1,6 @@
 ---
 title: OpenSSL
+icon: openssl
 description: TLS and general-purpose cryptography library used by most open source servers and clients.
 vendor: OpenSSL Foundation
 website: https://www.openssl-library.org/

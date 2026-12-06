@@ -1,5 +1,6 @@
 ---
 title: Apache HTTP Server
+icon: apache
 description: Web server whose mod_ssl module takes its TLS from OpenSSL.
 vendor: Apache Software Foundation
 website: https://httpd.apache.org/

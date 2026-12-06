@@ -1,5 +1,6 @@
 ---
 title: WebAuthn and FIDO
+icon: webauthn
 description: Which signature algorithms a relying party can request in WebAuthn, and where post-quantum COSE algorithms stand in the W3C and FIDO specifications.
 alternate_urls: /fido, /fido2, /passkeys, /passkey
 ---

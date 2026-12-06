@@ -1,5 +1,6 @@
 ---
 title: OpenBSD
+icon: openbsd
 description: Which LibreSSL and OpenSSH versions each OpenBSD release ships, from OpenBSD's release announcements.
 vendor: OpenBSD
 website: https://www.openbsd.org/

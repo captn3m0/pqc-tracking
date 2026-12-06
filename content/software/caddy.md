@@ -1,5 +1,6 @@
 ---
 title: Caddy
+icon: caddy
 description: Web server and reverse proxy written in Go that takes its TLS from the Go standard library.
 vendor: Caddy project
 website: https://caddyserver.com/

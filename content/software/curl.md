@@ -1,5 +1,6 @@
 ---
 title: curl
+icon: curl
 description: Command-line tool and library (libcurl) for transferring data over HTTPS and many other protocols.
 vendor: curl project
 website: https://curl.se/

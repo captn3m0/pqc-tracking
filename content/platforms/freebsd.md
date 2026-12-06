@@ -1,5 +1,6 @@
 ---
 title: FreeBSD
+icon: freebsd
 description: Which OpenSSL and OpenSSH versions the FreeBSD base system ships in each supported release.
 vendor: The FreeBSD Project
 website: https://www.freebsd.org/

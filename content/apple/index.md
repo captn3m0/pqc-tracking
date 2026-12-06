@@ -1,5 +1,6 @@
 ---
 title: Apple
+icon: apple
 description: Hybrid TLS key agreement on Apple operating systems since version 26, iMessage PQ3 since 2024, and CryptoKit ML-KEM and ML-DSA APIs.
 vendor: Apple
 website: https://support.apple.com/guide/security/welcome/web

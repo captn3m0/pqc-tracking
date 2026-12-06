@@ -1,5 +1,6 @@
 ---
 title: Envoy
+icon: envoyproxy
 description: Proxy and service mesh data plane that takes its TLS from BoringSSL.
 vendor: Envoy project
 website: https://www.envoyproxy.io/

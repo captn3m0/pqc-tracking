@@ -1,5 +1,6 @@
 ---
 title: Kubernetes
+icon: kubernetes
 description: Container orchestrator whose control plane and kubelet take their TLS from the Go standard library.
 vendor: Kubernetes project (CNCF)
 website: https://kubernetes.io/

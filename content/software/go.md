@@ -1,5 +1,6 @@
 ---
 title: Go
+icon: go
 description: The Go standard library's TLS and cryptography packages, and the golang.org/x/crypto SSH package.
 vendor: Google
 website: https://go.dev/

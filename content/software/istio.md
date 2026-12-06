@@ -1,5 +1,6 @@
 ---
 title: Istio
+icon: istio
 description: Service mesh whose data plane is Envoy sidecars or the Rust ztunnel, with its own certificate authority in istiod.
 vendor: Istio project
 website: https://istio.io/

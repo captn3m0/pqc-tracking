@@ -1,5 +1,6 @@
 ---
 title: Canonical Launchpad
+icon: canonical
 description: Git hosting on Launchpad, run by Canonical, and what Canonical documents about its SSH access.
 vendor: Canonical
 website: https://launchpad.net/

@@ -92,3 +92,6 @@ time[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
 .pqc-notice { margin: 0 0 $sp-4; padding: $sp-3 $sp-4; border-left: 4px solid #2f9e56; background: #dcf5e3; border-radius: 4px; }
 
 .pqc-short { margin: 0 0 $sp-2; font-size: 0.85rem; color: $grey-dk-000; }
+
+.pqc-icon { float: right; width: 2.5rem; height: 2.5rem; margin: 0 0 $sp-2 $sp-4; fill: $grey-dk-100; }
+.pqc-news-icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.45em; vertical-align: -0.12em; fill: $grey-dk-100; }

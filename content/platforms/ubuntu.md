@@ -1,5 +1,6 @@
 ---
 title: Ubuntu
+icon: ubuntu
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions each Ubuntu release ships, and what that means for hybrid key agreement.
 vendor: Canonical
 website: https://ubuntu.com/

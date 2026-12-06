@@ -37,15 +37,15 @@ Every page starts with a short block of plain `key: value` lines.
 ```
 ---
 title: OpenSSH
+icon: openbsd
 description: SSH client and server from the OpenBSD project.
 vendor: OpenBSD
 website: https://www.openssh.com/
 purl: pkg:generic/openssh
-reviewed: 2026-12-05
 ---
 ```
 
-Only `title` is required. `alternate_urls` is an optional comma-separated list of other addresses that should lead to the page, such as `alternate_urls: /k8s, /kube`; write them in lowercase. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
+Only `title` is required. `icon` is a [Simple Icons](https://simpleicons.org/) slug such as `icon: firefox`, shown at the top of the page; product pages take their vendor's icon when they have none. `alternate_urls` is an optional comma-separated list of other addresses that should lead to the page, such as `alternate_urls: /k8s, /kube`; write them in lowercase. There is no date to maintain: each page shows the date of its last edit, taken from the repository history. `purl` is the package URL of the upstream project, without a version.
 
 ## Sections of a product or software page
 

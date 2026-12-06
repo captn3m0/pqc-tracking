@@ -1,5 +1,6 @@
 ---
 title: WireGuard
+icon: wireguard
 description: VPN with a fixed X25519 handshake; no post-quantum key agreement, with a 256-bit pre-shared key as the upstream mitigation.
 vendor: WireGuard
 website: https://www.wireguard.com/

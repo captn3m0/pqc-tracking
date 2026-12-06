@@ -1,5 +1,6 @@
 ---
 title: PostgreSQL
+icon: postgresql
 description: Relational database server whose client connections use TLS from OpenSSL.
 vendor: PostgreSQL Global Development Group
 website: https://www.postgresql.org/

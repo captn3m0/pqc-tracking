@@ -98,14 +98,26 @@ module Pqc
     fixed + alias_rules.sort.map { |from, to| "#{from} #{to} 301\n" }.join + short.reject { |name, _| alias_rules.any? { |from, _| from == "/#{name}" } }.sort.map { |name, to| "/#{name} #{to} 301\n" }.join
   end
 
+  def self.icon(source, slug, cls)
+    return "" unless slug.to_s.match?(/\A[a-z0-9_]+\z/)
+    @icons ||= {}
+    path = File.join(source, "node_modules/simple-icons/icons/#{slug}.svg")
+    @icons[slug] = File.exist?(path) ? File.read(path)[/<path[^>]*>/] : nil unless @icons.key?(slug)
+    raise "icon: #{slug} is not a simple-icons slug" unless @icons[slug]
+    %(<svg class="#{cls}" viewBox="0 0 24 24" aria-hidden="true">#{@icons[slug]}</svg>)
+  end
+
   def self.news_items(site)
     (site.data["news"] || []).sort_by { |n| n["date"].to_s }.reverse
   end
 
-  def self.news(items, limit)
+  def self.news(items, limit, site)
+    icons = site.pages.to_h { |pg| [pg.data["permalink"], pg.data["icon"]] }
     rows = (limit ? items.first(limit) : items).map do |n|
+      slug = n["icon"] || icons[n["page"]]
+      mark = slug ? icon(site.source, slug, "pqc-news-icon") : %(<span class="pqc-news-icon"></span>)
       page = n["page"].to_s.start_with?("/") ? %( · <a href="#{h(n["page"])}">on this site</a>) : ""
-      %(<li>#{h(n["date"])}: <a href="#{h(n["url"])}" rel="noopener">#{h(n["title"])}</a> <span class="pqc-news-source">#{h(n["source"])}</span>#{page}</li>)
+      %(<li>#{mark}#{h(n["date"])}: <a href="#{h(n["url"])}" rel="noopener">#{h(n["title"])}</a> <span class="pqc-news-source">#{h(n["source"])}</span>#{page}</li>)
     end
     %(<ul class="pqc-news">#{rows.join}</ul>)
   end
@@ -119,7 +131,7 @@ module Pqc
     %(<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>pqc.directory news</title><link>#{url}/news/</link><description>Post-quantum cryptography announcements, linked to the first-party source.</description><atom:link href="#{url}/news/feed.xml" rel="self" type="application/rss+xml"/>#{items.join}</channel></rss>\n)
   end
 
-  def self.embed_proofs(text, proofs, news = [])
+  def self.embed_proofs(text, proofs, news = [], site = nil)
     out = []
     fence = nil
     ids = nil
@@ -143,7 +155,7 @@ module Pqc
         out << %(\n<div id="subscribe" class="pqc-subscribe"><script src="https://sendrss.com/api/v1/widget.js" data-widget="#{h(Pqc.widget)}" async></script></div>\n)
         ids = :skip
       elsif line.strip.match?(/\A```news( \d+)?\z/)
-        out << "\n" + Pqc.news(news, line.strip[/\d+/]&.to_i) + "\n"
+        out << "\n" + Pqc.news(news, line.strip[/\d+/]&.to_i, site) + "\n"
         ids = :skip
       elsif line.strip.match?(/\A```proof-table (tls-server|ssh-server|tls-client)\z/)
         out << "\n" + proof_table(line.strip.split.last, proofs) + "\n"
@@ -165,7 +177,7 @@ module Pqc
     parts << "<code>#{h(data["purl"])}</code>" if data["purl"]
     parts << "Last edited #{h(data["edited"])}" if data["edited"]
     parts << %(<a href="https://github.com/#{page.site.config["repo"]}/commits/main/#{data["pqc_path"]}">History</a>)
-    %(<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
+    %(#{icon(page.site.source, data["icon"], "pqc-icon")}<p class="pqc-facts">#{parts.join(" · ")}</p>\n\n)
   end
 
   def self.autolink(html)
@@ -279,6 +291,8 @@ module Pqc
         page.data["pqc_rel"] = rel
         titles[File.dirname(rel)] = page.data["title"] if File.basename(rel) == "index"
       end
+      marks = pages.select { |pg| File.basename(pg.data["pqc_rel"]) == "index" }.to_h { |pg| [File.dirname(pg.data["pqc_rel"]), pg.data["icon"]] }
+      pages.each { |pg| pg.data["icon"] ||= marks[File.dirname(pg.data["pqc_rel"])] }
       vendors = titles.keys.reject { |dir| dir == "." || dir.include?("/") || SECTIONS.include?(dir) }
       vendors += pages.map { |pg| pg.data["pqc_rel"] }.reject { |rel| File.basename(rel) == "index" || titles[File.dirname(rel)] }
       names = pages.to_h { |pg| [pg.data["pqc_rel"], pg.data["title"]] }
@@ -359,7 +373,7 @@ end
 
 Jekyll::Hooks.register :pages, :pre_render do |page|
   next unless page.data["pqc_rel"]
-  page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {}, Pqc.news_items(page.site))
+  page.content = Pqc.facts(page) + Pqc.embed_proofs(page.content, page.site.data["proofs"] || {}, Pqc.news_items(page.site), page.site)
 end
 
 Jekyll::Hooks.register :pages, :post_convert do |page|

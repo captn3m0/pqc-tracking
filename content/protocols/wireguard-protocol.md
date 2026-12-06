@@ -1,5 +1,6 @@
 ---
 title: WireGuard protocol
+icon: wireguard
 description: What the WireGuard handshake relies on, and the upstream post-quantum statements.
 ---
 

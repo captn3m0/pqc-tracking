@@ -1,5 +1,6 @@
 ---
 title: NSS
+icon: mozilla
 description: Network Security Services, the cryptographic library from Mozilla used by Firefox and many Linux tools.
 vendor: Mozilla
 website: https://firefox-source-docs.mozilla.org/security/nss/index.html

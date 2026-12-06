@@ -1,5 +1,6 @@
 ---
 title: Google
+icon: google
 description: Google's 2029 post-quantum migration timeline, and where Chrome, Google Cloud and Android stand.
 vendor: Google
 website: https://blog.google/

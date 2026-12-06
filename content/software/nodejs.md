@@ -1,5 +1,6 @@
 ---
 title: Node.js
+icon: nodedotjs
 description: JavaScript runtime that bundles its own copy of OpenSSL.
 vendor: OpenJS Foundation
 website: https://nodejs.org/

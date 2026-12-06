@@ -1,5 +1,6 @@
 ---
 title: Red Hat Enterprise Linux and derivatives
+icon: redhat
 description: Library versions, crypto-policies subpolicies and FIPS behaviour for post-quantum algorithms on RHEL, CentOS Stream, AlmaLinux and Rocky Linux.
 vendor: Red Hat
 website: https://www.redhat.com/

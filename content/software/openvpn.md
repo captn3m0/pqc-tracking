@@ -1,5 +1,6 @@
 ---
 title: OpenVPN
+icon: openvpn
 description: TLS-based VPN whose control channel takes its key agreement from OpenSSL or Mbed TLS.
 vendor: OpenVPN
 website: https://openvpn.net/community/

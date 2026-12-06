@@ -1,5 +1,6 @@
 ---
 title: nginx
+icon: nginx
 description: Web server and reverse proxy that takes its TLS from OpenSSL or a compatible library.
 vendor: F5
 website: https://nginx.org/

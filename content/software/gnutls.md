@@ -1,5 +1,6 @@
 ---
 title: GnuTLS
+icon: gnu
 description: TLS library from the GNU project, used by many Linux tools.
 vendor: GnuTLS project
 website: https://www.gnutls.org/

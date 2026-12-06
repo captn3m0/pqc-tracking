@@ -1,5 +1,6 @@
 ---
 title: GitHub
+icon: github
 description: Code hosting service and its self-hosted Enterprise Server.
 vendor: GitHub
 website: https://github.com/

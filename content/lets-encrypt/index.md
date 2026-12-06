@@ -1,5 +1,6 @@
 ---
 title: Let's Encrypt
+icon: letsencrypt
 description: Let's Encrypt root and intermediate key algorithms and its plan to issue Merkle Tree Certificates.
 vendor: Internet Security Research Group
 website: https://letsencrypt.org/

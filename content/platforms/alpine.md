@@ -1,5 +1,6 @@
 ---
 title: Alpine Linux
+icon: alpinelinux
 description: Which OpenSSL, OpenSSH, GnuTLS and NSS versions each Alpine release ships, and what that means for hybrid key agreement.
 vendor: Alpine Linux
 website: https://alpinelinux.org/

@@ -1,5 +1,6 @@
 ---
 title: Fedora
+icon: fedora
 description: Library versions and crypto-policies behaviour for post-quantum algorithms on Fedora Linux.
 vendor: Fedora Project
 website: https://fedoraproject.org/

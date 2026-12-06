@@ -1,5 +1,6 @@
 ---
 title: OpenVPN protocol
+icon: openvpn
 description: What the OpenVPN protocol itself allows for post-quantum algorithms, which it inherits from TLS.
 ---
 

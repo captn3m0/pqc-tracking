@@ -1,5 +1,6 @@
 ---
 title: Google Chrome
+icon: googlechrome
 description: Hybrid key agreement by Chrome version, the enterprise policies that control it, ML-DSA in private PKI and Merkle Tree Certificate testing.
 vendor: Google
 website: https://www.google.com/chrome/
