@@ -1,14 +1,9 @@
 ---
 title: Home
-description: Where post-quantum cryptography is supported, by product and by version.
+description: Tracking Post-Quantum Cryptography deployment across protocols, services, and various products.
 ---
 
-Which products support post-quantum cryptography (PQC), since which version, whether it is on by default, and whether the older algorithms can be switched off.
-Pages are written by people from first-party sources, with recorded proofs where a claim can be tested; the site does not rate products.
-
-## At a glance
-
-What the pages on this site record, as of 2026-12-05. Each row links to the page that carries the sources and the detail. Green is available or deployed (hybrid counts), orange is in progress, red is classical with nothing planned, grey is unknown or depends on something else.
+Helping you track your PQC rollout by telling you what you need to know for everything you run. This website tracks PQC relevant changes across notable projects. This is a wiki so you can contribute corrections and fixes.
 
 ### Protocols
 
@@ -78,4 +73,4 @@ Anyone can edit. Use **Edit this page** on any page, or [start a new page](/cont
 
 ## Who
 
-Created by [Nemo](https://captnemo.in/), creator of [endoflife.date](https://endoflife.date/).
+Created by [Nemo](https://captnemo.in/), creator of [endoflife.date](https://endoflife.date/). Contributions welcome!
