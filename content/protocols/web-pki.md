@@ -4,15 +4,15 @@ description: Certificates for public websites, and how post-quantum authenticati
 alternate_urls: /webpki, /pki
 ---
 
-The Web PKI is the system of certification authorities (CAs) and browser root stores that lets a browser authenticate a public website. It covers authentication only, while key agreement is negotiated in [TLS](/tls-1.3/). The statements here are about Chrome, because its documents were the ones read, and are drawn from the [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) page.
+The Web PKI is the system of certification authorities (CAs) and browser root stores that lets a browser authenticate a public website. It covers authentication only, while key agreement is negotiated in [TLS](/tls-1.3/). The statements here are about Chrome, because its documents were the ones read, and are drawn from its [February 2026 plan](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/), its [post of 2026-12-03](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and the [Chromium roadmap](https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/).
 
 No publicly trusted post-quantum certificates are in production use in Chrome. [Chrome will not add](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) traditional X.509 certificates containing post-quantum algorithms to its root store, and will use [Merkle Tree Certificates](/merkle-tree-certificates/) instead. For private PKIs, [ML-DSA in X.509](https://www.rfc-editor.org/rfc/rfc9881.html) is standardised and Chrome supports it for private hierarchies [from Chrome 150](https://googlechrome.github.io/chromerootprogram/cqrp/testing/). Other root programmes are not yet covered here.
 
 {: .target }
-> 2027: Chrome's plan puts public Merkle Tree Certificates in 2027.
+> 2027 Q1: [Chrome's plan](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) starts public Merkle Tree Certificates with CT log operators, and opens its MTC-only root store to more CAs in 2027 Q3.
 
 {: .target }
-> 2027-03-15: Chrome intends to stop trusting CA keys that use [ECDSA P-256](/ecdsa-p256/).
+> 2027-03-15: [Chrome intends](https://blog.google/security/keeping-https-connections-safe-in-chrome/) to stop trusting CA keys that use [ECDSA P-256](/ecdsa-p256/), and will show a full-page warning on sites whose certificate chains to one.
 
 ## Post-quantum options
 
@@ -21,7 +21,7 @@ No publicly trusted post-quantum certificates are in production use in Chrome. [
 - **Public web**: Chrome "has [no immediate plan](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) to add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store". The route is Merkle Tree Certificates, an [Internet-Draft at revision -09](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/09/) dated 2026-12-02.
 - **Private PKI**: "[Beginning in Chrome 150](https://googlechrome.github.io/chromerootprogram/cqrp/testing/), Chrome supports ML-DSA in private PKI hierarchies."
 - **Site keys**: [draft-ietf-tls-mldsa-06](https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/06/) defines ML-DSA for the TLS handshake signature. Chrome's testing page says there is no key restriction on test subscriber certificates.
-- [The Chromium roadmap](https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/) treats CA signature and site key as separate steps: Stage 3 "does not trust any classical CAs" but "still allows classical TLS keys (in certificates signed by PQ CAs)".
+- [The Chromium roadmap](https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/) treats CA signature and site key as separate steps: Stage 3 "does not trust any classical CAs" but "Still allows classical TLS keys (in certificates signed by PQ CAs)".
 
 ## Downgrade and enforcement
 

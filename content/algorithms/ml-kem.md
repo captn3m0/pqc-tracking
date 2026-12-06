@@ -43,4 +43,4 @@ Hybrids containing ML-KEM:
 
 - [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) lists ML-KEM-1024 for key establishment "for all classification levels".
 - The [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) points to [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html) for hybrid key exchange in TLS.
-- The [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) post of 2026-12-03 encourages site operators to adopt hybrid ML-KEM key agreement.
+- The [Chrome Security Team](https://blog.google/security/keeping-https-connections-safe-in-chrome/) post of 2026-12-03 encourages site operators to adopt hybrid ML-KEM key agreement.

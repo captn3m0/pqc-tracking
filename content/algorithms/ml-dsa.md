@@ -34,5 +34,5 @@ ML-DSA is post-quantum. Identifiers exist for X.509, TLS 1.3, JOSE and COSE, SSH
 ## Where it appears in guidance
 
 - [CNSA 2.0](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) lists ML-DSA-87 for digital signatures "for all classification levels".
-- The [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/) testing page accepts only ML-DSA-44 keys for Merkle Tree Certificate cosigners, and says Chrome 150 supports ML-DSA in private PKI hierarchies.
+- The Chrome Root Program [testing page](https://googlechrome.github.io/chromerootprogram/cqrp/testing/) accepts only ML-DSA-44 keys for Merkle Tree Certificate cosigners, and says Chrome 150 supports ML-DSA in private PKI hierarchies.
 - Chrome does not plan to add X.509 certificates containing post-quantum algorithms to its public root store; see [Merkle Tree Certificates](/merkle-tree-certificates/).

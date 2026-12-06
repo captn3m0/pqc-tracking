@@ -29,6 +29,6 @@ Standards: [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) (2023-02-03
 
 ## Guidance
 
-- [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/): the same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".
+- [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/): the same post encourages site operators "to migrate their own server's keys away from ECDSA P-256".
 - [NSA advisory of December 2026](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF): the inventory step gives "elliptic curves other than P-384 or P-521 for ECDH or ECDSA" as not approved in CNSA 2.0 or CNSA 1.0, without naming P-256; CNSA 1.0 says "Use Curve P-384 for all classification levels".
 - Registry status as of 2026-12-05: [DNSSEC algorithm 13](https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml) is RECOMMENDED for signing and MUST implement; [JOSE `ES256`](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) is "Recommended+".

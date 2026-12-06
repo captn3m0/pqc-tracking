@@ -52,7 +52,7 @@ Hybrid [X25519MLKEM768](/x25519mlkem768/) is the default on every plan for TLS 1
 ## Vendor commitments
 
 - 2026-12-03: first MTCs in early 2027, [free](https://blog.cloudflare.com/project-quantum-leap/).
-- 2026-09-29: public certificate authority; "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs"; "We are not issuing certificates yet"; [first certificates (MTCs) in 2027 Q1](https://blog.cloudflare.com/cloudflare-certificate-authority/). See [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/).
+- 2026-09-29: public certificate authority; "applied for inclusion in the Chrome, Apple, Microsoft, and Mozilla root programs"; "We are not issuing certificates yet"; [first certificates (MTCs) in 2027 Q1](https://blog.cloudflare.com/cloudflare-certificate-authority/).
 - Superseded, 2026-04-07: [visitor MTC authentication by mid-2027](https://blog.cloudflare.com/post-quantum-roadmap/).
 
 ## Proofs
