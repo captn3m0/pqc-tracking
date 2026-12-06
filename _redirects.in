@@ -1,4 +1,4 @@
-/mozilla/ /mozilla/firefox/ 301
+/mozilla/* /firefox/ 301
 /yubico/ /yubico/yubikey/ 301
 /atlassian/ /atlassian/bitbucket/ 301
 /1password/ /1password/ssh-agent/ 301

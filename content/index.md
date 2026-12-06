@@ -31,7 +31,7 @@ Helping you track your PQC rollout by telling you what you need to know for ever
 | [GnuPG](/gnupg/) | {green}hybrid Kyber encryption keys available from 2.5.0 | {red}none in a `gpg` release | {orange}for encryption only, `--require-pqc-encryption` |
 | [WireGuard](/wireguard/) | {red}classical; optional pre-shared key | {red}classical | {red}no |
 | [Chrome](/google/chrome/) | {green}hybrid, default since Chrome 131 | {orange}ML-DSA for private PKI from Chrome 150; Merkle Tree Certificates in Canary | {red}no setting |
-| [Firefox](/mozilla/firefox/) | {green}hybrid, default from Firefox 132 | {grey}Depends on TLS backend, see [NSS](/nss/) | {grey}no setting found |
+| [Firefox](/firefox/) | {green}hybrid, default from Firefox 132 | {grey}Depends on TLS backend, see [NSS](/nss/) | {grey}no setting found |
 | [Apple platforms](/apple/platforms/) | {green}hybrid, default from iOS 26 and macOS 26 | {green}ML-DSA available in CryptoKit from 26.0 | {grey}no setting found |
 | [Windows](/microsoft/windows/) | {green}hybrid available in Schannel, not default | {green}ML-DSA in TLS available from the 2026-10 update | {green}yes, by an administrator |
 | [Android](/google/android/) | {grey}? | {orange}ML-DSA in Keystore and Verified Boot announced for Android 17 | {grey}? |
