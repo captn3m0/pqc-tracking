@@ -26,5 +26,5 @@ The IETF has standards for all the pieces: [ML-KEM](/ml-kem/) encryption, [ML-DS
 |---|---|---|
 | [OpenSSL](/openssl/) `cms` | {green}Supported | Signing with ML-DSA since 3.5.0 (2025-04-08); `KEMRecipientInfo` and ML-KEM since [3.6.0](https://github.com/openssl/openssl/blob/master/CHANGES.md) (2025-10-01) |
 | [Bouncy Castle](/bouncy-castle/) | {green}Supported | KEMs in CMS since [Java 1.79](https://bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/) (2024-10-31); ML-DSA and SLH-DSA in CMS since [Java 1.81 and .NET 2.6.1](https://www.bouncycastle.org/resources/bouncy-castle-releases-java-1-81-and-c-net-2-6-1/) (2025-06-09) |
-| [GnuPG](/gnupg/) `gpgsm` | {orange}In progress | [T8517](https://dev.gnupg.org/T8517) is open for ML-DSA signing; nothing released |
+| [GnuPG](/gnupg/) `gpgsm` | {orange}In progress | ML-DSA signing and verification ([T8517](https://dev.gnupg.org/T8517)) and ML-KEM with ECC encryption ([T8541](https://dev.gnupg.org/T8541)) are listed for [2.5.25](https://github.com/gpg/gnupg/blob/master/NEWS), which is not released |
 | Outlook, Apple Mail, Thunderbird | {grey}Nothing published | No post-quantum S/MIME support is stated |

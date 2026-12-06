@@ -19,7 +19,7 @@ Post-quantum encryption works from version [2.5.0](https://github.com/gpg/gnupg/
 
 - **Everyone you write to needs GnuPG 2.5 too.** GnuPG's Kyber keys follow the [LibrePGP draft](https://datatracker.ietf.org/doc/draft-koch-librepgp/), not the IETF standard [RFC 9980](https://www.rfc-editor.org/rfc/rfc9980.html), so other OpenPGP programs that follow the RFC cannot use them. Since 2.5.23 `gpg` can make RFC 9980 keys with [`--allow-9980`](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/NEWS), which the manual calls "not suggested".
 - **Refuse classical recipients:** add [`--require-pqc-encryption`](https://github.com/gpg/gnupg/blob/52c687ba11736fe51c461b1e8f9f79370d792365/doc/gpg.texi) and encryption fails unless every recipient key has a Kyber subkey.
-- **Signatures:** nothing post-quantum in `gpg`, and no date is published. For S/MIME, `gpgsm` gets ML-DSA signing in [2.5.25](https://dev.gnupg.org/T8517), which is not released.
+- **Signatures:** nothing post-quantum in `gpg`, and no date is published. For S/MIME, `gpgsm` gets ML-DSA signing ([T8517](https://dev.gnupg.org/T8517)) and untested ML-KEM encryption in [2.5.25](https://github.com/gpg/gnupg/blob/master/NEWS), which is not released.
 - **Smartcards:** post-quantum keys cannot live on an OpenPGP card or YubiKey yet; the request is [T7097](https://dev.gnupg.org/T7097), still open.
 
 ## Which version you have
